@@ -53,7 +53,7 @@ export const copy: AppCopy = {
         },
         {
           title: 'La cuadrícula del día',
-          body: 'Una 12×12 experta, la misma para todo el mundo, cada día. Termínala para alargar tu racha y compara tu tiempo en la clasificación de Game Center del día.',
+          body: 'Una 9×9 de unos diez minutos, la misma para todo el mundo, cada día. Termínala para alargar tu racha, recupera desde el calendario una cuadrícula que te saltaste y compara tu tiempo en la clasificación del día, en Game Center o Google Play Juegos.',
         },
         {
           title: 'Notas, deshacer, pistas',
@@ -61,7 +61,7 @@ export const copy: AppCopy = {
         },
         {
           title: 'Dibujado, no generado',
-          body: 'Cada icono es un trazo hecho a mano y cada casilla, un azulejo colocado en su junta. El tema oscuro no es el negativo del claro: allí la junta se convierte en la sombra entre los azulejos. La cuadrícula entera se lee con VoiceOver y un error nunca se señala solo con el color.',
+          body: 'Cada icono es un trazo hecho a mano y cada casilla, un azulejo colocado en su junta. El tema oscuro no es el negativo del claro: allí la junta se convierte en la sombra entre los azulejos. La cuadrícula entera se lee con VoiceOver o TalkBack y un error nunca se señala solo con el color.',
         },
       ],
     },
@@ -69,7 +69,7 @@ export const copy: AppCopy = {
       id: 'privacy',
       kicker: 'Privacidad',
       title: 'Sin cuenta, con cuadrículas hechas en el propio aparato',
-      body: 'Zellige no pide cuenta ni registro: progreso, monedas, racha y ajustes se quedan en el dispositivo, y las cuadrículas se generan localmente. El juego es gratuito gracias a la publicidad (Google AdMob, un anuncio a pantalla completa cada dos cuadrículas y un vídeo que eliges ver), envía métricas de uso anónimas a Firebase Analytics, y Game Center solo sirve para las clasificaciones y los logros. Todo está detallado en la política de privacidad.',
+      body: 'Zellige no pide cuenta ni registro: progreso, monedas, racha y ajustes se quedan en el dispositivo, y las cuadrículas se generan localmente. El juego es gratuito gracias a la publicidad (Google AdMob, un anuncio a pantalla completa cada dos cuadrículas y vídeos que eliges ver), envía estadísticas de uso a Firebase Analytics, y Game Center o Google Play Juegos solo sirven para las clasificaciones y los logros. Todo está detallado en la política de privacidad.',
     },
   ],
 

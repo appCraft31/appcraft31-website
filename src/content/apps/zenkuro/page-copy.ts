@@ -3,14 +3,16 @@ import type { AppCopy, Lang } from '@/lib/types';
 /**
  * Textes de la version 2.0 (13 novembre 2026) : jardin de Momo (5 chapitres de
  * 12 niveaux, `Garden.cs`), partie libre, 9 langues, iPhone et iPad ; Android
- * en examen Google (voir `soonAlso` dans `lib/apps.ts`).
+ * désormais public sur Google Play (2.0.1 en production, vérifié le 29 novembre 2026).
+ * « anonymes » retiré le 29 novembre : la politique dit `anonymous: false`
+ * (identifiant publicitaire associé si le suivi est accepté).
  * À l'origine repris de l'ancienne page `apps/zenkuto.html`.
  * Ce slug portait une coquille : l'adresse canonique est désormais
  * `apps/zenkuro.html`. L'ancienne reste servie (voir `legacySlugs`), car elle
  * figure dans une fiche store validée.
  */
 const fr: AppCopy = {
-  tagline: 'Kakuro · pastel · zen · iPhone & iPad',
+  tagline: 'Kakuro · pastel · zen · iPhone, iPad & Android',
 
   headline: {
     lead: 'Le kakuro,',
@@ -66,13 +68,13 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Ce que Zenkuro enregistre',
-      body: 'Ta progression, tes records et tes réglages restent sur l’appareil, et le jeu se joue hors ligne. Des statistiques d’usage anonymes et des rapports de plantage (Firebase) nous aident à l’améliorer, et la publicité respecte ton choix de consentement. Le détail figure dans la politique de confidentialité.',
+      body: 'Ta progression, tes records et tes réglages restent sur l’appareil, et le jeu se joue hors ligne. Des statistiques d’usage et des rapports de plantage (Firebase) nous aident à l’améliorer, et la publicité respecte ton choix de consentement. Le détail figure dans la politique de confidentialité.',
     },
   ],
 
   cta: {
     title: 'Prends une grande inspiration',
-    body: 'Ta prochaine grille t’attend. Zenkuro est disponible sur l’App Store, et bientôt sur Google Play.',
+    body: 'Ta prochaine grille t’attend. Zenkuro est disponible sur l’App Store et Google Play.',
   },
 
   meta: {
@@ -85,7 +87,7 @@ const fr: AppCopy = {
 };
 
 const en: AppCopy = {
-  tagline: 'Kakuro · pastel · zen · iPhone & iPad',
+  tagline: 'Kakuro · pastel · zen · iPhone, iPad & Android',
 
   headline: {
     lead: 'Kakuro,',
@@ -141,13 +143,13 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'What Zenkuro stores',
-      body: 'Your progress, records and settings stay on the device, and the game runs offline. Anonymous usage statistics and crash reports (Firebase) help us improve it, and ads respect your consent choice. Full details are in the privacy policy.',
+      body: 'Your progress, records and settings stay on the device, and the game runs offline. Usage statistics and crash reports (Firebase) help us improve it, and ads respect your consent choice. Full details are in the privacy policy.',
     },
   ],
 
   cta: {
     title: 'Take a deep breath',
-    body: 'Your next grid is waiting. Zenkuro is available on the App Store, and coming soon to Google Play.',
+    body: 'Your next grid is waiting. Zenkuro is available on the App Store and Google Play.',
   },
 
   meta: {

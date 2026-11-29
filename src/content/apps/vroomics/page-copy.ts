@@ -15,6 +15,13 @@ import type { AppCopy, Lang } from '@/lib/types';
  * scripts/net.gd) ; 15 langues (`Game.LANGS`). Le jeu est financé par AdMob
  * (interstitiel et vidéo récompensée « ×2 CRÉDITS »), sans aucun achat
  * intégré : la page ne promet donc jamais l'absence de publicité.
+ *
+ * Relus le 29 novembre 2026 : la version en ligne est la 1.1 (build 6, App
+ * Store le 5 novembre 2026), archivée dans
+ * `~/StudioProjects/Archives/Vroomics/godot` (la 2.0 Unity de
+ * `~/StudioProjects/AppStore/vroomics` n'est pas encore publiée). Le jeu est
+ * sorti : l'appel « Bientôt sur l'App Store » et la promesse d'une version
+ * Android ont été retirés dans les six langues.
  */
 const fr: AppCopy = {
   tagline: 'Course de vaisseaux anti-gravité en BD · sur iPhone',
@@ -92,8 +99,8 @@ const fr: AppCopy = {
   ],
 
   cta: {
-    title: 'Bientôt sur l’App Store',
-    body: 'Vroomics sera gratuit sur iPhone, en 15 langues ; la version Android suivra. En attendant, découvrez nos autres jeux.',
+    title: 'La grille de départ vous attend',
+    body: 'Vroomics est disponible gratuitement sur l’App Store, pour iPhone, en 15 langues.',
   },
 
   meta: {
@@ -185,8 +192,8 @@ const en: AppCopy = {
   ],
 
   cta: {
-    title: 'Coming soon to the App Store',
-    body: 'Vroomics will be free on iPhone, in 15 languages; the Android version will follow. Meanwhile, have a look at our other games.',
+    title: 'The starting grid is waiting',
+    body: 'Vroomics is available for free on the App Store, for iPhone, in 15 languages.',
   },
 
   meta: {
@@ -278,8 +285,8 @@ const ja: AppCopy = {
   ],
 
   cta: {
-    title: 'App Storeに近日登場',
-    body: 'VroomicsはiPhoneで無料、15言語で遊べるようになります。Android版もそのあとに続きます。それまでは、ほかのゲームもどうぞ。',
+    title: 'スタートラインで待っています',
+    body: 'VroomicsはApp Storeで配信中。iPhone向けに無料で、15言語で遊べます。',
   },
 
   meta: {
@@ -371,8 +378,8 @@ const ko: AppCopy = {
   ],
 
   cta: {
-    title: 'App Store에 곧 출시',
-    body: 'Vroomics는 iPhone에서 무료로, 15개 언어로 제공될 예정이며 Android 버전도 뒤따릅니다. 그동안 다른 게임도 둘러보세요.',
+    title: '출발선이 기다리고 있어요',
+    body: 'Vroomics는 App Store에서 iPhone용으로 무료 제공되며, 15개 언어를 지원합니다.',
   },
 
   meta: {
@@ -464,8 +471,8 @@ const es: AppCopy = {
   ],
 
   cta: {
-    title: 'Muy pronto en el App Store',
-    body: 'Vroomics será gratis en iPhone, en 15 idiomas; la versión para Android llegará después. Mientras tanto, descubre nuestros otros juegos.',
+    title: 'La parrilla de salida te espera',
+    body: 'Vroomics está disponible gratis en el App Store, para iPhone, en 15 idiomas.',
   },
 
   meta: {
@@ -557,8 +564,8 @@ const de: AppCopy = {
   ],
 
   cta: {
-    title: 'Bald im App Store',
-    body: 'Vroomics erscheint kostenlos für das iPhone, in 15 Sprachen; die Android-Version folgt. Bis dahin: Entdecke unsere anderen Spiele.',
+    title: 'Die Startaufstellung wartet',
+    body: 'Vroomics ist kostenlos im App Store erhältlich, für das iPhone, in 15 Sprachen.',
   },
 
   meta: {

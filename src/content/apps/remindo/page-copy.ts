@@ -1,6 +1,12 @@
 import type { AppCopy, Lang } from '@/lib/types';
 
-/** Textes repris de l'ancienne page `apps/remindo.html`. */
+/**
+ * Textes repris de l'ancienne page `apps/remindo.html`. Relu le 29 novembre
+ * 2026 sur la 2.3.0 : RevenueCat est retiré (achat direct par la boutique,
+ * `lib/services/purchases_service.dart`), la seule connexion restante est le
+ * téléchargement des polices (`google_fonts`, `lib/theme.dart`), et l'app
+ * existe sur Apple Watch et Wear OS (`lib/services/watch_sync.dart`).
+ */
 const fr: AppCopy = {
   tagline: 'Pense-bête & second cerveau · iOS et Android',
 
@@ -47,7 +53,7 @@ const fr: AppCopy = {
         },
         {
           title: 'Widget et note express',
-          body: 'Sa journée sur l’écran d’accueil, et un bouton dans les réglages rapides pour noter une idée en deux secondes.',
+          body: 'Sa journée sur l’écran d’accueil, et un bouton dans les réglages rapides pour noter une idée en deux secondes. Et au poignet, sur Apple Watch ou Wear OS.',
         },
       ],
     },
@@ -59,7 +65,7 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Vos notes ne sortent pas de votre téléphone',
-      body: 'Remindo n’a ni compte, ni cloud, ni publicité. Vos notes vivent dans une base de données locale et ne sont jamais envoyées nulle part. Aucune statistique d’usage, aucun rapport de plantage : la seule connexion sert à valider l’achat de Remindo Plus.',
+      body: 'Remindo n’a ni compte, ni cloud, ni publicité. Vos notes vivent dans une base de données locale et ne sont envoyées à aucun serveur. Aucune statistique d’usage, aucun rapport de plantage, aucun intermédiaire pour l’achat de Remindo Plus, réglé directement avec l’App Store ou Google Play : la seule connexion de l’app sert à télécharger ses polices de caractères.',
     },
   ],
 
@@ -123,7 +129,7 @@ const en: AppCopy = {
         },
         {
           title: 'Widget and quick note',
-          body: 'Your day on the home screen, and a button in quick settings to jot an idea in two seconds.',
+          body: 'Your day on the home screen, and a button in quick settings to jot an idea in two seconds. And on your wrist, on Apple Watch or Wear OS.',
         },
       ],
     },
@@ -135,7 +141,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Your notes never leave your phone',
-      body: 'Remindo has no account, no cloud and no advertising. Your notes live in a local database and are never sent anywhere. No usage statistics, no crash reports: the only connection is used to validate the Remindo Plus purchase.',
+      body: 'Remindo has no account, no cloud and no advertising. Your notes live in a local database and are sent to no server. No usage statistics, no crash reports, no middleman for the Remindo Plus purchase, made directly with the App Store or Google Play: the app’s only connection is used to download its fonts.',
     },
   ],
 

@@ -53,7 +53,7 @@ export const copy: AppCopy = {
         },
         {
           title: 'The daily grid',
-          body: 'An expert 12×12, the same for everyone, every day. Finish it to extend your streak, and compare your time on the daily Game Center leaderboard.',
+          body: 'A 9×9 that takes about ten minutes, the same for everyone, every day. Finish it to extend your streak, catch up on a missed grid from the calendar, and compare your time on the daily leaderboard, in Game Center or Google Play Games.',
         },
         {
           title: 'Notes, undo, hints',
@@ -61,7 +61,7 @@ export const copy: AppCopy = {
         },
         {
           title: 'Drawn, not generated',
-          body: 'Every icon is hand-traced, every cell a tile set in its grout. The dark theme is not a negative of the light one: there, the grout becomes the shadow between the tiles. The whole grid reads with VoiceOver, and a mistake is never signalled by colour alone.',
+          body: 'Every icon is hand-traced, every cell a tile set in its grout. The dark theme is not a negative of the light one: there, the grout becomes the shadow between the tiles. The whole grid reads with VoiceOver or TalkBack, and a mistake is never signalled by colour alone.',
         },
       ],
     },
@@ -69,7 +69,7 @@ export const copy: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account, grids made on the spot',
-      body: 'Zellige asks for no account and no sign-up: progress, coins, streak and settings stay on the device, and grids are generated locally. The game is free thanks to advertising (Google AdMob — an interstitial every two grids and a video you choose to watch), it sends anonymous usage measurements to Firebase Analytics, and Game Center is used only for leaderboards and achievements. Everything is spelled out in the privacy policy.',
+      body: 'Zellige asks for no account and no sign-up: progress, coins, streak and settings stay on the device, and grids are generated locally. The game is free thanks to advertising (Google AdMob — an interstitial every two grids and videos you choose to watch), it sends usage statistics to Firebase Analytics, and Game Center or Google Play Games are used only for leaderboards and achievements. Everything is spelled out in the privacy policy.',
     },
   ],
 

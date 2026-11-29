@@ -8,9 +8,18 @@ import type { AppCopy, Lang } from '@/lib/types';
  * déclare des unités AdMob de production — bannière, interstitiel et vidéo
  * récompensée — ainsi qu'un achat non consommable « Glyphe+ » qui retire la
  * publicité. La page dit donc désormais ce que l'app fait réellement.
+ *
+ * Relue le 29 novembre 2026 pour la 2.1 publiée
+ * (`~/StudioProjects/AppStore/glyphe/ios`) : cinq essais et non six
+ * (`GameState.maxGuesses`), deuxième énigme quotidienne « l'Ordre »
+ * (`OrderGame.swift`), classements du jour, de la semaine et des Maîtres,
+ * départagés au temps (`Engine/Competition.swift`, `firebase/firestore.rules`)
+ * et envoyés automatiquement (`LeaderboardStore.submitCode`), iPad, Firebase
+ * Analytics. La bannière n'est affichée nulle part : seuls l'interstitiel et
+ * la vidéo récompensée sont utilisés.
  */
 const fr: AppCopy = {
-  tagline: 'Déduction quotidienne · iPhone',
+  tagline: 'Déduction quotidienne · iPhone et iPad',
 
   headline: {
     lead: 'Le code du jour,',
@@ -18,12 +27,12 @@ const fr: AppCopy = {
   },
 
   intro:
-    'Un code secret de quatre glyphes à percer en six essais. À chaque proposition, le plateau vous répond : bien placé, présent ailleurs, ou absent. Tout le monde affronte la même grille, chaque jour.',
+    'Un code secret de quatre glyphes à percer en cinq essais. À chaque proposition, le plateau vous répond : bien placé, présent ailleurs, ou absent. Puis l’Ordre : placez les six glyphes sur une ligne pour que toutes les relations soient vraies, en trois vérifications. Tout le monde affronte les mêmes énigmes, chaque jour.',
 
   stats: [
     { value: '4', label: 'glyphes à trouver' },
-    { value: '6', label: 'essais' },
-    { value: '1', label: 'partie par jour' },
+    { value: '5', label: 'essais' },
+    { value: '2', label: 'énigmes par jour' },
     { value: '2', label: 'thèmes' },
   ],
 
@@ -45,12 +54,12 @@ const fr: AppCopy = {
       title: 'Un jeu calme et élégant',
       items: [
         {
-          title: 'Une partie par jour',
-          body: 'Tout le monde affronte la même grille. Revenez chaque jour et entretenez votre série.',
+          title: 'Deux énigmes par jour',
+          body: 'Le Code et l’Ordre, les mêmes pour tout le monde. Revenez chaque jour et entretenez votre série ; l’entraînement, lui, est illimité.',
         },
         {
-          title: 'Classement mondial',
-          body: 'Comparez vos scores avec les autres joueurs, via Game Center et le classement en ligne.',
+          title: 'Classements',
+          body: 'Classements du jour, de la semaine et des Maîtres (la moyenne sur 30 jours), en ligne et sur Game Center.',
         },
         {
           title: 'Clair & sombre',
@@ -62,11 +71,11 @@ const fr: AppCopy = {
         },
         {
           title: 'Hors-ligne',
-          body: 'Jouable sans connexion. Le classement se synchronise quand vous le souhaitez.',
+          body: 'L’énigme du jour se joue sans connexion ; votre résultat part au classement dès que le réseau revient.',
         },
         {
-          title: 'Pas de chrono',
-          body: 'Aucune horloge ne tourne. Vous réfléchissez le temps qu’il faut.',
+          title: 'Pas de compte à rebours',
+          body: 'Aucune horloge ne vous presse : réfléchissez le temps qu’il faut. Le temps passé ne sert qu’à départager les ex æquo au classement du jour.',
         },
       ],
     },
@@ -74,7 +83,7 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Gratuit, financé par la publicité',
-      body: 'Glyphe est gratuit et intègre le SDK Google AdMob : bannière, interstitiel et vidéo récompensée. Une bannière de consentement s’affiche dans l’Espace économique européen, au Royaume-Uni et en Suisse, et iOS vous demande votre accord avant tout suivi publicitaire. L’achat « Glyphe+ » retire la publicité et débloque les indices illimités. Votre progression, elle, reste sur l’appareil.',
+      body: 'Glyphe est gratuit et intègre le SDK Google AdMob : un interstitiel en fin de partie et une vidéo facultative pour un indice de plus. Un écran de consentement s’affiche dans l’Espace économique européen, au Royaume-Uni et en Suisse, et iOS vous demande votre accord avant tout suivi publicitaire. L’achat « Glyphe+ » retire toute la publicité et débloque les indices illimités. Le jeu envoie des statistiques d’usage (Firebase Analytics) et, pour les classements, vos résultats du jour avec votre pseudo, sans compte à créer. Votre progression reste sur l’appareil.',
     },
   ],
 
@@ -86,14 +95,14 @@ const fr: AppCopy = {
   meta: {
     title: 'Glyphe — le code du jour, par pure déduction',
     description:
-      'Percez un code secret de quatre glyphes en six essais. Une grille par jour, la même pour tous, avec classement Game Center, mode daltonien et jeu hors connexion.',
+      'Percez un code secret de quatre glyphes en cinq essais, puis remettez six glyphes dans l’Ordre. Deux énigmes par jour, les mêmes pour tous, avec classements, mode daltonien et jeu hors connexion.',
   },
 
   chips: [],
 };
 
 const en: AppCopy = {
-  tagline: 'Daily deduction · iPhone',
+  tagline: 'Daily deduction · iPhone and iPad',
 
   headline: {
     lead: 'Today’s code,',
@@ -101,12 +110,12 @@ const en: AppCopy = {
   },
 
   intro:
-    'A secret code of four glyphs to crack in six guesses. After each attempt the board answers: right place, somewhere else, or not there at all. Everyone faces the same grid, every day.',
+    'A secret code of four glyphs to crack in five guesses. After each attempt the board answers: right place, somewhere else, or not there at all. Then the Order: place the six glyphs on a line so that every relation holds, in three checks. Everyone faces the same puzzles, every day.',
 
   stats: [
     { value: '4', label: 'glyphs to find' },
-    { value: '6', label: 'guesses' },
-    { value: '1', label: 'game a day' },
+    { value: '5', label: 'guesses' },
+    { value: '2', label: 'puzzles a day' },
     { value: '2', label: 'themes' },
   ],
 
@@ -128,12 +137,12 @@ const en: AppCopy = {
       title: 'A calm, elegant game',
       items: [
         {
-          title: 'One game a day',
-          body: 'Everyone faces the same grid. Come back each day and keep your streak alive.',
+          title: 'Two puzzles a day',
+          body: 'The Code and the Order, the same for everyone. Come back each day and keep your streak alive; training is unlimited.',
         },
         {
-          title: 'Global leaderboard',
-          body: 'Compare your scores with other players, through Game Center and the online leaderboard.',
+          title: 'Leaderboards',
+          body: 'Daily, weekly and Masters leaderboards (the 30-day average), online and on Game Center.',
         },
         { title: 'Light & dark', body: 'Light and dark themes, or automatic system following.' },
         {
@@ -142,16 +151,16 @@ const en: AppCopy = {
         },
         {
           title: 'Offline',
-          body: 'Playable with no connection. The leaderboard syncs whenever you want.',
+          body: 'The daily puzzle plays with no connection; your result is sent to the leaderboard as soon as the network is back.',
         },
-        { title: 'No timer', body: 'No clock is running. Think for as long as you need.' },
+        { title: 'No countdown', body: 'No clock rushes you: think for as long as you need. The time spent only breaks ties in the daily leaderboard.' },
       ],
     },
     {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Free, funded by advertising',
-      body: 'Glyphe is free and includes the Google AdMob SDK: banner, interstitial and rewarded video. A consent banner is shown in the European Economic Area, the United Kingdom and Switzerland, and iOS asks for your permission before any ad tracking. The “Glyphe+” purchase removes advertising and unlocks unlimited hints. Your progress stays on the device.',
+      body: 'Glyphe is free and includes the Google AdMob SDK: an interstitial at the end of a game and an optional video for an extra hint. A consent form is shown in the European Economic Area, the United Kingdom and Switzerland, and iOS asks for your permission before any ad tracking. The “Glyphe+” purchase removes all advertising and unlocks unlimited hints. The game sends usage statistics (Firebase Analytics) and, for the leaderboards, your daily results with your nickname, with no account to create. Your progress stays on the device.',
     },
   ],
 
@@ -163,7 +172,7 @@ const en: AppCopy = {
   meta: {
     title: 'Glyphe — today’s code, by pure deduction',
     description:
-      'Crack a secret four-glyph code in six guesses. One grid a day, the same for everyone, with a Game Center leaderboard, colour-blind mode and offline play.',
+      'Crack a secret four-glyph code in five guesses, then put six glyphs in Order. Two puzzles a day, the same for everyone, with leaderboards, colour-blind mode and offline play.',
   },
 
   chips: [],

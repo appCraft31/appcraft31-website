@@ -4,6 +4,11 @@ import type { AppCopy, Lang } from '@/lib/types';
  * Textes repris de l'ancienne page `apps/shizuku.html`, qui servait surtout de
  * page d'assistance trilingue (japonais, anglais, français). Le japonais est
  * conservé : c'est la langue du public visé par l'app.
+ *
+ * Relu le 29 novembre 2026 sur la 1.4 (7) (~/StudioProjects/AppStore/timer_café) :
+ * `VoiceController.swift` utilise `SFSpeechRecognizer` sans exiger la
+ * reconnaissance sur l'appareil, d'où la mention du service d'Apple ; aucun
+ * SDK tiers, aucun réseau propre à l'app.
  */
 const fr: AppCopy = {
   tagline: 'Minuteur café filtre · Pour Over · iPhone et Apple Watch',
@@ -58,7 +63,7 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Vos recettes vous appartiennent',
-      body: 'Vos recettes et vos réglages restent sur vos appareils. Le détail figure dans la politique de confidentialité.',
+      body: 'Vos recettes, votre journal et vos réglages restent sur vos appareils : ni compte, ni publicité, ni statistiques. Seule la commande vocale, quand vous allumez le micro, passe par la reconnaissance vocale d’Apple. Le détail figure dans la politique de confidentialité.',
     },
   ],
 
@@ -129,7 +134,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Your recipes are yours',
-      body: 'Your recipes and settings stay on your devices. The details are in the privacy policy.',
+      body: 'Your recipes, journal and settings stay on your devices: no account, no ads, no analytics. Only voice control, when you turn the microphone on, goes through Apple’s speech recognition. The details are in the privacy policy.',
     },
   ],
 
@@ -192,7 +197,7 @@ const ja: AppCopy = {
       id: 'privacy',
       kicker: 'プライバシー',
       title: 'レシピはあなたのものです',
-      body: 'レシピと設定は端末内に保存されます。詳細はプライバシーポリシーをご覧ください。',
+      body: 'レシピ、記録、設定は端末内に保存されます。アカウント、広告、統計はありません。マイクをオンにしたときの音声操作だけが、Appleの音声認識を利用します。詳細はプライバシーポリシーをご覧ください。',
     },
   ],
 

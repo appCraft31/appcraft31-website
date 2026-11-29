@@ -3,8 +3,11 @@ import type { AppCopy, Lang } from '@/lib/types';
 /**
  * Textes de la page `apps/fioleetpoison.html`.
  *
- * Écrits le 30 octobre 2026 d'après le code de
- * `~/StudioProjects/En_developpement/sort_bottle` (Godot 4.7) : règles et
+ * Écrits le 30 octobre 2026 avant la sortie, relus le 29 novembre 2026 pour
+ * la 1.0 en ligne (9 novembre 2026), d'après
+ * `~/StudioProjects/Multistore/FioleEtPoisons` (Godot 4.7) : Game Center
+ * (classements et succès, `scripts/game_center.gd`) et rien de « bientôt ».
+ * Sources : règles et
  * recettes du chaudron (`scripts/game_state.gd`, README), étoiles au nombre
  * de coups (`GameState.stars` : 3 dans les coups visés, 2 jusqu'à moitié
  * plus, 1 sinon), niveaux sans fin en chapitres de 10 et dix noms de
@@ -15,7 +18,7 @@ import type { AppCopy, Lang } from '@/lib/types';
  * AdMob, sans aucun achat intégré, et se joue hors ligne. iPhone seulement.
  */
 const fr: AppCopy = {
-  tagline: 'Le grimoire de l’apprentie sorcière · bientôt sur iPhone',
+  tagline: 'Le grimoire de l’apprentie sorcière · gratuit sur iPhone',
 
   headline: {
     lead: 'Des fioles en désordre, un chaudron qui bouillonne.',
@@ -85,7 +88,7 @@ const fr: AppCopy = {
         },
         {
           title: 'Hors ligne, en français et en anglais',
-          body: 'Le jeu se joue sans connexion, et parle français ou anglais. Les vibrations se coupent dans les paramètres.',
+          body: 'Le jeu se joue sans connexion, et parle français ou anglais. Les vibrations se coupent dans les paramètres ; classements et succès passent par Game Center.',
         },
       ],
     },
@@ -93,13 +96,13 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Pas de compte',
-      body: 'Votre progression reste sur l’iPhone. Le jeu se joue hors ligne : la connexion ne sert qu’aux publicités (Google AdMob). Aucun achat intégré, aucune statistique.',
+      body: 'Votre progression reste sur l’iPhone. Le jeu se joue hors ligne : la connexion ne sert qu’aux publicités (Google AdMob) et, si vous y êtes connecté, à Game Center. Aucun achat intégré, aucune statistique.',
     },
   ],
 
   cta: {
     title: 'Le chaudron chauffe',
-    body: 'Fioles & Poisons arrive bientôt gratuitement sur l’App Store, pour iPhone, en français et en anglais.',
+    body: 'Fioles & Poisons est disponible gratuitement sur l’App Store, pour iPhone, en français et en anglais.',
   },
 
   meta: {
@@ -116,7 +119,7 @@ const fr: AppCopy = {
 };
 
 const en: AppCopy = {
-  tagline: 'The apprentice witch’s grimoire · coming soon to iPhone',
+  tagline: 'The apprentice witch’s grimoire · free on iPhone',
 
   headline: {
     lead: 'Messy flasks, a bubbling cauldron.',
@@ -186,7 +189,7 @@ const en: AppCopy = {
         },
         {
           title: 'Offline, in French and English',
-          body: 'The game plays without a connection, in French or English. Vibrations can be turned off in the settings.',
+          body: 'The game plays without a connection, in French or English. Vibrations can be turned off in the settings; leaderboards and achievements go through Game Center.',
         },
       ],
     },
@@ -194,13 +197,13 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account',
-      body: 'Your progress stays on your iPhone. The game plays offline: the connection is only used for ads (Google AdMob). No in-app purchases, no analytics.',
+      body: 'Your progress stays on your iPhone. The game plays offline: the connection is only used for ads (Google AdMob) and, if you are signed in, Game Center. No in-app purchases, no analytics.',
     },
   ],
 
   cta: {
     title: 'The cauldron is warming up',
-    body: 'Fioles & Poisons is coming soon for free on the App Store, for iPhone, in French and English.',
+    body: 'Fioles & Poisons is available for free on the App Store, for iPhone, in French and English.',
   },
 
   meta: {

@@ -1,8 +1,18 @@
 import type { AppCopy, Lang } from '@/lib/types';
 
-/** Textes repris de l'ancienne page `apps/motfleche.html`. */
+/**
+ * Textes repris de l'ancienne page `apps/motfleche.html`.
+ *
+ * Relus le 29 novembre 2026 pour la 2.5.3 publiée
+ * (`~/StudioProjects/AppStore/mot_fleche/mot_fleche_ios`) : app iPhone et iPad
+ * (`TARGETED_DEVICE_FAMILY = "1,2"`), 17 thèmes à débloquer avec les étoiles
+ * en plus du Classique (`Models/WordTheme.swift`, `StatsManager.purchaseTheme`),
+ * 7 256 mots (`Resources/words.json`), quatre modes (`Models/GameMode.swift` :
+ * classique en 3 difficultés, grille du jour, contre-la-montre, marathon),
+ * Firebase Analytics et Crashlytics (`Services/Telemetry.swift`).
+ */
 const fr: AppCopy = {
-  tagline: 'Édition censurée · iPhone',
+  tagline: 'Édition censurée · iPhone et iPad',
 
   headline: {
     lead: 'Des mots fléchés comme avant,',
@@ -10,11 +20,11 @@ const fr: AppCopy = {
   },
 
   intro:
-    'Déchiffrez les mots interdits. Des grilles classiques au style vintage, des thèmes insolites à débloquer et des indices pour ne jamais rester bloqué. Une case, une lettre. Un mot, une définition. Pas de compte à créer, pas de connexion requise.',
+    'Déchiffrez les mots interdits. Des grilles classiques au style vintage, des thèmes insolites à débloquer et des indices pour ne jamais rester bloqué. Une case, une lettre. Un mot, une définition. Partie libre en trois difficultés, grille du jour, contre-la-montre ou marathon. Pas de compte à créer, pas de connexion requise.',
 
   stats: [
     { value: '100 %', label: 'de grille à remplir' },
-    { value: '5+', label: 'thèmes à débloquer' },
+    { value: '17', label: 'thèmes à débloquer' },
     { value: '0', label: 'compte à créer' },
     { value: '1952', label: 'l’édition' },
   ],
@@ -42,8 +52,8 @@ const fr: AppCopy = {
     {
       id: 'features',
       kicker: 'Thèmes',
-      title: 'Un univers, des centaines de mots',
-      body: 'Commencez avec le Classique, débloquez de nouveaux thèmes avec vos étoiles.',
+      title: 'Des univers, plus de 7 000 mots',
+      body: 'Commencez avec le Classique, puis débloquez avec vos étoiles dix-sept thèmes : Nature, Animaux, Cuisine, Espace, mais aussi Sport, Cinéma & Séries, Années 50, Métiers…',
       items: [
         {
           title: 'Classique',
@@ -63,13 +73,13 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Gratuit, financé par la publicité',
-      body: 'Aucun compte à créer et aucune connexion nécessaire pour jouer. Le jeu est gratuit et financé par la publicité ; le détail des SDK et du consentement figure dans la politique de confidentialité.',
+      body: 'Aucun compte à créer et aucune connexion nécessaire pour jouer. Le jeu est gratuit et financé par la publicité, et il envoie des statistiques d’usage et des rapports de plantage (Firebase) ; le détail des SDK et du consentement figure dans la politique de confidentialité.',
     },
   ],
 
   cta: {
     title: 'Une grille vous attend',
-    body: 'Mots Fléchés — Édition censurée est disponible gratuitement sur l’App Store.',
+    body: 'Mots Fléchés Rétro est disponible gratuitement sur l’App Store, pour iPhone et iPad.',
   },
 
   meta: {
@@ -82,7 +92,7 @@ const fr: AppCopy = {
 };
 
 const en: AppCopy = {
-  tagline: 'Censored edition · iPhone',
+  tagline: 'Censored edition · iPhone and iPad',
 
   headline: {
     lead: 'Arrow words like they used to be,',
@@ -90,11 +100,11 @@ const en: AppCopy = {
   },
 
   intro:
-    'Decipher the forbidden words. Classic grids in a vintage style, unusual themes to unlock and hints so you are never truly stuck. One cell, one letter. One word, one clue. No account to create, no connection required.',
+    'Decipher the forbidden words. Classic grids in a vintage style, unusual themes to unlock and hints so you are never truly stuck. One cell, one letter. One word, one clue. Free play in three difficulty levels, the daily grid, time attack or marathon. No account to create, no connection required.',
 
   stats: [
     { value: '100%', label: 'of the grid to fill' },
-    { value: '5+', label: 'themes to unlock' },
+    { value: '17', label: 'themes to unlock' },
     { value: '0', label: 'accounts to create' },
     { value: '1952', label: 'the edition' },
   ],
@@ -122,8 +132,8 @@ const en: AppCopy = {
     {
       id: 'features',
       kicker: 'Themes',
-      title: 'One world, hundreds of words',
-      body: 'Start with Classic, unlock new themes with your stars.',
+      title: 'Many worlds, over 7,000 words',
+      body: 'Start with Classic, then use your stars to unlock seventeen themes: Nature, Animals, Cooking, Space, but also Sport, Film & TV, the 1950s, Trades…',
       items: [
         { title: 'Classic', body: 'General dictionary, varied vocabulary and timeless clues.' },
         { title: 'Nature', body: 'Forests, mountains, oceans — the natural world in clues.' },
@@ -140,13 +150,13 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Free, funded by advertising',
-      body: 'No account to create and no connection needed to play. The game is free and ad-funded; the details of the SDKs and of consent are in the privacy policy.',
+      body: 'No account to create and no connection needed to play. The game is free and ad-funded, and it sends usage statistics and crash reports (Firebase); the details of the SDKs and of consent are in the privacy policy.',
     },
   ],
 
   cta: {
     title: 'A grid is waiting',
-    body: 'Mots Fléchés — Édition censurée is available free on the App Store.',
+    body: 'Mots Fléchés Rétro is available free on the App Store, for iPhone and iPad.',
   },
 
   meta: {

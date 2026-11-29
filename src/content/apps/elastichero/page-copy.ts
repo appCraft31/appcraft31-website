@@ -14,9 +14,14 @@ import type { AppCopy, Lang } from '@/lib/types';
  * Services, `online/*`), 45 fichiers de traduction (`lib/l10n/app_*.arb`).
  * Le jeu est financé par AdMob, sans aucun achat intégré : la boutique ne
  * prend que des bonbons gagnés en jouant.
+ *
+ * Relu le 29 novembre 2026 : seule la 1.1.2 iOS (Flutter, branche `main` de
+ * ~/StudioProjects/AppStore/Elastic_Hero) est en ligne ; Android n'est pas
+ * publié (branche `feat/android-play` en cours), d'où le retrait des mentions
+ * Android et du « bientôt » de l'appel à l'action.
  */
 const fr: AppCopy = {
-  tagline: 'Jeu d’escalade élastique · gratuit sur iPhone, iPad et Android',
+  tagline: 'Jeu d’escalade élastique · gratuit sur iPhone et iPad',
 
   headline: {
     lead: 'Étirez. Visez. Lâchez.',
@@ -82,7 +87,7 @@ const fr: AppCopy = {
         },
         {
           title: 'Classements',
-          body: 'Deux classements communs à l’iPhone, à l’iPad et à Android : la SEMAINE, remise à zéro chaque lundi, et TOUJOURS. Le top 50, votre rang et un pseudo que vous choisissez.',
+          body: 'Deux classements communs à l’iPhone et à l’iPad : la SEMAINE, remise à zéro chaque lundi, et TOUJOURS. Le top 50, votre rang et un pseudo que vous choisissez.',
         },
         {
           title: 'Tout en cartoon',
@@ -99,21 +104,21 @@ const fr: AppCopy = {
   ],
 
   cta: {
-    title: 'Bientôt sur l’App Store et Google Play',
-    body: 'Elastic Hero sera gratuit sur iPhone, iPad et Android. En attendant, découvrez nos autres jeux.',
+    title: 'Disponible sur l’App Store',
+    body: 'Elastic Hero est gratuit sur iPhone et iPad. La version Android est en préparation.',
   },
 
   meta: {
     title: 'Elastic Hero — le jeu d’escalade élastique',
     description:
-      'Un jeu d’escalade sans fin, gratuit sur iPhone, iPad et Android : étirez les bras et les jambes d’un héros en gelée, accrochez les boules en bonbon et catapultez-vous toujours plus haut. Cinq bonus, des défis et des classements mondiaux.',
+      'Un jeu d’escalade sans fin, gratuit sur iPhone et iPad : étirez les bras et les jambes d’un héros en gelée, accrochez les boules en bonbon et catapultez-vous toujours plus haut. Cinq bonus, des défis et des classements mondiaux.',
   },
 
   chips: [],
 };
 
 const en: AppCopy = {
-  tagline: 'Stretchy climbing game · free on iPhone, iPad and Android',
+  tagline: 'Stretchy climbing game · free on iPhone and iPad',
 
   headline: {
     lead: 'Stretch. Aim. Let go.',
@@ -179,7 +184,7 @@ const en: AppCopy = {
         },
         {
           title: 'Leaderboards',
-          body: 'Two leaderboards shared by iPhone, iPad and Android: WEEK, reset every Monday, and ALL TIME. The top 50, your rank and a nickname of your choice.',
+          body: 'Two leaderboards shared by iPhone and iPad: WEEK, reset every Monday, and ALL TIME. The top 50, your rank and a nickname of your choice.',
         },
         {
           title: 'All cartoon',
@@ -196,21 +201,21 @@ const en: AppCopy = {
   ],
 
   cta: {
-    title: 'Coming soon to the App Store and Google Play',
-    body: 'Elastic Hero will be free on iPhone, iPad and Android. Meanwhile, have a look at our other games.',
+    title: 'Available on the App Store',
+    body: 'Elastic Hero is free on iPhone and iPad. The Android version is in the works.',
   },
 
   meta: {
     title: 'Elastic Hero — the stretchy climbing game',
     description:
-      'A free endless climbing game for iPhone, iPad and Android: stretch the arms and legs of a jelly hero, grab candy knobs and fling yourself ever higher. Five power-ups, challenges and global leaderboards.',
+      'A free endless climbing game for iPhone and iPad: stretch the arms and legs of a jelly hero, grab candy knobs and fling yourself ever higher. Five power-ups, challenges and global leaderboards.',
   },
 
   chips: [],
 };
 
 const ja: AppCopy = {
-  tagline: '伸びるクライミングゲーム · iPhone・iPad・Androidで無料',
+  tagline: '伸びるクライミングゲーム · iPhone・iPadで無料',
 
   headline: {
     lead: '伸ばして、狙って、放す。',
@@ -276,7 +281,7 @@ const ja: AppCopy = {
         },
         {
           title: '世界ランキング',
-          body: 'iPhone・iPad・Android共通の2つのランキング：毎週月曜にリセットされる「週間」と「総合」。トップ50、あなたの順位、好きなニックネーム。',
+          body: 'iPhone・iPad共通の2つのランキング：毎週月曜にリセットされる「週間」と「総合」。トップ50、あなたの順位、好きなニックネーム。',
         },
         {
           title: 'カートゥーンの世界',
@@ -293,21 +298,21 @@ const ja: AppCopy = {
   ],
 
   cta: {
-    title: 'App StoreとGoogle Playに近日登場',
-    body: 'Elastic HeroはiPhone・iPad・Androidで無料になります。それまでは、ほかのゲームもどうぞ。',
+    title: 'App Storeで配信中',
+    body: 'Elastic HeroはiPhone・iPadで無料で遊べます。Android版は準備中です。',
   },
 
   meta: {
     title: 'Elastic Hero — 伸びるクライミングゲーム',
     description:
-      'iPhone・iPad・Android向けの無料エンドレスクライミングゲーム。ゼリーのヒーローの腕と脚を伸ばし、キャンディのノブをつかんで、どこまでも高く飛び上がろう。5つのパワーアップ、チャレンジ、世界ランキング。',
+      'iPhone・iPad向けの無料エンドレスクライミングゲーム。ゼリーのヒーローの腕と脚を伸ばし、キャンディのノブをつかんで、どこまでも高く飛び上がろう。5つのパワーアップ、チャレンジ、世界ランキング。',
   },
 
   chips: [],
 };
 
 const ko: AppCopy = {
-  tagline: '쭉쭉 늘어나는 등반 게임 · iPhone, iPad, Android 무료',
+  tagline: '쭉쭉 늘어나는 등반 게임 · iPhone, iPad 무료',
 
   headline: {
     lead: '늘리고, 조준하고, 놓으세요.',
@@ -373,7 +378,7 @@ const ko: AppCopy = {
         },
         {
           title: '세계 순위표',
-          body: 'iPhone, iPad, Android 공통의 두 순위표: 매주 월요일 초기화되는 주간과 전체. 상위 50명, 내 순위, 직접 고르는 닉네임.',
+          body: 'iPhone과 iPad 공통의 두 순위표: 매주 월요일 초기화되는 주간과 전체. 상위 50명, 내 순위, 직접 고르는 닉네임.',
         },
         {
           title: '카툰 세계',
@@ -390,21 +395,21 @@ const ko: AppCopy = {
   ],
 
   cta: {
-    title: 'App Store와 Google Play에 곧 출시',
-    body: 'Elastic Hero는 iPhone, iPad, Android에서 무료로 제공될 예정입니다. 그동안 다른 게임도 둘러보세요.',
+    title: 'App Store에서 만나보세요',
+    body: 'Elastic Hero는 iPhone과 iPad에서 무료입니다. Android 버전은 준비 중입니다.',
   },
 
   meta: {
     title: 'Elastic Hero — 쭉쭉 늘어나는 등반 게임',
     description:
-      'iPhone, iPad, Android용 무료 무한 등반 게임. 젤리 히어로의 팔다리를 늘려 사탕 손잡이를 잡고 더 높이 튕겨 올라가세요. 5가지 파워업, 도전 과제, 세계 순위표.',
+      'iPhone, iPad용 무료 무한 등반 게임. 젤리 히어로의 팔다리를 늘려 사탕 손잡이를 잡고 더 높이 튕겨 올라가세요. 5가지 파워업, 도전 과제, 세계 순위표.',
   },
 
   chips: [],
 };
 
 const es: AppCopy = {
-  tagline: 'Juego de escalada elástica · gratis en iPhone, iPad y Android',
+  tagline: 'Juego de escalada elástica · gratis en iPhone y iPad',
 
   headline: {
     lead: 'Estira. Apunta. Suelta.',
@@ -470,7 +475,7 @@ const es: AppCopy = {
         },
         {
           title: 'Clasificaciones',
-          body: 'Dos clasificaciones compartidas por iPhone, iPad y Android: la SEMANA, que se reinicia cada lunes, y SIEMPRE. El top 50, tu puesto y un apodo que eliges tú.',
+          body: 'Dos clasificaciones compartidas por iPhone y iPad: la SEMANA, que se reinicia cada lunes, y SIEMPRE. El top 50, tu puesto y un apodo que eliges tú.',
         },
         {
           title: 'Todo cartoon',
@@ -487,21 +492,21 @@ const es: AppCopy = {
   ],
 
   cta: {
-    title: 'Muy pronto en el App Store y Google Play',
-    body: 'Elastic Hero será gratis en iPhone, iPad y Android. Mientras tanto, descubre nuestros otros juegos.',
+    title: 'Disponible en el App Store',
+    body: 'Elastic Hero es gratis en iPhone y iPad. La versión para Android está en preparación.',
   },
 
   meta: {
     title: 'Elastic Hero — el juego de escalada elástica',
     description:
-      'Un juego de escalada sin fin, gratis para iPhone, iPad y Android: estira los brazos y las piernas de un héroe de gelatina, agárrate a los pomos de caramelo y catapúltate cada vez más alto. Cinco potenciadores, retos y clasificaciones mundiales.',
+      'Un juego de escalada sin fin, gratis para iPhone y iPad: estira los brazos y las piernas de un héroe de gelatina, agárrate a los pomos de caramelo y catapúltate cada vez más alto. Cinco potenciadores, retos y clasificaciones mundiales.',
   },
 
   chips: [],
 };
 
 const de: AppCopy = {
-  tagline: 'Elastisches Kletterspiel · kostenlos für iPhone, iPad und Android',
+  tagline: 'Elastisches Kletterspiel · kostenlos für iPhone und iPad',
 
   headline: {
     lead: 'Dehnen. Zielen. Loslassen.',
@@ -567,7 +572,7 @@ const de: AppCopy = {
         },
         {
           title: 'Bestenlisten',
-          body: 'Zwei Bestenlisten für iPhone, iPad und Android gemeinsam: die WOCHE, die jeden Montag neu beginnt, und ALLZEIT. Die Top 50, dein Rang und ein Spielername, den du selbst wählst.',
+          body: 'Zwei Bestenlisten für iPhone und iPad gemeinsam: die WOCHE, die jeden Montag neu beginnt, und ALLZEIT. Die Top 50, dein Rang und ein Spielername, den du selbst wählst.',
         },
         {
           title: 'Ganz im Cartoon-Stil',
@@ -584,14 +589,14 @@ const de: AppCopy = {
   ],
 
   cta: {
-    title: 'Bald im App Store und bei Google Play',
-    body: 'Elastic Hero wird kostenlos für iPhone, iPad und Android erscheinen. Bis dahin: Entdecke unsere anderen Spiele.',
+    title: 'Jetzt im App Store',
+    body: 'Elastic Hero ist kostenlos für iPhone und iPad. Die Android-Version ist in Vorbereitung.',
   },
 
   meta: {
     title: 'Elastic Hero — das elastische Kletterspiel',
     description:
-      'Ein kostenloses Endlos-Kletterspiel für iPhone, iPad und Android: Dehne Arme und Beine eines Gummihelden, schnapp dir die Bonbon-Knäufe und katapultiere dich immer höher. Fünf Power-ups, Herausforderungen und weltweite Bestenlisten.',
+      'Ein kostenloses Endlos-Kletterspiel für iPhone und iPad: Dehne Arme und Beine eines Gummihelden, schnapp dir die Bonbon-Knäufe und katapultiere dich immer höher. Fünf Power-ups, Herausforderungen und weltweite Bestenlisten.',
   },
 
   chips: [],
