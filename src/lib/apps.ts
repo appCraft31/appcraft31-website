@@ -451,10 +451,12 @@ export const APPS: AppData[] = [
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.graviword',
     },
     icon: '/assets/graviwords-icon.webp',
+    // Captures de la 3.0 Unity (build de développement au simulateur, scènes `-screenshotGame/Power/Daily/Menu` de `ScreenshotScene.cs`, 1206×2622, fr), 29/11/2026.
     screenshots: [
-      { src: '/assets/graviwords-menu.webp', alt: "L'écran d'accueil de GraviWords" },
-      { src: '/assets/graviwords-jeu.webp', alt: "Une partie en cours" },
-      { src: '/assets/graviwords-boutique.webp', alt: "La boutique de pouvoirs" },
+      { src: '/assets/graviwords-screen-partie.webp', alt: 'Une partie : le mot ÉTOILE tracé en zigzag à travers les lettres néon, +54 points, 4 820 au score, la jauge d’énergie et le Marteau à 30 %' },
+      { src: '/assets/graviwords-screen-bombe.webp', alt: 'Le pouvoir Bombe armé : un cercle rouge vise une zone de la grille, avec la consigne « Touche une zone à faire exploser »' },
+      { src: '/assets/graviwords-screen-defi-du-jour.webp', alt: 'La fin du défi n° 23 : « GAME OVER », 8 460 points, « NOUVEAU RECORD ! », 21 mots, combo ×4, le mot le plus long GALAXIE, +239 pièces et une série de 7 jours' },
+      { src: '/assets/graviwords-screen-accueil.webp', alt: 'L’accueil rétro de GraviWords : le titre néon devant un soleil couchant, record 12 480, et les boutons Jouer, Défi du jour n° 23, Boutique et Classement' },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: false, accounts: true },
     privacyUpdated: '2026-11-23',
