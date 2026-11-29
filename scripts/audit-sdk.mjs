@@ -27,32 +27,36 @@ const SOURCES = {
   // Rangement de ~/StudioProjects par distribution (novembre 2026) :
   // `AppStore/` (iOS seul), `Multistore/` (iOS et Android), `PlayStore/`,
   // `En_developpement/`. tenGO, Binero et Zellige y sont des projets Unity.
-  // Fioles & Poisons (jeu Godot 4.7), encore dans le dossier des projets en cours.
-  fioleetpoison: join('En_developpement', 'sort_bottle'),
-  vroomics: join('AppStore', 'vroomics'),
+  // Fioles & Poisons (jeu Godot 4.7), en vente sur l'App Store depuis novembre 2026.
+  fioleetpoison: join('Multistore', 'FioleEtPoisons'),
+  // La 1.1 en ligne est la version Godot ; la 2.0 Unity d'AppStore/vroomics n'est pas publiée.
+  vroomics: join('Archives', 'Vroomics', 'godot'),
   perfectdemolition: join('AppStore', 'PerfectDemolition'),
   capsulecollector: join('Multistore', 'Capsule_collector'),
   elastichero: join('AppStore', 'Elastic_Hero'),
-  ding: join('Multistore', 'Ding'),
-  // L'app publiée (Swift) ; `Multistore/Glowmi` est la version Unity en cours.
-  glowmi: join('AppStore', 'Glowmi'),
+  // Ding! 2.0 (Unity, dépôt `ding-unity`) ; la 1.0 Flutter est dans Archives/Ding/flutter.
+  ding: join('Multistore', 'ding_Unity'),
+  // Glowmi 3.x : le jeu Unity, embarqué sur iOS par l'app hôte d'AppStore/Glowmi.
+  glowmi: join('Multistore', 'Glowmi', 'unity'),
   zellige: join('Multistore', 'Zellige'),
   pixelcraft: join('Multistore', 'pixel_art'),
   remindo: join('Multistore', 'Remindo'),
   holdfire: join('Multistore', 'Hold_fire'),
   sudoku: join('Multistore', 'sudoku'),
   // Talon 2.0 est le portage Unity ; le dépôt Flutter (`solitaire`) est la 1.3.3, remplacée.
-  talon: join('Multistore', 'talon_Unity'),
+  talon: join('Multistore', 'Talon'),
   tinta: join('AppStore', 'Tinta'),
   binero: join('Multistore', 'binero'),
   glyphe: join('AppStore', 'glyphe'),
-  zenkuro: join('AppStore', 'zenkuro'),
+  // Zenkuro 2.0 (Unity, à la racine du dépôt) ; l'app Swift est dans Archives/Zenkuro.
+  zenkuro: join('Multistore', 'zenkuro'),
   contree: join('AppStore', 'Contree'),
   keeply: join('AppStore', 'Keeply'),
   combo: join('AppStore', 'squareLink'),
   randompix: join('Multistore', 'randompix'),
   graviwords: join('AppStore', 'GraviWord'),
-  orbis: join('AppStore', 'Orbis'),
+  // Orbis 3.0 (Unity) remplace l'app Swift d'AppStore/Orbis.
+  orbis: join('En_developpement', 'Orbis_Unity'),
   tengo: join('Multistore', 'tenGO'),
   meliz: join('Multistore', 'meliz'),
   motfleche: join('AppStore', 'mot_fleche'),
@@ -94,7 +98,7 @@ const MARKERS = {
  */
 // Unity : `Library`, `Temp`, `Logs`, `obj` et `Builds` (projets Xcode et
 // Gradle exportés) sont générés.
-const EXCLUDED = ['build', 'DerivedData', 'Pods', 'node_modules', '.git', '.dart_tool', 'Carthage', '.godot', 'addons', 'Library', 'Temp', 'Logs', 'obj', 'Builds'];
+const EXCLUDED = ['build', 'DerivedData', 'Pods', 'node_modules', '.git', '.dart_tool', 'Carthage', '.godot', 'addons', 'Library', 'Temp', 'Logs', 'obj', 'Builds', 'vendor'];
 
 function scan(projectDir, pattern) {
   try {
