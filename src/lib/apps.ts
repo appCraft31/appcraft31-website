@@ -8,18 +8,19 @@ import type { AppData } from './types';
 import { tintaPlayUrls } from './play';
 
 export const APPS: AppData[] = [
-  /* Ghost Hunt — pas encore publié (com.appcraft31.ghosthunt, Unity 6, iPhone,
-     iPad et Android). La fiche App Store (id 6837963323) est en préparation et
-     ses URL d'assistance et de confidentialité pointent ici : ajouter les liens
-     store et passer `status` à 'available' le jour de la sortie. Captures de la
+  /* Ghost Hunt — sur Google Play (com.appcraft31.ghosthunt, Unity 6). La
+     fiche App Store (id 6837963323, iPhone et iPad) n'est pas encore en ligne
+     (vérifié le 29 novembre 2026) : remplacer `soonAlso` par le lien `ios` le
+     jour de la sortie. Captures de la
      scène du jeu (`GhostHunt.Editor.Captures.Game`, 1080×1920, fr) ; icône
      provisoire, recadrée sur le fantôme de l'accueil du jeu. */
   {
     slug: 'ghosthunt',
     name: 'Ghost Hunt',
     category: 'game',
-    status: 'soon',
-    store: {},
+    status: 'available',
+    store: { android: 'https://play.google.com/store/apps/details?id=com.appcraft31.ghosthunt' },
+    soonAlso: 'ios',
     icon: '/assets/icons/ghosthunt.webp',
     screenshots: [
       { src: '/assets/ghosthunt-screen-partie.webp', alt: 'Le niveau 9 en cours : trois fantômes posés et des croix sur un jardin découpé en parterres pastel, parmi les flèches, avec trois cœurs en haut' },
@@ -30,11 +31,9 @@ export const APPS: AppData[] = [
     sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: false },
     privacyUpdated: '2026-11-22',
   },
-  /* Fioles & Poisons — pas encore publié (com.appcraft31.fioleetpoison, jeu
-     Godot 4.7, iPhone seulement : `targeted_device_family=0` dans
-     export_presets.cfg). La fiche App Store (id 6828982573) existe mais
-     n'est pas en ligne : ajouter le lien store et passer `status` à
-     'available' le jour de la sortie. L'export Android
+  /* Fioles & Poisons — sur l'App Store depuis le 9 novembre 2026
+     (com.appcraft31.fioleetpoison, jeu Godot 4.7, iPhone seulement :
+     `targeted_device_family=0` dans export_presets.cfg). L'export Android
      (com.appcraft31.fioles) existe mais la publicité y est désactivée
      (`general/android/enabled=false`) et aucune fiche Google Play n'est
      branchée. Captures réelles du jeu en français (540×1170, accueil
@@ -43,9 +42,8 @@ export const APPS: AppData[] = [
     slug: 'fioleetpoison',
     name: 'Fioles & Poisons',
     category: 'game',
-    status: 'soon',
-    soonOn: 'ios',
-    store: {},
+    status: 'available',
+    store: { ios: 'https://apps.apple.com/fr/app/fioles-poisons-water-sort/id6828982573' },
     icon: '/assets/icons/fioleetpoison.webp',
     screenshots: [
       { src: '/assets/fioleetpoison-screen-apprenti.webp', alt: 'Le niveau 2, L’apprenti : sept fioles sur les étagères du laboratoire, le chaudron au centre et la recette rouge + bleu = violet' },
@@ -53,22 +51,20 @@ export const APPS: AppData[] = [
       { src: '/assets/fioleetpoison-screen-aube.webp', alt: 'Le niveau 30, Le Grand Œuvre : « Aube dans 75 coups », deux fioles jumelles nouées d’un ruban et des couches mystère' },
       { src: '/assets/fioleetpoison-screen-accueil.webp', alt: 'L’accueil : le titre Fioles & Poisons sous la pleine lune, « Le grimoire de l’apprentie sorcière » et le bouton « Jouer · Niveau 4 »' },
     ],
-    sdk: { ads: true, purchases: false, analytics: false, network: false, accounts: false },
-    privacyUpdated: '2026-10-30',
+    sdk: { ads: true, purchases: false, analytics: false, network: true, accounts: true },
+    privacyUpdated: '2026-11-29',
   },
-  /* Vroomics — pas encore publié (com.appcraft31.vroomics, jeu Godot 4.7,
-     iPhone en paysage ; build 1.0 (1) envoyé à App Store Connect le
-     16 octobre 2026). Android viendra ensuite : l'export existe mais l'app
+  /* Vroomics — sur l'App Store depuis le 21 octobre 2026
+     (com.appcraft31.vroomics, iPhone en paysage). Android viendra ensuite : l'export existe mais l'app
      AdMob Android n'est pas encore créée (`ANDROID_APP_ID` vide dans
-     scripts/ads.gd). Ajouter les liens store et passer `status` à
-     'available' le jour de la sortie. Captures réelles en paysage
+     scripts/ads.gd) et aucune fiche Google Play n'est publique. Captures réelles en paysage
      (`store/app_store/screenshots/raw`, 2868×1320, fr). */
   {
     slug: 'vroomics',
     name: 'Vroomics',
     category: 'game',
-    status: 'soon',
-    store: {},
+    status: 'available',
+    store: { ios: 'https://apps.apple.com/fr/app/vroomics-course-spatiale-bd/id6823654069' },
     icon: '/assets/icons/vroomics.webp',
     screenshots: [
       { src: '/assets/vroomics-screen-course.webp', alt: 'En pleine course sur la planète volcanique : « PAF ! », une explosion, 430 km/h au compteur, 5e sur 12, et les boutons BOOST et TIR', landscape: true },
@@ -77,43 +73,44 @@ export const APPS: AppData[] = [
       { src: '/assets/vroomics-screen-garage.webp', alt: 'Le garage : le vaisseau Rapière, ses caractéristiques, et les onglets Vaisseaux, Moteur, Ailes, Arme, Peinture et Autocollants', landscape: true },
     ],
     sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: true },
-    privacyUpdated: '2026-10-18',
+    privacyUpdated: '2026-11-29',
   },
   /* Perfect Demolition — sur l'App Store depuis octobre 2026
-     (com.appcraft31.perfectdemolition, jeu Godot 4, iPhone et iPad). L'export
-     Android existe mais la publicité y est désactivée (`[admob]` de
-     project.godot) et aucune fiche Google Play n'est branchée. Captures
-     réelles (`fastlane/screenshots_raw/fr-FR`, 1320×2868). */
+     (com.appcraft31.perfectdemolition, iPhone et iPad). Depuis la 2.0
+     (23 novembre 2026), c'est le portage Unity d'`AppStore/PerfectDemolition/unity`.
+     Aucune fiche Google Play n'est publique. */
   {
     slug: 'perfectdemolition',
     name: 'Perfect Demolition',
     category: 'game',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/us/app/perfect-demolition-casse-tout/id6819319367',
+      ios: 'https://apps.apple.com/fr/app/perfect-demolition-casse-tout/id6819319367',
     },
     icon: '/assets/icons/perfectdemolition.webp',
+    // Captures brutes de la 2.0 Unity (`fastlane/screenshots_raw/fr-FR`, 23/11/2026, 1320×2868).
     screenshots: [
-      { src: '/assets/perfectdemolition-screen-explosion.webp', alt: 'Le niveau 1, Petite tour : une bombe fait éclater la tour de briques, « EFFICACE ! sur la brique », 100 % détruit, et la barre des douze outils en bas' },
-      { src: '/assets/perfectdemolition-screen-mariage.webp', alt: 'Le niveau 6, Mariage : la poule en caoutchouc rebondit sur la pièce montée, avec le défi « Réussis sans explosifs »' },
-      { src: '/assets/perfectdemolition-screen-resultat.webp', alt: 'L’écran de résultat « PERFECT DEMOLITION ! » : trois étoiles, 100 % détruit, un nouveau trophée « Brique d’or » et le défi réussi' },
-      { src: '/assets/perfectdemolition-screen-accueil.webp', alt: 'L’accueil : le titre en lettres 3D au-dessus d’un château à démolir, le défi du jour et le bouton « Jouer · Niveau 7 »' },
+      { src: '/assets/perfectdemolition-screen-chateau.webp', alt: 'Le niveau 7, Château : les tours en pierre aux toits bleus s’effondrent sous le marteau, 100 % détruit, défi « Réussis sans explosifs », boutons « COUP DE GRÂCE ! » et « Terminer (+11 par coup restant) » au-dessus des douze outils' },
+      { src: '/assets/perfectdemolition-screen-reaction.webp', alt: 'Le niveau 1, La réaction en chaîne : un boulet de démolition fait voler les blocs colorés, « APOCALYPSE ! » et « ENCHAÎNEMENT » à l’écran, 93 % détruit, défi « Réussis en 1 coup ou moins »' },
+      { src: '/assets/perfectdemolition-screen-trois-etoiles.webp', alt: 'L’écran de résultat « PERFECT DEMOLITION ! » : trois étoiles, « 98 % détruit », +378 pièces, nouveau trophée « Brique d’or », « COUP PARFAIT ! » aux gains doublés et défi réussi' },
+      { src: '/assets/perfectdemolition-screen-defi-du-jour.webp', alt: 'L’accueil : le titre en lettres 3D au-dessus d’un château à démolir, 315 niveaux, le défi du jour Maison en pain d’épices avec une série de 3 jours et le bouton « JOUER · Niveau 7 · Château »' },
     ],
-    sdk: { ads: true, purchases: false, analytics: false, network: false, accounts: false },
-    privacyUpdated: '2026-10-16',
+    sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: false },
+    privacyUpdated: '2026-11-29',
   },
-  /* Capsule Collector — pas encore publié (com.appcraft31.capsulecollector,
-     iPhone et Android). La fiche App Store (id 6817094000) est prête mais pas
-     en ligne : ajouter les liens store et passer `status` à 'available' le
-     jour de la sortie. L'app est déclarée iPhone uniquement (elle ne tourne
+  /* Capsule Collector — sur l'App Store depuis le 27 octobre 2026 et sur
+     Google Play (com.appcraft31.capsulecollector). L'app est déclarée iPhone uniquement (elle ne tourne
      sur iPad qu'en mode compatibilité) : ne pas annoncer l'iPad. Captures
      réelles (`build/store_raw/fr`, 1320×2868). */
   {
     slug: 'capsulecollector',
     name: 'Capsule Collector',
     category: 'game',
-    status: 'soon',
-    store: {},
+    status: 'available',
+    store: {
+      ios: 'https://apps.apple.com/fr/app/capsule-collector-figurines/id6817094000',
+      android: 'https://play.google.com/store/apps/details?id=com.appcraft31.capsulecollector',
+    },
     icon: '/assets/icons/capsulecollector.webp',
     screenshots: [
       { src: '/assets/capsulecollector-screen-machine.webp', alt: 'L’accueil : la machine à capsules de la Collection Neko sous l’auvent rayé rouge et blanc, 10 figurines sur 12, et le bouton « Jouer · Niveau 11 »' },
@@ -121,19 +118,19 @@ export const APPS: AppData[] = [
       { src: '/assets/capsulecollector-screen-ouverture.webp', alt: 'Une capsule ouverte : le Chat astronaute, super rare, marqué « Nouveau ! », avec +40 XP' },
       { src: '/assets/capsulecollector-screen-chambre.webp', alt: 'Ma chambre au décor Bar à sushis : seize figurines exposées, et les boutons Décorer et Remplir' },
     ],
-    sdk: { ads: true, purchases: false, analytics: false, network: false, accounts: false },
-    privacyUpdated: '2026-09-28',
+    sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: false },
+    privacyUpdated: '2026-11-29',
   },
-  /* Elastic Hero — pas encore publié (com.appcraft31.elastichero, iPhone et
-     Android). Ajouter les liens store et passer `status` à 'available' le jour
-     de la sortie. Captures réelles du mode capture du jeu
+  /* Elastic Hero — sur l'App Store depuis le 1er octobre 2026
+     (com.appcraft31.elastichero). Pas encore de fiche Google Play publique
+     (vérifié le 29 novembre 2026) : ajouter le lien `android` le jour venu. Captures réelles du mode capture du jeu
      (`design/store/raw/iphone`, iPhone 16 Pro Max, fr). */
   {
     slug: 'elastichero',
     name: 'Elastic Hero',
     category: 'game',
-    status: 'soon',
-    store: {},
+    status: 'available',
+    store: { ios: 'https://apps.apple.com/fr/app/elastic-hero-jeu-de-grimpe/id6816126575' },
     icon: '/assets/icons/elastichero.webp',
     screenshots: [
       { src: '/assets/elastichero-screen-escalade.webp', alt: 'Une partie : le héros en gelée rose suspendu par un bras élastique à une boule en bonbon, entre abeilles, bonbons et barre qui tourne' },
@@ -142,16 +139,20 @@ export const APPS: AppData[] = [
       { src: '/assets/elastichero-screen-boutique.webp', alt: 'La boutique : couleurs, chapeaux et traînées à débloquer avec les bonbons gagnés en jouant' },
     ],
     sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: true },
-    privacyUpdated: '2026-09-25',
+    privacyUpdated: '2026-11-29',
   },
-  /* Ding! sort le 21 septembre 2026 : passer `status` à 'available' ce jour-là.
-     L'identifiant App Store (6810621313) est celui de la fiche déjà créée. */
+  /* Ding! — sur l'App Store depuis le 30 septembre 2026 (1.0.0 Flutter) et
+     sur Google Play sous le nom « Elevator Boss » (2.0.0 Unity depuis le
+     27 novembre 2026, com.appcraft31.ding). */
   {
     slug: 'ding',
     name: 'Ding!',
     category: 'game',
-    status: 'soon',
-    store: { ios: 'https://apps.apple.com/fr/app/id6810621313' },
+    status: 'available',
+    store: {
+      ios: 'https://apps.apple.com/fr/app/ding-jeu-dascenseur/id6810621313',
+      android: 'https://play.google.com/store/apps/details?id=com.appcraft31.ding',
+    },
     icon: '/assets/icons/ding.webp',
     ogImage: '/assets/ding-og.jpg',
     screenshots: [
@@ -161,25 +162,33 @@ export const APPS: AppData[] = [
       { src: '/assets/ding-screen-atelier.webp', alt: "L'Atelier : équipements, prototypes et finitions de la cabine" },
     ],
     sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: false },
-    privacyUpdated: '2026-09-11',
+    privacyUpdated: '2026-11-29',
   },
-  /* Glowmi — en vente depuis le 9 juin 2026 (version 2.1). Sa fiche App Store
+  /* Glowmi — en vente depuis le 9 juin 2026. Depuis la 3.0, le jeu est le
+     projet Unity `Multistore/Glowmi/unity`, embarqué sur iOS dans l'app hôte
+     d'`AppStore/Glowmi` (3.1.0 sur l'App Store et Google Play au
+     29 novembre 2026). Les captures datent de la 2.x (quatre mini-jeux, huit
+     aujourd'hui) : à refaire. Sa fiche App Store
      pointait vers appcraft31.vercel.app/glowmi*.html, jamais servies. */
   {
     slug: 'glowmi',
     name: 'Glowmi',
     category: 'game',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/fr/app/glowmi-animal-virtuel/id6776699294' },
+    store: {
+      ios: 'https://apps.apple.com/fr/app/glowmi-animal-virtuel/id6776699294',
+      android: 'https://play.google.com/store/apps/details?id=com.appcraft31.glowmi',
+    },
     icon: '/assets/icons/glowmi.webp',
+    // Captures de la 3.1 Unity (lecteur Mac de `MainScene.BuildMacPlayer`, `-showcase`, 786×1704, fr), 29/11/2026.
     screenshots: [
-      { src: '/assets/glowmi-screen-maison.webp', alt: 'La maison : le compagnon heureux, ses pièces et les boutons Nourrir, Laver, Dodo et Soigner' },
-      { src: '/assets/glowmi-screen-mini-jeux.webp', alt: 'Les quatre mini-jeux : Séquence, Mémo des paires, Attrape-gourmandises et Tempo' },
-      { src: '/assets/glowmi-screen-garde-robe.webp', alt: 'La garde-robe : tenues, objets, décors et auras essayés sur le compagnon' },
-      { src: '/assets/glowmi-screen-collection.webp', alt: 'L’album : la collection des 24 espèces, découvertes au fil des éclosions' },
+      { src: '/assets/glowmi-screen-maison.webp', alt: 'La maison : le compagnon « Heureux » coiffé d’un chapeau de paille, l’événement « Plein été — objets limités ! » et les boutons Nourrir, Laver, Dodo et Soigner' },
+      { src: '/assets/glowmi-screen-jeux.webp', alt: 'L’écran Jeux : les quêtes du jour et les mini-jeux Séquence, Mémo des paires, Attrape-gourmandises, Tempo, Grimaces et « 1, 2, 3… Glowmi ! »' },
+      { src: '/assets/glowmi-screen-glowmi-123.webp', alt: 'Le mini-jeu « 1, 2, 3… Glowmi ! » : « Avance quand il ne regarde pas ! », un petit personnage grimpe le long d’un tronc sous les cerisiers en fleur, chrono de 45 s et trois cœurs' },
+      { src: '/assets/glowmi-screen-garde-robe-3.webp', alt: 'La garde-robe : onglets Tenues, Objets, Décor et Auras, et le compagnon essayé avec un nœud, des lunettes, une couronne, un chapeau de magicien ou de sorcière' },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: true },
-    privacyUpdated: '2026-09-22',
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'zellige',
@@ -199,15 +208,18 @@ export const APPS: AppData[] = [
       { src: '/assets/zellige-screen-indice.webp', alt: 'Un indice expliqué : « Ce bloc n’a plus qu’une case vide : il lui manque le 4 »' },
       { src: '/assets/zellige-screen-sombre.webp', alt: 'Le niveau 60 en thème sombre, une grande grille 12×12' },
     ],
-    sdk: { ads: true, purchases: false, analytics: true, network: false, accounts: true },
-    privacyUpdated: '2026-08-31',
+    sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: true },
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'pixelcraft',
     name: 'PixelCraft',
     category: 'game',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/fr/app/pixelcraft-coloriage-pixel/id6805811711' },
+    store: {
+      ios: 'https://apps.apple.com/fr/app/pixelcraft-coloriage-pixel/id6805811711',
+      android: 'https://play.google.com/store/apps/details?id=com.appcraft31.pixelcraft',
+    },
     icon: '/assets/icons/pixelcraft.svg',
     screenshots: [
       { src: '/assets/pixelcraft-screen-coloriage.webp', alt: 'Un renard à moitié colorié, numéros encore visibles' },
@@ -215,7 +227,7 @@ export const APPS: AppData[] = [
       { src: '/assets/pixelcraft-screen-libre.webp', alt: 'Le mode libre, en ambiance pastel' },
     ],
     sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: false },
-    privacyUpdated: '2026-09-07',
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'remindo',
@@ -223,7 +235,7 @@ export const APPS: AppData[] = [
     category: 'app',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/fr/app/remindo/id6800648765',
+      ios: 'https://apps.apple.com/fr/app/remindo-pense-b%C3%AAte-widget/id6800648765',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.remindo',
     },
     icon: '/assets/icons/remindo.svg',
@@ -233,8 +245,8 @@ export const APPS: AppData[] = [
       { src: '/assets/remindo-objectifs.webp', alt: "Le suivi des objectifs chiffrés" },
       { src: '/assets/remindo-widget.webp', alt: "Le widget d'écran d'accueil" },
     ],
-    sdk: { ads: false, purchases: true, analytics: true, network: false, accounts: false },
-    privacyUpdated: '2026-08-16',
+    sdk: { ads: false, purchases: true, analytics: false, network: true, accounts: false },
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'holdfire',
@@ -242,20 +254,21 @@ export const APPS: AppData[] = [
     category: 'game',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/fr/app/hold-fire-tower-defense/id6801176503',
+      ios: 'https://apps.apple.com/fr/app/hold-fire-jeu-de-tourelle/id6801176503',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.holdfire',
     },
     icon: '/assets/icons/holdfire.webp',
+    // Captures brutes de la 3.0 Unity (`unity/Logs/shots` et `Logs/captures`, 13/11/2026, 1170×2532).
     screenshots: [
-      { src: '/assets/holdfire-combat.webp', alt: "Une vague en cours : des ennemis magenta descendent le couloir vers la base, tourelles cyan de part et d'autre, canon en bas de l'écran" },
-      { src: '/assets/holdfire-ligne.webp', alt: 'Le canon au niveau maximum et une tourelle de niveau 3, grossis dans deux loupes : leur apparence change avec le niveau' },
-      { src: '/assets/holdfire-noyaux.webp', alt: "Le tir du canon sur le noyau blanc d'un ennemi, qui encaisse trois fois plus de dégâts" },
-      { src: '/assets/holdfire-boss.webp', alt: 'Un boss hexagonal magenta au milieu des couloirs, face aux tourelles cyan' },
+      { src: '/assets/holdfire-screen-vague.webp', alt: 'Secteur 1, Les Fourches : l’annonce « VAGUE 6 » pendant qu’un essaim d’ennemis magenta dévale les couloirs vers la base, tourelles cyan sur le couloir central et canon en bas de l’écran' },
+      { src: '/assets/holdfire-screen-renforts.webp', alt: 'L’écran « RENFORTS » après la vague 5 : une carte au choix entre « Cadence gatling » (+12 % de cadence), « Prime » (+100 or) et la carte rare « Prototype Tesla »' },
+      { src: '/assets/holdfire-screen-construction.webp', alt: 'La phase de construction : la zone de tir tracée autour d’un emplacement et le menu « CONSTRUIRE » qui compare Gatling, Mortier et DCA (DPS, coup, portée, prix)' },
+      { src: '/assets/holdfire-screen-accueil.webp', alt: 'L’accueil : le logo néon « HOLD FIRE », le grade Or, la caisse du jour, « Reprendre · vague 12 », puis Arsenal, Hangar, Bestiaire et Réglages' },
     ],
     // Le réseau sert à la publicité et à Firebase (statistiques, plantages) ;
     // le jeu lui-même se joue hors ligne.
     sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: false },
-    privacyUpdated: '2026-09-24',
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'sudoku',
@@ -263,18 +276,19 @@ export const APPS: AppData[] = [
     category: 'game',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/fr/app/le-sudoku-du-jour/id6799910748',
+      ios: 'https://apps.apple.com/fr/app/le-sudoku-du-jour-irr%C3%A9gulier/id6799910748',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.dailysudoku',
     },
     icon: '/assets/icons/sudoku.svg',
+    // Captures de la 2.0 Unity (`Tools/unity.sh Sudoku.Editor.CapturesStore.Shots`, fr, iPhone), 29/11/2026.
     screenshots: [
-      { src: '/assets/sudoku-jeu.webp', alt: "Un killer en cours : cages lisibles, chrono et rappel de règle sous la grille" },
-      { src: '/assets/sudoku-accueil.webp', alt: "La manchette du jour, la partie libre et le carnet de tampons" },
-      { src: '/assets/sudoku-regle.webp', alt: "La carte de règle, affichée avant chaque variante" },
-      { src: '/assets/sudoku-sombre.webp', alt: "Le « papier de nuit » : encre crème sur papier brun" },
+      { src: '/assets/sudoku-screen-partie.webp', alt: 'Le niveau 28, un sudoku classique moyen en cours : chrono 01:35, trois cœurs, une ligne complétée cochée, et les boutons Annuler, Gomme, Notes et Indice' },
+      { src: '/assets/sudoku-screen-accueil.webp', alt: 'L’accueil en manchette de journal « Le Sudoku du jour », édition n° 257 : « Jouer le niveau 28 », le défi du jour Sudoku X, les indices, classements, le carnet et les paramètres' },
+      { src: '/assets/sudoku-screen-killer-nuit.webp', alt: 'Un sudoku killer en thème sombre « papier de nuit » : cages en pointillés avec leurs sommes et le rappel « Des cages dont les chiffres doivent former une somme »' },
+      { src: '/assets/sudoku-screen-victoire.webp', alt: 'Le défi du jour résolu : tampon « Résolu – grille complète », « Édition terminée ! », 1 500 points, nouveau record, et « Revenir demain »' },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: false, accounts: false },
-    privacyUpdated: '2026-08-16',
+    privacyUpdated: '2026-11-19',
   },
   {
     slug: 'talon',
@@ -292,7 +306,7 @@ export const APPS: AppData[] = [
       { src: '/assets/talon-screen-victoire.webp', alt: "Une victoire, huit coups sous le par" },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: false },
-    privacyUpdated: '2026-11-13',
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'tinta',
@@ -300,7 +314,7 @@ export const APPS: AppData[] = [
     category: 'game',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/us/app/tinta-color-sudoku-logic/id6787122341',
+      ios: 'https://apps.apple.com/fr/app/tinta-couronnes-star-battle/id6787122341',
       // La grille du jour, jouable dans le navigateur (`/jouer/tinta.html`).
       web: tintaPlayUrls(),
     },
@@ -315,7 +329,7 @@ export const APPS: AppData[] = [
     category: 'game',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/fr/app/binero-takuzu-binairo/id6782013644',
+      ios: 'https://apps.apple.com/fr/app/binero-sudoku-binaire/id6782013644',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.binero',
       web: '/play/binero/',
     },
@@ -328,29 +342,28 @@ export const APPS: AppData[] = [
       { src: '/assets/binero-screen-victoire.webp', alt: 'Grille du jour résolue : temps, indices, pièces gagnées et une série de 6 jours' },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: true },
-    privacyUpdated: '2026-08-16',
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'glyphe',
     name: 'Glyphe',
     category: 'game',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/app/id6784743658' },
+    store: { ios: 'https://apps.apple.com/fr/app/glyphe-code-secret-du-jour/id6784743658' },
     icon: '/assets/icons/glyphe.svg',
     screenshots: [],
-    sdk: { ads: true, purchases: true, analytics: true, network: false, accounts: true },
-    privacyUpdated: '2026-08-16',
+    sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: true },
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'zenkuro',
     name: 'Zenkuro',
     category: 'game',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/app/id6787019507' },
-    /* Version Android 2.0.0 envoyée en examen Google le 13 novembre 2026 :
-       remplacer `soonAlso` par `android: 'https://play.google.com/store/apps/details?id=com.appcraft31.kakuro'`
-       dès que la fiche est publique. */
-    soonAlso: 'android',
+    store: {
+      ios: 'https://apps.apple.com/fr/app/zenkuro-kakuro-jeu-de-logique/id6787019507',
+      android: 'https://play.google.com/store/apps/details?id=com.appcraft31.kakuro',
+    },
     icon: '/assets/icons/zenkuro.svg',
     screenshots: [],
     sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: false },
@@ -364,15 +377,15 @@ export const APPS: AppData[] = [
     name: 'Contrée',
     category: 'game',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/app/id6790448405' },
+    store: { ios: 'https://apps.apple.com/fr/app/contr%C3%A9e-belote-coinche/id6790448405' },
     icon: '/assets/icons/contree.svg',
     screenshots: [
       { src: '/assets/contree-screen-table.webp', alt: 'Un pli en cours : As, 10 et 8 de pique sur le tapis, la main du joueur avec Valet, 9, As, Roi et Dame de cœur' },
       { src: '/assets/contree-screen-tutoriel.webp', alt: 'Le tutoriel, leçon « Couper » : le 7 de cœur d’atout coupe l’As de trèfle, réponse validée' },
       { src: '/assets/contree-screen-victoire.webp', alt: 'Fin de partie gagnée 1065 à 577 : contrat 120 cœur réussi, +20 pièces' },
     ],
-    sdk: { ads: true, purchases: true, analytics: true, network: false, accounts: true },
-    privacyUpdated: '2026-09-30',
+    sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: true },
+    privacyUpdated: '2026-11-29',
     // Pas de `free` depuis la 1.3.2 : achats facultatifs « Sans publicité » et
     // packs de pièces (Contree/Store/StoreManager.swift).
     privacySlug: 'contree-privacy',
@@ -382,28 +395,29 @@ export const APPS: AppData[] = [
     name: 'Keeply',
     category: 'app',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/app/id6786308238' },
+    store: { ios: 'https://apps.apple.com/fr/app/keeply-tri-transfert-photo/id6786308238' },
     icon: '/assets/icons/keeply.svg',
     ogImage: '/assets/keeply-og.png',
     screenshots: [
       { src: '/assets/keeply-screen-missions.webp', alt: "Les missions de tri proposées par Keeply" },
       { src: '/assets/keeply-screen-trier.webp', alt: "Le tri photo par balayage" },
     ],
-    sdk: { ads: false, purchases: true, analytics: true, network: true, accounts: true },
-    privacyUpdated: '2026-08-16',
+    sdk: { ads: false, purchases: true, analytics: true, network: true, accounts: false },
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'combo',
     name: 'SquareLink',
     category: 'game',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/fr/app/squarelink-pips-domino-puzzle/id6773255081' },
+    store: { ios: 'https://apps.apple.com/fr/app/squarelink-dominos-%C3%A0-4-c%C3%B4t%C3%A9s/id6773255081' },
     icon: '/assets/combo-icon.png',
+    // Captures de la 3.0 Unity (tests PlayMode, `unity/Assets/Art/Captures~`, 27/11/2026, 780×1688, fr ; badge de test masqué).
     screenshots: [
-      { src: '/assets/combo-menu.webp', alt: "Le menu de SquareLink" },
-      { src: '/assets/combo-drag.webp', alt: "Une tuile en cours de placement" },
-      { src: '/assets/combo-game.webp', alt: "Une partie avancée, tuiles encastrées" },
-      { src: '/assets/combo-summary.webp', alt: "Le résumé de fin de partie" },
+      { src: '/assets/combo-screen-voyage-niveau.webp', alt: 'Une partie du mode Voyage, niveau 8 : 700 points, objectif « 1 encastrement parfait », les deux carrés mascottes au-dessus du plateau 7×7, des tuiles à quatre faces numérotées, trois tuiles en main et la pioche de 60' },
+      { src: '/assets/combo-screen-duel-rival.webp', alt: 'Le Duel contre le carré vert : « Niveau du Rival — Choisis la force du carré vert », entre Facile, Normal et Difficile' },
+      { src: '/assets/combo-screen-bilan-record.webp', alt: 'Le bilan d’une partie Infini en grand plateau : « Partie terminée », score final 30 000, « Nouveau record ! », passage au niveau 9 (+210 XP) et titre « Stratège » débloqué' },
+      { src: '/assets/combo-screen-accueil-modes.webp', alt: 'L’accueil de squarelink, « Chaque face compte. » : Défi quotidien, Voyage (3 / 100 niveaux), Infini et Duel « Affronte le carré vert »' },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: true },
     privacyUpdated: '2026-11-27',
@@ -414,7 +428,7 @@ export const APPS: AppData[] = [
     category: 'game',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/fr/app/randompix/id6773356363',
+      ios: 'https://apps.apple.com/fr/app/randompix-devine-la-photo/id6773356363',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.randompix',
     },
     icon: '/assets/randompix-icon.png',
@@ -425,14 +439,17 @@ export const APPS: AppData[] = [
       { src: '/assets/randompix-screen-podium.webp', alt: 'Fin de partie : Léa remporte le podium, les scores des quatre joueurs et le bouton Rejouer' },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: false, accounts: false },
-    privacyUpdated: '2026-08-16',
+    privacyUpdated: '2026-11-09',
   },
   {
     slug: 'graviwords',
     name: 'GraviWords',
     category: 'game',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/fr/app/graviwords-mots-arcade/id6776174390' },
+    store: {
+      ios: 'https://apps.apple.com/fr/app/graviwords-jeu-de-mots-m%C3%AAl%C3%A9s/id6776174390',
+      android: 'https://play.google.com/store/apps/details?id=com.appcraft31.graviword',
+    },
     icon: '/assets/graviwords-icon.webp',
     screenshots: [
       { src: '/assets/graviwords-menu.webp', alt: "L'écran d'accueil de GraviWords" },
@@ -440,23 +457,24 @@ export const APPS: AppData[] = [
       { src: '/assets/graviwords-boutique.webp', alt: "La boutique de pouvoirs" },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: false, accounts: true },
-    privacyUpdated: '2026-08-16',
+    privacyUpdated: '2026-11-23',
   },
   {
     slug: 'orbis',
     name: 'Orbis',
     category: 'game',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/fr/app/orbis-arcade-action-r%C3%A9flexes/id6763065365' },
+    store: { ios: 'https://apps.apple.com/fr/app/orbis-jeu-de-r%C3%A9flexes/id6763065365' },
     icon: '/assets/orbis-icon.webp',
+    // Captures de la 3.0 Unity (`Tools/unity.sh Orbis.Editor.StoreCaptures.Run`, 1320×2868, fr), 29/11/2026.
     screenshots: [
-      { src: '/assets/orbis-accueil.webp', alt: "L'accueil d'Orbis" },
-      { src: '/assets/orbis-partie.webp', alt: "Une partie en cours" },
-      { src: '/assets/orbis-progression.webp', alt: "L'écran de progression" },
-      { src: '/assets/orbis-score.webp', alt: "Le récapitulatif de score" },
+      { src: '/assets/orbis-screen-partie.webp', alt: 'Une partie au niveau 7 : l’arène remplie de planètes bleues, orange, vertes et violettes que traversent des météorites en feu, 65 % sur 75 % visés et 375 830 points' },
+      { src: '/assets/orbis-screen-accueil.webp', alt: 'L’accueil : « Orbis — complète ton système », « Coffre offert », « Jouer · niveau 19 », le défi du jour et les modes Survie, L’Étau (nouveau), Rythme et Bombe' },
+      { src: '/assets/orbis-screen-carte-du-ciel.webp', alt: 'La carte du ciel : la constellation du Cygne, 8 étoiles allumées sur 10, les niveaux 11 à 20 et « Constellation complète : un coffre d’or offert »' },
+      { src: '/assets/orbis-screen-victoire.webp', alt: '« Niveau 2 complet » : trois étoiles, +50 Éclats, et les boutons Suivant, « Doubler mes Éclats » et Carte du ciel' },
     ],
     sdk: { ads: true, purchases: true, analytics: false, network: false, accounts: true },
-    privacyUpdated: '2026-08-16',
+    privacyUpdated: '2026-11-22',
   },
   {
     slug: 'tengo',
@@ -464,7 +482,7 @@ export const APPS: AppData[] = [
     category: 'game',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/fr/app/ten-go-calcul-mental/id6762470649',
+      ios: 'https://apps.apple.com/fr/app/ten-go-jeu-de-maths-addition/id6762470649',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.tengo',
     },
     icon: '/assets/icons/tengo.svg',
@@ -476,7 +494,7 @@ export const APPS: AppData[] = [
       { src: '/assets/tengo-brain.webp', alt: 'Ton cerveau : coup d’œil, vision, anticipation et le carnet des 41 façons de faire 10' },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: true },
-    privacyUpdated: '2026-08-16',
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'meliz',
@@ -484,26 +502,27 @@ export const APPS: AppData[] = [
     category: 'game',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/fr/app/m%C3%AAliz-mots-m%C3%AAl%C3%A9s-cach%C3%A9s/id6767558990',
+      ios: 'https://apps.apple.com/fr/app/m%C3%AAliz-mots-m%C3%AAl%C3%A9s-labymel/id6767558990',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.meliz',
       web: '/play/meliz/',
     },
     icon: '/assets/meliz-icon.webp',
+    // Captures de la 3.0 Unity (`Tools/unity.sh Meliz.Editor.Captures.Store`, fr, iPhone), 29/11/2026.
     screenshots: [
-      { src: '/assets/meliz-menu.webp', alt: "Le menu de Mêliz" },
-      { src: '/assets/meliz-game.webp', alt: "Une grille de mots mêlés en cours" },
-      { src: '/assets/meliz-victory.webp', alt: "L'écran de victoire" },
-      { src: '/assets/meliz-scores.webp', alt: "Les scores conservés sur l'appareil" },
+      { src: '/assets/meliz-screen-grille.webp', alt: 'Une grille de mots mêlés sur le thème Animaux : quatre mots trouvés surlignés en couleurs, le mot mystère « Petite boule couverte de piquants (8) » et la liste des mots à trouver' },
+      { src: '/assets/meliz-screen-labymel.webp', alt: 'Le mode Labymel : de grosses lettres où les mots trouvés tracent un chemin, l’énigme « Géant vert et jaune d’Amérique du Sud » et les pays à retrouver' },
+      { src: '/assets/meliz-screen-defi-du-jour.webp', alt: 'Le défi du jour « Émotions » réussi en 03:48 : 3e sur 17, les pièces à gagner selon le classement, une série de 6 jours et le classement du jour' },
+      { src: '/assets/meliz-screen-accueil.webp', alt: 'L’accueil de Mêliz : Continuer, Défi du jour, Mode histoire, Mode libre et Boutique, puis Scores et Classements' },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: false, accounts: false },
-    privacyUpdated: '2026-08-16',
+    privacyUpdated: '2026-11-13',
   },
   {
     slug: 'motfleche',
     name: 'Mots Fléchés',
     category: 'game',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/fr/app/mots-fl%C3%A9ch%C3%A9s-r%C3%A9tro/id6762137189' },
+    store: { ios: 'https://apps.apple.com/fr/app/mots-fl%C3%A9ch%C3%A9s-r%C3%A9tro-crois%C3%A9s/id6762137189' },
     icon: '/assets/mf-icon.webp',
     screenshots: [
       { src: '/assets/mf-menu.webp', alt: "Le menu des Mots Fléchés" },
@@ -512,19 +531,19 @@ export const APPS: AppData[] = [
       { src: '/assets/mf-jeu-avance.webp', alt: "Une grille presque terminée" },
       { src: '/assets/mf-boutique.webp', alt: "La boutique du jeu" },
     ],
-    sdk: { ads: true, purchases: true, analytics: false, network: false, accounts: true },
-    privacyUpdated: '2026-08-16',
+    sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: true },
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'shizuku',
     name: 'Shizuku',
     category: 'app',
     status: 'available',
-    store: { ios: 'https://apps.apple.com/fr/app/shizuku-caf%C3%A9-filtre/id6777961527' },
+    store: { ios: 'https://apps.apple.com/fr/app/shizuku-minuteur-caf%C3%A9-filtre/id6777961527' },
     icon: '/assets/icons/shizuku.svg',
     screenshots: [],
     sdk: { ads: false, purchases: true, analytics: false, network: false, accounts: false },
-    privacyUpdated: '2026-09-22',
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'poddroid',
@@ -535,7 +554,7 @@ export const APPS: AppData[] = [
     icon: '/assets/icons/poddroid.svg',
     screenshots: [],
     sdk: { ads: true, purchases: false, analytics: false, network: true, accounts: false },
-    privacyUpdated: '2026-09-22',
+    privacyUpdated: '2026-11-29',
   },
   {
     slug: 'ecopompe',
@@ -543,7 +562,7 @@ export const APPS: AppData[] = [
     category: 'app',
     status: 'available',
     store: {
-      ios: 'https://apps.apple.com/fr/app/ecopompe-prix-carburant/id6761409265',
+      ios: 'https://apps.apple.com/fr/app/ecopompe-prix-essence-gazole/id6761409265',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.ecopompe',
     },
     icon: '/assets/logo_ecopompe.webp',
@@ -553,8 +572,8 @@ export const APPS: AppData[] = [
       { src: '/assets/ecopompe-detail.webp', alt: "Le détail d'une station et ses prix" },
       { src: '/assets/ecopompe-favoris.webp', alt: "Les stations mises en favoris" },
     ],
-    sdk: { ads: false, purchases: true, analytics: true, network: true, accounts: false },
-    privacyUpdated: '2026-08-16',
+    sdk: { ads: false, purchases: true, analytics: false, network: true, accounts: false },
+    privacyUpdated: '2026-11-29',
   },
   /*
    * Outil interne du studio, non listé (`unlisted`). Sa page existe parce que
