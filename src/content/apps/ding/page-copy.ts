@@ -11,9 +11,14 @@ import type { AppCopy, Lang } from '@/lib/types';
  * par AdMob, sans achat qui retire la publicité : aucune phrase ne dit le
  * contraire. Langues : celles du jeu (fr, en, es, de) ; ja et ko retombent sur
  * l'anglais.
+ *
+ * Revus le 29 novembre 2026 : le jeu est aussi sur Google Play (sous le nom
+ * « Elevator Boss », `ding_Unity/CLAUDE.md`), en 2.0.0 Unity ; l'App Store
+ * sert encore la 1.0.0. Catalogue inchangé en 2.0 (30 missions, 3 immeubles,
+ * `Resources/missions.json`), 5 langues (`strings.json`, `locales`).
  */
 const fr: AppCopy = {
-  tagline: 'Jeu de gestion d’ascenseur · gratuit sur iPhone',
+  tagline: 'Jeu de gestion d’ascenseur · gratuit sur iPhone et Android',
 
   headline: {
     lead: 'Tout le monde veut monter.',
@@ -75,34 +80,34 @@ const fr: AppCopy = {
         },
         {
           title: 'En cinq langues',
-          body: 'Français, anglais, espagnol, allemand et italien, selon la langue de votre iPhone.',
+          body: 'Français, anglais, espagnol, allemand et italien, selon la langue de votre téléphone.',
         },
       ],
     },
     {
       id: 'privacy',
       kicker: 'Vie privée',
-      title: 'Votre progression reste sur votre iPhone',
+      title: 'Votre progression reste sur votre téléphone',
       body: 'Pas de compte, pas de serveur de jeu : la carrière, l’Atelier et les défis sont enregistrés sur l’appareil. Seules la publicité, la mesure d’audience et les rapports de plantage communiquent. En Europe, l’écran de consentement vous laisse le choix dès le premier lancement, et les Réglages le rouvrent à tout moment.',
     },
   ],
 
   cta: {
-    title: 'Sur l’App Store le 21 septembre',
-    body: 'Ding! se télécharge gratuitement sur iPhone. Découvrez aussi nos autres jeux de logique.',
+    title: 'Sur l’App Store et Google Play',
+    body: 'Ding! se télécharge gratuitement sur iPhone, et sur Android sous le nom « Elevator Boss ». Découvrez aussi nos autres jeux de logique.',
   },
 
   meta: {
     title: 'Ding! — le jeu de gestion d’ascenseur',
     description:
-      'Un jeu de gestion d’ascenseur gratuit sur iPhone : 30 missions dans trois immeubles, un défi chaque jour et un atelier pour améliorer votre cabine. Regroupez les destinations, surveillez la patience, évitez les détours.',
+      'Un jeu de gestion d’ascenseur gratuit sur iPhone et Android : 30 missions dans trois immeubles, un défi chaque jour et un atelier pour améliorer votre cabine. Regroupez les destinations, surveillez la patience, évitez les détours.',
   },
 
   chips: [],
 };
 
 const en: AppCopy = {
-  tagline: 'Elevator management game · free on iPhone',
+  tagline: 'Elevator management game · free on iPhone and Android',
 
   headline: {
     lead: 'Everyone wants to go up.',
@@ -164,34 +169,34 @@ const en: AppCopy = {
         },
         {
           title: 'In five languages',
-          body: 'French, English, Spanish, German and Italian, following your iPhone’s language.',
+          body: 'French, English, Spanish, German and Italian, following your phone’s language.',
         },
       ],
     },
     {
       id: 'privacy',
       kicker: 'Privacy',
-      title: 'Your progress stays on your iPhone',
+      title: 'Your progress stays on your phone',
       body: 'No account, no game server: your career, Workshop and challenges are saved on the device. Only advertising, analytics and crash reports communicate. In Europe, the consent form lets you choose from the first launch, and the Settings reopen it at any time.',
     },
   ],
 
   cta: {
-    title: 'On the App Store on 21 September',
-    body: 'Ding! is a free download for iPhone. Have a look at our other logic games too.',
+    title: 'On the App Store and Google Play',
+    body: 'Ding! is a free download for iPhone, and for Android under the name “Elevator Boss”. Have a look at our other logic games too.',
   },
 
   meta: {
     title: 'Ding! — the elevator management game',
     description:
-      'A free elevator management game for iPhone: 30 missions across three buildings, a new challenge every day and a workshop to upgrade your car. Group destinations, watch patience, avoid detours.',
+      'A free elevator management game for iPhone and Android: 30 missions across three buildings, a new challenge every day and a workshop to upgrade your car. Group destinations, watch patience, avoid detours.',
   },
 
   chips: [],
 };
 
 const es: AppCopy = {
-  tagline: 'Juego de gestión de ascensor · gratis en iPhone',
+  tagline: 'Juego de gestión de ascensor · gratis en iPhone y Android',
 
   headline: {
     lead: 'Todo el mundo quiere subir.',
@@ -253,34 +258,34 @@ const es: AppCopy = {
         },
         {
           title: 'En cinco idiomas',
-          body: 'Francés, inglés, español, alemán e italiano, según el idioma de tu iPhone.',
+          body: 'Francés, inglés, español, alemán e italiano, según el idioma de tu teléfono.',
         },
       ],
     },
     {
       id: 'privacy',
       kicker: 'Privacidad',
-      title: 'Tu progreso se queda en tu iPhone',
+      title: 'Tu progreso se queda en tu teléfono',
       body: 'Sin cuenta ni servidor de juego: la carrera, el taller y los retos se guardan en el dispositivo. Solo la publicidad, la medición de uso y los informes de errores se comunican. En Europa, la pantalla de consentimiento te deja elegir desde el primer inicio, y los Ajustes la vuelven a abrir cuando quieras.',
     },
   ],
 
   cta: {
-    title: 'En el App Store el 21 de septiembre',
-    body: 'Ding! se descarga gratis en iPhone. Descubre también nuestros otros juegos de lógica.',
+    title: 'En el App Store y Google Play',
+    body: 'Ding! se descarga gratis en iPhone, y en Android con el nombre «Elevator Boss». Descubre también nuestros otros juegos de lógica.',
   },
 
   meta: {
     title: 'Ding! — el juego de gestión de ascensor',
     description:
-      'Un juego de gestión de ascensor gratuito para iPhone: 30 misiones en tres edificios, un reto cada día y un taller para mejorar tu cabina. Agrupa los destinos, vigila la paciencia y evita los rodeos.',
+      'Un juego de gestión de ascensor gratuito para iPhone y Android: 30 misiones en tres edificios, un reto cada día y un taller para mejorar tu cabina. Agrupa los destinos, vigila la paciencia y evita los rodeos.',
   },
 
   chips: [],
 };
 
 const de: AppCopy = {
-  tagline: 'Aufzug-Managementspiel · kostenlos fürs iPhone',
+  tagline: 'Aufzug-Managementspiel · kostenlos für iPhone und Android',
 
   headline: {
     lead: 'Alle wollen nach oben.',
@@ -342,27 +347,27 @@ const de: AppCopy = {
         },
         {
           title: 'In fünf Sprachen',
-          body: 'Französisch, Englisch, Spanisch, Deutsch und Italienisch, je nach Sprache deines iPhones.',
+          body: 'Französisch, Englisch, Spanisch, Deutsch und Italienisch, je nach Sprache deines Smartphones.',
         },
       ],
     },
     {
       id: 'privacy',
       kicker: 'Datenschutz',
-      title: 'Dein Fortschritt bleibt auf deinem iPhone',
+      title: 'Dein Fortschritt bleibt auf deinem Smartphone',
       body: 'Kein Konto, kein Spielserver: Karriere, Werkstatt und Herausforderungen werden auf dem Gerät gespeichert. Nur die Werbung, die Nutzungsmessung und die Absturzberichte kommunizieren. In Europa lässt dir das Einwilligungsformular ab dem ersten Start die Wahl, und die Einstellungen öffnen es jederzeit wieder.',
     },
   ],
 
   cta: {
-    title: 'Ab 21. September im App Store',
-    body: 'Ding! gibt es kostenlos fürs iPhone. Entdecke auch unsere anderen Logikspiele.',
+    title: 'Im App Store und bei Google Play',
+    body: 'Ding! gibt es kostenlos fürs iPhone und, unter dem Namen „Elevator Boss“, für Android. Entdecke auch unsere anderen Logikspiele.',
   },
 
   meta: {
     title: 'Ding! — das Aufzug-Managementspiel',
     description:
-      'Ein kostenloses Aufzug-Managementspiel fürs iPhone: 30 Missionen in drei Gebäuden, jeden Tag eine neue Herausforderung und eine Werkstatt für deine Kabine. Bündle die Ziele, achte auf die Geduld, vermeide Umwege.',
+      'Ein kostenloses Aufzug-Managementspiel für iPhone und Android: 30 Missionen in drei Gebäuden, jeden Tag eine neue Herausforderung und eine Werkstatt für deine Kabine. Bündle die Ziele, achte auf die Geduld, vermeide Umwege.',
   },
 
   chips: [],

@@ -3,16 +3,20 @@ import type { AppCopy, Lang } from '@/lib/types';
 /**
  * Textes de la page `apps/perfectdemolition.html`.
  *
- * Écrits le 16 octobre 2026 d'après le code de
- * `~/StudioProjects/PerfectDemolition` (Godot 4.7, physique Jolt) :
- * 203 niveaux — 7 structures dessinées à la main, puis 28 familles en
- * 7 tailles — répartis en 14 zones de 15 (`scripts/levels.gd`), seuils
- * d'étoiles à 50, 75 et 95 %, 22 étoiles par zone franchie
- * (`scripts/game_state.gd`), 12 outils améliorables jusqu'au niveau 5
- * (`scripts/tool_defs.gd`), 14 matières (`data/pieces.json`), défi de niveau
- * et défi du jour (`Levels.challenge`, `Levels.daily`), 15 langues
- * (`scripts/loc.gd`). Le jeu est financé par AdMob, sans aucun achat
- * intégré, et se joue hors ligne.
+ * Écrits le 16 octobre 2026 pour la 1.x (Godot), relus le 29 novembre 2026
+ * pour la 2.0 en ligne (23 novembre 2026), qui est le portage Unity de
+ * `~/StudioProjects/AppStore/PerfectDemolition/unity` : 315 niveaux — 7
+ * structures dessinées à la main, puis 44 familles (dont 16 scènes du
+ * quotidien) en 7 tailles — répartis en 14 zones, la dernière gardant les
+ * niveaux au-delà du 195e (`Core/Levels.cs`) ; seuils d'étoiles à 75, 90 et
+ * 98 % (`Levels.Stars`), 22 étoiles par zone franchie, un trophée tous les
+ * dix donne une charge (`Core/GameState.cs`) ; 12 outils améliorables
+ * jusqu'au niveau 5 (`Core/ToolDefs.cs`), 14 matières
+ * (`Resources/Data/pieces.json`) ; mode Arcade — relance en vol, jauge de
+ * Surcharge et Coup de Grâce, 5 synergies, blocs blindés
+ * (`App/GameArcade.cs`) ; 15 langues (`Resources/Data/i18n_*.json`). Le jeu
+ * est financé par AdMob, sans aucun achat intégré, se joue hors ligne et
+ * remonte désormais des statistiques Unity Analytics (`App/Analytics.cs`).
  */
 const fr: AppCopy = {
   tagline: 'Démolition en 3D, un coup après l’autre · sur iPhone et iPad',
@@ -26,10 +30,10 @@ const fr: AppCopy = {
     'Dans Perfect Demolition, chaque niveau pose une structure sur un socle : tour de briques, château de cartes, pièce montée, robot géant… Vous avez un nombre limité de coups. Choisissez l’outil, visez le point faible, et regardez la physique faire le reste : les pièces éclatent en morceaux, basculent, entraînent leurs voisines et finissent au sol.',
 
   stats: [
-    { value: '203', label: 'niveaux dans 14 zones' },
+    { value: '315', label: 'niveaux dans 14 zones' },
     { value: '12', label: 'outils, du marteau au canon à chats' },
     { value: '14', label: 'matières qui réagissent différemment' },
-    { value: '95 %', label: 'pour une démolition parfaite' },
+    { value: '98 %', label: 'pour une démolition parfaite' },
   ],
 
   sections: [
@@ -40,9 +44,9 @@ const fr: AppCopy = {
       items: [
         { title: 'Touchez', body: 'Touchez la structure pour utiliser l’outil sélectionné ; glissez pour tourner autour d’elle.' },
         { title: 'Comptez vos coups', body: 'Chaque niveau donne un nombre de coups limité. Le marteau, lui, ne s’épuise jamais.' },
-        { title: 'Faites tomber', body: 'Une pièce compte quand elle vole en éclats ou tombe du socle. Une pièce simplement renversée reste à finir.' },
-        { title: 'Trois étoiles', body: '50 % détruit : niveau réussi. 75 % : deuxième étoile. 95 % : démolition parfaite, troisième étoile et trophée.' },
-        { title: 'Encaissez', body: 'Dès 50 %, le bouton « Terminer » arrête la partie et transforme vos coups restants en pièces.' },
+        { title: 'Faites tomber', body: 'Une pièce compte quand elle vole en éclats, tombe du socle ou dégringole de la structure. Une pièce simplement renversée sur place reste à finir.' },
+        { title: 'Trois étoiles', body: '75 % détruit : niveau réussi. 90 % : deuxième étoile. 98 % : démolition parfaite, troisième étoile et trophée.' },
+        { title: 'Encaissez', body: 'Dès 75 %, le bouton « Terminer » arrête la partie et transforme vos coups restants en pièces.' },
         { title: 'Améliorez', body: 'Les pièces gagnées débloquent les outils à l’atelier et les font monter jusqu’au niveau 5.' },
       ],
     },
@@ -56,6 +60,10 @@ const fr: AppCopy = {
       title: 'Un chantier de démolition dans votre poche',
       items: [
         {
+          title: 'Le mode Arcade',
+          body: 'Touchez un débris en plein vol pour le relancer sur la structure. Enchaînez les destructions pour remplir la jauge de Surcharge, jusqu’au Coup de Grâce sismique. Cinq synergies entre outils — Paratonnerre, Ricochet géant, Choc thermique, Feu d’artifice, Météores — et des blocs blindés pour corser le tout.',
+        },
+        {
           title: '12 outils',
           body: 'Marteau, explosifs, aimant, boule de démolition, poule en caoutchouc, aspirateur cosmique, pluie de pianos, chatouilleur géant, canon à chats, sèche-cheveux cosmique, trampoline et nuage d’orage.',
         },
@@ -68,8 +76,8 @@ const fr: AppCopy = {
           body: 'Chaque outil a ses matières fortes et faibles : son effet double ou se divise par deux. Chaque coup répond « EFFICACE ! » ou « RÉSISTE… », et l’atelier détaille forces et faiblesses.',
         },
         {
-          title: '203 niveaux',
-          body: 'Sept structures dessinées à la main, puis 28 familles en sept tailles croissantes : donjons, dominos, pyramides, gratte-ciel, maison en pain d’épices, géant de glace, temple d’or… Des caisses de TNT déclenchent des réactions en chaîne.',
+          title: '315 niveaux',
+          body: 'Sept structures dessinées à la main, puis 44 familles en sept tailles croissantes : donjons, dominos, pyramides, gratte-ciel, maison en pain d’épices, géant de glace, temple d’or, et seize scènes du quotidien… Des caisses de TNT déclenchent des réactions en chaîne.',
         },
         {
           title: '14 zones',
@@ -93,7 +101,7 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Pas de compte',
-      body: 'Votre progression reste sur l’appareil. Le jeu se joue hors ligne : la connexion ne sert qu’aux publicités (Google AdMob). Aucun achat intégré, aucune statistique.',
+      body: 'Votre progression reste sur l’appareil. Le jeu se joue hors ligne : la connexion sert aux publicités (Google AdMob) et à des statistiques de jeu (Unity Analytics), soumises à votre accord là où le RGPD s’applique. Aucun achat intégré.',
     },
   ],
 
@@ -105,7 +113,7 @@ const fr: AppCopy = {
   meta: {
     title: 'Perfect Demolition — jeu de démolition en 3D',
     description:
-      'Un jeu de démolition en 3D gratuit sur iPhone et iPad : 203 niveaux, 12 outils, du marteau au canon à chats, et 14 matières qui réagissent chacune à leur façon. Visez le point faible et réduisez tours et châteaux en miettes.',
+      'Un jeu de démolition en 3D gratuit sur iPhone et iPad : 315 niveaux, 12 outils, du marteau au canon à chats, et 14 matières qui réagissent chacune à leur façon. Visez le point faible et réduisez tours et châteaux en miettes.',
   },
 
   chips: [],
@@ -127,10 +135,10 @@ const en: AppCopy = {
     'In Perfect Demolition, every level sets a structure on a platform: a brick tower, a house of cards, a wedding cake, a giant robot… You have a limited number of strikes. Pick your tool, aim for the weak spot, and let physics do the rest: pieces shatter, topple, drag their neighbours down and hit the ground.',
 
   stats: [
-    { value: '203', label: 'levels across 14 zones' },
+    { value: '315', label: 'levels across 14 zones' },
     { value: '12', label: 'tools, from hammer to cat cannon' },
     { value: '14', label: 'materials that react differently' },
-    { value: '95%', label: 'for a perfect demolition' },
+    { value: '98%', label: 'for a perfect demolition' },
   ],
 
   sections: [
@@ -141,9 +149,9 @@ const en: AppCopy = {
       items: [
         { title: 'Tap', body: 'Tap the structure to use the selected tool; swipe to turn around it.' },
         { title: 'Count your strikes', body: 'Each level gives you a limited number of strikes. The hammer, though, never runs out.' },
-        { title: 'Bring it down', body: 'A piece counts once it shatters or falls off the platform. A piece that is merely knocked over still needs finishing.' },
-        { title: 'Three stars', body: '50% destroyed: level cleared. 75%: second star. 95%: perfect demolition, third star and a trophy.' },
-        { title: 'Cash in', body: 'From 50%, the “Finish” button ends the round and turns your remaining strikes into coins.' },
+        { title: 'Bring it down', body: 'A piece counts once it shatters, falls off the platform or tumbles down the structure. A piece that is merely knocked over in place still needs finishing.' },
+        { title: 'Three stars', body: '75% destroyed: level cleared. 90%: second star. 98%: perfect demolition, third star and a trophy.' },
+        { title: 'Cash in', body: 'From 75%, the “Finish” button ends the round and turns your remaining strikes into coins.' },
         { title: 'Upgrade', body: 'The coins you earn unlock tools in the workshop and raise them up to level 5.' },
       ],
     },
@@ -157,6 +165,10 @@ const en: AppCopy = {
       title: 'A demolition site in your pocket',
       items: [
         {
+          title: 'Arcade mode',
+          body: 'Tap a piece of debris in mid-air to send it back at the structure. Chain destructions to fill the Overdrive meter, all the way to the seismic Finishing Blow. Five tool synergies — Lightning Rod, Giant Ricochet, Thermal Shock, Fireworks, Meteors — and armoured blocks to raise the stakes.',
+        },
+        {
           title: '12 tools',
           body: 'Hammer, explosives, magnet, wrecking ball, rubber chicken, cosmic vacuum, piano rain, giant tickler, cat cannon, cosmic hair dryer, trampoline and storm cloud.',
         },
@@ -169,8 +181,8 @@ const en: AppCopy = {
           body: 'Every tool has strong and weak materials: its effect doubles or is halved. Each strike answers “EFFECTIVE!” or “RESISTS…”, and the workshop lists strengths and weaknesses.',
         },
         {
-          title: '203 levels',
-          body: 'Seven hand-built structures, then 28 families in seven growing sizes: keeps, dominoes, pyramids, skyscrapers, a gingerbread house, an ice giant, a golden temple… TNT crates set off chain reactions.',
+          title: '315 levels',
+          body: 'Seven hand-built structures, then 44 families in seven growing sizes: keeps, dominoes, pyramids, skyscrapers, a gingerbread house, an ice giant, a golden temple, and sixteen everyday scenes… TNT crates set off chain reactions.',
         },
         {
           title: '14 zones',
@@ -194,7 +206,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account',
-      body: 'Your progress stays on the device. The game plays offline: the connection is only used for ads (Google AdMob). No in-app purchases, no analytics.',
+      body: 'Your progress stays on the device. The game plays offline: the connection is used for ads (Google AdMob) and gameplay statistics (Unity Analytics), subject to your consent where the GDPR applies. No in-app purchases.',
     },
   ],
 
@@ -206,7 +218,7 @@ const en: AppCopy = {
   meta: {
     title: 'Perfect Demolition — 3D demolition game',
     description:
-      'A free 3D demolition game for iPhone and iPad: 203 levels, 12 tools from the hammer to the cat cannon, and 14 materials that each react their own way. Find the weak spot and smash towers and castles to pieces.',
+      'A free 3D demolition game for iPhone and iPad: 315 levels, 12 tools from the hammer to the cat cannon, and 14 materials that each react their own way. Find the weak spot and smash towers and castles to pieces.',
   },
 
   chips: [],

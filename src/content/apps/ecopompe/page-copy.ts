@@ -2,8 +2,12 @@ import type { AppCopy, Lang } from '@/lib/types';
 
 /**
  * Textes repris de l'ancienne page `apps/ecopompe.html`.
- * L'audit du projet `~/StudioProjects/Ecopompe` ne trouve aucune régie
- * publicitaire : l'argument « aucune publicité, aucun tracker » est exact.
+ * L'audit du projet `~/StudioProjects/Multistore/Ecopompe` ne trouve aucune
+ * régie publicitaire ni outil de mesure : l'argument « aucune publicité, aucun
+ * tracker » est exact. Relu le 29 novembre 2026 sur la 2.4.0 (iOS et
+ * Android) : historique 7 jours (90 en Pro), alertes de prix cible, budget
+ * carburant, Android Auto (`EcoPompeCarAppService`) ; CarPlay est désactivé,
+ * donc non annoncé.
  */
 const fr: AppCopy = {
   tagline: 'Prix carburants · France entière · iOS et Android',
@@ -43,7 +47,7 @@ const fr: AppCopy = {
         },
         {
           title: 'Historique des prix',
-          body: 'La courbe des dernières semaines, pour savoir si le moment est bon.',
+          body: 'La courbe des sept derniers jours — quatre-vingt-dix avec EcoPompe Pro — pour savoir si le moment est bon.',
         },
         {
           title: 'Widget d’écran d’accueil',
@@ -52,6 +56,14 @@ const fr: AppCopy = {
         {
           title: 'Recherche intelligente',
           body: 'Par ville, par carburant, par enseigne — ou simplement autour de vous.',
+        },
+        {
+          title: 'Alertes et budget',
+          body: 'Une notification quand une favorite baisse ou passe sous votre prix cible, et le suivi de ce que vous coûtent vos pleins.',
+        },
+        {
+          title: 'Android Auto',
+          body: 'Vos favorites et, avec EcoPompe Pro, la station la moins chère autour de vous, sur l’écran de la voiture.',
         },
       ],
     },
@@ -63,13 +75,13 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Aucune publicité, aucun tracker',
-      body: 'Aucune régie publicitaire n’est intégrée à l’application, et votre position sert à chercher les stations autour de vous, sur l’appareil. Seul le mode « Sur mon trajet » transmet votre destination et votre point de départ à Mapbox pour calculer l’itinéraire, sans identifiant. Vos favoris restent sur l’appareil.',
+      body: 'Aucune régie publicitaire n’est intégrée à l’application, et votre position sert à chercher les stations autour de vous, sur l’appareil. Seul le mode « Sur mon trajet » transmet votre destination et votre point de départ à Mapbox pour calculer l’itinéraire, sans identifiant. Vos favoris, vos alertes et vos pleins restent sur l’appareil.',
     },
   ],
 
   cta: {
     title: 'Faites le plein moins cher',
-    body: 'EcoPompe est disponible gratuitement sur l’App Store et sur Google Play.',
+    body: 'EcoPompe est disponible gratuitement sur l’App Store et sur Google Play. EcoPompe Pro, en achat unique, débloque le reste.',
   },
 
   meta: {
@@ -119,7 +131,7 @@ const en: AppCopy = {
         },
         {
           title: 'Price history',
-          body: 'The curve of recent weeks, to know whether now is a good time.',
+          body: 'The curve of the last seven days — ninety with EcoPompe Pro — to know whether now is a good time.',
         },
         {
           title: 'Home screen widget',
@@ -128,6 +140,14 @@ const en: AppCopy = {
         {
           title: 'Smart search',
           body: 'By town, by fuel, by brand — or simply around you.',
+        },
+        {
+          title: 'Alerts and budget',
+          body: 'A notification when a favourite drops or goes below your target price, and a record of what your fill-ups cost you.',
+        },
+        {
+          title: 'Android Auto',
+          body: 'Your favourites and, with EcoPompe Pro, the cheapest station around you, on the car’s screen.',
         },
       ],
     },
@@ -139,13 +159,13 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No ads, no trackers',
-      body: 'No ad network is built into the app, and your location is used on the device to look for stations around you. Only the “On my route” mode sends your destination and starting point to Mapbox to calculate the route, without any identifier. Your favourites stay on the device.',
+      body: 'No ad network is built into the app, and your location is used on the device to look for stations around you. Only the “On my route” mode sends your destination and starting point to Mapbox to calculate the route, without any identifier. Your favourites, alerts and fill-ups stay on the device.',
     },
   ],
 
   cta: {
     title: 'Fill up for less',
-    body: 'EcoPompe is available free on the App Store and on Google Play.',
+    body: 'EcoPompe is available free on the App Store and on Google Play. EcoPompe Pro, a one-time purchase, unlocks the rest.',
   },
 
   meta: {

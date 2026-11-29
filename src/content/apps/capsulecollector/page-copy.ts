@@ -16,6 +16,15 @@ import type { AppCopy, Lang } from '@/lib/types';
  * au niveau 5 (`lib/logic/progression.dart`), 5 décors, 4 langues
  * (`lib/l10n/app_*.arb`). Le jeu est financé par AdMob, sans aucun achat
  * intégré, et se joue hors ligne.
+ *
+ * Relu le 29 novembre 2026 pour la 1.1.0 publiée (dossier
+ * `~/StudioProjects/Multistore/Capsule_collector`, commit 25df246) : cadeau
+ * quotidien (`lib/logic/daily_reward.dart`, `Economy.dailyCoins`, figurine
+ * « lucky » au 7e jour, un jour manqué ne fait rien perdre), collection de
+ * Noël limitée et 4 Trésors de fidélité (`lib/data/collections.dart`, machine
+ * jusqu'au 6 janvier 2027 par `Economy.limitedLastDay`), album numéroté
+ * jusqu'à No.064, et Firebase Analytics + Crashlytics (`lib/core/telemetry.dart`) :
+ * « pas de mesure d'audience » et « bientôt disponible » ont été retirés.
  */
 const fr: AppCopy = {
   tagline: 'Puzzle de tri et capsules à collectionner · sur iPhone et Android',
@@ -80,7 +89,15 @@ const fr: AppCopy = {
         },
         {
           title: 'L’album',
-          body: 'Un catalogue de cartes numérotées de No.001 à No.048, avec un badge NEW sur chaque nouvelle venue.',
+          body: 'Un catalogue de cartes numérotées de No.001 à No.064, avec un badge NEW sur chaque nouvelle venue.',
+        },
+        {
+          title: 'Un cadeau chaque jour',
+          body: 'Des pièces à récupérer à chaque visite, de plus en plus nombreuses au fil de la série, et au 7e cadeau une figurine exclusive des Trésors de fidélité, introuvable dans les machines. Un jour manqué ne fait rien perdre.',
+        },
+        {
+          title: 'Édition limitée de Noël',
+          body: 'Douze figurines de Noël (bonhomme en pain d’épices, bébé renne, ours Père Noël…) dans une machine décorée, proposée jusqu’au 6 janvier 2027. Les figurines obtenues restent dans votre collection, et la série complète débloque le décor Chalet de Noël.',
         },
         {
           title: 'Votre chambre',
@@ -95,14 +112,14 @@ const fr: AppCopy = {
     {
       id: 'privacy',
       kicker: 'Vie privée',
-      title: 'Pas de compte, pas de mesure d’audience',
-      body: 'Pièces, figurines, progression et chambre sont enregistrées sur l’appareil. Le jeu se joue entièrement hors ligne : la connexion ne sert qu’à charger les publicités (Google AdMob) et leur formulaire de consentement. Aucun achat intégré, aucun outil de statistiques. Au lancement, le formulaire de consentement de Google puis, sur iPhone, la demande de suivi d’Apple vous laissent le choix, et là où le consentement est requis, le bouton « Choix de confidentialité des pubs » des Réglages le rouvre.',
+      title: 'Pas de compte, et rien à acheter',
+      body: 'Pièces, figurines, progression et chambre sont enregistrées sur l’appareil, et le jeu se joue hors ligne. La connexion sert à charger les publicités (Google AdMob) et leur formulaire de consentement, et à envoyer des statistiques d’usage et des rapports de plantage (Firebase Analytics et Crashlytics), qui démarrent au lancement. Aucun achat intégré, aucun compte. Au lancement, le formulaire de consentement de Google puis, sur iPhone, la demande de suivi d’Apple vous laissent le choix pour la publicité, et là où le consentement est requis, le bouton « Choix de confidentialité des pubs » des Réglages le rouvre.',
     },
   ],
 
   cta: {
-    title: 'Bientôt sur l’App Store et Google Play',
-    body: 'Capsule Collector arrive sur iPhone et Android. En attendant, découvrez nos autres jeux.',
+    title: 'Disponible sur l’App Store et Google Play',
+    body: 'Capsule Collector est disponible gratuitement sur iPhone et Android.',
   },
 
   meta: {
@@ -177,7 +194,15 @@ const en: AppCopy = {
         },
         {
           title: 'The album',
-          body: 'A catalog of cards numbered No.001 to No.048, with a NEW badge on every newcomer.',
+          body: 'A catalog of cards numbered No.001 to No.064, with a NEW badge on every newcomer.',
+        },
+        {
+          title: 'A gift every day',
+          body: 'Coins to collect on every visit, more and more as your streak grows, and on the 7th gift an exclusive Loyalty Treasures figure you can’t get from the machines. Missing a day costs you nothing.',
+        },
+        {
+          title: 'Christmas limited edition',
+          body: 'Twelve Christmas figures (gingerbread buddy, baby reindeer, Santa bear…) in a decorated machine, available until January 6, 2027. The figures you get stay in your collection, and completing the series unlocks the Christmas Cabin decor.',
         },
         {
           title: 'Your room',
@@ -192,14 +217,14 @@ const en: AppCopy = {
     {
       id: 'privacy',
       kicker: 'Privacy',
-      title: 'No account, no analytics',
-      body: 'Coins, figures, progress and room are saved on the device. The game plays entirely offline: the connection is only used to load ads (Google AdMob) and their consent form. No in-app purchases, no statistics tool. At launch, Google’s consent form and then, on iPhone, Apple’s tracking request let you choose, and where consent is required, the “Ad privacy choices” button in Settings reopens it.',
+      title: 'No account, nothing to buy',
+      body: 'Coins, figures, progress and room are saved on the device, and the game plays offline. The connection is used to load ads (Google AdMob) and their consent form, and to send usage statistics and crash reports (Firebase Analytics and Crashlytics), which start at launch. No in-app purchases, no account. At launch, Google’s consent form and then, on iPhone, Apple’s tracking request let you choose for advertising, and where consent is required, the “Ad privacy choices” button in Settings reopens it.',
     },
   ],
 
   cta: {
-    title: 'Coming soon to the App Store and Google Play',
-    body: 'Capsule Collector is on its way to iPhone and Android. Meanwhile, have a look at our other games.',
+    title: 'Available on the App Store and Google Play',
+    body: 'Capsule Collector is free on iPhone and Android.',
   },
 
   meta: {
@@ -274,7 +299,15 @@ const ja: AppCopy = {
         },
         {
           title: 'コレクション図鑑',
-          body: 'No.001からNo.048まで番号つきのカードが並ぶカタログ。新しく来た子にはNEWバッジがつきます。',
+          body: 'No.001からNo.064まで番号つきのカードが並ぶカタログ。新しく来た子にはNEWバッジがつきます。',
+        },
+        {
+          title: '毎日のプレゼント',
+          body: '遊びに来るたびにコインがもらえ、連続日数に応じて増えていきます。7回目のプレゼントは、ガチャでは手に入らないログインごほうびの限定フィギュア。1日休んでも何も失いません。',
+        },
+        {
+          title: 'クリスマス限定エディション',
+          body: 'クリスマスのフィギュア12体（ジンジャーブレッドくん、こどもトナカイ、サンタくま…）が、2027年1月6日まで登場する飾りつきのガチャに。手に入れたフィギュアはコレクションに残り、シリーズをコンプリートすると内装「クリスマスのおうち」が解放されます。',
         },
         {
           title: 'マイルーム',
@@ -289,14 +322,14 @@ const ja: AppCopy = {
     {
       id: 'privacy',
       kicker: 'プライバシー',
-      title: 'アカウント不要、アクセス解析なし',
-      body: 'コイン、フィギュア、進行状況、おへやは端末に保存されます。ゲームは完全にオフラインで遊べ、通信は広告（Google AdMob）とその同意画面の読み込みだけに使われます。アプリ内課金も統計ツールもありません。起動時にGoogleの同意画面、続いてiPhoneではAppleのトラッキング許可で選ぶことができ、同意が必要な地域では設定の「広告のプライバシー設定」ボタンから開き直せます。',
+      title: 'アカウント不要、課金なし',
+      body: 'コイン、フィギュア、進行状況、おへやは端末に保存され、ゲームはオフラインで遊べます。通信は広告（Google AdMob）とその同意画面の読み込み、そして起動時から始まる利用統計とクラッシュレポート（Firebase Analytics・Crashlytics）の送信に使われます。アプリ内課金もアカウントもありません。広告については、起動時にGoogleの同意画面、続いてiPhoneではAppleのトラッキング許可で選ぶことができ、同意が必要な地域では設定の「広告のプライバシー設定」ボタンから開き直せます。',
     },
   ],
 
   cta: {
-    title: 'App StoreとGoogle Playに近日登場',
-    body: 'カプセルコレクターはまもなくiPhoneとAndroidに登場します。それまでは、ほかのゲームもどうぞ。',
+    title: 'App StoreとGoogle Playで配信中',
+    body: 'カプセルコレクターはiPhoneとAndroidで無料で遊べます。',
   },
 
   meta: {
@@ -371,7 +404,15 @@ const ko: AppCopy = {
         },
         {
           title: '도감',
-          body: 'No.001부터 No.048까지 번호가 붙은 카드 카탈로그. 새로 온 피규어에는 NEW 배지가 붙습니다.',
+          body: 'No.001부터 No.064까지 번호가 붙은 카드 카탈로그. 새로 온 피규어에는 NEW 배지가 붙습니다.',
+        },
+        {
+          title: '매일 선물',
+          body: '방문할 때마다 코인을 받고, 연속 일수가 늘수록 더 많아집니다. 7번째 선물은 뽑기 기계에서는 얻을 수 없는 출석 보상 한정 피규어. 하루를 건너뛰어도 잃는 것은 없습니다.',
+        },
+        {
+          title: '크리스마스 한정판',
+          body: '크리스마스 피규어 12종(진저브레드 친구, 아기 순록, 산타 곰…)이 2027년 1월 6일까지 열리는 장식된 뽑기 기계에. 얻은 피규어는 컬렉션에 남고, 시리즈를 완성하면 «크리스마스 오두막» 테마가 열립니다.',
         },
         {
           title: '내 방',
@@ -386,14 +427,14 @@ const ko: AppCopy = {
     {
       id: 'privacy',
       kicker: '개인정보',
-      title: '계정 없이, 사용 통계 없이',
-      body: '코인, 피규어, 진행 상황, 방은 기기에 저장됩니다. 게임은 완전히 오프라인으로 즐길 수 있으며, 연결은 광고(Google AdMob)와 그 동의 화면을 불러올 때만 쓰입니다. 인앱 구매도 통계 도구도 없습니다. 실행 시 Google의 동의 화면, 이어서 iPhone에서는 Apple의 추적 허용 요청으로 선택할 수 있고, 동의가 필요한 지역에서는 설정의 «광고 개인정보 설정» 버튼으로 다시 열 수 있습니다.',
+      title: '계정 없이, 구매 없이',
+      body: '코인, 피규어, 진행 상황, 방은 기기에 저장되며, 게임은 오프라인으로 즐길 수 있습니다. 연결은 광고(Google AdMob)와 그 동의 화면을 불러오고, 실행 시부터 시작되는 사용 통계와 충돌 보고서(Firebase Analytics·Crashlytics)를 보내는 데 쓰입니다. 인앱 구매도 계정도 없습니다. 광고에 대해서는 실행 시 Google의 동의 화면, 이어서 iPhone에서는 Apple의 추적 허용 요청으로 선택할 수 있고, 동의가 필요한 지역에서는 설정의 «광고 개인정보 설정» 버튼으로 다시 열 수 있습니다.',
     },
   ],
 
   cta: {
-    title: 'App Store와 Google Play에 곧 출시',
-    body: '캡슐 컬렉터가 곧 iPhone과 Android에 찾아옵니다. 그동안 다른 게임도 둘러보세요.',
+    title: 'App Store와 Google Play에서 만나보세요',
+    body: '캡슐 컬렉터는 iPhone과 Android에서 무료로 즐길 수 있습니다.',
   },
 
   meta: {
@@ -468,7 +509,15 @@ const es: AppCopy = {
         },
         {
           title: 'El álbum',
-          body: 'Un catálogo de cartas numeradas de No.001 a No.048, con una insignia NEW en cada recién llegada.',
+          body: 'Un catálogo de cartas numeradas de No.001 a No.064, con una insignia NEW en cada recién llegada.',
+        },
+        {
+          title: 'Un regalo cada día',
+          body: 'Monedas que recoger en cada visita, cada vez más a medida que crece la racha, y en el 7.º regalo una figura exclusiva de los Tesoros de fidelidad, imposible de conseguir en las máquinas. Saltarte un día no te hace perder nada.',
+        },
+        {
+          title: 'Edición limitada de Navidad',
+          body: 'Doce figuras navideñas (muñeco de jengibre, bebé reno, oso Papá Noel…) en una máquina decorada, disponible hasta el 6 de enero de 2027. Las figuras que consigas se quedan en tu colección, y completar la serie desbloquea el decorado Cabaña de Navidad.',
         },
         {
           title: 'Tu habitación',
@@ -483,14 +532,14 @@ const es: AppCopy = {
     {
       id: 'privacy',
       kicker: 'Privacidad',
-      title: 'Sin cuenta y sin medición de uso',
-      body: 'Las monedas, las figuras, el progreso y la habitación se guardan en el dispositivo. El juego funciona por completo sin conexión: la red solo sirve para cargar los anuncios (Google AdMob) y su formulario de consentimiento. Ninguna compra integrada, ninguna herramienta de estadísticas. Al iniciar, el formulario de consentimiento de Google y después, en iPhone, la solicitud de seguimiento de Apple te dejan elegir, y donde el consentimiento es obligatorio, el botón «Ad privacy choices» de los Ajustes lo vuelve a abrir.',
+      title: 'Sin cuenta y sin nada que comprar',
+      body: 'Las monedas, las figuras, el progreso y la habitación se guardan en el dispositivo, y el juego funciona sin conexión. La red sirve para cargar los anuncios (Google AdMob) y su formulario de consentimiento, y para enviar estadísticas de uso e informes de errores (Firebase Analytics y Crashlytics), que empiezan al abrir el juego. Ninguna compra integrada, ninguna cuenta. Al iniciar, el formulario de consentimiento de Google y después, en iPhone, la solicitud de seguimiento de Apple te dejan elegir sobre la publicidad, y donde el consentimiento es obligatorio, el botón «Ad privacy choices» de los Ajustes lo vuelve a abrir.',
     },
   ],
 
   cta: {
-    title: 'Muy pronto en el App Store y Google Play',
-    body: 'Capsule Collector llega pronto a iPhone y Android. Mientras tanto, descubre nuestros otros juegos.',
+    title: 'Disponible en el App Store y Google Play',
+    body: 'Capsule Collector es gratis en iPhone y Android.',
   },
 
   meta: {
@@ -565,7 +614,15 @@ const de: AppCopy = {
         },
         {
           title: 'Das Album',
-          body: 'Ein Katalog mit Karten von No.001 bis No.048 und einem NEW-Abzeichen für jeden Neuzugang.',
+          body: 'Ein Katalog mit Karten von No.001 bis No.064 und einem NEW-Abzeichen für jeden Neuzugang.',
+        },
+        {
+          title: 'Jeden Tag ein Geschenk',
+          body: 'Münzen bei jedem Besuch, immer mehr, je länger deine Serie wird, und beim 7. Geschenk eine exklusive Figur der Treueschätze, die es in keinem Automaten gibt. Ein verpasster Tag kostet dich nichts.',
+        },
+        {
+          title: 'Weihnachtsedition',
+          body: 'Zwölf Weihnachtsfiguren (Lebkuchenmännchen, Rentierbaby, Weihnachtsmann-Bär…) in einem geschmückten Automaten, erhältlich bis zum 6. Januar 2027. Erhaltene Figuren bleiben in deiner Sammlung, und die vollständige Serie schaltet das Dekor Weihnachtshütte frei.',
         },
         {
           title: 'Dein Zimmer',
@@ -580,14 +637,14 @@ const de: AppCopy = {
     {
       id: 'privacy',
       kicker: 'Datenschutz',
-      title: 'Kein Konto, keine Nutzungsmessung',
-      body: 'Münzen, Figuren, Fortschritt und Zimmer werden auf dem Gerät gespeichert. Das Spiel läuft komplett offline: Die Verbindung dient nur dazu, die Werbung (Google AdMob) und ihr Einwilligungsformular zu laden. Keine In-App-Käufe, kein Statistikwerkzeug. Beim Start lassen dir das Einwilligungsformular von Google und danach, auf dem iPhone, die Tracking-Anfrage von Apple die Wahl, und wo eine Einwilligung erforderlich ist, öffnet die Schaltfläche „Ad privacy choices“ in den Einstellungen es erneut.',
+      title: 'Kein Konto, nichts zu kaufen',
+      body: 'Münzen, Figuren, Fortschritt und Zimmer werden auf dem Gerät gespeichert, und das Spiel läuft offline. Die Verbindung dient dazu, die Werbung (Google AdMob) und ihr Einwilligungsformular zu laden und Nutzungsstatistiken sowie Absturzberichte (Firebase Analytics und Crashlytics) zu senden, die beim Start beginnen. Keine In-App-Käufe, kein Konto. Beim Start lassen dir das Einwilligungsformular von Google und danach, auf dem iPhone, die Tracking-Anfrage von Apple die Wahl bei der Werbung, und wo eine Einwilligung erforderlich ist, öffnet die Schaltfläche „Ad privacy choices“ in den Einstellungen es erneut.',
     },
   ],
 
   cta: {
-    title: 'Bald im App Store und bei Google Play',
-    body: 'Capsule Collector kommt bald auf iPhone und Android. Bis dahin: Entdecke unsere anderen Spiele.',
+    title: 'Im App Store und bei Google Play',
+    body: 'Capsule Collector ist kostenlos für iPhone und Android.',
   },
 
   meta: {

@@ -11,9 +11,11 @@ import type { AppCopy, Lang } from '@/lib/types';
  * (`ProgressData.MaxLives`), 3 indices au départ, +1 par vidéo et +2 par défi
  * du jour (`HintWallet`). Le jeu a des cœurs : ne pas écrire « sans vies ».
  * Le temps est mesuré, sans limite.
+ *
+ * 29 novembre 2026 : en ligne sur Google Play, pas encore sur l'App Store.
  */
 const fr: AppCopy = {
-  tagline: 'Retrouvez les fantômes cachés du jardin · bientôt',
+  tagline: 'Retrouvez les fantômes cachés du jardin',
 
   headline: {
     lead: 'De petits fantômes se cachent dans le jardin.',
@@ -98,14 +100,14 @@ const fr: AppCopy = {
   ],
 
   cta: {
-    title: 'Le jardin ouvre bientôt',
-    body: 'Ghost Hunt arrive bientôt gratuitement sur l’App Store et Google Play.',
+    title: 'Le jardin est ouvert sur Google Play',
+    body: 'Ghost Hunt se télécharge gratuitement sur Google Play. La version iPhone et iPad arrive bientôt sur l’App Store.',
   },
 
   meta: {
     title: 'Ghost Hunt — puzzle de logique et assistance',
     description:
-      'Un puzzle de logique tout doux : suivez les flèches et retrouvez les fantômes cachés du jardin. 30 niveaux, un défi chaque jour, des indices expliqués. Bientôt disponible.',
+      'Un puzzle de logique tout doux : suivez les flèches et retrouvez les fantômes cachés du jardin. 30 niveaux, un défi chaque jour, des indices expliqués. Gratuit sur Google Play.',
   },
 
   chips: [],
@@ -116,7 +118,7 @@ const fr: AppCopy = {
 };
 
 const en: AppCopy = {
-  tagline: 'Find the ghosts hidden in the garden · coming soon',
+  tagline: 'Find the ghosts hidden in the garden',
 
   headline: {
     lead: 'Little ghosts are hiding in the garden.',
@@ -201,14 +203,14 @@ const en: AppCopy = {
   ],
 
   cta: {
-    title: 'The garden opens soon',
-    body: 'Ghost Hunt is coming soon for free to the App Store and Google Play.',
+    title: 'The garden is open on Google Play',
+    body: 'Ghost Hunt is a free download on Google Play. The iPhone and iPad version is coming soon to the App Store.',
   },
 
   meta: {
     title: 'Ghost Hunt — logic puzzle and support',
     description:
-      'A cozy logic puzzle: follow the arrows and find the ghosts hidden in the garden. 30 levels, a daily challenge and hints that explain. Coming soon.',
+      'A cozy logic puzzle: follow the arrows and find the ghosts hidden in the garden. 30 levels, a daily challenge and hints that explain. Free on Google Play.',
   },
 
   chips: [],

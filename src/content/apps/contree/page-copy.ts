@@ -1,6 +1,10 @@
 import type { AppCopy, Lang } from '@/lib/types';
 
-/** Textes repris de l'ancienne page `apps/contree.html`. */
+/**
+ * Textes repris de l'ancienne page `apps/contree.html`. Relu le 29 novembre
+ * 2026 sur la 1.4.0 (14) (~/StudioProjects/AppStore/Contree) : la question
+ * VoiceOver décrit `Views/GameAnnouncer.swift` et les notes de version 1.4.0.
+ */
 const fr: AppCopy = {
   tagline: 'Belote contrée · Coinche · iPhone',
 
@@ -113,6 +117,11 @@ const fr: AppCopy = {
       question: 'Quelles règles de la belote contrée sont appliquées ?',
       answer:
         'Les règles classiques de la contrée : annonces de 80 à 160 puis capot à 250, contre (×2) et surcontre (×4), obligation de fournir, de couper et de monter à l’atout, belote-rebelote (+20) et dix de der. La partie se joue en 500, 1000 ou 1500 points, et un écran de règles les rappelle dans l’app.',
+    },
+    {
+      question: 'Peut-on jouer à Contrée avec VoiceOver ?',
+      answer:
+        'Oui, depuis la version 1.4. Chaque carte posée est annoncée avec le nom du joueur (« Ouest joue le roi de cœur »), ainsi que chaque enchère et votre tour de jeu ; la partie ralentit pour que chaque annonce soit entendue en entier. Touchez deux fois avec deux doigts pour réentendre le pli en cours, et le rotor Actions rappelle le dernier pli, le contrat et le score.',
     },
   ],
 
@@ -257,6 +266,11 @@ const en: AppCopy = {
       question: 'Which belote contrée rules are used?',
       answer:
         'The classic contrée rules: bids from 80 to 160, then capot at 250, contre (×2) and surcontre (×4), the obligation to follow suit, to trump and to overtrump, belote-rebelote (+20) and ten of last. Games are played to 500, 1000 or 1500 points, and a rules screen in the app sums them up.',
+    },
+    {
+      question: 'Can I play Contrée with VoiceOver?',
+      answer:
+        'Yes, since version 1.4. Every card played is announced with the player’s name (“West plays the king of hearts”), as is every bid and your turn; the game slows down so each announcement is heard in full. Double-tap with two fingers to hear the current trick again, and the Actions rotor recalls the last trick, the contract and the score.',
     },
   ],
 

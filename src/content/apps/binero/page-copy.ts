@@ -1,8 +1,16 @@
 import type { AppCopy, Lang } from '@/lib/types';
 
-/** Textes repris de l'ancienne page `apps/binero.html`. */
+/**
+ * Textes repris de l'ancienne page `apps/binero.html`, relus le 29 novembre
+ * 2026 contre la 2.3.1 Unity (`Multistore/binero/binero_Unity`, commit
+ * c43c5f6), en ligne sur iOS et Android : histoire de 6×6 à 14×14
+ * (`Core/Difficulty.cs`), trois défis par jour — Facile 6×6, Normal 10×10,
+ * Expert 14×14 — et leur classement du jour par système (`Core/DailyChallenge.cs`,
+ * `App/Services/DailyBoard.cs`), Game Center pour le niveau atteint seulement
+ * (`Leaderboards.LevelBoard`, iOS), mode libre payant (`StoreService`).
+ */
 const fr: AppCopy = {
-  tagline: 'Takuzu · Binairo · iPhone et iPad',
+  tagline: 'Takuzu · Binairo · iOS et Android',
 
   headline: {
     lead: 'La logique',
@@ -15,7 +23,7 @@ const fr: AppCopy = {
   stats: [
     { value: '∞', label: 'niveaux' },
     { value: '6×6 → 14×14', label: 'tailles de grille' },
-    { value: '1', label: 'grille du jour' },
+    { value: '3', label: 'défis par jour' },
     { value: '4', label: 'règles' },
   ],
 
@@ -49,13 +57,16 @@ const fr: AppCopy = {
           title: 'Mode histoire',
           body: 'Des niveaux sans fin à la difficulté qui monte en douceur, du 6×6 au 14×14.',
         },
-        { title: 'Grille du jour', body: 'Un nouveau défi chaque jour, en mode cauchemar (14×14).' },
+        {
+          title: 'Défis du jour',
+          body: 'Trois grilles chaque jour, les mêmes pour tous : Facile 6×6, Normal 10×10, Expert 14×14. Votre premier temps entre au classement du jour, et chaque participant gagne des pièces selon son rang.',
+        },
         {
           title: 'Difficulté adaptative',
           body: 'Le jeu s’ajuste à votre niveau pour rester juste à votre limite.',
         },
-        { title: 'Classement mondial', body: 'Comparez vos meilleurs temps via Game Center.' },
-        { title: 'Hors-ligne', body: 'Jouez partout, sans connexion et sans inscription.' },
+        { title: 'Classement mondial', body: 'Le classement du jour sur iOS comme sur Android, et votre niveau atteint via Game Center sur iPhone et iPad.' },
+        { title: 'Hors-ligne', body: 'Jouez partout, sans inscription : seul le classement du jour demande une connexion.' },
         {
           title: 'Indices & aide',
           body: 'Un coup de pouce quand vous bloquez, et le repérage des erreurs.',
@@ -66,7 +77,7 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Sans inscription',
-      body: 'Les grilles se génèrent sur l’appareil et le jeu se joue sans connexion. Le classement passe par Game Center, avec votre pseudonyme Apple et rien d’autre. Le détail des SDK figure dans la politique de confidentialité.',
+      body: 'Les grilles se génèrent sur l’appareil et le jeu se joue sans connexion. Le classement du jour passe par un compte anonyme de Unity, avec un pseudo tiré au hasard ; sur iPhone et iPad, votre niveau va à Game Center. Le jeu est gratuit grâce à la publicité et envoie des statistiques d’usage à Firebase et à Unity. Le détail des SDK figure dans la politique de confidentialité.',
     },
   ],
 
@@ -78,14 +89,14 @@ const fr: AppCopy = {
   meta: {
     title: 'Binero — Takuzu et Binairo, la logique en noir et blanc',
     description:
-      'Remplissez la grille de 0 et de 1 par pure déduction : des niveaux sans fin du 6×6 au 14×14, une grille du jour en 14×14 et un classement mondial via Game Center.',
+      'Remplissez la grille de 0 et de 1 par pure déduction : des niveaux sans fin du 6×6 au 14×14, trois défis par jour et leur classement, sur iOS et Android.',
   },
 
   chips: [],
 };
 
 const en: AppCopy = {
-  tagline: 'Takuzu · Binairo · iPhone and iPad',
+  tagline: 'Takuzu · Binairo · iOS and Android',
 
   headline: {
     lead: 'Logic',
@@ -98,7 +109,7 @@ const en: AppCopy = {
   stats: [
     { value: '∞', label: 'levels' },
     { value: '6×6 → 14×14', label: 'grid sizes' },
-    { value: '1', label: 'daily grid' },
+    { value: '3', label: 'daily challenges' },
     { value: '4', label: 'rules' },
   ],
 
@@ -120,13 +131,16 @@ const en: AppCopy = {
       title: 'Everything to sharpen your logic',
       items: [
         { title: 'Story mode', body: 'Endless levels of gently rising difficulty, from 6×6 to 14×14.' },
-        { title: 'Daily grid', body: 'A new challenge every day, in nightmare mode (14×14).' },
+        {
+          title: 'Daily challenges',
+          body: 'Three grids every day, the same for everyone: Easy 6×6, Normal 10×10, Expert 14×14. Your first time goes into the daily leaderboard, and every participant earns coins according to their rank.',
+        },
         {
           title: 'Adaptive difficulty',
           body: 'The game adjusts to your level to stay right at your limit.',
         },
-        { title: 'Global leaderboard', body: 'Compare your best times through Game Center.' },
-        { title: 'Offline', body: 'Play anywhere, with no connection and no sign-up.' },
+        { title: 'Global leaderboard', body: 'The daily leaderboard on iOS and Android alike, and your level reached through Game Center on iPhone and iPad.' },
+        { title: 'Offline', body: 'Play anywhere, with no sign-up: only the daily leaderboard needs a connection.' },
         { title: 'Hints & help', body: 'A nudge when you are stuck, and error spotting.' },
       ],
     },
@@ -134,7 +148,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No sign-up',
-      body: 'Grids are generated on the device and the game runs with no connection. The leaderboard goes through Game Center, with your Apple nickname and nothing else. The full SDK list is in the privacy policy.',
+      body: 'Grids are generated on the device and the game runs with no connection. The daily leaderboard uses an anonymous Unity account, with a randomly picked nickname; on iPhone and iPad, your level goes to Game Center. The game is free thanks to advertising and sends usage statistics to Firebase and Unity. The full SDK list is in the privacy policy.',
     },
   ],
 
@@ -146,7 +160,7 @@ const en: AppCopy = {
   meta: {
     title: 'Binero — Takuzu and Binairo, logic in black and white',
     description:
-      'Fill the grid with 0s and 1s by pure deduction: endless levels from 6×6 to 14×14, a daily 14×14 grid and a global leaderboard through Game Center.',
+      'Fill the grid with 0s and 1s by pure deduction: endless levels from 6×6 to 14×14, three daily challenges and their leaderboard, on iOS and Android.',
   },
 
   chips: [],

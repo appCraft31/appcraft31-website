@@ -17,6 +17,16 @@ import type { AppCopy, Lang } from '@/lib/types';
  *   partie : ce n'est plus vrai, elle ne le dit plus ;
  * - musique : `lib/game/systems/music.dart` (une boucle par secteur, en trois
  *   couches : construction, vague, boss).
+ *
+ * Relu le 29 novembre 2026 sur la 3.0.0, portage Unity 6 (`unity/`, commit
+ * 33f8490) : mêmes chiffres (`Core/Balance.cs` : 22 ennemis dont 10 boss,
+ * 5 tourelles ; `Core/Pacts.cs` : 12 pactes ; `Core/Meta.cs` : 17 modules).
+ * Cadence des annonces revue dans `Core/Systems/Ads.cs` et
+ * `Core/Sim/GameSession.cs` : interstitiel toutes les 5 vagues repoussées à
+ * partir de la 4e partie, jeu en pause, et au retour à l'accueil toutes les
+ * 2 parties (4 minutes d'écart au moins). Cartes entre les vagues
+ * (`Core/Cards.cs`), grades (`Core/Progression.cs`), caisse du jour
+ * (`Ui/Screens/CrateSheet.cs`).
  */
 const fr: AppCopy = {
   tagline: 'Tower defense & tir manuel · iOS et Android',
@@ -107,13 +117,13 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Aucun compte à créer, rien à configurer',
-      body: 'Le jeu se joue hors ligne et votre progression — record, fragments, modules, réglages — reste sur votre appareil. Hold Fire est gratuit et financé par la publicité : toutes les trois vagues, une annonce peut s’afficher au début de la phase de construction, le jeu figé — jamais au milieu d’une vague —, et une autre en revenant à l’accueil, au plus une fois toutes les trois parties. Les deux vidéos récompensées restent à votre choix : reprendre la vague où vous êtes tombé, ou doubler vos fragments en fin de partie. Regarder une annonce ne rend jamais votre canon plus fort. Des statistiques de partie et les rapports de plantage sont envoyés à Firebase (Google) pour équilibrer le jeu et corriger les erreurs.',
+      body: 'Le jeu se joue hors ligne et votre progression — record, fragments, modules, réglages — reste sur votre appareil. Hold Fire est gratuit et financé par la publicité : à partir de la quatrième partie, une annonce peut s’afficher toutes les cinq vagues repoussées, entre deux vagues, le jeu en pause — jamais au milieu d’une vague —, et une autre en revenant à l’accueil, au plus une fois toutes les deux parties. Les deux vidéos récompensées restent à votre choix : reprendre la vague où vous êtes tombé, ou doubler vos fragments en fin de partie. Regarder une annonce ne rend jamais votre canon plus fort. Des statistiques de partie et les rapports de plantage sont envoyés à Firebase (Google) pour équilibrer le jeu et corriger les erreurs.',
     },
   ],
 
   cta: {
     title: 'La première vague vous attend',
-    body: 'La version 2.0 apporte une nouvelle identité néon, une bande-son qui suit la partie — construction, vague, boss — et des tourelles qui changent d’apparence à chaque niveau. Hold Fire est disponible sur l’App Store et Google Play, en français, anglais, espagnol, japonais et coréen.',
+    body: 'La version 3.0 reconstruit Hold Fire sur un nouveau moteur, avec son identité néon, une bande-son qui suit la partie — construction, vague, boss —, des cartes à choisir entre les vagues, des grades et une caisse chaque jour. Hold Fire est disponible sur l’App Store et Google Play, en français, anglais, espagnol, japonais et coréen.',
   },
 
   meta: {
@@ -214,13 +224,13 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account to create, nothing to configure',
-      body: 'The game runs offline and your progress — best score, fragments, modules, settings — stays on your device. Hold Fire is free and funded by advertising: every three waves, an ad may appear at the start of the build phase, with the game frozen — never in the middle of a wave — and another when you return to the home screen, at most once every three runs. The two rewarded videos are always your choice: resume the wave you fell on, or double your fragments at the end of a run. Watching an ad never makes your cannon stronger. Run statistics and crash reports are sent to Firebase (Google) to balance the game and fix errors.',
+      body: 'The game runs offline and your progress — best score, fragments, modules, settings — stays on your device. Hold Fire is free and funded by advertising: from the fourth run on, an ad may appear every five waves held, between two waves, with the game paused — never in the middle of a wave — and another when you return to the home screen, at most once every two runs. The two rewarded videos are always your choice: resume the wave you fell on, or double your fragments at the end of a run. Watching an ad never makes your cannon stronger. Run statistics and crash reports are sent to Firebase (Google) to balance the game and fix errors.',
     },
   ],
 
   cta: {
     title: 'The first wave is waiting',
-    body: 'Version 2.0 brings a new neon identity, a soundtrack that follows the run — build, wave, boss — and turrets that change their look at every level. Hold Fire is available on the App Store and Google Play, in French, English, Spanish, Japanese and Korean.',
+    body: 'Version 3.0 rebuilds Hold Fire on a new engine, with its neon identity, a soundtrack that follows the run — build, wave, boss —, cards to pick between waves, grades and a crate every day. Hold Fire is available on the App Store and Google Play, in French, English, Spanish, Japanese and Korean.',
   },
 
   meta: {

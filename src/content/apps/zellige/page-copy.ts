@@ -18,5 +18,14 @@ import { copy as de } from './copy.de';
  * `pubspec.yaml` lie `google_mobile_ads` (interstitiel toutes les deux
  * grilles, vidéo récompensée pour des pièces) et `firebase_analytics`, aucun
  * achat intégré : la page ne promet donc ni « sans publicité » ni boutique.
+ *
+ * Relu le 29 novembre 2026 sur la 2.0.2 Unity (`Multistore/Zellige/unity`) :
+ * paliers identiques (`Core/Models/Difficulty.cs`), mais la grille du jour est
+ * une 9×9 de palier moyen (`Difficulty.Daily`, déjà le cas en Flutter 1.3.0 :
+ * l'ancien « 12×12 experte » était faux). Classements Game Center et Play Jeux
+ * (`GamesService.cs`), rattrapage d'un jour manqué (`StreakCalendar.cs`),
+ * lecteur d'écran VoiceOver et TalkBack (`App/Services/A11y.cs`), 23 locales
+ * dans `Resources/strings.json` (21 langues). Statistiques Firebase non
+ * anonymes (identifiant d'installation) : le mot « anonymes » est retiré.
  */
 export const pageCopy: Partial<Record<Lang, AppCopy>> = { fr, en, ja, ko, es, de };

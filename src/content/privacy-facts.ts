@@ -154,8 +154,21 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // (effacement chez Unity sous 7 jours), d'où `optOut: true`. Seules les
   // versions publiées envoient. `scripts/save_data.gd` : `user://save.json`.
   // Aucun achat intégré, aucun compte à créer.
+  //
+  // Relu le 29 novembre 2026 pour la 1.1 en ligne (build iOS 6, App Store le
+  // 5 novembre 2026), dans ~/StudioProjects/Archives/Vroomics/godot (archive
+  // de la 1.1, tag `archive/godot-1.1` du dépôt AppStore/vroomics, dont la
+  // racine est désormais la 2.0 Unity, non publiée). Ajouts de la 1.1 :
+  // COURSE EN LIGNE publique à jetons (`Catalog.MP_*`, `SaveData.tokens`,
+  // `tokens_day`, `mp_wins` dans scripts/save_data.gd), classement des
+  // victoires `multi_victoires` (`Online.submit_win`), vidéo récompensée
+  // « +6 JETONS » (scripts/main.gd), accord statistiques demandé aussi en
+  // Chine continentale (`Analytics.china()`, en-têtes PIPL), demande de note
+  // native de l'App Store (scripts/review.gd, rien n'est envoyé au studio).
+  // Plateformes : iOS seulement — l'export Android n'a pas d'app AdMob et
+  // aucune fiche Google Play n'est publiée.
   vroomics: {
-    platforms: ['iOS', 'Android'],
+    platforms: ['iOS'],
     localData: [
       {
         fr: 'crédits, vaisseaux et pièces possédés, niveau de chaque pièce, peintures et autocollants',
@@ -172,6 +185,14 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         ko: '최고 기록, 타임 어택 메달, 컵 성적, 별, 경험치, 라이벌과의 진행 상황',
         es: 'mejores tiempos, medallas de contrarreloj, resultados de las copas, estrellas, experiencia y progreso frente a los rivales',
         de: 'Bestzeiten, Zeitfahr-Medaillen, Pokalergebnisse, Sterne, Erfahrung und Fortschritt gegen die Rivalen',
+      },
+      {
+        fr: 'jetons des courses en ligne, date des jetons offerts du jour et nombre de victoires en ligne',
+        en: 'online race tokens, the date of the day’s free tokens and your number of online wins',
+        ja: 'オンラインレースのトークン、その日の無料トークンを受け取った日付、オンラインでの勝利数',
+        ko: '온라인 레이스 토큰, 오늘의 무료 토큰을 받은 날짜, 온라인 승리 횟수',
+        es: 'fichas de las carreras en línea, fecha de las fichas gratuitas del día y número de victorias en línea',
+        de: 'Chips für Online-Rennen, das Datum der täglichen Gratis-Chips und die Zahl deiner Online-Siege',
       },
       {
         fr: 'réglages (langue, vibrations)',
@@ -246,6 +267,14 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
           de: 'An Unity übermittelt und für andere Spieler sichtbar sind: der von dir gewählte Pilotenname (standardmäßig „PILOTE-xxxx“, höchstens 14 Zeichen), dein Schiff und deine Bestzeiten in den Bestenlisten; der Geist deiner besten Runde (die Flugbahn deines Schiffs), gegen den andere Spieler antreten können. Während eines Online-Rennens erhalten die Spieler der Lobby deinen Pilotennamen und das Aussehen deines Schiffs, und Unity Relay und Unity Lobby verwenden deine IP-Adresse, solange das Rennen zwischen den Spielern weitergeleitet wird.',
         },
         {
+          fr: "Les courses ouvertes à tous (COURSE EN LIGNE) vous font courir contre des joueurs que vous ne connaissez pas, sans code. Chaque victoire y est envoyée à Unity et compte dans le classement mondial du multijoueur, où votre nom de pilote apparaît avec votre nombre de victoires. Les salons entre amis n'y comptent pas.",
+          en: 'Races open to everyone (ONLINE RACE) put you up against players you do not know, without a code. Each win there is sent to Unity and counts towards the global multiplayer leaderboard, where your pilot name appears with your number of wins. Lobbies between friends do not count.',
+          ja: '誰でも参加できるレース（オンラインレース）では、コードなしで知らないプレイヤーと競います。そこでの勝利はそのたびにUnityに送られ、マルチプレイの世界ランキングに数えられます。ランキングにはあなたのパイロット名と勝利数が表示されます。フレンドとのルームは数えられません。',
+          ko: '누구나 참가할 수 있는 레이스(온라인 레이스)에서는 코드 없이 모르는 플레이어와 겨룹니다. 그곳에서의 승리는 매번 Unity로 전송되어 멀티플레이 세계 순위표에 반영되며, 순위표에는 파일럿 이름과 승리 횟수가 표시됩니다. 친구끼리의 방은 반영되지 않습니다.',
+          es: 'Las carreras abiertas a todos (CARRERA EN LÍNEA) te enfrentan, sin código, a jugadores que no conoces. Cada victoria en ellas se envía a Unity y cuenta para la clasificación mundial del multijugador, donde aparece tu nombre de piloto con tu número de victorias. Las salas entre amigos no cuentan.',
+          de: 'In den offenen Rennen (ONLINE-RENNEN) trittst du ohne Code gegen Spieler an, die du nicht kennst. Jeder Sieg dort wird an Unity gesendet und zählt für die weltweite Mehrspieler-Rangliste, in der dein Pilotenname mit deiner Zahl an Siegen erscheint. Lobbys unter Freunden zählen nicht.',
+        },
+        {
           fr: "Ces données servent uniquement au fonctionnement du jeu et sont traitées par Unity Technologies pour le compte du studio (politique de Unity : https://unity.com/legal/game-player-and-app-user-privacy-policy). Pour faire supprimer vos données en ligne (nom de pilote, temps, fantômes), écrivez-nous en indiquant votre nom de pilote : elles seront effacées sous 30 jours.",
           en: 'This data is used solely to run the game and is processed by Unity Technologies on the studio’s behalf (Unity’s policy: https://unity.com/legal/game-player-and-app-user-privacy-policy). To have your online data deleted (pilot name, times, ghosts), write to us with your pilot name: it will be erased within 30 days.',
           ja: 'これらのデータはゲームの動作のためだけに使われ、スタジオに代わってUnity Technologiesが処理します（Unityのポリシー：https://unity.com/legal/game-player-and-app-user-privacy-policy）。オンラインのデータ（パイロット名、タイム、ゴースト）の削除を希望する場合は、パイロット名を添えてご連絡ください。30日以内に削除します。',
@@ -256,7 +285,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       ],
     },
     forChildren: false,
-    updated: '2026-10-18',
+    updated: '2026-11-29',
     notes: [
       {
         fr: "Pour les services en ligne, l'appareil garde aussi le jeton de session, l'identifiant de joueur anonyme et votre nom de pilote : ceux-là, comme les meilleurs temps du contre-la-montre et le fantôme de votre meilleur tour, sont envoyés à Unity Gaming Services, comme décrit à la rubrique « Comptes et services de jeu ». Vroomics n'a accès ni à vos contacts, ni à vos photos, ni au micro, ni à la caméra, ni à votre position précise, et nous ne vendons pas vos données.",
@@ -267,20 +296,20 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         de: 'Für die Online-Dienste speichert das Gerät außerdem das Sitzungstoken, die anonyme Spieler-ID und deinen Pilotennamen: Diese werden, wie deine Zeitfahr-Bestzeiten und der Geist deiner besten Runde, an Unity Gaming Services gesendet, wie im Abschnitt „Konten und Spieldienste“ beschrieben. Vroomics hat keinen Zugriff auf deine Kontakte, Fotos, dein Mikrofon, deine Kamera oder deinen genauen Standort, und wir verkaufen deine Daten nicht.',
       },
       {
-        fr: "Les statistiques envoyées à Unity Analytics (Unity Technologies) passent par son API web, sans kit tiers intégré au jeu. Elles sont liées à un identifiant aléatoire créé à l'installation, sans lien avec votre identité ni avec l'identifiant publicitaire ; Unity en déduit le pays à partir de l'adresse IP. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, rien n'est envoyé sans votre accord, demandé au premier lancement par une question OUI / NON. Ailleurs, l'envoi est actif par défaut. Vous pouvez le couper à tout moment dans PARAMÈTRES → STATISTIQUES : le jeu demande alors à Unity d'effacer les statistiques déjà envoyées, ce qui est fait sous 7 jours. L'appareil garde cet identifiant, votre choix et les statistiques pas encore envoyées.",
-        en: 'The statistics sent to Unity Analytics (Unity Technologies) go through its web API, with no third-party kit built into the game. They are tied to a random identifier created at installation, with no link to your identity or to the advertising identifier; Unity infers the country from the IP address. In the European Economic Area, the United Kingdom and Switzerland, nothing is sent without your agreement, asked at first launch with a yes-or-no question. Elsewhere, sending is on by default. You can turn it off at any time under SETTINGS → STATISTICS: the game then asks Unity to erase the statistics already sent, which is done within 7 days. The device keeps this identifier, your choice and any statistics not yet sent.',
-        ja: 'Unity Analytics（Unity Technologies）への統計は、ゲームに外部のSDKを組み込まず、そのWeb APIを通じて送られます。統計はインストール時に作られるランダムなIDに結びつけられ、あなたの身元や広告IDとは関係ありません。UnityはIPアドレスから国を推定します。欧州経済領域、イギリス、スイスでは、初回起動時に同意するかどうかを確認し、同意がなければ何も送信しません。それ以外の地域では、送信は初期設定で有効です。「設定」→「統計」からいつでも停止でき、そのときゲームはUnityに送信済みの統計の削除を依頼し、7日以内に削除されます。端末はこのID、あなたの選択、まだ送信していない統計を保存します。',
-        ko: 'Unity Analytics(Unity Technologies)로 보내는 통계는 게임에 외부 SDK를 넣지 않고 그 웹 API를 통해 전송됩니다. 통계는 설치할 때 만들어지는 무작위 식별자와 연결되며, 당신의 신원이나 광고 식별자와는 관계가 없습니다. Unity는 IP 주소로 국가를 추정합니다. 유럽 경제 지역, 영국, 스위스에서는 첫 실행 때 동의 여부를 묻고, 동의하지 않으면 아무것도 보내지 않습니다. 그 밖의 지역에서는 기본으로 전송이 켜져 있습니다. «설정» → «통계»에서 언제든지 끌 수 있으며, 그러면 게임이 Unity에 이미 보낸 통계의 삭제를 요청하고, 7일 이내에 삭제됩니다. 기기는 이 식별자, 당신의 선택, 아직 보내지 않은 통계를 보관합니다.',
-        es: 'Las estadísticas enviadas a Unity Analytics (Unity Technologies) pasan por su API web, sin ningún kit de terceros integrado en el juego. Están vinculadas a un identificador aleatorio creado en la instalación, sin relación con tu identidad ni con el identificador publicitario; Unity deduce el país a partir de la dirección IP. En el Espacio Económico Europeo, el Reino Unido y Suiza, no se envía nada sin tu consentimiento, que se pide en el primer inicio con una pregunta SÍ / NO. En el resto del mundo, el envío está activado por defecto. Puedes desactivarlo en cualquier momento en AJUSTES → ESTADÍSTICAS: el juego pide entonces a Unity que borre las estadísticas ya enviadas, lo que se hace en un plazo de 7 días. El dispositivo guarda ese identificador, tu elección y las estadísticas aún no enviadas.',
-        de: 'Die an Unity Analytics (Unity Technologies) gesendeten Statistiken laufen über dessen Web-API, ohne ein im Spiel eingebautes Fremd-SDK. Sie sind mit einer zufälligen, bei der Installation erzeugten Kennung verknüpft, ohne Bezug zu deiner Identität oder zur Werbe-ID; Unity leitet das Land aus der IP-Adresse ab. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz wird nichts ohne deine Zustimmung gesendet, die beim ersten Start mit einer JA/NEIN-Frage eingeholt wird. Anderswo ist das Senden standardmäßig aktiv. Du kannst es jederzeit unter OPTIONEN → STATISTIKEN abschalten: Das Spiel bittet Unity dann, die bereits gesendeten Statistiken zu löschen, was innerhalb von 7 Tagen geschieht. Das Gerät speichert diese Kennung, deine Wahl und noch nicht gesendete Statistiken.',
+        fr: "Les statistiques envoyées à Unity Analytics (Unity Technologies) passent par son API web, sans kit tiers intégré au jeu. Elles sont liées à un identifiant aléatoire créé à l'installation, sans lien avec votre identité ni avec l'identifiant publicitaire ; Unity en déduit le pays à partir de l'adresse IP. Dans l'Espace économique européen, au Royaume-Uni, en Suisse et sur un appareil réglé sur la Chine continentale, rien n'est envoyé sans votre accord, demandé au premier lancement par une question OUI / NON. Ailleurs, l'envoi est actif par défaut. Vous pouvez le couper à tout moment dans PARAMÈTRES → STATISTIQUES : le jeu demande alors à Unity d'effacer les statistiques déjà envoyées, ce qui est fait sous 7 jours. L'appareil garde cet identifiant, votre choix et les statistiques pas encore envoyées.",
+        en: 'The statistics sent to Unity Analytics (Unity Technologies) go through its web API, with no third-party kit built into the game. They are tied to a random identifier created at installation, with no link to your identity or to the advertising identifier; Unity infers the country from the IP address. In the European Economic Area, the United Kingdom, Switzerland and on devices set to mainland China, nothing is sent without your agreement, asked at first launch with a yes-or-no question. Elsewhere, sending is on by default. You can turn it off at any time under SETTINGS → STATISTICS: the game then asks Unity to erase the statistics already sent, which is done within 7 days. The device keeps this identifier, your choice and any statistics not yet sent.',
+        ja: 'Unity Analytics（Unity Technologies）への統計は、ゲームに外部のSDKを組み込まず、そのWeb APIを通じて送られます。統計はインストール時に作られるランダムなIDに結びつけられ、あなたの身元や広告IDとは関係ありません。UnityはIPアドレスから国を推定します。欧州経済領域、イギリス、スイス、および中国本土に設定された端末では、初回起動時に同意するかどうかを確認し、同意がなければ何も送信しません。それ以外の地域では、送信は初期設定で有効です。「設定」→「統計」からいつでも停止でき、そのときゲームはUnityに送信済みの統計の削除を依頼し、7日以内に削除されます。端末はこのID、あなたの選択、まだ送信していない統計を保存します。',
+        ko: 'Unity Analytics(Unity Technologies)로 보내는 통계는 게임에 외부 SDK를 넣지 않고 그 웹 API를 통해 전송됩니다. 통계는 설치할 때 만들어지는 무작위 식별자와 연결되며, 당신의 신원이나 광고 식별자와는 관계가 없습니다. Unity는 IP 주소로 국가를 추정합니다. 유럽 경제 지역, 영국, 스위스 및 중국 본토로 설정된 기기에서는 첫 실행 때 동의 여부를 묻고, 동의하지 않으면 아무것도 보내지 않습니다. 그 밖의 지역에서는 기본으로 전송이 켜져 있습니다. «설정» → «통계»에서 언제든지 끌 수 있으며, 그러면 게임이 Unity에 이미 보낸 통계의 삭제를 요청하고, 7일 이내에 삭제됩니다. 기기는 이 식별자, 당신의 선택, 아직 보내지 않은 통계를 보관합니다.',
+        es: 'Las estadísticas enviadas a Unity Analytics (Unity Technologies) pasan por su API web, sin ningún kit de terceros integrado en el juego. Están vinculadas a un identificador aleatorio creado en la instalación, sin relación con tu identidad ni con el identificador publicitario; Unity deduce el país a partir de la dirección IP. En el Espacio Económico Europeo, el Reino Unido, Suiza y en los dispositivos configurados para China continental, no se envía nada sin tu consentimiento, que se pide en el primer inicio con una pregunta SÍ / NO. En el resto del mundo, el envío está activado por defecto. Puedes desactivarlo en cualquier momento en AJUSTES → ESTADÍSTICAS: el juego pide entonces a Unity que borre las estadísticas ya enviadas, lo que se hace en un plazo de 7 días. El dispositivo guarda ese identificador, tu elección y las estadísticas aún no enviadas.',
+        de: 'Die an Unity Analytics (Unity Technologies) gesendeten Statistiken laufen über dessen Web-API, ohne ein im Spiel eingebautes Fremd-SDK. Sie sind mit einer zufälligen, bei der Installation erzeugten Kennung verknüpft, ohne Bezug zu deiner Identität oder zur Werbe-ID; Unity leitet das Land aus der IP-Adresse ab. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich, in der Schweiz und auf Geräten, die auf das chinesische Festland eingestellt sind, wird nichts ohne deine Zustimmung gesendet, die beim ersten Start mit einer JA/NEIN-Frage eingeholt wird. Anderswo ist das Senden standardmäßig aktiv. Du kannst es jederzeit unter OPTIONEN → STATISTIKEN abschalten: Das Spiel bittet Unity dann, die bereits gesendeten Statistiken zu löschen, was innerhalb von 7 Tagen geschieht. Das Gerät speichert diese Kennung, deine Wahl und noch nicht gesendete Statistiken.',
       },
       {
-        fr: "Vroomics est gratuit grâce à la publicité, sans aucun achat intégré. L'interstitiel ne s'affiche qu'en quittant l'écran d'arrivée : jamais avant la troisième course de la session, jamais entre deux courses d'une coupe, au plus une fois toutes les trois courses et au moins deux minutes et demie après le précédent. La vidéo récompensée (« ×2 CRÉDITS » à l'arrivée) ne se lance que si vous appuyez vous-même sur son bouton.",
-        en: 'Vroomics is free thanks to advertising, with no in-app purchases at all. The interstitial only appears when you leave the finish screen: never before the third race of the session, never between two races of a cup, at most once every three races and at least two and a half minutes after the previous one. The rewarded video (“×2 CREDITS” at the finish) only starts if you tap its button yourself.',
-        ja: 'Vroomicsは広告によって無料で、アプリ内課金は一切ありません。インタースティシャル広告はゴール画面を閉じるときにだけ表示されます。セッションの3レース目より前や、カップのレースとレースのあいだには表示されず、3レースに1回まで、前回から2分30秒以上あけて表示されます。リワード動画（ゴール時の「クレジット2倍」）は、あなた自身がボタンを押したときだけ始まります。',
-        ko: 'Vroomics는 광고 덕분에 무료이며, 인앱 구매는 전혀 없습니다. 전면 광고는 결승 화면을 나갈 때만 나타납니다. 세션의 세 번째 레이스 이전이나 컵의 레이스 사이에는 나오지 않고, 세 레이스에 한 번까지이며, 이전 광고로부터 최소 2분 30초가 지나야 합니다. 보상형 영상(결승 때의 «크레딧 2배»)은 직접 버튼을 눌렀을 때만 시작됩니다.',
-        es: 'Vroomics es gratuito gracias a la publicidad, sin ninguna compra integrada. El anuncio intersticial solo aparece al salir de la pantalla de llegada: nunca antes de la tercera carrera de la sesión, nunca entre dos carreras de una copa, como mucho una vez cada tres carreras y al menos dos minutos y medio después del anterior. El vídeo con recompensa («×2 CRÉDITOS» en la meta) solo se inicia si tú mismo pulsas su botón.',
-        de: 'Vroomics ist dank Werbung kostenlos und hat keinerlei In-App-Käufe. Die Vollbildwerbung erscheint nur beim Verlassen des Zielbildschirms: nie vor dem dritten Rennen der Sitzung, nie zwischen zwei Rennen eines Pokals, höchstens einmal alle drei Rennen und mindestens zweieinhalb Minuten nach der vorherigen. Das Belohnungsvideo („×2 CREDITS“ im Ziel) startet nur, wenn du selbst auf seine Schaltfläche tippst.',
+        fr: "Vroomics est gratuit grâce à la publicité, sans aucun achat intégré. L'interstitiel ne s'affiche qu'en quittant l'écran d'arrivée : jamais avant la troisième course de la session, jamais entre deux courses d'une coupe, au plus une fois toutes les trois courses et au moins deux minutes et demie après le précédent. Les vidéos récompensées (« ×2 CRÉDITS » à l'arrivée, « +6 JETONS » à l'écran MULTIJOUEUR) ne se lancent que si vous appuyez vous-même sur leur bouton.",
+        en: 'Vroomics is free thanks to advertising, with no in-app purchases at all. The interstitial only appears when you leave the finish screen: never before the third race of the session, never between two races of a cup, at most once every three races and at least two and a half minutes after the previous one. The rewarded videos (“×2 CREDITS” at the finish, “+6 TOKENS” on the MULTIPLAYER screen) only start if you tap their button yourself.',
+        ja: 'Vroomicsは広告によって無料で、アプリ内課金は一切ありません。インタースティシャル広告はゴール画面を閉じるときにだけ表示されます。セッションの3レース目より前や、カップのレースとレースのあいだには表示されず、3レースに1回まで、前回から2分30秒以上あけて表示されます。リワード動画（ゴール時の「クレジット2倍」、マルチプレイ画面の「+6トークン」）は、あなた自身がボタンを押したときだけ始まります。',
+        ko: 'Vroomics는 광고 덕분에 무료이며, 인앱 구매는 전혀 없습니다. 전면 광고는 결승 화면을 나갈 때만 나타납니다. 세션의 세 번째 레이스 이전이나 컵의 레이스 사이에는 나오지 않고, 세 레이스에 한 번까지이며, 이전 광고로부터 최소 2분 30초가 지나야 합니다. 보상형 영상(결승 때의 «크레딧 2배», 멀티플레이 화면의 «+6 토큰»)은 직접 버튼을 눌렀을 때만 시작됩니다.',
+        es: 'Vroomics es gratuito gracias a la publicidad, sin ninguna compra integrada. El anuncio intersticial solo aparece al salir de la pantalla de llegada: nunca antes de la tercera carrera de la sesión, nunca entre dos carreras de una copa, como mucho una vez cada tres carreras y al menos dos minutos y medio después del anterior. Los vídeos con recompensa («×2 CRÉDITOS» en la meta, «+6 FICHAS» en la pantalla MULTIJUGADOR) solo se inician si tú mismo pulsas su botón.',
+        de: 'Vroomics ist dank Werbung kostenlos und hat keinerlei In-App-Käufe. Die Vollbildwerbung erscheint nur beim Verlassen des Zielbildschirms: nie vor dem dritten Rennen der Sitzung, nie zwischen zwei Rennen eines Pokals, höchstens einmal alle drei Rennen und mindestens zweieinhalb Minuten nach der vorherigen. Die Belohnungsvideos („×2 CREDITS“ im Ziel, „+6 CHIPS“ im MULTIPLAYER-Bildschirm) starten nur, wenn du selbst auf ihre Schaltfläche tippst.',
       },
       {
         fr: "L'écran de consentement publicitaire (UMP) puis, sur iPhone, la demande de suivi (ATT) sont présentés au lancement. Refuser le suivi ne bloque jamais le jeu : les annonces ne sont simplement pas personnalisées. Là où le consentement est requis, le bouton MES CHOIX de PARAMÈTRES → PUBLICITÉS rouvre ce formulaire. Sur iPhone, l'autorisation de suivi se retire aussi dans Réglages → Confidentialité et sécurité → Suivi.",
@@ -292,20 +321,26 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       },
     ],
   },
-  // Fioles & Poisons — lu dans ~/StudioProjects/En_developpement/sort_bottle
-  // (Godot 4.7) le 30 octobre 2026. `scripts/ads.gd` : greffon Poing Studios
-  // AdMob 5.1.0, interstitiel entre deux niveaux et vidéo récompensée qui
-  // rend un antidote ; formulaire UMP au lancement, avant toute demande de
-  // pub. Médiation Unity Ads et Liftoff (`[admob]` de project.godot :
-  // `mediation/unity_ads`, `mediation/vungle`). Aucun appel ATT dans le code
-  // du jeu ni dans le greffon (seule la clé NSUserTrackingUsageDescription
-  // est déclarée dans export_presets.cfg), d'où `att: false` ; aucun
-  // `showPrivacyOptionsForm` (`umpReopen: false`), aucune restriction de
-  // contenu (`familyContent: false`). Publicité sur iOS seulement
-  // (`general/android/enabled=false`, `Ads.supported()`). Sauvegardes :
-  // `user://save.cfg` (`_save_progress` de scripts/main.gd) et
-  // `user://settings.cfg` (scripts/settings.gd). Aucun achat intégré, aucune
-  // mesure d'audience, aucun compte, aucune requête réseau du jeu lui-même.
+  // Fioles & Poisons 1.0 (build 3, App Store depuis le 9 novembre 2026) —
+  // relu le 29 novembre 2026 dans ~/StudioProjects/Multistore/FioleEtPoisons
+  // (Godot 4.7 ; dossier sans dépôt git, fichiers du 2 novembre, iOS
+  // `short_version="1.0"`, `version="3"` dans export_presets.cfg).
+  // `scripts/ads.gd` : greffon Poing Studios AdMob, interstitiel entre deux
+  // niveaux (jamais avant trois niveaux réussis — `best_stars.size()` dans
+  // scripts/main.gd —, 120 s d'écart) et vidéo récompensée qui rend un
+  // antidote ; formulaire UMP après l'écran de lancement, puis la question
+  // ATT, posée par le greffon `addons/att` (`ATTrackingManager
+  // requestTrackingAuthorization`), d'où `att: true` ; bouton « Confidentialité
+  // des pubs » des paramètres (`scripts/home.gd`) qui appelle
+  // `show_privacy_options_form` là où il est requis, d'où `umpReopen` par
+  // défaut ; aucune restriction de contenu (`familyContent: false`). Médiation
+  // Unity Ads et Liftoff (`[admob]` de project.godot). Publicité sur iOS
+  // seulement (`general/android/enabled=false`). `scripts/game_center.gd` :
+  // Game Center (greffon `addons/gamecenter`, `entitlements/game_center=true`),
+  // connexion après les questions de confidentialité, classements
+  // `fioles_level` et `fioles_stars`, succès. Sauvegardes : `user://save.cfg`
+  // (scripts/main.gd) et `user://settings.cfg` (scripts/settings.gd). Aucun
+  // achat intégré, aucune mesure d'audience, aucun autre serveur.
   fioleetpoison: {
     platforms: ['iOS'],
     localData: [
@@ -326,8 +361,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       network: 'Google AdMob',
       formats: ['interstitial', 'rewarded'],
       ump: true,
-      att: false,
-      umpReopen: false,
+      att: true,
       familyContent: false,
       mediation: [
         { name: 'Unity Ads', privacyUrl: 'https://unity.com/legal/game-player-and-app-user-privacy-policy' },
@@ -336,30 +370,48 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     purchases: [],
     analytics: null,
-    // Le jeu se joue hors ligne ; le réseau ne sert qu'aux annonces et à leur
-    // formulaire de consentement, ce que dit la phrase type.
-    network: null,
-    accounts: null,
+    network: {
+      purpose: {
+        fr: "le chargement des publicités (Google et, par la médiation, Unity Ads et Liftoff Monetize) et de leur écran de consentement, ainsi que les classements et succès Game Center si vous y êtes connecté. Aucun autre serveur n'est contacté, et le jeu se joue entièrement hors ligne",
+        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff Monetize) and their consent form, and Game Center leaderboards and achievements if you are signed in. No other server is contacted, and the game can be played entirely offline',
+      },
+    },
+    accounts: {
+      service: 'Game Center',
+      what: 'deux classements (niveau atteint et total d’étoiles) et les succès',
+    },
     forChildren: false,
-    updated: '2026-10-30',
+    updated: '2026-11-29',
     notes: [
       {
         fr: "Fioles & Poisons est gratuit grâce à la publicité, sans aucun achat intégré. L'interstitiel ne s'affiche qu'en passant d'un niveau au suivant : jamais avant d'avoir réussi trois niveaux, et au moins deux minutes après une autre annonce. Le son du jeu est coupé pendant les annonces. La vidéo récompensée, qui rend un antidote quand vous n'en avez plus, ne se lance que si vous appuyez vous-même sur son bouton.",
         en: 'Fioles & Poisons is free thanks to advertising, with no in-app purchases at all. The interstitial only appears when you move from one level to the next: never before you have cleared three levels, and at least two minutes after another ad. The game’s sound is muted during ads. The rewarded video, which gives you an antidote when you have run out, only starts if you tap its button yourself.',
       },
+      {
+        fr: "Au premier lancement, une fois l'écran d'ouverture passé, viennent l'écran de consentement publicitaire (UMP) là où il est requis, puis la demande de suivi d'iOS (ATT), et enfin la connexion à Game Center. Refuser ne bloque jamais le jeu. Là où le consentement est requis, le bouton « Confidentialité des pubs » des paramètres rouvre ce formulaire. Le bouton de remise à zéro des paramètres efface toute la progression enregistrée sur l'appareil.",
+        en: 'At first launch, once the opening screen is over, come the advertising consent form (UMP) where it is required, then the iOS tracking request (ATT), and finally the Game Center sign-in. Declining never blocks the game. Where consent is required, the “Ad privacy options” button in the settings reopens this form. The reset button in the settings erases all the progress saved on the device.',
+      },
     ],
   },
-  // Perfect Demolition — lu dans ~/StudioProjects/PerfectDemolition le
-  // 16 octobre 2026. `scripts/ads.gd` : greffon Poing Studios AdMob 5.1.0,
-  // interstitiel et vidéo récompensée, formulaire UMP avant toute demande.
-  // Médiation Unity Ads et Liftoff (`[admob]` de project.godot :
-  // `mediation/unity_ads`, `mediation/vungle`). Aucun appel ATT dans le code
-  // du jeu (seule la clé NSUserTrackingUsageDescription est déclarée), d'où
-  // `att: false` ; aucun `showPrivacyOptionsForm` (`umpReopen: false`), aucune
-  // restriction de contenu (`familyContent: false`). Publicité active sur iOS
-  // seulement (`general/android/enabled=false`). Sauvegarde : `user://save.json`
-  // écrit par `GameState.save_game()`. Aucun achat intégré, aucune mesure
-  // d'audience, aucun compte, aucune requête réseau du jeu lui-même.
+  // Perfect Demolition 2.0 (App Store, 23 novembre 2026, build 2026112301) —
+  // relu le 29 novembre 2026 dans ~/StudioProjects/AppStore/PerfectDemolition/unity
+  // (portage Unity 6000.6.8f1 ; la 1.x Godot de la racine du dépôt n'est plus
+  // celle qui est en ligne). Dans Assets/PerfectDemolition/Scripts :
+  // `App/Ads.cs` (Google Mobile Ads 11.6, médiation Liftoff 5.7.10 et Unity
+  // Ads 3.22 dans Packages/manifest.json ; interstitiel en quittant l'écran de
+  // résultat, jamais avant trois niveaux différents joués, 120 s d'écart ;
+  // vidéos récompensées ; UMP avant toute demande ; publicité sur iOS
+  // seulement, symbole `PD_ADMOB` pour `iPhone` dans ProjectSettings). Aucun
+  // appel ATT dans le code (`Editor/IosPostprocess.cs` ne fait que déclarer
+  // NSUserTrackingUsageDescription et lier AppTrackingTransparency), d'où
+  // `att: false` ; aucun `ShowPrivacyOptionsForm` (`umpReopen: false`), aucun
+  // `RequestConfiguration` (`familyContent: false`). `App/Analytics.cs` :
+  // Unity Analytics 6.3 (com.unity.services.analytics), environnement
+  // « production », versions publiées seulement ; là où le RGPD s'applique,
+  // collecte seulement si le formulaire UMP a donné les finalités TCF 1 et 8
+  // (`Allowed()`), aucun interrupteur dans les réglages (`App/Screens.cs`) ;
+  // événements levelStarted, levelFinished, adWatched. `Core/GameState.cs` :
+  // `save.json` dans persistentDataPath. Aucun achat intégré, aucun compte.
   perfectdemolition: {
     platforms: ['iOS'],
     localData: [
@@ -376,12 +428,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         en: 'date of the last daily challenge and streak of consecutive days',
       },
       {
-        fr: 'matières déjà rencontrées, pour ne les présenter qu’une fois',
-        en: 'materials already encountered, so they are only introduced once',
+        fr: 'matières déjà rencontrées et outils offerts, pour ne les présenter qu’une fois',
+        en: 'materials already encountered and tools already given, so they are only introduced once',
       },
       {
-        fr: 'réglages (langue, sons, musique)',
-        en: 'settings (language, sounds, music)',
+        fr: 'réglages (langue, sons, musique, vibrations)',
+        en: 'settings (language, sounds, music, vibrations)',
       },
     ],
     ads: {
@@ -397,30 +449,52 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       ],
     },
     purchases: [],
-    analytics: null,
-    // Le jeu se joue hors ligne ; le réseau ne sert qu'aux annonces et à leur
-    // formulaire de consentement, ce que dit la phrase type.
-    network: null,
+    // Phrase type : « Perfect Demolition remonte Unity Analytics, pour … ».
+    analytics: {
+      vendors: ['Unity Analytics'],
+      optOut: false,
+      purpose: {
+        fr: "améliorer le jeu grâce à des statistiques d'usage : niveaux commencés et terminés (numéro du niveau ou défi du jour, coups prévus et joués, pourcentage détruit, étoiles, réussite) et publicités vues, accompagnés des informations techniques que joint le kit Unity (modèle et système de l'appareil, version du jeu, pays déduit de l'adresse IP). Ces statistiques sont liées à un identifiant d'installation créé par Unity, sans lien avec votre identité, et ne servent jamais à la publicité",
+        en: 'improve the game with usage statistics: levels started and finished (level number or daily challenge, strikes allowed and used, percentage destroyed, stars, success) and ads watched, along with the technical information the Unity kit attaches (device model and operating system, game version, country inferred from the IP address). These statistics are tied to an installation identifier created by Unity, with no link to your identity, and are never used for advertising',
+      },
+    },
+    network: {
+      purpose: {
+        fr: "le chargement des publicités (Google et, par la médiation, Unity Ads et Liftoff Monetize) et de leur écran de consentement, ainsi que l'envoi des statistiques d'usage à Unity Analytics. Aucun autre serveur n'est contacté, et le jeu se joue entièrement hors ligne",
+        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff Monetize) and their consent form, and sending usage statistics to Unity Analytics. No other server is contacted, and the game can be played entirely offline',
+      },
+    },
     accounts: null,
     forChildren: false,
-    updated: '2026-10-16',
+    updated: '2026-11-29',
     notes: [
       {
-        fr: "Perfect Demolition est gratuit grâce à la publicité, sans aucun achat intégré. L'interstitiel ne s'affiche qu'en quittant l'écran de résultat d'un niveau : jamais avant d'avoir réussi trois niveaux, et au moins deux minutes après une autre annonce. Le son du jeu est coupé pendant les annonces. Les vidéos récompensées (doubler les gains d'un niveau réussi, recevoir des pièces à l'atelier) ne se lancent que si vous appuyez vous-même sur leur bouton.",
-        en: 'Perfect Demolition is free thanks to advertising, with no in-app purchases at all. The interstitial only appears when you leave a level’s result screen: never before you have cleared three levels, and at least two minutes after another ad. The game’s sound is muted during ads. Rewarded videos (doubling the winnings of a cleared level, receiving coins in the workshop) only start if you tap their button yourself.',
+        fr: "Perfect Demolition est gratuit grâce à la publicité, sans aucun achat intégré. L'interstitiel ne s'affiche qu'en quittant l'écran de résultat d'un niveau : jamais avant d'avoir joué trois niveaux différents, et au moins deux minutes après une autre annonce. Le son du jeu est coupé pendant les annonces. Les vidéos récompensées (doubler les gains d'un niveau réussi, recevoir des pièces à l'atelier) ne se lancent que si vous appuyez vous-même sur leur bouton.",
+        en: 'Perfect Demolition is free thanks to advertising, with no in-app purchases at all. The interstitial only appears when you leave a level’s result screen: never before you have played three different levels, and at least two minutes after another ad. The game’s sound is muted during ads. Rewarded videos (doubling the winnings of a cleared level, receiving coins in the workshop) only start if you tap their button yourself.',
+      },
+      {
+        fr: "Les statistiques sont envoyées à Unity Analytics, un service de Unity Technologies (politique : https://unity.com/legal/game-player-and-app-user-privacy-policy). Dans l'Espace économique européen, au Royaume-Uni et en Suisse, elles ne partent que si vous avez accepté, dans l'écran de consentement présenté au lancement, le stockage d'informations sur l'appareil et la mesure d'audience ; sinon rien n'est envoyé. Ailleurs, l'envoi est actif. Le jeu ne propose pas d'interrupteur pour le couper : pour faire supprimer les statistiques déjà envoyées, écrivez-nous.",
+        en: 'Statistics are sent to Unity Analytics, a Unity Technologies service (policy: https://unity.com/legal/game-player-and-app-user-privacy-policy). In the European Economic Area, the United Kingdom and Switzerland, they are only sent if you accepted, in the consent form shown at launch, the storage of information on the device and audience measurement; otherwise nothing is sent. Elsewhere, sending is on. The game has no switch to turn it off: to have statistics already sent deleted, write to us.',
       },
     ],
   },
-  // Capsule Collector — lu dans ~/StudioProjects/Capsule_collector le
-  // 28 septembre 2026 : `lib/ads/*` (AdMob 9.0.0, interstitiel et vidéo
-  // récompensée ; UMP au lancement puis ATT sur iOS, `showPrivacyOptionsForm`
-  // derrière « Choix de confidentialité des pubs » quand UMP l'exige ; aucun
-  // `maxAdContentRating` ni `tagForChildDirectedTreatment`), `AdPolicy` de
-  // `lib/ads/ad_config.dart` (interstitiel), `lib/models/save_data.dart` et
-  // `lib/state/game_controller.dart` (`shared_preferences`, clé `save_v1`).
-  // Aucun achat intégré, aucun outil de mesure d'audience, aucun compte, aucun
-  // service en ligne de jeu : le réseau ne sert qu'aux annonces. App iPhone
-  // (et non iPad) et Android.
+  // Capsule Collector 1.1.0 (build 5) — relu le 29 novembre 2026 dans
+  // ~/StudioProjects/Multistore/Capsule_collector (commit 25df246, « cadeau
+  // quotidien, Noël, Firebase ») : `lib/ads/*` (AdMob 9.0.0, interstitiel et
+  // vidéo récompensée ; UMP au lancement puis ATT sur iOS,
+  // `showPrivacyOptionsForm` derrière « Choix de confidentialité des pubs »
+  // quand UMP l'exige ; aucun `maxAdContentRating` ni
+  // `tagForChildDirectedTreatment`), `AdPolicy` de `lib/ads/ad_config.dart`
+  // (interstitiel), `lib/models/save_data.dart` et `lib/state/game_controller.dart`
+  // (`shared_preferences`, clé `save_v1` : série du cadeau quotidien, jours de
+  // jeu, demandes d'avis). Nouveau en 1.1.0 : `lib/core/telemetry.dart`
+  // (Firebase Analytics + Crashlytics, projet `capsule-collector-4c669`),
+  // initialisé dans `main.dart` avant l'écran de consentement, collecte active
+  // en release, aucun interrupteur dans le jeu ; `GoogleAppMeasurement/
+  // IdentitySupport` dans `ios/Podfile.lock` (IDFA si l'ATT est accepté), pas
+  // de retrait de `AD_ID` dans l'AndroidManifest. `in_app_review` pour la
+  // demande d'avis. Aucun achat intégré, aucun compte. App iPhone (et non
+  // iPad) et Android.
   capsulecollector: {
     platforms: ['iOS', 'Android'],
     localData: [
@@ -465,6 +539,22 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         de: 'Anordnung und Dekor des Zimmers',
       },
       {
+        fr: 'cadeau quotidien : dernier jour récupéré, longueur de la série et figurines de fidélité déjà reçues',
+        en: 'daily gift: last day claimed, streak length and loyalty figures already received',
+        ja: '毎日のプレゼント：最後に受け取った日、連続日数、受け取ったログインごほうびフィギュア',
+        ko: '매일 선물: 마지막으로 받은 날, 연속 일수, 이미 받은 출석 보상 피규어',
+        es: 'regalo diario: último día recogido, duración de la racha y figuras de fidelidad ya recibidas',
+        de: 'tägliches Geschenk: zuletzt abgeholter Tag, Länge der Serie und bereits erhaltene Treuefiguren',
+      },
+      {
+        fr: 'nombre de sessions et de jours de jeu, et date de la dernière demande d’avis',
+        en: 'number of sessions and days played, and date of the last review request',
+        ja: 'セッション数とプレイした日数、最後にレビューをお願いした日時',
+        ko: '세션 수와 플레이한 날 수, 마지막 리뷰 요청 날짜',
+        es: 'número de sesiones y de días de juego, y fecha de la última solicitud de valoración',
+        de: 'Anzahl der Sitzungen und Spieltage sowie Datum der letzten Bewertungsanfrage',
+      },
+      {
         fr: 'capsule offerte et tutoriel déjà utilisés',
         en: 'whether the free capsule and the tutorial have been used',
         ja: '無料カプセルとチュートリアルを使ったかどうか',
@@ -497,13 +587,34 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       familyContent: false,
     },
     purchases: [],
-    analytics: null,
-    // Le jeu se joue hors ligne ; le réseau ne sert qu'aux annonces et à leur
-    // formulaire de consentement, ce que dit la phrase type.
-    network: null,
+    analytics: {
+      vendors: ['Firebase Analytics', 'Firebase Crashlytics'],
+      optOut: false,
+      // Identifiant d'instance Firebase, et IDFA / identifiant publicitaire
+      // Android quand le système le fournit : pseudonyme, pas anonyme.
+      anonymous: false,
+      purpose: {
+        fr: "comprendre comment le jeu est joué et l'améliorer, et corriger ses plantages : niveaux commencés, réussis, quittés ou recommencés (numéro, coups, étoiles, durée, pouvoirs utilisés), tutoriel, capsules tirées (série, rareté, nouveauté), collections complétées, niveau de collectionneur, cadeaux quotidiens récupérés, demandes d'avis et publicités demandées ou vues, avec les mesures automatiques de Firebase (sessions, modèle et système de l'appareil, pays, version du jeu, identifiant propre à l'installation) et les rapports de plantage. Cette remontée démarre au lancement du jeu, avant l'écran de consentement publicitaire, et le jeu ne propose pas de réglage pour la couper. L'identifiant publicitaire de l'appareil peut y être associé si vous avez autorisé le suivi sur iPhone, ou si les réglages publicitaires de votre appareil Android le permettent",
+        en: 'understand how the game is played, improve it and fix its crashes: levels started, completed, quit or restarted (number, moves, stars, duration, powers used), the tutorial, capsules drawn (series, rarity, whether new), completed collections, collector level, daily gifts claimed, review requests and ads requested or shown, along with Firebase’s automatic measurements (sessions, device model and operating system, country, game version, an installation identifier) and crash reports. This starts when the game launches, before the advertising consent form, and the game offers no setting to turn it off. The device’s advertising identifier may be linked to it if you have allowed tracking on iPhone, or if the advertising settings of your Android device allow it',
+        ja: 'ゲームの遊ばれ方を理解して改善し、クラッシュを修正するため：レベルの開始・クリア・中断・やり直し（番号、手数、星、時間、使ったパワー）、チュートリアル、引いたカプセル（シリーズ、レア度、新しいかどうか）、コンプリートしたコレクション、コレクターレベル、受け取った毎日のプレゼント、レビューのお願い、リクエストまたは表示された広告、そしてFirebaseの自動計測（セッション、端末の機種とOS、国、ゲームのバージョン、インストールごとの識別子）とクラッシュレポート。この送信はゲームの起動時、広告の同意画面より前に始まり、ゲーム内にこれを止める設定はありません。iPhoneでトラッキングを許可した場合、またはAndroid端末の広告設定が許す場合、端末の広告識別子が結びつけられることがあります',
+        ko: '게임이 어떻게 플레이되는지 이해하고 개선하며 충돌을 고치기 위해: 레벨 시작·완료·나가기·다시 시작(번호, 이동 횟수, 별, 시간, 사용한 능력), 튜토리얼, 뽑은 캡슐(시리즈, 희귀도, 새 피규어 여부), 완성한 컬렉션, 컬렉터 레벨, 받은 매일 선물, 리뷰 요청, 요청되거나 표시된 광고, 그리고 Firebase의 자동 측정(세션, 기기 모델과 운영체제, 국가, 게임 버전, 설치별 식별자)과 충돌 보고서. 이 전송은 게임 실행 시, 광고 동의 화면보다 먼저 시작되며, 게임에는 이를 끄는 설정이 없습니다. iPhone에서 추적을 허용했거나 Android 기기의 광고 설정이 허용하는 경우 기기의 광고 식별자가 연결될 수 있습니다',
+        es: 'entender cómo se juega, mejorar el juego y corregir sus cierres inesperados: niveles empezados, superados, abandonados o reiniciados (número, movimientos, estrellas, duración, poderes usados), el tutorial, cápsulas obtenidas (serie, rareza, si es nueva), colecciones completadas, nivel de coleccionista, regalos diarios recogidos, solicitudes de valoración y anuncios solicitados o mostrados, junto con las mediciones automáticas de Firebase (sesiones, modelo y sistema del dispositivo, país, versión del juego, un identificador de instalación) y los informes de errores. Este envío empieza al abrir el juego, antes de la pantalla de consentimiento publicitario, y el juego no ofrece ningún ajuste para desactivarlo. El identificador publicitario del dispositivo puede asociarse si has autorizado el seguimiento en iPhone, o si los ajustes publicitarios de tu dispositivo Android lo permiten',
+        de: 'zu verstehen, wie das Spiel gespielt wird, es zu verbessern und Abstürze zu beheben: begonnene, geschaffte, verlassene oder neu gestartete Level (Nummer, Züge, Sterne, Dauer, genutzte Kräfte), das Tutorial, gezogene Kapseln (Serie, Seltenheit, ob neu), vervollständigte Sammlungen, Sammlerstufe, abgeholte Tagesgeschenke, Bewertungsanfragen sowie angeforderte oder gezeigte Werbung, dazu die automatischen Messungen von Firebase (Sitzungen, Gerätemodell und Betriebssystem, Land, Spielversion, eine Installationskennung) und Absturzberichte. Diese Übermittlung beginnt beim Start des Spiels, noch vor dem Werbe-Einwilligungsformular, und das Spiel bietet keine Einstellung, um sie abzuschalten. Die Werbe-ID des Geräts kann damit verknüpft werden, wenn du auf dem iPhone das Tracking erlaubt hast oder die Werbeeinstellungen deines Android-Geräts es zulassen',
+      },
+    },
+    network: {
+      purpose: {
+        fr: "charger les publicités et leur formulaire de consentement (Google AdMob), et envoyer les statistiques d'usage (Firebase Analytics) et les rapports de plantage (Firebase Crashlytics). Le jeu lui-même se joue hors ligne",
+        en: 'load ads and their consent form (Google AdMob), and send usage statistics (Firebase Analytics) and crash reports (Firebase Crashlytics). The game itself can be played offline',
+        ja: '広告とその同意画面を読み込み（Google AdMob）、利用統計（Firebase Analytics）とクラッシュレポート（Firebase Crashlytics）を送信するため。ゲーム自体はオフラインで遊べます',
+        ko: '광고와 그 동의 화면을 불러오고(Google AdMob), 사용 통계(Firebase Analytics)와 충돌 보고서(Firebase Crashlytics)를 보내기 위해. 게임 자체는 오프라인으로 즐길 수 있습니다',
+        es: 'cargar los anuncios y su formulario de consentimiento (Google AdMob), y enviar las estadísticas de uso (Firebase Analytics) y los informes de errores (Firebase Crashlytics). El juego en sí se juega sin conexión',
+        de: 'die Werbung und ihr Einwilligungsformular zu laden (Google AdMob) und Nutzungsstatistiken (Firebase Analytics) sowie Absturzberichte (Firebase Crashlytics) zu senden. Das Spiel selbst lässt sich offline spielen',
+      },
+    },
     accounts: null,
     forChildren: false,
-    updated: '2026-09-28',
+    updated: '2026-11-29',
     notes: [
       {
         fr: "Capsule Collector est financé par la publicité, sans aucun achat intégré. L'interstitiel ne s'affiche qu'en quittant l'écran de fin de niveau : jamais avant le niveau 6, au plus une fois tous les trois niveaux terminés et avec au moins deux minutes d'écart. La musique est coupée pendant les annonces. Les vidéos récompensées (doubler les pièces d'un niveau réussi, obtenir trois annulations de plus quand elles sont épuisées) ne se lancent que si vous appuyez vous-même sur leur bouton.",
@@ -524,7 +635,17 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
   },
 
-  // Elastic Hero — lu dans /Volumes/Appcraft/MAQUETTES/Elastic_Hero le
+  // Elastic Hero 1.1.2 (5), en ligne sur l'App Store depuis le 22 octobre 2026 —
+  // relu le 29 novembre 2026 dans ~/StudioProjects/AppStore/Elastic_Hero, branche
+  // `main` (89e9d71, app Flutter ; `unity/` est la 2.0 non publiée, et sa
+  // médiation Unity Ads n'est pas décrite ici). Ajouts depuis septembre :
+  // `lib/game/progress/daily.dart` (trois missions par jour, série de jours),
+  // `lib/game/feedback/reminders.dart` (`flutter_local_notifications` : rappels
+  // locaux, permission demandée une fois), nouveaux événements de
+  // `game_analytics.dart` (missions, série, relance, réglages, rangs). Pas de
+  // Google Play public : `ad_config.dart` n'a pas d'unité Android de
+  // production, d'où `platforms` sans Android. Relecture précédente dans
+  // /Volumes/Appcraft/MAQUETTES/Elastic_Hero le
   // 25 septembre 2026 : `lib/game/ads/*` (AdMob 9.x, interstitiel et vidéo
   // récompensée ; UMP puis ATT, `showPrivacyOptionsForm` derrière le bouton
   // « Confidentialité » des Réglages quand UMP l'exige ; unités de test hors
@@ -537,7 +658,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // pour tout le reste, `in_app_review` pour la demande de note. Aucun achat
   // intégré. iPhone, iPad et Android.
   elastichero: {
-    platforms: ['iOS', 'iPadOS', 'Android'],
+    platforms: ['iOS', 'iPadOS'],
     localData: [
       {
         fr: 'meilleur score et meilleure hauteur',
@@ -562,6 +683,22 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         ko: '도전 진행 상황',
         es: 'progreso de los retos',
         de: 'Fortschritt der Herausforderungen',
+      },
+      {
+        fr: 'missions du jour, leur progression et série de jours joués',
+        en: 'daily missions, their progress and streak of days played',
+        ja: 'デイリーミッションとその進行状況、連続プレイ日数',
+        ko: '일일 미션과 진행 상황, 연속 플레이 일수',
+        es: 'misiones del día, su progreso y racha de días jugados',
+        de: 'Tagesmissionen, ihr Fortschritt und die Serie gespielter Tage',
+      },
+      {
+        fr: 'réglage des rappels (activés ou non, autorisation déjà demandée)',
+        en: 'reminder setting (on or off, permission already requested)',
+        ja: 'リマインダーの設定（オンかオフか、許可を求めたかどうか）',
+        ko: '알림 설정(켜짐 여부, 권한 요청 여부)',
+        es: 'ajuste de los recordatorios (activados o no, permiso ya solicitado)',
+        de: 'Einstellung der Erinnerungen (an oder aus, Berechtigung bereits angefragt)',
       },
       {
         fr: 'réglages (musique, sons, vibrations)',
@@ -594,12 +731,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       // Identifiant d'instance de l'app : pseudonyme, pas anonyme.
       anonymous: false,
       purpose: {
-        fr: "comprendre comment le jeu est joué et l'améliorer : écrans consultés (accueil, partie, pause, fin de partie, boutique, classement, réglages), événements de jeu (début et fin de partie avec score, hauteur, durée et cause de la chute, défis réussis, bonus, bonbons gagnés et dépensés, objets achetés avec des bonbons, publicités affichées, consultation du classement), ainsi que les données automatiques de Firebase : identifiant d'instance de l'application, modèle et système de l'appareil, version de l'app, pays, langue et sessions. Aucun identifiant publicitaire (IDFA sur iOS, identifiant publicitaire Android) n'est collecté par cet outil, ces données ne servent pas à personnaliser la publicité ni à vous suivre d'une application à l'autre, et leur durée de conservation est celle définie par défaut par Firebase",
-        en: 'understand how the game is played and improve it: screens viewed (home, game, pause, game over, shop, leaderboard, settings), game events (run start and end with score, height, duration and cause of the fall, challenges completed, power-ups, candies earned and spent, items bought with candies, ads shown, leaderboard views), plus Firebase’s automatic data: app instance identifier, device model and operating system, app version, country, language and sessions. No advertising identifier (IDFA on iOS, Android advertising ID) is collected by this tool, the data is not used to personalise ads or to track you across apps, and it is kept for Firebase’s default retention period',
-        ja: 'ゲームの遊ばれ方を理解して改善するため：表示された画面（ホーム、プレイ、ポーズ、ゲームオーバー、ショップ、ランキング、設定）、ゲーム内のイベント（スコア・高さ・時間・落下の原因を含むプレイの開始と終了、達成したチャレンジ、パワーアップ、獲得・使用したキャンディ、キャンディで買ったアイテム、表示された広告、ランキングの閲覧）、そしてFirebaseが自動で集めるデータ（アプリのインスタンスID、端末の機種とOS、アプリのバージョン、国、言語、セッション）です。このツールは広告ID（iOSのIDFA、Androidの広告ID）を収集せず、データは広告のパーソナライズやアプリをまたいだ追跡には使われません。保存期間はFirebaseの既定の設定に従います',
-        ko: '게임이 어떻게 플레이되는지 이해하고 개선하기 위해: 본 화면(홈, 게임, 일시정지, 게임 오버, 상점, 순위표, 설정), 게임 이벤트(점수·높이·시간·추락 원인이 포함된 판의 시작과 끝, 완료한 도전, 파워업, 얻고 쓴 사탕, 사탕으로 산 아이템, 표시된 광고, 순위표 조회), 그리고 Firebase가 자동으로 수집하는 데이터(앱 인스턴스 식별자, 기기 모델과 운영체제, 앱 버전, 국가, 언어, 세션)입니다. 이 도구는 광고 식별자(iOS의 IDFA, Android 광고 ID)를 수집하지 않으며, 데이터는 광고 맞춤화나 앱 간 추적에 사용되지 않고, Firebase의 기본 보존 기간 동안 보관됩니다',
-        es: 'entender cómo se juega y mejorar el juego: pantallas vistas (inicio, partida, pausa, fin de partida, tienda, clasificación, ajustes), eventos de juego (inicio y fin de partida con puntuación, altura, duración y causa de la caída, retos superados, potenciadores, caramelos ganados y gastados, objetos comprados con caramelos, anuncios mostrados, consultas de la clasificación), además de los datos automáticos de Firebase: identificador de instancia de la app, modelo y sistema del dispositivo, versión de la app, país, idioma y sesiones. Esta herramienta no recoge ningún identificador publicitario (IDFA en iOS, ID de publicidad de Android), los datos no se usan para personalizar la publicidad ni para seguirte de una app a otra, y se conservan durante el plazo predeterminado de Firebase',
-        de: 'zu verstehen, wie das Spiel gespielt wird, und es zu verbessern: aufgerufene Bildschirme (Start, Spiel, Pause, Rundenende, Shop, Bestenliste, Einstellungen), Spielereignisse (Beginn und Ende einer Runde mit Punktzahl, Höhe, Dauer und Absturzursache, geschaffte Herausforderungen, Power-ups, verdiente und ausgegebene Bonbons, mit Bonbons gekaufte Artikel, angezeigte Werbung, Aufrufe der Bestenliste) sowie die automatischen Daten von Firebase: App-Instanz-ID, Gerätemodell und Betriebssystem, App-Version, Land, Sprache und Sitzungen. Dieses Tool erfasst keine Werbe-ID (IDFA unter iOS, Android-Werbe-ID), die Daten dienen weder der Personalisierung von Werbung noch der app-übergreifenden Verfolgung und werden für die Standard-Aufbewahrungsdauer von Firebase gespeichert',
+        fr: "comprendre comment le jeu est joué et l'améliorer : écrans consultés (accueil, partie, pause, fin de partie, boutique, classement, réglages), événements de jeu (début et fin de partie avec score, hauteur, durée et cause de la chute, défis réussis, bonus, bonbons gagnés et dépensés, objets achetés avec des bonbons, publicités affichées, consultation du classement, missions du jour réussies, série de jours joués, relance de partie, réglages modifiés, réponse à la demande d'autorisation des rappels, rang obtenu au classement), ainsi que les données automatiques de Firebase : identifiant d'instance de l'application, modèle et système de l'appareil, version de l'app, pays, langue et sessions. Aucun identifiant publicitaire (IDFA sur iOS, identifiant publicitaire Android) n'est collecté par cet outil, ces données ne servent pas à personnaliser la publicité ni à vous suivre d'une application à l'autre, et leur durée de conservation est celle définie par défaut par Firebase",
+        en: 'understand how the game is played and improve it: screens viewed (home, game, pause, game over, shop, leaderboard, settings), game events (run start and end with score, height, duration and cause of the fall, challenges completed, power-ups, candies earned and spent, items bought with candies, ads shown, leaderboard views, daily missions completed, streak of days played, revives, settings changed, answer to the reminders permission request, rank reached in the leaderboard), plus Firebase’s automatic data: app instance identifier, device model and operating system, app version, country, language and sessions. No advertising identifier (IDFA on iOS, Android advertising ID) is collected by this tool, the data is not used to personalise ads or to track you across apps, and it is kept for Firebase’s default retention period',
+        ja: 'ゲームの遊ばれ方を理解して改善するため：表示された画面（ホーム、プレイ、ポーズ、ゲームオーバー、ショップ、ランキング、設定）、ゲーム内のイベント（スコア・高さ・時間・落下の原因を含むプレイの開始と終了、達成したチャレンジ、パワーアップ、獲得・使用したキャンディ、キャンディで買ったアイテム、表示された広告、ランキングの閲覧、達成したデイリーミッション、連続プレイ日数、コンティニュー、変更した設定、リマインダー通知の許可への回答、ランキングの順位）、そしてFirebaseが自動で集めるデータ（アプリのインスタンスID、端末の機種とOS、アプリのバージョン、国、言語、セッション）です。このツールは広告ID（iOSのIDFA、Androidの広告ID）を収集せず、データは広告のパーソナライズやアプリをまたいだ追跡には使われません。保存期間はFirebaseの既定の設定に従います',
+        ko: '게임이 어떻게 플레이되는지 이해하고 개선하기 위해: 본 화면(홈, 게임, 일시정지, 게임 오버, 상점, 순위표, 설정), 게임 이벤트(점수·높이·시간·추락 원인이 포함된 판의 시작과 끝, 완료한 도전, 파워업, 얻고 쓴 사탕, 사탕으로 산 아이템, 표시된 광고, 순위표 조회, 완료한 일일 미션, 연속 플레이 일수, 이어하기, 변경한 설정, 알림 권한 요청에 대한 응답, 순위표 순위), 그리고 Firebase가 자동으로 수집하는 데이터(앱 인스턴스 식별자, 기기 모델과 운영체제, 앱 버전, 국가, 언어, 세션)입니다. 이 도구는 광고 식별자(iOS의 IDFA, Android 광고 ID)를 수집하지 않으며, 데이터는 광고 맞춤화나 앱 간 추적에 사용되지 않고, Firebase의 기본 보존 기간 동안 보관됩니다',
+        es: 'entender cómo se juega y mejorar el juego: pantallas vistas (inicio, partida, pausa, fin de partida, tienda, clasificación, ajustes), eventos de juego (inicio y fin de partida con puntuación, altura, duración y causa de la caída, retos superados, potenciadores, caramelos ganados y gastados, objetos comprados con caramelos, anuncios mostrados, consultas de la clasificación, misiones diarias superadas, racha de días jugados, continuaciones, ajustes cambiados, respuesta a la solicitud de permiso de recordatorios, puesto alcanzado en la clasificación), además de los datos automáticos de Firebase: identificador de instancia de la app, modelo y sistema del dispositivo, versión de la app, país, idioma y sesiones. Esta herramienta no recoge ningún identificador publicitario (IDFA en iOS, ID de publicidad de Android), los datos no se usan para personalizar la publicidad ni para seguirte de una app a otra, y se conservan durante el plazo predeterminado de Firebase',
+        de: 'zu verstehen, wie das Spiel gespielt wird, und es zu verbessern: aufgerufene Bildschirme (Start, Spiel, Pause, Rundenende, Shop, Bestenliste, Einstellungen), Spielereignisse (Beginn und Ende einer Runde mit Punktzahl, Höhe, Dauer und Absturzursache, geschaffte Herausforderungen, Power-ups, verdiente und ausgegebene Bonbons, mit Bonbons gekaufte Artikel, angezeigte Werbung, Aufrufe der Bestenliste, geschaffte Tagesmissionen, Serie gespielter Tage, Fortsetzungen, geänderte Einstellungen, Antwort auf die Anfrage zur Erinnerungsberechtigung, erreichter Rang in der Bestenliste) sowie die automatischen Daten von Firebase: App-Instanz-ID, Gerätemodell und Betriebssystem, App-Version, Land, Sprache und Sitzungen. Dieses Tool erfasst keine Werbe-ID (IDFA unter iOS, Android-Werbe-ID), die Daten dienen weder der Personalisierung von Werbung noch der app-übergreifenden Verfolgung und werden für die Standard-Aufbewahrungsdauer von Firebase gespeichert',
       },
     },
     network: {
@@ -644,7 +781,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       ],
     },
     forChildren: false,
-    updated: '2026-09-25',
+    updated: '2026-11-29',
     notes: [
       {
         fr: "Pour le classement en ligne, l'appareil garde aussi le jeton de session, l'identifiant de joueur anonyme et, faute de connexion, le meilleur score pas encore envoyé : ceux-là sont destinés à Unity Gaming Services, comme décrit à la rubrique « Comptes et services de jeu ».",
@@ -671,6 +808,14 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         de: 'Beim Start erscheinen das Werbe-Einwilligungsformular (UMP) und danach, auf iPhone und iPad, die Tracking-Anfrage (ATT). Eine Ablehnung des Trackings blockiert das Spiel nie: Die Werbung wird lediglich nicht personalisiert. Wo eine Einwilligung erforderlich ist, öffnet die Schaltfläche „Datenschutz“ in den Einstellungen des Spiels dieses Formular erneut.',
       },
       {
+        fr: "Si vous les acceptez, le jeu programme sur l'appareil deux rappels locaux : le lendemain de votre dernière partie (nouvelles missions, série à garder) et quelques heures avant la remise à zéro du classement de la semaine. Ils sont calculés et affichés par l'appareil, sans aucun serveur de notifications ; l'autorisation n'est demandée qu'une fois, et se retire dans les réglages du système.",
+        en: 'If you accept them, the game schedules two local reminders on the device: the day after your last run (new missions, streak to keep) and a few hours before the weekly leaderboard resets. They are computed and shown by the device, with no notification server; permission is only requested once, and can be withdrawn in the system settings.',
+        ja: '許可した場合、ゲームは端末上で2つのローカル通知を予約します。最後のプレイの翌日（新しいミッション、連続記録の維持）と、週間ランキングがリセットされる数時間前です。通知は端末が計算して表示し、通知サーバーは使いません。許可を求めるのは一度だけで、システムの設定から取り消せます。',
+        ko: '허용하면 게임은 기기에서 두 가지 로컬 알림을 예약합니다. 마지막 판의 다음 날(새 미션, 연속 기록 유지)과 주간 순위표가 초기화되기 몇 시간 전입니다. 알림은 기기가 계산해 표시하며 알림 서버는 쓰지 않습니다. 권한은 한 번만 요청하며 시스템 설정에서 철회할 수 있습니다.',
+        es: 'Si los aceptas, el juego programa en el dispositivo dos recordatorios locales: el día después de tu última partida (nuevas misiones, racha que mantener) y unas horas antes de que se reinicie la clasificación semanal. Los calcula y muestra el dispositivo, sin ningún servidor de notificaciones; el permiso solo se pide una vez y se retira en los ajustes del sistema.',
+        de: 'Wenn du zustimmst, plant das Spiel auf dem Gerät zwei lokale Erinnerungen: am Tag nach deiner letzten Runde (neue Missionen, Serie halten) und einige Stunden bevor die Wochenbestenliste zurückgesetzt wird. Sie werden vom Gerät berechnet und angezeigt, ohne Benachrichtigungsserver; die Berechtigung wird nur einmal angefragt und lässt sich in den Systemeinstellungen widerrufen.',
+      },
+      {
         fr: "La demande de note passe par la fenêtre native d'Apple ou de Google, rarement et seulement après un record ou un défi réussi : le jeu n'envoie lui-même aucune donnée à cette occasion.",
         en: 'The rating request uses Apple’s or Google’s native prompt, rarely and only after a record or a completed challenge: the game itself sends no data on that occasion.',
         ja: '評価の依頼にはAppleまたはGoogleの標準の画面を使い、記録更新やチャレンジ達成のあとにまれに表示するだけです。その際、ゲーム自体がデータを送ることはありません。',
@@ -694,14 +839,27 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // Crashlytics) ; `_requestTracking` sort tout de suite hors iOS, donc pas
   // d'ATT sur Android ; le manifeste fusionné déclare
   // `com.google.android.gms.permission.AD_ID` (apporté par play-services-ads).
+  // Relu le 29 novembre 2026 pour la 2.0.0 Unity (~/StudioProjects/Multistore/ding_Unity,
+  // tag `v2.0.0`, build 2026112707) : en production à 100 % sur Google Play
+  // depuis le 27 novembre (sous le nom « Elevator Boss »), soumise à Apple ;
+  // l'App Store sert encore la 1.0.0 Flutter (Archives/Ding/flutter). Mêmes SDK
+  // (`Packages/manifest.json` : AdMob 11.6.0 sans médiation, Firebase Analytics
+  // et Crashlytics 14.1.0), même ordre UMP puis ATT et même bouton des Réglages
+  // (`GoogleAdService.cs`, `ShowPrivacyOptionsForm`), même consentement
+  // analytique TCF 1 et 8 (`AnalyticsConsent.cs`, `FirebaseServices.cs` :
+  // signaux publicitaires toujours refusés à Firebase ; Crashlytics actif dès le
+  // lancement). Nouveau en 2.0 (cb28a58) : vidéos récompensées « Doubler mes
+  // gains », « Seconde chance », tampon bonus du défi du jour et essai d'un
+  // équipement, et l'événement `ad_reward` (emplacement). La 2.0 n'envoie plus
+  // de `screen_view` explicite (`AnalyticsService.cs`).
   ding: {
     platforms: ['iOS', 'Android'],
     localData: [
       {
-        fr: 'progression de la carrière (missions réussies, distinctions, crédits)',
-        en: 'career progress (missions completed, badges, credits)',
-        es: 'progreso de la carrera (misiones superadas, insignias, créditos)',
-        de: 'Karrierefortschritt (geschaffte Missionen, Auszeichnungen, Credits)',
+        fr: 'progression de la carrière (missions réussies, étoiles, distinctions, crédits)',
+        en: 'career progress (missions completed, stars, badges, credits)',
+        es: 'progreso de la carrera (misiones superadas, estrellas, insignias, créditos)',
+        de: 'Karrierefortschritt (geschaffte Missionen, Sterne, Auszeichnungen, Credits)',
       },
       {
         fr: 'équipements, prototypes, tampons et finitions de la cabine',
@@ -743,10 +901,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       vendors: ['Firebase Analytics', 'Firebase Crashlytics'],
       optOut: false,
       purpose: {
-        fr: "mesurer la progression dans le jeu (missions commencées et terminées, immeubles achevés, nombre de missions réussies, écrans consultés) et recevoir les rapports de plantage pour corriger les erreurs. Dans l'Espace économique européen, la mesure d'audience n'est activée qu'avec votre accord dans l'écran de consentement, que le bouton « Confidentialité des publicités » des Réglages permet de modifier. Ces statistiques ne servent jamais à la publicité",
-        en: 'measure progress in the game (missions started and finished, buildings completed, number of missions completed, screens viewed) and receive crash reports to fix errors. In the European Economic Area, analytics are only enabled with your agreement in the consent form, which the “Ad privacy” button in the Settings lets you change. These statistics are never used for advertising',
-        es: 'medir el progreso en el juego (misiones empezadas y terminadas, edificios completados, número de misiones superadas, pantallas vistas) y recibir los informes de errores para corregirlos. En el Espacio Económico Europeo, la medición solo se activa con tu consentimiento en la pantalla correspondiente, que el botón «Privacidad de los anuncios» de los Ajustes permite cambiar. Estas estadísticas nunca se usan con fines publicitarios',
-        de: 'den Fortschritt im Spiel zu messen (begonnene und beendete Missionen, abgeschlossene Gebäude, Zahl der geschafften Missionen, aufgerufene Bildschirme) und Absturzberichte zu erhalten, um Fehler zu beheben. Im Europäischen Wirtschaftsraum ist die Messung nur mit deiner Zustimmung im Einwilligungsformular aktiv, die du über die Schaltfläche „Datenschutz (Werbung)“ in den Einstellungen ändern kannst. Diese Statistiken werden nie für Werbung genutzt',
+        fr: "mesurer la progression dans le jeu (missions commencées et terminées, immeubles achevés, nombre de missions réussies, écrans consultés dans la version 1.0, vidéos récompensées regardées jusqu'au bout et leur emplacement depuis la version 2.0) et recevoir les rapports de plantage pour corriger les erreurs. Dans l'Espace économique européen, la mesure d'audience n'est activée qu'avec votre accord dans l'écran de consentement, que le bouton « Confidentialité des publicités » des Réglages permet de modifier. Ces statistiques ne servent jamais à la publicité",
+        en: 'measure progress in the game (missions started and finished, buildings completed, number of missions completed, screens viewed in version 1.0, rewarded videos watched to the end and their placement since version 2.0) and receive crash reports to fix errors. In the European Economic Area, analytics are only enabled with your agreement in the consent form, which the “Ad privacy” button in the Settings lets you change. These statistics are never used for advertising',
+        es: 'medir el progreso en el juego (misiones empezadas y terminadas, edificios completados, número de misiones superadas, pantallas vistas en la versión 1.0, vídeos con recompensa vistos hasta el final y su ubicación desde la versión 2.0) y recibir los informes de errores para corregirlos. En el Espacio Económico Europeo, la medición solo se activa con tu consentimiento en la pantalla correspondiente, que el botón «Privacidad de los anuncios» de los Ajustes permite cambiar. Estas estadísticas nunca se usan con fines publicitarios',
+        de: 'den Fortschritt im Spiel zu messen (begonnene und beendete Missionen, abgeschlossene Gebäude, Zahl der geschafften Missionen, aufgerufene Bildschirme in Version 1.0, bis zum Ende angesehene Belohnungsvideos und ihre Platzierung seit Version 2.0) und Absturzberichte zu erhalten, um Fehler zu beheben. Im Europäischen Wirtschaftsraum ist die Messung nur mit deiner Zustimmung im Einwilligungsformular aktiv, die du über die Schaltfläche „Datenschutz (Werbung)“ in den Einstellungen ändern kannst. Diese Statistiken werden nie für Werbung genutzt',
       },
     },
     network: {
@@ -759,13 +917,19 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     accounts: null,
     forChildren: false,
-    updated: '2026-11-02',
+    updated: '2026-11-29',
     notes: [
       {
-        fr: "Ding! est gratuit grâce à la publicité, et aucun achat intégré ne la retire. L'interstitiel ne s'affiche qu'après une mission de carrière réussie, au moment de continuer ou de revenir à l'accueil — jamais pendant une partie, jamais sur le défi du jour ni l'entraînement libre —, au plus une fois toutes les trois victoires et toutes les cinq minutes. Pour une partie des joueurs, il est remplacé par une vidéo récompensée, précédée d'un écran qui laisse le choix de la regarder ou de continuer. La vidéo récompensée du bilan (+25 crédits) ne se lance que si vous appuyez vous-même sur son bouton.",
-        en: 'Ding! is free thanks to advertising, and no in-app purchase removes it. The interstitial only appears after a successful career mission, when you continue or go back home — never during play, never on the daily challenge or free practice — at most once every three wins and every five minutes. For some players it is replaced by a rewarded video, preceded by a screen that lets you choose to watch it or carry on. The rewarded video on the results screen (+25 credits) only starts if you tap its button yourself.',
-        es: 'Ding! es gratuito gracias a la publicidad, y ninguna compra integrada la elimina. El anuncio intersticial solo aparece tras una misión de carrera superada, al continuar o volver al inicio —nunca durante la partida, nunca en el reto diario ni en el entrenamiento libre—, como mucho una vez cada tres victorias y cada cinco minutos. Para una parte de los jugadores se sustituye por un vídeo con recompensa, precedido de una pantalla que te deja elegir entre verlo o seguir. El vídeo con recompensa del resumen (+25 créditos) solo se inicia si tú mismo pulsas su botón.',
-        de: 'Ding! ist dank Werbung kostenlos, und kein In-App-Kauf entfernt sie. Die Vollbildwerbung erscheint nur nach einer geschafften Karrieremission, wenn du weitermachst oder zum Startbildschirm zurückkehrst — nie während des Spiels, nie bei der täglichen Herausforderung oder im freien Training —, höchstens einmal alle drei Siege und alle fünf Minuten. Für einen Teil der Spieler wird sie durch ein Belohnungsvideo ersetzt, vor dem ein Bildschirm dir die Wahl lässt, es anzusehen oder weiterzuspielen. Das Belohnungsvideo der Auswertung (+25 Credits) startet nur, wenn du selbst auf seine Schaltfläche tippst.',
+        fr: "Cette politique couvre la version 1.0 et la version 2.0 du jeu, qui utilisent les mêmes services. Sur Google Play, le jeu s'appelle « Elevator Boss ».",
+        en: 'This policy covers version 1.0 and version 2.0 of the game, which use the same services. On Google Play, the game is called “Elevator Boss”.',
+        es: 'Esta política cubre la versión 1.0 y la versión 2.0 del juego, que usan los mismos servicios. En Google Play, el juego se llama «Elevator Boss».',
+        de: 'Diese Datenschutzerklärung gilt für Version 1.0 und Version 2.0 des Spiels, die dieselben Dienste nutzen. Bei Google Play heißt das Spiel „Elevator Boss“.',
+      },
+      {
+        fr: "Ding! est gratuit grâce à la publicité, et aucun achat intégré ne la retire. L'interstitiel ne s'affiche qu'après une mission de carrière réussie, au moment de continuer ou de revenir à l'accueil — jamais pendant une partie, jamais sur le défi du jour ni l'entraînement libre —, au plus une fois toutes les trois victoires et toutes les cinq minutes. Pour une partie des joueurs, il est remplacé par une vidéo récompensée, précédée d'un écran qui laisse le choix de la regarder ou de continuer. Les autres vidéos récompensées ne se lancent que si vous appuyez vous-même sur leur bouton : crédits en plus au bilan (+25 crédits dans la version 1.0, « Doubler mes gains » dans la version 2.0) et, dans la version 2.0, une seconde chance après un échec, un tampon bonus au défi du jour et l'essai d'un équipement à l'Atelier.",
+        en: 'Ding! is free thanks to advertising, and no in-app purchase removes it. The interstitial only appears after a successful career mission, when you continue or go back home — never during play, never on the daily challenge or free practice — at most once every three wins and every five minutes. For some players it is replaced by a rewarded video, preceded by a screen that lets you choose to watch it or carry on. The other rewarded videos only start if you tap their button yourself: extra credits on the results screen (+25 credits in version 1.0, “Double my earnings” in version 2.0) and, in version 2.0, a second chance after a failure, a bonus stamp on the daily challenge and trying out a piece of gear in the Workshop.',
+        es: 'Ding! es gratuito gracias a la publicidad, y ninguna compra integrada la elimina. El anuncio intersticial solo aparece tras una misión de carrera superada, al continuar o volver al inicio —nunca durante la partida, nunca en el reto diario ni en el entrenamiento libre—, como mucho una vez cada tres victorias y cada cinco minutos. Para una parte de los jugadores se sustituye por un vídeo con recompensa, precedido de una pantalla que te deja elegir entre verlo o seguir. Los demás vídeos con recompensa solo se inician si tú mismo pulsas su botón: créditos extra en el resumen (+25 créditos en la versión 1.0, «Duplicar mis ganancias» en la versión 2.0) y, en la versión 2.0, una segunda oportunidad tras un fracaso, un sello extra en el reto diario y la prueba de un equipo en el Taller.',
+        de: 'Ding! ist dank Werbung kostenlos, und kein In-App-Kauf entfernt sie. Die Vollbildwerbung erscheint nur nach einer geschafften Karrieremission, wenn du weitermachst oder zum Startbildschirm zurückkehrst — nie während des Spiels, nie bei der täglichen Herausforderung oder im freien Training —, höchstens einmal alle drei Siege und alle fünf Minuten. Für einen Teil der Spieler wird sie durch ein Belohnungsvideo ersetzt, vor dem ein Bildschirm dir die Wahl lässt, es anzusehen oder weiterzuspielen. Die übrigen Belohnungsvideos starten nur, wenn du selbst auf ihre Schaltfläche tippst: zusätzliche Credits in der Auswertung (+25 Credits in Version 1.0, „Gewinn verdoppeln“ in Version 2.0) und, in Version 2.0, eine zweite Chance nach einem Fehlschlag, ein Bonusstempel bei der täglichen Herausforderung und das Ausprobieren einer Ausrüstung in der Werkstatt.',
       },
       {
         fr: "L'écran de consentement publicitaire (UMP) puis, sur iPhone, la demande de suivi (ATT) sont présentés au lancement. Un refus ne bloque jamais le jeu : les publicités restent affichées, sans personnalisation.",
@@ -782,19 +946,35 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
   },
 
-  // Glowmi — lu dans ~/StudioProjects/tamagotchi (version 2.1) le 22 septembre
-  // 2026 : `Services/AdManager.swift` (AdMob, vidéos récompensées seulement,
-  // 4 par jour au plus ; UMP avant `MobileAds.start`, mais aucun appel à
-  // `presentPrivacyOptionsForm` : pas de clause de retrait depuis l'app),
-  // `App/GlowmiApp.swift` et `Services/TrackingManager.swift` (écran de
-  // contexte puis ATT ; refus = annonces non personnalisées),
-  // `Store/StoreManager.swift` (4 packs de pièces consommables),
-  // `Services/AnalyticsService.swift` (Firebase Analytics, configuré au
-  // lancement, sans interrupteur), `Services/GameCenterService.swift`,
-  // `Services/CloudSync.swift` et le conteneur CloudKit privé
-  // `iCloud.com.appcraft31.glowmi`. Pas de Crashlytics, pas de serveur propre.
+  // Glowmi 3.1.0 (iOS, 20 novembre 2026) et Android 3.1.0 (11) — relu le
+  // 29 novembre 2026. Depuis la 3.0, le jeu est le projet Unity de
+  // ~/StudioProjects/Multistore/Glowmi/unity (branche chore/integration-3.1.0),
+  // embarqué sur iOS comme UnityFramework par l'app hôte de
+  // ~/StudioProjects/AppStore/Glowmi (`unity-host.yml`, MARKETING_VERSION
+  // 3.1.0 ; `UnityHost/AppDelegate.swift`) ; l'app SwiftUI 2.x n'est plus
+  // celle qui est en ligne. Fichiers qui le prouvent, dans Assets/Glowmi :
+  // `Scripts/App/Platform/Ads.cs` (AdMob 11.6 : vidéos récompensées derrière
+  // un bouton, 4 par jour hors « il va mal », et un interstitiel à la sortie
+  // d'un mini-jeu — jamais le premier jour ni dans les 3 premières minutes,
+  // 4 min d'écart, 5 par jour, aucun avec le pack Premium ; UMP avant le SDK ;
+  // `ShowPrivacyOptionsForm` derrière « Confidentialité des publicités » de
+  // `Screens/SettingsSheet.cs`, d'où `umpReopen` par défaut ; aucun
+  // `RequestConfiguration`, d'où `familyContent: false`) ;
+  // Packages/manifest.json (médiation `liftoffmonetize` 5.7.10 et `unity`
+  // 3.22.0 ; Firebase Analytics et Crashlytics 14.1.0 ; Play Games 2.3.0 ;
+  // Unity IAP 4.15) ; `Platform/Platform.cs` et `Screens/AttPrompt.cs` (sur
+  // iOS, écran de contexte puis ATT, et seulement ensuite UMP et AdMob) ;
+  // `Platform/FirebaseSink.cs` (collecte active dans les versions publiées,
+  // sans interrupteur) ; `Platform/PlayStore.cs` et `Core/Economy/Economy.cs`
+  // (3 packs de pièces, thème Kira Kira, offre de bienvenue, pack Premium —
+  // mêmes identifiants que `Products.storekit` d'iOS) ; `Platform/PlayGames.cs`
+  // (Game Center sur iOS, Play Jeux sur Android : 8 classements, succès) ;
+  // `Platform/IosHost.cs` et `Core/Persistence/SyncStore.cs` (iCloud
+  // clé-valeur pour les pièces, possessions et série ; compagnon et album dans
+  // `save.json`, sur l'appareil seulement — `Services/FileStores.cs`). Unity
+  // Analytics désactivé (ProjectSettings/UnityConnectSettings.asset).
   glowmi: {
-    platforms: ['iOS', 'iPadOS'],
+    platforms: ['iOS', 'iPadOS', 'Android'],
     localData: [
       {
         fr: 'votre compagnon (nom, espèce, âge, besoins, personnalité, niveau de lien)',
@@ -804,86 +984,169 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         fr: 'l’album des souvenirs et la collection des espèces découvertes',
         en: 'the memory album and the collection of species discovered',
       },
-      { fr: 'pièces, cosmétiques et série de fidélité', en: 'coins, cosmetics and loyalty streak' },
-      'réglages',
-    ],
-    ads: {
-      network: 'Google AdMob',
-      formats: ['rewarded'],
-      ump: true,
-      att: true,
-      umpReopen: false,
-      // Aucun `maxAdContentRating` ni `tagForChildDirectedTreatment` dans le code.
-      familyContent: false,
-    },
-    purchases: [
-      { kind: 'consumable', what: 'des pièces (4 packs)', productId: 'com.appcraft31.glowmi.coins.small' },
-    ],
-    analytics: {
-      vendors: ['Firebase Analytics'],
-      optOut: false,
-      anonymous: false,
-      purpose: {
-        fr: "mesurer l'usage du jeu (éclosions, soins, parties de mini-jeux, achats, vidéos regardées, partages, écrans consultés) pour l'améliorer. L'identifiant publicitaire de l'appareil n'est associé à ces mesures que si vous avez accepté la demande de suivi",
-        en: 'measure how the game is used (hatchings, care actions, mini-games played, purchases, videos watched, shares, screens viewed) in order to improve it. The device advertising identifier is only associated with these measurements if you accepted the tracking request',
-      },
-    },
-    network: {
-      purpose: {
-        fr: "le chargement des vidéos publicitaires et de leur écran de consentement, l'envoi des statistiques d'usage à Firebase, les classements Game Center et, si iCloud est activé, la synchronisation de votre compagnon dans votre espace iCloud privé. Les soins et les mini-jeux fonctionnent hors ligne",
-        en: 'loading advertising videos and their consent form, sending usage statistics to Firebase, Game Center leaderboards and, if iCloud is on, syncing your companion to your private iCloud storage. Care and mini-games work offline',
-      },
-    },
-    accounts: { service: 'Game Center', what: 'les classements des quatre mini-jeux et les succès' },
-    cloudSync: true,
-    forChildren: false,
-    updated: '2026-09-22',
-    notes: [
       {
-        fr: "Si iCloud est activé sur l'appareil, votre compagnon, l'album, les pièces et les cosmétiques sont synchronisés dans votre espace iCloud privé, géré par Apple et auquel le studio n'a pas accès. Sinon, tout reste sur l'appareil.",
-        en: 'If iCloud is enabled on the device, your companion, album, coins and cosmetics are synced to your private iCloud storage, managed by Apple and inaccessible to the studio. Otherwise, everything stays on the device.',
+        fr: 'pièces, cosmétiques, thèmes, quêtes et série de fidélité',
+        en: 'coins, cosmetics, themes, quests and loyalty streak',
       },
       {
-        fr: "Glowmi n'affiche ni bannière ni publicité plein écran imposée : les seules publicités sont des vidéos bonus (doubler les gains d'une partie, bonifier la récompense du jour, renouveler le marché, un coffret offert), qui ne se lancent que si vous appuyez sur leur bouton, quatre par jour au plus.",
-        en: 'Glowmi shows no banners and no forced full-screen ads: the only ads are bonus videos (doubling a game’s winnings, boosting the daily reward, refreshing the market, a free gift box), which only start if you tap their button, four a day at most.',
+        fr: 'achats déjà débloqués (pack Premium, thème Kira Kira, offre de bienvenue)',
+        en: 'purchases already unlocked (Premium pack, Kira Kira theme, welcome offer)',
       },
       {
-        fr: "L'écran de consentement publicitaire (UMP), puis un écran d'explication suivi de la demande de suivi (ATT), sont présentés au lancement. Un refus ne bloque jamais le jeu : les vidéos restent proposées, sans personnalisation.",
-        en: 'The advertising consent form (UMP), then an explanation screen followed by the tracking request (ATT), are shown at launch. Declining never blocks the game: videos are still offered, without personalisation.',
+        fr: 'réglages, et le nombre de publicités vues dans la journée',
+        en: 'settings, and the number of ads watched during the day',
       },
-    ],
-  },
-
-  // Zellige (projet `Tectonic`) : `pubspec.yaml` lie google_mobile_ads,
-  // app_tracking_transparency, firebase_analytics et games_services ; aucun
-  // achat intégré. `ad_service.dart` ne charge qu'un interstitiel (une grille
-  // sur deux, `AdConfig.showEveryNLevels`) et une vidéo récompensée (50 pièces).
-  // `mobile_ads_init.dart` bloque l'app sur `ConsentRequiredView` en cas de
-  // refus explicite du consentement UMP : la politique doit le dire.
-  zellige: {
-    platforms: ['iOS', 'Android'],
-    localData: [
-      'progression du mode histoire et niveau atteint',
-      'pièces',
-      'grille du jour terminée, série et meilleur temps',
-      'partie en cours (histoire et grille du jour)',
-      'réglages (sons, vibrations, signalement des conflits, thème)',
-      'succès Game Center gagnés et déjà transmis',
     ],
     ads: {
       network: 'Google AdMob',
       formats: ['interstitial', 'rewarded'],
       ump: true,
       att: true,
+      // Aucun `RequestConfiguration` (`MaxAdContentRating`,
+      // `TagForChildDirectedTreatment`) dans le code.
+      familyContent: false,
+      // Packages/manifest.json : adaptateurs de médiation AdMob
+      // `com.google.ads.mobile.mediation.liftoffmonetize` et `…mediation.unity`.
+      mediation: [
+        { name: 'Unity Ads', privacyUrl: 'https://unity.com/legal/game-player-and-app-user-privacy-policy' },
+        { name: 'Liftoff Monetize (VungleAdsSDK)', privacyUrl: 'https://liftoff.ai/privacy-policy/' },
+      ],
+    },
+    purchases: [
+      { kind: 'consumable', what: { fr: 'des pièces (3 packs)', en: 'coins (3 packs)' }, productId: 'com.appcraft31.glowmi.coins.small' },
+      {
+        kind: 'non-consumable',
+        what: {
+          fr: 'le pack Premium (plus aucune publicité imposée, pièces des mini-jeux doublées)',
+          en: 'the Premium pack (no more forced ads, mini-game coins doubled)',
+        },
+        productId: 'com.appcraft31.glowmi.premium',
+      },
+      { kind: 'non-consumable', what: { fr: 'le thème Kira Kira', en: 'the Kira Kira theme' }, productId: 'com.appcraft31.glowmi.theme.kirakira' },
+      {
+        kind: 'non-consumable',
+        what: {
+          fr: 'l’offre de bienvenue (thème Kira Kira et 400 pièces)',
+          en: 'the welcome offer (Kira Kira theme and 400 coins)',
+        },
+        productId: 'com.appcraft31.glowmi.welcome',
+      },
+    ],
+    analytics: {
+      vendors: ['Firebase Analytics', 'Firebase Crashlytics'],
+      optOut: false,
+      anonymous: false,
+      purpose: {
+        fr: "mesurer l'usage du jeu (éclosions, soins, parties de mini-jeux, quêtes, achats, publicités proposées et vues, partages, écrans consultés, ainsi que l'espèce, l'âge et le thème de votre compagnon) pour l'améliorer, et recevoir les rapports de plantage pour corriger les défauts. L'identifiant publicitaire de l'appareil peut être associé à ces mesures : sur iPhone et iPad, seulement si vous avez accepté la demande de suivi",
+        en: 'measure how the game is used (hatchings, care actions, mini-games played, quests, purchases, ads offered and watched, shares, screens viewed, as well as your companion’s species, age and theme) in order to improve it, and receive crash reports to fix defects. The device advertising identifier may be associated with these measurements: on iPhone and iPad, only if you accepted the tracking request',
+      },
+    },
+    network: {
+      purpose: {
+        fr: "le chargement des publicités (Google et, par la médiation, Unity Ads et Liftoff Monetize) et de leur écran de consentement, l'envoi des statistiques d'usage et des rapports de plantage à Firebase, les achats, les classements et succès (Game Center sur iPhone et iPad, Google Play Jeux sur Android) et, sur iPhone et iPad, si iCloud est activé, la synchronisation de vos pièces et possessions dans votre espace iCloud privé. Les soins et les mini-jeux fonctionnent hors ligne",
+        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff Monetize) and their consent form, sending usage statistics and crash reports to Firebase, purchases, leaderboards and achievements (Game Center on iPhone and iPad, Google Play Games on Android) and, on iPhone and iPad, if iCloud is on, syncing your coins and belongings to your private iCloud storage. Care and mini-games work offline',
+      },
+    },
+    accounts: {
+      service: 'Game Center',
+      what: 'les classements des mini-jeux et les succès',
+      bodyTitle: 'service',
+      body: [
+        {
+          fr: "Glowmi ne vous demande jamais de créer un compte. Les classements des huit mini-jeux et les succès passent par Game Center sur iPhone et iPad, et par Google Play Jeux sur Android. Si vous êtes connecté à l'un de ces services, seuls votre pseudonyme de joueur, vos scores et vos succès sont transmis, par le service d'Apple ou de Google. Sans connexion, le jeu reste entièrement jouable.",
+          en: 'Glowmi never asks you to create an account. The leaderboards of the eight mini-games and the achievements go through Game Center on iPhone and iPad, and through Google Play Games on Android. If you are signed in to one of these services, only your player nickname, scores and achievements are sent, by Apple’s or Google’s service. Without signing in, the game remains fully playable.',
+        },
+      ],
+    },
+    cloudSync: true,
+    forChildren: false,
+    updated: '2026-11-29',
+    notes: [
+      {
+        fr: "Sur iPhone et iPad, si iCloud est activé, vos pièces, vos possessions (tenues, objets, décors, thèmes) et votre série de fidélité sont synchronisées dans votre espace iCloud privé, géré par Apple et auquel le studio n'a pas accès. Votre compagnon et l'album restent sur l'appareil. Sur Android, tout reste sur l'appareil.",
+        en: 'On iPhone and iPad, if iCloud is on, your coins, your belongings (outfits, items, backdrops, themes) and your loyalty streak are synced to your private iCloud storage, managed by Apple and inaccessible to the studio. Your companion and the album stay on the device. On Android, everything stays on the device.',
+      },
+      {
+        fr: "Glowmi n'affiche aucune bannière. Les vidéos bonus (doubler les gains d'une partie, bonifier la récompense du jour, renouveler le marché, un coffret offert, aider un compagnon qui va mal) ne se lancent que si vous appuyez sur leur bouton, quatre par jour au plus en dehors de l'aide au compagnon. Un interstitiel peut s'afficher à la sortie d'un mini-jeu : jamais le premier jour, jamais dans les trois premières minutes d'une session, au moins quatre minutes après une autre annonce et cinq fois par jour au plus. Le pack Premium le supprime ; les vidéos bonus restent alors proposées, à votre choix.",
+        en: 'Glowmi shows no banners. Bonus videos (doubling a game’s winnings, boosting the daily reward, refreshing the market, a free gift box, helping a companion who is unwell) only start if you tap their button, four a day at most apart from helping your companion. An interstitial may appear when you leave a mini-game: never on the first day, never in the first three minutes of a session, at least four minutes after another ad and five times a day at most. The Premium pack removes it; bonus videos remain available, if you choose.',
+      },
+      {
+        fr: "Sur iPhone et iPad, un écran d'explication suivi de la demande de suivi (ATT) est présenté au premier lancement, puis l'écran de consentement publicitaire (UMP) là où il est requis. Sur Android, seul l'écran de consentement est présenté. Un refus ne bloque jamais le jeu : les annonces restent proposées, sans personnalisation. Là où le consentement est requis, « Confidentialité des publicités », dans les réglages du jeu, rouvre ce formulaire.",
+        en: 'On iPhone and iPad, an explanation screen followed by the tracking request (ATT) is shown at first launch, then the advertising consent form (UMP) where it is required. On Android, only the consent form is shown. Declining never blocks the game: ads are still offered, without personalisation. Where consent is required, “Ad privacy” in the game settings reopens this form.',
+      },
+      {
+        fr: "Le Studio photo n'enregistre une image dans votre photothèque, ou ne la partage, que lorsque vous le demandez ; l'application n'a pas accès à vos photos existantes. Les rappels sont des notifications locales, programmées sur l'appareil.",
+        en: 'The photo studio only saves an image to your photo library, or shares it, when you ask; the app has no access to your existing photos. Reminders are local notifications, scheduled on the device.',
+      },
+    ],
+  },
+
+  // Zellige 2.0.2 — relu le 29 novembre 2026 dans
+  // ~/StudioProjects/Multistore/Zellige/unity (Unity 6, branche `unity`, commit
+  // aaa6f11 ; bundleVersion 2.0.2, Android 2026111701). Remplace l'app Flutter
+  // 1.3.0, archivée dans Archives/Zellige/flutter. `Packages/manifest.json` :
+  // AdMob 11.6.0, adaptateurs de médiation Liftoff Monetize 5.7.10 et Unity Ads
+  // 3.22.0, Firebase Analytics 14.1.0, notifications mobiles ; ni Unity IAP ni
+  // Crashlytics. `App/Services/Native/AdMobServices.cs` : interstitiel (une
+  // grille sur deux, `AdUnits.ShowEveryNLevels` + `Core/Services/
+  // InterstitialSchedule.cs`) et vidéo récompensée ; ATT d'abord (après le
+  // premier écran), puis UMP seulement si le suivi n'est pas refusé, sinon
+  // annonces non personnalisées (`npa=1`) sans formulaire. Refus explicite UMP
+  // → `ConsentPage` (« Consentement requis », `AppRoot.ShowRoot`). Aucun
+  // `ShowPrivacyOptionsForm` (d'où `umpReopen: false`), aucune
+  // `RequestConfiguration` (`familyContent: false`). Unity Ads et Liftoff
+  // décrits dans `ads.notes` : aucun relais du consentement dans le code.
+  // L'achat « Sans publicité » de la 1.3.0 (iOS) n'est plus vendu, mais
+  // `PrefsKeys.AdsRemoved` repris des anciennes données coupe toujours
+  // l'interstitiel. `FirebaseAnalyticsService.cs` (projet zellige-10265) :
+  // collecte active dans l'app publiée, sans réglage ; sur iOS, sans ATT
+  // accordé, consentements publicitaires de Firebase refusés.
+  // `GamesService.cs` + `PlayGamesBridge.cs` : Game Center (iOS) et Play Jeux
+  // v2 (Android), 3 classements et succès. `ReminderFlow.cs` : notifications
+  // locales (2, 5, 7 jours d'absence, 19 h). `ProjectSettings.asset` :
+  // `submitAnalytics: 1`.
+  zellige: {
+    platforms: ['iOS', 'Android'],
+    localData: [
+      'progression du mode histoire et niveau atteint',
+      'pièces',
+      'grilles du jour terminées, historique, série et meilleur temps',
+      'parties en cours (histoire, grille du jour, grille d’un jour passé)',
+      'réglages (sons, vibrations, signalement des conflits, chiffres identiques, annotations automatiques, chrono, thème, rappels)',
+      'succès gagnés et déjà transmis à Game Center ou Play Jeux',
+      'nombre de lancements et date de la dernière demande d’avis',
+    ],
+    ads: {
+      network: 'Google AdMob',
+      formats: ['interstitial', 'rewarded'],
+      ump: true,
+      att: true,
+      umpReopen: false,
+      familyContent: false,
+      notes: [
+        {
+          fr: "Sur iPhone, la demande de suivi (ATT) vient en premier. Si vous la refusez, l'écran de consentement de Google n'est pas affiché et les annonces restent non personnalisées.",
+          en: 'On iPhone, the tracking request (ATT) comes first. If you decline it, Google’s consent form is not shown and ads stay non-personalised.',
+          es: "En iPhone, la solicitud de seguimiento (ATT) aparece primero. Si la rechazas, no se muestra el formulario de consentimiento de Google y los anuncios siguen sin personalizar.",
+          de: "Auf dem iPhone kommt zuerst die Tracking-Anfrage (ATT). Lehnst du sie ab, wird das Einwilligungsformular von Google nicht angezeigt und die Werbung bleibt nicht personalisiert.",
+        },
+        {
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+          es: "Mediante la mediación de AdMob, el juego también integra los SDK de Unity Ads (Unity Technologies) y Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirven, pueden tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Sus políticas, donde también puedes ejercer tus derechos: https://unity.com/legal/game-player-and-app-user-privacy-policy y https://liftoff.ai/privacy-policy/",
+          de: "Über die AdMob-Mediation enthält das Spiel außerdem die SDKs von Unity Ads (Unity Technologies) und Liftoff Monetize (Vungle). Für Auktionen und die von ihnen ausgelieferte Werbung können sie die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Ihre Datenschutzerklärungen, in denen du auch deine Rechte ausüben kannst: https://unity.com/legal/game-player-and-app-user-privacy-policy und https://liftoff.ai/privacy-policy/",
+        },
+      ],
     },
     purchases: [],
-    // `conversion_tracker.dart` : événements de partie (level_start, level_end,
-    // daily_end, hint_used, onboarding_end) et de rétention (retention_day),
-    // explicitement « à des fins de mesure publicitaire ». Aucun réglage de
-    // l'app ne permet de les couper.
+    // `Services.cs` (classe `Analytics`) : level_start, level_quit, level_end,
+    // daily_end, archive_complete, hint_used, streak_save, streak_bonus,
+    // reminder_answer, reminder_open, onboarding_end, review_request,
+    // retention_day (J1, J7), ad_shown, cross_promo. Aucun réglage pour couper.
     analytics: {
       vendors: ['Firebase Analytics'],
       optOut: false,
+      anonymous: false,
       purpose: {
         fr: "mesurer l'usage du jeu (grilles commencées et terminées, indices utilisés, retour au fil des jours) et évaluer l'efficacité des campagnes d'acquisition",
         en: 'measure game usage (grids started and finished, hints used, return over the following days) and assess the effectiveness of acquisition campaigns',
@@ -893,10 +1156,35 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         de: 'die Nutzung des Spiels zu messen (begonnene und beendete Gitter, genutzte Hinweise, Rückkehr über die folgenden Tage) und die Wirksamkeit der Akquisekampagnen zu bewerten',
       },
     },
-    network: null,
-    accounts: { service: 'Game Center', what: 'les classements (niveau atteint, série et temps de la grille du jour) et les succès' },
+    network: {
+      purpose: {
+        fr: "charger les publicités (Google et, par la médiation, Unity Ads et Liftoff) et leur écran de consentement, envoyer les statistiques d'usage à Firebase Analytics, et transmettre vos scores et succès à Game Center (iOS) ou Google Play Jeux (Android). Les grilles, y compris la grille du jour, se jouent hors ligne",
+        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff) and their consent form, sending usage statistics to Firebase Analytics, and sending your scores and achievements to Game Center (iOS) or Google Play Games (Android). Grids, including the daily grid, play offline',
+        es: "cargar los anuncios (Google y, mediante la mediación, Unity Ads y Liftoff) y su formulario de consentimiento, enviar las estadísticas de uso a Firebase Analytics y enviar tus puntuaciones y logros a Game Center (iOS) o Google Play Juegos (Android). Las cuadrículas, incluida la del día, se juegan sin conexión",
+        de: "das Laden der Werbung (Google und, über die Mediation, Unity Ads und Liftoff) und ihres Einwilligungsformulars, das Senden der Nutzungsstatistiken an Firebase Analytics sowie das Übermitteln deiner Punktzahlen und Erfolge an Game Center (iOS) oder Google Play Spiele (Android). Die Gitter, auch das Tagesgitter, lassen sich offline spielen",
+      },
+    },
+    accounts: {
+      service: 'Game Center',
+      what: 'les classements (niveau atteint, série et temps de la grille du jour) et les succès',
+      bodyTitle: 'service',
+      body: [
+        {
+          fr: "Zellige ne vous demande jamais de créer un compte, ni adresse e-mail, ni mot de passe.",
+          en: 'Zellige never asks you to create an account, nor for an email address or a password.',
+          es: "Zellige nunca te pide crear una cuenta, ni una dirección de correo electrónico, ni una contraseña.",
+          de: "Zellige verlangt nie, dass du ein Konto erstellst, und fragt weder nach einer E-Mail-Adresse noch nach einem Passwort.",
+        },
+        {
+          fr: "Si vous êtes connecté à Game Center (iPhone et iPad) ou à Google Play Jeux (Android), le jeu y envoie votre niveau atteint, votre série de grilles du jour et le temps de la grille du jour, pour les trois classements, ainsi que vos succès. Seuls votre pseudonyme et ces résultats sont transmis, par le service d'Apple ou de Google, qui les associe à votre profil selon ses propres règles. Si vous refusez la connexion, rien n'est envoyé ; les succès gagnés entre-temps restent sur l'appareil et partent à la connexion suivante.",
+          en: 'If you are signed in to Game Center (iPhone and iPad) or Google Play Games (Android), the game sends it your level reached, your daily grid streak and your daily grid time, for the three leaderboards, as well as your achievements. Only your nickname and these results are sent, through Apple’s or Google’s service, which links them to your profile under its own rules. If you decline to sign in, nothing is sent; achievements earned in the meantime stay on the device and are sent at the next sign-in.',
+          es: "Si has iniciado sesión en Game Center (iPhone y iPad) o en Google Play Juegos (Android), el juego le envía el nivel alcanzado, tu racha de cuadrículas del día y tu tiempo en la cuadrícula del día, para las tres clasificaciones, así como tus logros. Solo se transmiten tu alias y estos resultados, a través del servicio de Apple o de Google, que los asocia a tu perfil según sus propias normas. Si rechazas iniciar sesión, no se envía nada; los logros obtenidos mientras tanto se quedan en el dispositivo y se envían en el siguiente inicio de sesión.",
+          de: "Wenn du bei Game Center (iPhone und iPad) oder Google Play Spiele (Android) angemeldet bist, sendet das Spiel dorthin dein erreichtes Level, deine Serie an Tagesgittern und deine Zeit beim Tagesgitter für die drei Bestenlisten sowie deine Erfolge. Übermittelt werden nur dein Spitzname und diese Ergebnisse, über den Dienst von Apple oder Google, der sie nach seinen eigenen Regeln mit deinem Profil verknüpft. Lehnst du die Anmeldung ab, wird nichts gesendet; zwischenzeitlich erreichte Erfolge bleiben auf dem Gerät und werden bei der nächsten Anmeldung übertragen.",
+        },
+      ],
+    },
     forChildren: false,
-    updated: '2026-08-31',
+    updated: '2026-11-29',
     notes: [
       {
         fr: "Les grilles sont engendrées et vérifiées sur votre appareil : ni le mode histoire ni la grille du jour n'échangent avec un serveur du studio.",
@@ -915,20 +1203,30 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         de: 'Zellige ist dank Werbung kostenlos. Lehnen Sie die Einwilligung in die Werbung im dafür vorgesehenen Dialog ausdrücklich ab, zeigt die App den Hinweis „Einwilligung erforderlich“ und bietet an, die Entscheidung zu überdenken: Ohne Einwilligung lässt sie sich nicht spielen. Ist das Formular lediglich nicht verfügbar (keine Verbindung), bleibt die App spielbar.',
       },
       {
-        fr: "La vidéo récompensée ne se lance que si vous appuyez sur le bouton « +50 pièces » ; l'interstitiel s'affiche au plus une grille sur deux, après la fin de la grille.",
-        en: 'The rewarded video only starts if you tap the “+50 coins” button; the interstitial shows at most once every two grids, after the grid is finished.',
-        ja: 'リワード動画は「+50コイン」ボタンを押したときにだけ再生されます。インタースティシャルは、盤面を解き終えたあと、多くても2面に1回だけ表示されます。',
-        ko: '보상형 동영상은 ‘+50 코인’ 버튼을 눌렀을 때만 재생됩니다. 전면 광고는 판을 끝낸 뒤, 많아야 두 판에 한 번 표시됩니다.',
-        es: 'El vídeo recompensado solo se lanza si pulsas el botón «+50 monedas»; el anuncio a pantalla completa aparece como mucho una cuadrícula de cada dos, al terminarla.',
-        de: 'Das belohnte Video startet nur, wenn Sie auf die Schaltfläche „+50 Münzen“ tippen; die bildschirmfüllende Anzeige erscheint höchstens bei jedem zweiten Gitter, nachdem es gelöst ist.',
+        fr: "Les vidéos récompensées ne se lancent que si vous touchez leur bouton : « +50 pièces », un indice par vidéo, ou sauver votre série de grilles du jour. L'interstitiel s'affiche au plus une grille sur deux, après la fin de la grille, et jamais deux grilles de suite. Ceux qui avaient acheté « Sans publicité » dans une version précédente n'ont toujours pas d'interstitiel ; cet achat n'est plus proposé.",
+        en: 'Rewarded videos only start if you tap their button: “+50 coins”, a hint per video, or saving your daily grid streak. The interstitial shows at most once every two grids, after the grid is finished, and never on two grids in a row. Players who bought “No ads” in an earlier version still get no interstitials; that purchase is no longer offered.',
+        ja: 'リワード動画は、そのボタン（「+50コイン」、動画でヒント、今日の盤面の連続記録を守る）を押したときにだけ再生されます。インタースティシャルは、盤面を解き終えたあと、多くても2面に1回、2面続けて表示されることはありません。以前のバージョンで「広告なし」を購入した方には、引き続きインタースティシャルは表示されません。この購入はもう提供していません。',
+        ko: '보상형 동영상은 버튼(‘+50 코인’, 동영상으로 힌트 받기, 오늘의 판 연속 기록 지키기)을 눌렀을 때만 재생됩니다. 전면 광고는 판을 끝낸 뒤, 많아야 두 판에 한 번 표시되며 두 판 연속으로 나오지 않습니다. 이전 버전에서 ‘광고 제거’를 구매한 분께는 계속 전면 광고가 표시되지 않습니다. 이 구매 상품은 더 이상 판매하지 않습니다.',
+        es: 'Los vídeos recompensados solo se lanzan si pulsas su botón: «+50 monedas», una pista por vídeo o salvar tu racha de cuadrículas del día. El anuncio a pantalla completa aparece como mucho una cuadrícula de cada dos, al terminarla, y nunca en dos cuadrículas seguidas. Quienes compraron «Sin anuncios» en una versión anterior siguen sin ver anuncios a pantalla completa; esa compra ya no se ofrece.',
+        de: 'Belohnte Videos starten nur, wenn Sie auf ihre Schaltfläche tippen: „+50 Münzen“, ein Hinweis pro Video oder die Serie der Gitter des Tages retten. Die bildschirmfüllende Anzeige erscheint höchstens bei jedem zweiten Gitter, nachdem es gelöst ist, und nie bei zwei Gittern hintereinander. Wer in einer früheren Version „Ohne Werbung“ gekauft hat, sieht weiterhin keine bildschirmfüllende Anzeige; dieser Kauf wird nicht mehr angeboten.',
       },
       {
-        fr: "Sur Android, les classements et succès Play Jeux ne sont pas encore actifs : rien n'est transmis tant qu'ils ne le sont pas.",
-        en: 'On Android, Play Games leaderboards and achievements are not active yet: nothing is transmitted until they are.',
-        ja: 'Androidでは、Play ゲームのランキングと実績はまだ有効になっていません。有効になるまで、送信されるものはありません。',
-        ko: 'Android에서는 Play 게임즈의 순위표와 업적이 아직 활성화되지 않았습니다. 활성화되기 전까지 전송되는 것은 없습니다.',
-        es: 'En Android, las clasificaciones y los logros de Play Juegos todavía no están activos: no se transmite nada hasta que lo estén.',
-        de: 'Unter Android sind Ranglisten und Erfolge von Play Games noch nicht aktiv: Bis dahin wird nichts übertragen.',
+        fr: "Firebase Analytics associe ces statistiques à un identifiant propre à l'installation et, sur iPhone, à l'identifiant publicitaire seulement si vous avez accepté la demande de suivi ; sinon, Firebase ne reçoit aucun accord publicitaire.",
+        en: 'Firebase Analytics links these statistics to an installation identifier and, on iPhone, to the advertising identifier only if you accepted the tracking request; otherwise, Firebase receives no advertising consent.',
+        es: "Firebase Analytics asocia estas estadísticas a un identificador propio de la instalación y, en iPhone, al identificador publicitario solo si aceptaste la solicitud de seguimiento; de lo contrario, Firebase no recibe ningún consentimiento publicitario.",
+        de: "Firebase Analytics verknüpft diese Statistiken mit einer Kennung der Installation und auf dem iPhone nur dann mit der Werbe-ID, wenn du der Tracking-Anfrage zugestimmt hast; andernfalls erhält Firebase keine Werbeeinwilligung.",
+      },
+      {
+        fr: "Les rappels sont des notifications locales, programmées par l'appareil sans serveur : si vous les acceptez, une notification à 19 h après 2, 5 puis 7 jours sans jouer. Elles se coupent dans les réglages du téléphone. Le partage d'un résultat passe par la feuille de partage du système, avec un simple texte.",
+        en: 'Reminders are local notifications, scheduled by the device with no server: if you accept them, one notification at 7 pm after 2, 5 and then 7 days without playing. They are turned off in the phone settings. Sharing a result goes through the system share sheet, as plain text.',
+        es: "Los recordatorios son notificaciones locales, programadas por el dispositivo sin servidor: si las aceptas, una notificación a las 19:00 tras 2, 5 y luego 7 días sin jugar. Se desactivan en los ajustes del teléfono. Compartir un resultado pasa por la hoja de compartir del sistema, con un simple texto.",
+        de: "Die Erinnerungen sind lokale Benachrichtigungen, die das Gerät ohne Server plant: Wenn du sie erlaubst, eine Benachrichtigung um 19 Uhr nach 2, 5 und dann 7 Tagen ohne Spiel. Sie lassen sich in den Einstellungen des Telefons ausschalten. Das Teilen eines Ergebnisses läuft über das Teilen-Menü des Systems, als einfacher Text.",
+      },
+      {
+        fr: "Le jeu est construit avec le moteur Unity, qui peut transmettre à Unity Technologies des informations techniques sur l'appareil et l'application (modèle, système, identifiant d'installation, adresse IP). Leur traitement est décrit dans la politique d'Unity : https://unity.com/legal/game-player-and-app-user-privacy-policy",
+        en: 'The game is built with the Unity engine, which may send Unity Technologies technical information about the device and the app (model, operating system, installation identifier, IP address). Its processing is described in Unity’s policy: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        es: "El juego está creado con el motor Unity, que puede transmitir a Unity Technologies información técnica sobre el dispositivo y la aplicación (modelo, sistema, identificador de instalación, dirección IP). Su tratamiento se describe en la política de Unity: https://unity.com/legal/game-player-and-app-user-privacy-policy",
+        de: "Das Spiel ist mit der Unity-Engine erstellt, die technische Informationen über das Gerät und die App (Modell, System, Installationskennung, IP-Adresse) an Unity Technologies übermitteln kann. Die Verarbeitung ist in der Datenschutzerklärung von Unity beschrieben: https://unity.com/legal/game-player-and-app-user-privacy-policy",
       },
     ],
   },
@@ -943,22 +1241,40 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // plateformes : adaptateur `com.google.ads.mediation:vungle` dans
   // `android/app/build.gradle.kts`, pod `GoogleMobileAdsMediationVungle` dans
   // `ios/Podfile` — tous deux tirent le SDK Liftoff (VungleAds) avec eux.
+  // Relu le 29 novembre 2026 sur la 1.4.1 (+16, tag v1.4.1, commit 18f1b19) :
+  // `applyFamilyAdPolicy()` (`ads_admob.dart`) règle chaque demande en
+  // `maxAdContentRating: G`, `tagForChildDirectedTreatment: yes` et
+  // `tagForUnderAgeOfConsent: yes`, et `ads_consent.dart` passe
+  // `tagForUnderAgeOfConsent: true` à UMP : annonces non personnalisées, d'où
+  // la note de `ads`. Interstitiel : 2 dessins terminés et 4 minutes au moins
+  // depuis le précédent (`AdMobInterstitialAds`), à la victoire, sauf si
+  // l'invitation à noter la remplace (`ReviewPrompt.followUp`). Vidéos :
+  // `RewardedPlacement` (indices, pièces doublées, booster, cadeau du jour
+  // doublé, déblocage d'un dessin réservé). `ios/Podfile.lock` tire
+  // `GoogleAppMeasurement/IdentitySupport` : IDFA possible si l'ATT est
+  // accepté, d'où `anonymous: false`.
   pixelcraft: {
     platforms: ['iOS', 'Android'],
     localData: [
       'dessins coloriés et cases peintes',
       'toiles du mode libre et timelapses des dessins terminés',
       'dessins importés depuis vos photos',
-      'pièces, indices et boosters',
-      'série de jours, dessin du jour, défis et primes déjà réclamés',
+      'pièces, indices, boosters, cadres et variantes de couleurs débloqués',
+      'série de jours, dessin du jour, cadeau du jour, défis et primes déjà réclamés',
       'trophées et statistiques',
-      'réglages (sons, musique, thème, rappel)',
+      'réglages (sons, musique, thème, rappel, statistiques)',
     ],
     ads: {
       network: 'Google AdMob',
       formats: ['interstitial', 'rewarded'],
       ump: true,
       att: true,
+      notes: [
+        {
+          fr: "Chaque demande d'annonce est marquée comme pouvant concerner un enfant (traitement « enfants » de Google et âge inférieur à celui du consentement) et limitée aux contenus tous publics : Google n'y sert que des annonces non personnalisées, quel que soit votre choix dans l'écran de consentement ou à la demande de suivi.",
+          en: 'Every ad request is tagged as possibly concerning a child (Google’s child-directed treatment and under the age of consent) and limited to content suitable for all audiences: Google only serves non-personalised ads there, whatever you choose in the consent form or at the tracking request.',
+        },
+      ],
       // `ads_consent.dart` expose `showPrivacyOptions()`, et les réglages
       // ouvrent le formulaire dès que la zone du joueur l'exige
       // (`privacyOptionsRequired`) : la clause de retrait est exacte.
@@ -972,9 +1288,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       // Consentement préalable : rien n'est envoyé tant que le joueur n'a pas
       // répondu au bandeau de l'accueil, et le refus est la valeur de départ.
       optOut: true,
+      anonymous: false,
       purpose: {
-        fr: "savoir quels dessins sont terminés ou abandonnés, et recevoir les rapports de plantage pour corriger ce qui casse. Rien n'est envoyé avant votre accord, et le réglage « Statistiques anonymes » le retire à tout moment",
-        en: 'to learn which pictures get finished or abandoned, and to receive crash reports so that what breaks can be fixed. Nothing is sent before you agree, and the « Statistiques anonymes » setting withdraws that agreement at any time',
+        fr: "savoir quels dessins sont terminés ou abandonnés, et recevoir les rapports de plantage pour corriger ce qui casse. Rien n'est envoyé avant votre accord, et le réglage « Statistiques anonymes » le retire à tout moment. Ces mesures ne contiennent ni nom ni contenu personnel ; Firebase y associe toutefois un identifiant propre à l'installation et, sur iPhone, l'identifiant publicitaire de l'appareil si vous avez accepté la demande de suivi",
+        en: 'to learn which pictures get finished or abandoned, and to receive crash reports so that what breaks can be fixed. Nothing is sent before you agree, and the « Statistiques anonymes » setting withdraws that agreement at any time. These measurements contain no name or personal content; Firebase does however attach an installation identifier and, on iPhone, the device advertising identifier if you accepted the tracking request',
       },
     },
     network: {
@@ -985,15 +1302,15 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     accounts: null,
     forChildren: false,
-    updated: '2026-09-07',
+    updated: '2026-11-29',
     notes: [
       {
-        fr: "PixelCraft est gratuit grâce à la publicité, et le reste : aucun achat intégré ne la retire. L'interstitiel n'apparaît qu'entre deux dessins — jamais pendant un coloriage — au plus une fois toutes les quatre minutes et après trois dessins terminés. La vidéo récompensée ne se lance que si vous appuyez vous-même sur le bouton qui la propose (recharge d'indices, pièces doublées, booster supplémentaire).",
-        en: 'PixelCraft is free thanks to advertising, and stays that way: no in-app purchase removes it. The interstitial only appears between two pictures — never while you are colouring — at most once every four minutes and after three finished pictures. The rewarded video only starts if you tap the button offering it yourself (hint refill, doubled coins, extra booster).',
+        fr: "PixelCraft est gratuit grâce à la publicité, et le reste : aucun achat intégré ne la retire. L'interstitiel n'apparaît qu'à la fin d'un dessin — jamais pendant un coloriage —, au plus tous les deux dessins terminés et jamais moins de quatre minutes après le précédent. Les vidéos récompensées ne se lancent que si vous appuyez vous-même sur le bouton qui les propose (recharge d'indices, pièces doublées, booster supplémentaire, cadeau du jour doublé, déblocage d'un dessin réservé).",
+        en: 'PixelCraft is free thanks to advertising, and stays that way: no in-app purchase removes it. The interstitial only appears when a picture is finished — never while you are colouring — at most every two finished pictures and never less than four minutes after the previous one. Rewarded videos only start if you tap the button offering them yourself (hint refill, doubled coins, extra booster, doubled daily gift, unlocking a reserved picture).',
       },
       {
-        fr: "L'écran de consentement publicitaire (UMP) et, sur iOS, la demande de suivi (ATT) sont présentés au lancement. Un refus ne bloque jamais le jeu : les publicités restent affichées, simplement sans personnalisation.",
-        en: 'The advertising consent form (UMP) and, on iOS, the tracking request (ATT) are shown at launch. Declining never blocks the game: ads are still shown, simply without personalisation.',
+        fr: "L'écran de consentement publicitaire (UMP), là où la loi l'exige, puis, sur iOS, la demande de suivi (ATT) sont présentés au lancement. Un refus ne bloque jamais le jeu, et les annonces restent non personnalisées dans tous les cas.",
+        en: 'The advertising consent form (UMP), where the law requires it, and then, on iOS, the tracking request (ATT) are shown at launch. Declining never blocks the game, and ads stay non-personalised in every case.',
       },
       {
         fr: "L'import d'une photo passe par le sélecteur d'images du système : vous choisissez le fichier, la conversion en pixel art est faite sur votre appareil, et l'image obtenue est gardée localement. Ni la photo d'origine ni le dessin ne sont envoyés à un serveur du studio.",
@@ -1023,6 +1340,26 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // IdentitySupport : l'identifiant publicitaire peut être associé si l'ATT
   // est accepté, d'où `anonymous: false`. Données locales : meta_store,
   // run_store, settings_store, review_store (SharedPreferences).
+  // Hold Fire 3.0.0 — relu le 29 novembre 2026 : portage Unity 6 dans
+  // ~/StudioProjects/Multistore/Hold_fire/unity, fusionné sur `main` (commit
+  // 33f8490, bundleVersion 3.0.0, Android 9). `Packages/manifest.json` : AdMob
+  // 11.6.0, adaptateurs Unity Ads 3.22.0 et Liftoff 5.7.10, Firebase Analytics
+  // et Crashlytics 14.1.0, notifications mobiles ; aucun achat intégré.
+  // `Services/AdMobAdLoader.cs` + `Core/Systems/Ads.cs` : ATT au premier écran,
+  // puis UMP et démarrage d'AdMob, retenus pour un nouveau joueur jusqu'à la
+  // fin de la partie guidée (`Ads.Hold`) ; aucune annonce si `CanRequestAds()`
+  // est faux ; toujours ni `ShowPrivacyOptionsForm` ni `RequestConfiguration`.
+  // Cadence (`Core/Sim/GameSession.cs`) : interstitiel toutes les 5 vagues
+  // repoussées à partir de la 4e partie, 60 s au moins après un autre
+  // plein écran, jeu en pause (`AdBreak`) ; interstitiel au retour à l'accueil
+  // toutes les 2 parties, 4 min au moins d'écart. Vidéos : `AdSlot.EndOfRun`
+  // et `Revive`. Unity Ads et Liftoff passent dans `ads.notes` : le relais du
+  // consentement n'est pas fait par le code. `Services/
+  // FirebaseAnalyticsService.cs` : collecte active, sans réglage (événements
+  // de `Core/Systems/Telemetry.cs`). `Services/NotificationsService.cs` :
+  // rappels locaux, autorisation demandée après la première partie achevée.
+  // Sauvegarde : un fichier JSON dans persistentDataPath (`Persistence/`).
+  // `ProjectSettings.asset` : `submitAnalytics: 1`.
   holdfire: {
     platforms: ['iOS', 'Android'],
     localData: [
@@ -1031,8 +1368,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         en: 'best score (highest wave reached)',
       },
       {
-        fr: 'fragments et modules permanents débloqués',
-        en: 'fragments and permanent modules unlocked',
+        fr: 'fragments, modules permanents et progression entre les parties (atelier, grade, record de la Nuit des Néons)',
+        en: 'fragments, permanent modules and progress between runs (workshop, grade, Neon Night best)',
+      },
+      {
+        fr: 'caisse et objectif du jour, série de jours, mécaniques découvertes et apparences de tourelles',
+        en: 'daily crate and objective, day streak, mechanics discovered and turret looks',
       },
       {
         fr: 'partie en cours, pour la reprendre après une interruption',
@@ -1043,8 +1384,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         en: 'settings (language, sound, music, vibration)',
       },
       {
-        fr: "nombre de parties terminées et date de la dernière demande d'avis, pour ne pas la répéter",
-        en: 'number of finished runs and date of the last review request, so it is not repeated',
+        fr: "nombre de parties terminées, date de la dernière demande d'avis et réponse à la proposition de rappels, pour ne pas les répéter",
+        en: 'number of finished runs, date of the last review request and answer to the reminder offer, so they are not repeated',
       },
     ],
     ads: {
@@ -1054,9 +1395,11 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       att: true,
       umpReopen: false,
       familyContent: false,
-      mediation: [
-        { name: 'Unity Ads', privacyUrl: 'https://unity.com/legal/game-player-and-app-user-privacy-policy' },
-        { name: 'Liftoff Monetize (VungleAdsSDK)', privacyUrl: 'https://liftoff.ai/privacy-policy/' },
+      notes: [
+        {
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+        },
       ],
     },
     purchases: [],
@@ -1065,27 +1408,35 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       optOut: false,
       anonymous: false,
       purpose: {
-        fr: "mesurer le déroulement des parties (vague et secteur atteints, victoire ou défaite, sursis utilisé, fragments gagnés, pactes signés) afin d'équilibrer la difficulté, et recevoir les rapports de plantage pour corriger les erreurs. Ces mesures ne contiennent ni nom ni contenu personnel ; Firebase y associe toutefois un identifiant d'installation, et l'identifiant publicitaire de l'appareil — sur iPhone, seulement si vous avez accepté la demande de suivi. Elles ne se désactivent pas depuis le jeu",
-        en: 'measure how runs unfold (wave and sector reached, victory or defeat, revive used, fragments earned, pacts signed) so as to balance the difficulty, and receive crash reports to fix errors. These measurements contain no name or personal content; Firebase does however attach an installation identifier, and the device advertising identifier — on iPhone, only if you accepted the tracking request. They cannot be switched off from within the game',
+        fr: "mesurer le déroulement des parties (vague et secteur atteints, victoire ou défaite, sursis utilisé, fragments gagnés, cartes et pactes choisis, modules achetés, caisse et objectif du jour, publicités proposées) afin d'équilibrer la difficulté, et recevoir les rapports de plantage pour corriger les erreurs. Ces mesures ne contiennent ni nom ni contenu personnel ; Firebase y associe toutefois un identifiant d'installation, et l'identifiant publicitaire de l'appareil — sur iPhone, seulement si vous avez accepté la demande de suivi. Elles ne se désactivent pas depuis le jeu",
+        en: 'measure how runs unfold (wave and sector reached, victory or defeat, revive used, fragments earned, cards and pacts chosen, modules bought, daily crate and objective, ads offered) so as to balance the difficulty, and receive crash reports to fix errors. These measurements contain no name or personal content; Firebase does however attach an installation identifier, and the device advertising identifier — on iPhone, only if you accepted the tracking request. They cannot be switched off from within the game',
       },
     },
     network: {
       purpose: {
-        fr: "le chargement des publicités et de leur écran de consentement, puis l'envoi des statistiques de partie et des rapports de plantage à Firebase. Le jeu lui-même se joue hors ligne",
-        en: 'loading advertising and its consent form, then sending run statistics and crash reports to Firebase. The game itself plays offline',
+        fr: "le chargement des publicités (Google et, par la médiation, Unity Ads et Liftoff) et de leur écran de consentement, puis l'envoi des statistiques de partie et des rapports de plantage à Firebase. Le jeu lui-même se joue hors ligne",
+        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff) and their consent form, then sending run statistics and crash reports to Firebase. The game itself plays offline',
       },
     },
     accounts: null,
     forChildren: false,
-    updated: '2026-09-24',
+    updated: '2026-11-29',
     notes: [
       {
-        fr: "Hold Fire est gratuit grâce à la publicité, et aucun achat intégré ne la retire. Un interstitiel peut s'afficher toutes les trois vagues, au début de la phase de construction : le jeu est alors figé, et l'annonce n'interrompt jamais une vague en cours. Un autre peut s'afficher en revenant à l'accueil, après une fin de partie ou un abandon depuis la pause, au plus une fois toutes les trois parties et jamais moins de quatre minutes après une autre annonce. Les deux vidéos récompensées — le sursis, qui permet de reprendre la vague, et le doublement des fragments en fin de partie — ne se lancent que si vous appuyez vous-même sur leur bouton.",
-        en: 'Hold Fire is free thanks to advertising, and no in-app purchase removes it. An interstitial may appear every three waves, at the start of the build phase: the game is frozen, and the ad never interrupts a wave in progress. Another may appear when you return to the home screen, after a run ends or when you quit from the pause menu, at most once every three runs and never less than four minutes after another ad. The two rewarded videos — the revive, which lets you resume the wave, and doubling your fragments at the end of a run — only start if you tap their button yourself.',
+        fr: "Hold Fire est gratuit grâce à la publicité, et aucun achat intégré ne la retire. À partir de la quatrième partie, un interstitiel peut s'afficher toutes les cinq vagues repoussées, entre deux vagues : le jeu est alors mis en pause, et l'annonce n'interrompt jamais une vague en cours. Un autre peut s'afficher en revenant à l'accueil, après une fin de partie ou un abandon depuis la pause, au plus une fois toutes les deux parties et jamais moins de quatre minutes après une autre annonce. Les deux vidéos récompensées — le sursis, qui permet de reprendre la vague, et le doublement des fragments en fin de partie — ne se lancent que si vous appuyez vous-même sur leur bouton.",
+        en: 'Hold Fire is free thanks to advertising, and no in-app purchase removes it. From the fourth run on, an interstitial may appear every five waves held, between two waves: the game is then paused, and the ad never interrupts a wave in progress. Another may appear when you return to the home screen, after a run ends or when you quit from the pause menu, at most once every two runs and never less than four minutes after another ad. The two rewarded videos — the revive, which lets you resume the wave, and doubling your fragments at the end of a run — only start if you tap their button yourself.',
       },
       {
-        fr: "L'écran de consentement publicitaire (UMP) puis, sur iPhone, la demande de suivi (ATT) sont présentés au lancement. Un refus ne bloque jamais le jeu : les publicités restent affichées, sans personnalisation.",
-        en: 'The advertising consent form (UMP) and then, on iPhone, the tracking request (ATT) are shown at launch. Declining never blocks the game: ads are still shown, without personalisation.',
+        fr: "Sur iPhone, la demande de suivi (ATT) est présentée au lancement. L'écran de consentement publicitaire (UMP) vient ensuite, avant tout chargement d'annonce ; pour un nouveau joueur, il attend la fin de la partie guidée. Un refus ne bloque jamais le jeu : les publicités restent affichées, sans personnalisation.",
+        en: 'On iPhone, the tracking request (ATT) is shown at launch. The advertising consent form (UMP) comes next, before any ad is loaded; for a new player, it waits until the guided first run is over. Declining never blocks the game: ads are still shown, without personalisation.',
+      },
+      {
+        fr: "Les rappels sont des notifications locales, programmées par l'appareil sans serveur ; l'autorisation n'est demandée qu'une fois, après votre première partie achevée, et se retire dans les réglages du téléphone.",
+        en: 'Reminders are local notifications, scheduled by the device with no server; permission is only asked once, after your first finished run, and can be withdrawn in the phone settings.',
+      },
+      {
+        fr: "Depuis la version 3.0, le jeu est construit avec le moteur Unity, qui peut transmettre à Unity Technologies des informations techniques sur l'appareil et l'application (modèle, système, identifiant d'installation, adresse IP). Leur traitement est décrit dans la politique d'Unity : https://unity.com/legal/game-player-and-app-user-privacy-policy",
+        en: 'Since version 3.0, the game is built with the Unity engine, which may send Unity Technologies technical information about the device and the app (model, operating system, installation identifier, IP address). Its processing is described in Unity’s policy: https://unity.com/legal/game-player-and-app-user-privacy-policy',
       },
     ],
   },
@@ -1257,9 +1608,16 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       { fr: 'statistiques de jeu (écran « Ton cerveau ») et historique de vos duels', en: 'game statistics (the “Your brain” screen) and your duel history' },
       { fr: 'réglages (sons, vibrations, effets réduits) et thème choisi', en: 'settings (sounds, vibrations, reduced effects) and chosen theme' },
     ],
-    // AdMobAds.cs : interstitiel et vidéo récompensée (interstitiel récompensé
-    // sur iOS), pas de bannière. Médiation : paquets
+    // AdMobAds.cs : interstitiel et vidéo récompensée, pas de bannière. Médiation : paquets
     // com.google.ads.mobile.mediation.unity et .liftoffmonetize (manifest).
+    // Relu le 29 novembre 2026 sur la 4.0.1 en ligne (origin/main fb7b0dd, tags
+    // release/4.0.1-284 iOS et release/4.0.1-19 Android) : seul c8cab0e touche
+    // la confidentialité — Unity Ads réellement servi par la médiation (enchères)
+    // sur les deux plateformes, vidéo récompensée au format `RewardedAd` partout
+    // (plus d'interstitiel récompensé sur iOS), et sur iOS, faute de chaîne TCF,
+    // la réponse ATT transmise à Unity Ads (`SetConsentMetaData` gdpr.consent /
+    // privacy.consent) avant `MobileAds.Initialize` ; sur Android, l'adaptateur
+    // relaie la chaîne TCF d'UMP. Liftoff reste embarqué (mappage incomplet).
     // Consentement (NativeConsentFlow.cs) : ATT seul sur iOS, UMP sur Android ;
     // « Options de confidentialité » rouvre le formulaire UMP sur Android et les
     // réglages de l'app sur iOS. Aucun réglage de contenu familial.
@@ -1279,6 +1637,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         {
           fr: "Sur Android, cet écran de consentement s'affiche via Google User Messaging Platform dans les pays où il est requis ; sur iPhone, seule la demande de suivi d'Apple est présentée, et vous changez ce choix dans les réglages de l'appareil, que le bouton « Options de confidentialité » du jeu ouvre directement.",
           en: 'On Android, this consent screen is shown through Google User Messaging Platform in the countries where it is required; on iPhone only Apple’s tracking request is shown, and you change that choice in the device settings, which the game’s “Privacy options” button opens directly.',
+        },
+        {
+          fr: "Sur iPhone, votre réponse à la demande de suivi est aussi transmise à Unity Ads avant tout chargement d'annonce : seul un « Autoriser » lui permet la publicité personnalisée. Sur Android, Unity Ads reçoit les choix faits dans l'écran de consentement.",
+          en: 'On iPhone, your answer to the tracking request is also passed on to Unity Ads before any ad is loaded: only “Allow” lets it personalise ads. On Android, Unity Ads receives the choices made in the consent screen.',
         },
       ],
     },
@@ -1330,56 +1692,222 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       },
     ],
     forChildren: false,
-    updated: '2026-11-12',
+    updated: '2026-11-29',
   },
 
+  // Glyphe 2.1 (build 14) — relu le 29 novembre 2026 dans
+  // ~/StudioProjects/AppStore/glyphe/ios (commits d1f0d5b et f457118 ; 9cd279f
+  // ne touche pas au code). Paquets du pbxproj : GoogleMobileAds,
+  // GoogleUserMessagingPlatform, FirebaseAnalytics, FirebaseAuth,
+  // FirebaseFirestore, FirebaseAppCheck. `Services/AdsManager.swift` : UMP
+  // (`loadAndPresentIfRequired`) puis ATT, interstitiel en fin de partie du Code
+  // et vidéo récompensée pour un indice ; la bannière (`BannerAdView`) n'est
+  // affichée nulle part ; aucun appel à `presentPrivacyOptionsForm`, d'où
+  // `umpReopen: false` ; aucun `maxAdContentRating`. Glyphe+ coupe toute
+  // publicité, vidéos comprises (`isPlus`). `Services/AnalyticsService.swift` :
+  // Firebase Analytics, jamais désactivé (`setEnabled` n'est appelé nulle part),
+  // produit SPM avec prise en charge de l'IDFA. `Services/FirebaseLeaderboardService.swift`
+  // + `LeaderboardStore.swift` + `firebase/firestore.rules` : connexion anonyme
+  // Firebase Auth, envoi automatique de chaque résultat du jour (Code et Ordre)
+  // dans `days/{énigme}/results/{uid}` et `players/{uid}`, lisibles par tous,
+  // avec le pseudo (1 à 20 caractères, « Anonyme » par défaut) ; App Check
+  // (DeviceCheck). `GameCenterService.swift` : classements Game Center global,
+  // du jour et de la semaine. `NotificationService.swift` : rappels locaux.
+  // iPhone et iPad (`TARGETED_DEVICE_FAMILY = "1,2"`). L'ancienne phrase
+  // « synchronisation à votre demande » était fausse : l'envoi est automatique.
   glyphe: {
-    platforms: ['iOS'],
-    localData: ['séries', 'scores', 'thème choisi'],
-    ads: adFunded('Glyphe+'),
-    purchases: [
-      { kind: 'non-consumable', what: 'le retrait de la publicité et les indices illimités (« Glyphe+ »)', productId: 'com.appcraft31.glyphe.plus' },
+    platforms: ['iOS', 'iPadOS'],
+    localData: [
+      { fr: 'série, résultats du Code et de l’Ordre des jours joués, et parties en cours', en: 'streak, Code and Order results for the days played, and games in progress' },
+      { fr: 'score total, pseudo choisi et résultats en attente d’envoi au classement', en: 'total score, chosen nickname and results waiting to be sent to the leaderboard' },
+      { fr: 'réglages (apparence, son, vibrations, rappels, mode daltonien) et état de l’achat Glyphe+', en: 'settings (appearance, sound, vibrations, reminders, colour-blind mode) and Glyphe+ purchase status' },
     ],
-    analytics: null,
-    network: { purpose: 'la synchronisation du classement en ligne, à votre demande' },
-    accounts: { service: 'Game Center', what: 'le classement mondial' },
+    ads: {
+      network: 'Google AdMob',
+      formats: ['interstitial', 'rewarded'],
+      ump: true,
+      umpReopen: false,
+      att: true,
+      familyContent: false,
+      removedBy: 'Glyphe+',
+      notes: [
+        {
+          fr: "L'interstitiel s'affiche à la fermeture de l'écran de résultat d'une partie du Code, jamais pendant que vous cherchez. La vidéo récompensée ne se lance que si vous demandez vous-même un indice supplémentaire.",
+          en: 'The interstitial appears when you close the result screen of a Code game, never while you are solving. The rewarded video only starts if you ask for an extra hint yourself.',
+        },
+      ],
+    },
+    purchases: [
+      { kind: 'non-consumable', what: { fr: 'le retrait de toute la publicité et les indices illimités (« Glyphe+ »)', en: 'removal of all advertising and unlimited hints (“Glyphe+”)' }, productId: 'com.appcraft31.glyphe.plus' },
+    ],
+    analytics: {
+      vendors: ['Firebase Analytics'],
+      optOut: false,
+      anonymous: false,
+      purpose: {
+        fr: "comprendre comment le jeu est joué et l'améliorer : énigmes du Code et de l'Ordre commencées, réussies ou perdues (numéro, essais, vérifications, indices, score), parties d'entraînement, indices utilisés, partages, affichages de l'offre Glyphe+, achats et vidéos récompensées regardées, avec les mesures automatiques de Firebase (sessions, modèle et système de l'appareil, pays, version du jeu, identifiant propre à l'installation). Cette remontée démarre au lancement et le jeu ne propose pas de réglage pour la couper. L'identifiant publicitaire de l'appareil peut y être associé si vous avez autorisé le suivi",
+        en: 'understand how the game is played and improve it: Code and Order puzzles started, solved or failed (number, guesses, checks, hints, score), training games, hints used, shares, views of the Glyphe+ offer, purchases and rewarded videos watched, along with Firebase’s automatic measurements (sessions, device model and operating system, country, game version, an installation identifier). This starts at launch and the game offers no setting to turn it off. The device’s advertising identifier may be linked to it if you have allowed tracking',
+      },
+    },
+    network: {
+      purpose: {
+        fr: "l'envoi de vos résultats du jour au classement en ligne (Firebase), le chargement des publicités (Google AdMob) et de l'écran de consentement, l'envoi des statistiques (Firebase Analytics), les achats (App Store) et les classements Game Center. L'énigme du jour se joue hors ligne : un résultat qui n'a pas pu partir est renvoyé à la prochaine connexion",
+        en: 'sending your daily results to the online leaderboard (Firebase), loading ads (Google AdMob) and the consent form, sending statistics (Firebase Analytics), purchases (App Store) and Game Center leaderboards. The daily puzzle can be played offline: a result that could not be sent is resent at the next connection',
+      },
+    },
+    accounts: {
+      service: 'Game Center',
+      what: 'les classements',
+      bodyTitle: 'service',
+      body: [
+        {
+          fr: "Glyphe ne vous demande jamais de créer un compte. Pour les classements du jour, de la semaine et des Maîtres, le jeu ouvre une session anonyme auprès de Firebase Authentication (Google) : un identifiant aléatoire, sans nom, adresse e-mail ni numéro de téléphone. Firebase App Check vérifie au passage, par le service DeviceCheck d'Apple, que la demande vient bien de l'application.",
+          en: 'Glyphe never asks you to create an account. For the daily, weekly and Masters leaderboards, the game opens an anonymous session with Firebase Authentication (Google): a random identifier, with no name, email address or phone number. Firebase App Check also verifies, through Apple’s DeviceCheck service, that the request really comes from the app.',
+        },
+        {
+          fr: "À la fin de chaque énigme du jour (le Code, puis l'Ordre), le jeu envoie automatiquement à Cloud Firestore (Google) : cet identifiant, votre pseudo (1 à 20 caractères, « Anonyme » tant que vous n'en avez pas choisi), le numéro de l'énigme, votre score, le nombre d'essais, d'indices et de vérifications, et le temps passé, qui départage les ex æquo. Ces résultats et votre pseudo sont visibles de tous les joueurs dans les classements. Les parties d'entraînement ne sont pas envoyées.",
+          en: 'At the end of each daily puzzle (the Code, then the Order), the game automatically sends to Cloud Firestore (Google): this identifier, your nickname (1 to 20 characters, “Anonymous” until you choose one), the puzzle number, your score, the number of guesses, hints and checks, and the time spent, which breaks ties. These results and your nickname are visible to all players in the leaderboards. Training games are not sent.',
+        },
+        {
+          fr: "Si vous êtes connecté à Game Center, vos scores du jour, de la semaine et votre total sont aussi envoyés à Apple, avec votre pseudonyme Game Center. Pour faire effacer vos résultats du classement en ligne, écrivez-nous en indiquant votre pseudo.",
+          en: 'If you are signed in to Game Center, your daily and weekly scores and your total are also sent to Apple, with your Game Center alias. To have your results deleted from the online leaderboard, write to us with your nickname.',
+        },
+      ],
+    },
     forChildren: false,
-    updated: REVIEWED,
+    updated: '2026-11-29',
+    notes: [
+      {
+        fr: "Les rappels de l'énigme du jour sont des notifications locales : programmées par l'appareil, sans serveur. L'autorisation vous est demandée, et vous pouvez la couper dans les réglages du jeu ou de l'appareil.",
+        en: 'Daily puzzle reminders are local notifications: scheduled by the device, with no server involved. You are asked for permission, and you can turn them off in the game’s or the device’s settings.',
+      },
+    ],
   },
 
+  // Binero 2.3.1 — relu le 29 novembre 2026 dans
+  // ~/StudioProjects/Multistore/binero/binero_Unity, commit c43c5f6 (branche
+  // `chore/version-2.3.1`, « Version 2.3.1 (iOS 2026111701, Android
+  // 2026111701) ») ; Unity 6, iOS et Android, remplace les apps Swift et
+  // Flutter. `Packages/manifest.json` : AdMob 11.6.0 + adaptateurs Liftoff
+  // 5.7.10 et Unity Ads 3.22.0, Firebase Analytics et Crashlytics 14.1.0,
+  // Unity IAP 4.15, Unity Analytics 6.3, Authentication, Cloud Code,
+  // Leaderboards, notifications mobiles (symboles `BINERO_UNITY_ANALYTICS` et
+  // `BINERO_UGS` posés par `Binero.App.asmdef`).
+  // `App/Services/Ads.cs` : UMP d'abord ; refus explicite → écran bloquant
+  // « Un consentement est nécessaire » (`AppRoot.UpdateConsentGate`) ; ATT
+  // ensuite, en parallèle du démarrage d'AdMob ; « Options de
+  // confidentialité » dans les réglages quand UMP l'exige
+  // (`ShowPrivacyOptionsForm`) ; aucune `RequestConfiguration`. Interstitiel :
+  // aucune sur les 3 premières victoires, puis une sur deux
+  // (`Core/DailyChallenge.cs`, `ConsumeAd`), jamais avec le mode libre acheté.
+  // Vidéos : +50 pièces, sauver la série. Unity Ads et Liftoff en `ads.notes`.
+  // `App/Services/Platform.cs` : `StoreService` (achat
+  // `com.appcraft31.binero.freemode`, `binero_freemode` sur Play, qui supprime
+  // aussi les interstitiels), Game Center (iOS : `com.binero.level.reached`,
+  // niveau atteint), `Analytics` (Firebase + Unity Analytics, mêmes
+  // événements, dont `ad_impression` avec revenu ; collecte active en
+  // production, sans réglage), Crashlytics, rappels locaux.
+  // `App/Services/DailyBoard.cs` + `cloud_code/*.js` : session anonyme Unity,
+  // six classements du jour `Daily_{Easy|Normal|Expert}_{iOS|Android}`, heure
+  // de départ et temps en Cloud Save protégé, pièces selon le rang.
+  // `ProjectSettings.asset` : `submitAnalytics: 1`.
   binero: {
-    platforms: ['iOS'],
-    localData: ['progression du mode histoire', 'meilleurs temps', 'réglages'],
-    // Binero n'affiche pas de bannière : AdManager ne charge qu'un interstitiel
-    // et une vidéo récompensée. Depuis la 1.4.4, la médiation AdMob peut confier
-    // l'annonce à Liftoff Monetize, dont le SDK est embarqué dans l'app.
+    platforms: ['iOS', 'Android'],
+    localData: [
+      { fr: 'niveau courant et meilleur niveau du mode histoire, pièces', en: 'current and best story mode level, coins' },
+      { fr: 'défis du jour résolus, série de jours et temps', en: 'daily challenges solved, day streak and times' },
+      { fr: 'parties en cours (histoire, défis du jour, mode libre)', en: 'games in progress (story, daily challenges, free mode)' },
+      { fr: 'statistiques de jeu', en: 'game statistics' },
+      { fr: 'achat du mode libre', en: 'free mode purchase' },
+      { fr: 'réglages (aides, sons, vibrations, langue, rappels et leur heure)', en: 'settings (assists, sounds, vibration, language, reminders and their time)' },
+      { fr: "temps du défi en attente d'envoi au classement, demandes d'avis déjà faites", en: 'challenge times waiting to be sent to the leaderboard, review requests already made' },
+    ],
     ads: {
       network: 'Google AdMob',
       formats: ['interstitial', 'rewarded'],
       ump: true,
       att: true,
-      mediation: [
-        { name: 'Liftoff Monetize (VungleAdsSDK)', privacyUrl: 'https://liftoff.ai/privacy-policy/' },
+      attDetail: {
+        fr: "Sur iOS, le système vous demande, après l'écran de consentement publicitaire, si vous autorisez le suivi de votre activité. Si vous refusez, aucun identifiant publicitaire (IDFA) n'est partagé et les annonces ne sont pas personnalisées.",
+        en: 'On iOS, after the advertising consent form, the system asks whether you allow tracking of your activity. If you decline, no advertising identifier (IDFA) is shared and ads are not personalised.',
+      },
+      familyContent: false,
+      notes: [
+        {
+          fr: "Binero est gratuit grâce à la publicité. Si vous refusez explicitement le consentement publicitaire dans l'écran prévu à cet effet, le jeu affiche « Un consentement est nécessaire » et vous propose de revoir votre choix : il n'est pas jouable sans consentement. Là où cet écran est exigé, « Options de confidentialité » dans les réglages le rouvre.",
+          en: 'Binero is free thanks to advertising. If you explicitly decline advertising consent in the consent form, the game shows “Consent is required” and offers to revisit your choice: it cannot be played without consent. Where this form is required, “Privacy options” in the settings reopens it.',
+        },
+        {
+          fr: "Aucune annonce plein écran pendant les trois premières grilles résolues, puis au plus une grille résolue sur deux, à la sortie de l'écran de victoire. Les vidéos récompensées ne se lancent que si vous touchez leur bouton : +50 pièces, ou sauver votre série de défis du jour. L'achat du mode libre supprime les annonces plein écran ; les vidéos récompensées restent proposées.",
+          en: 'No full-screen ad during the first three solved grids, then at most one solved grid in two, when leaving the victory screen. Rewarded videos only start if you tap their button: +50 coins, or saving your daily challenge streak. The free mode purchase removes full-screen ads; rewarded videos are still offered.',
+        },
+        {
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+        },
       ],
     },
     purchases: [
-      { kind: 'non-consumable', what: 'le mode libre', productId: 'com.appcraft31.binero.freemode' },
+      {
+        kind: 'non-consumable',
+        what: { fr: 'le mode libre (difficulté au choix, sans annonce plein écran)', en: 'free mode (choice of difficulty, no full-screen ads)' },
+        productId: 'com.appcraft31.binero.freemode',
+      },
     ],
-    // Firebase Analytics est lié à l'app (AppAnalytics) : événements de partie et
-    // d'affichage publicitaire. Aucun réglage de l'app ne permet de les couper.
     analytics: {
-      vendors: ['Firebase Analytics'],
+      vendors: ['Firebase Analytics', 'Firebase Crashlytics', 'Unity Analytics'],
       optOut: false,
+      anonymous: false,
       purpose: {
-        fr: "mesurer l'usage du jeu et les revenus publicitaires, et évaluer l'efficacité des campagnes d'acquisition",
-        en: 'measure game usage and advertising revenue, and assess the effectiveness of acquisition campaigns',
+        fr: "comprendre comment le jeu est utilisé, l'améliorer, corriger ses plantages et mesurer ses revenus publicitaires : sessions, informations sur l'appareil et l'application, identifiants propres à l'installation, parties (mode, taille et difficulté de la grille, durée, indices, niveau), défis du jour, série, achats, rappels, publicités demandées, affichées ou cliquées et revenu de chaque annonce, ainsi que les rapports de plantage. Firebase peut y associer, sur iPhone, l'identifiant publicitaire si vous avez accepté la demande de suivi. Ces mesures sont envoyées à Google (Firebase) et à Unity Technologies (https://unity.com/legal/game-player-and-app-user-privacy-policy), et ne se désactivent pas depuis le jeu",
+        en: 'understand how the game is used, improve it, fix crashes and measure its ad revenue: sessions, device and app information, installation identifiers, games (mode, grid size and difficulty, duration, hints, level), daily challenges, streak, purchases, reminders, ads requested, shown or clicked and the revenue of each ad, as well as crash reports. On iPhone, Firebase may link them to the advertising identifier if you accepted the tracking request. These measurements are sent to Google (Firebase) and Unity Technologies (https://unity.com/legal/game-player-and-app-user-privacy-policy), and cannot be switched off from within the game',
       },
     },
-    network: null,
-    accounts: { service: 'Game Center', what: 'le classement mondial des meilleurs temps' },
+    network: {
+      purpose: {
+        fr: "charger les publicités (Google et, par la médiation, Unity Ads et Liftoff) et leur écran de consentement, envoyer les statistiques et rapports de plantage (Firebase, Unity Analytics), vérifier l'achat du mode libre (App Store ou Google Play), publier votre temps au classement du jour (Unity Gaming Services) et votre niveau à Game Center. Les grilles se jouent hors ligne : sans connexion, seul le classement du jour est indisponible",
+        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff) and their consent form, sending statistics and crash reports (Firebase, Unity Analytics), verifying the free mode purchase (App Store or Google Play), posting your time to the daily leaderboard (Unity Gaming Services) and your level to Game Center. Grids play offline: without a connection, only the daily leaderboard is unavailable',
+      },
+    },
+    accounts: {
+      service: 'Unity Gaming Services',
+      what: 'le classement du jour',
+      bodyTitle: 'service',
+      body: [
+        {
+          fr: "Binero ne vous demande jamais de créer un compte, ni adresse e-mail, ni mot de passe.",
+          en: 'Binero never asks you to create an account, nor for an email address or a password.',
+        },
+        {
+          fr: "Classement du jour. Binero utilise Unity Authentication, Unity Cloud Code, Cloud Save et Leaderboards, des services de Unity Technologies. Au lancement, et à chaque retour dans le jeu, celui-ci se connecte à un compte de joueur anonyme (pour envoyer les temps en attente et récupérer les récompenses du classement du jour) : un identifiant de joueur et un pseudo générés automatiquement par Unity, sans lien avec votre identité.",
+          en: 'Daily leaderboard. Binero uses Unity Authentication, Unity Cloud Code, Cloud Save and Leaderboards, services provided by Unity Technologies. At launch, and whenever you come back to the game, it signs in to an anonymous player account (to send pending times and collect daily leaderboard rewards): a player identifier and a nickname generated automatically by Unity, unrelated to your identity.',
+        },
+        {
+          fr: "Pendant l'ouverture du défi (7 h à 21 h UTC), le jeu envoie l'heure de départ de la grille, puis votre temps à la première résolution, avec la difficulté et le système (iOS ou Android). Sans connexion, ce temps attend sur l'appareil. Votre pseudo, votre rang et votre temps sont visibles des autres joueurs du même système ; à la clôture, le serveur calcule les pièces dues selon votre rang.",
+          en: 'While the challenge is open (7 am to 9 pm UTC), the game sends the grid’s start time, then your time when you first solve it, with the difficulty and the system (iOS or Android). Without a connection, the time waits on the device. Your nickname, rank and time are visible to other players on the same system; at closing, the server works out the coins due for your rank.',
+        },
+        {
+          fr: "Unity reçoit aussi les informations techniques nécessaires à la connexion, dont votre adresse IP, et les traite selon sa politique de confidentialité : https://unity.com/legal/privacy-policy. Le jeu ne propose pas de suppression intégrée : pour faire supprimer votre compte de classement et vos temps, écrivez-nous en indiquant votre pseudo tel qu'affiché dans le classement.",
+          en: 'Unity also receives the technical information needed for the connection, including your IP address, and processes it under its privacy policy: https://unity.com/legal/privacy-policy. The game has no built-in deletion: to have your leaderboard account and times deleted, write to us with your nickname as shown in the leaderboard.',
+        },
+        {
+          fr: "Game Center. Sur iPhone et iPad, si vous êtes connecté à Game Center, votre niveau atteint est envoyé au classement mondial, avec votre pseudonyme Apple, par le service d'Apple.",
+          en: 'Game Center. On iPhone and iPad, if you are signed in to Game Center, your level reached is sent to the global leaderboard, with your Apple nickname, through Apple’s service.',
+        },
+      ],
+    },
     forChildren: false,
-    // Revu à l'ajout de la médiation Liftoff Monetize (app 1.4.4).
-    updated: '2026-08-18',
+    updated: '2026-11-29',
+    notes: [
+      {
+        fr: "Les rappels sont des notifications locales, programmées par l'appareil sans serveur ; l'autorisation est demandée après votre deuxième grille résolue, et les rappels se coupent dans les réglages du jeu.",
+        en: 'Reminders are local notifications, scheduled by the device with no server; permission is asked after your second solved grid, and reminders can be turned off in the game settings.',
+      },
+      {
+        fr: "Le jeu est construit avec le moteur Unity, qui peut transmettre à Unity Technologies des informations techniques sur l'appareil et l'application (modèle, système, identifiant d'installation, adresse IP). Leur traitement est décrit dans la politique d'Unity : https://unity.com/legal/game-player-and-app-user-privacy-policy",
+        en: 'The game is built with the Unity engine, which may send Unity Technologies technical information about the device and the app (model, operating system, installation identifier, IP address). Its processing is described in Unity’s policy: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+      },
+    ],
   },
 
   // Zenkuro 2.0 — lu dans AppStore/zenkuro/unity (Unity 6) le 13 novembre 2026.
@@ -1393,6 +1921,13 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // pour la couper. Événements : tutorial_begin/complete, game_start, game_win,
   // game_leave, game_restart, hint_used, rules_open, garden_reward, ad_show,
   // remove_ads_*. iOS et Android (Google Play, même identifiant).
+  // Relu le 29 novembre 2026 sur la 2.0.1 en ligne sur les deux stores
+  // (~/StudioProjects/Multistore/zenkuro, Unity remonté à la racine,
+  // origin/main 9d50689, build 2026111701) : la 2.0.1 ne change que la
+  // péremption des annonces préchargées (`NativeAds.cs`, `AdFreshness` dans
+  // `Stores.cs`). Mêmes paquets (`Packages/manifest.json`), même
+  // `ShowPrivacyOptionsForm`, Crashlytics et Analytics seulement en production
+  // (`NativeAnalytics.cs`). Rien à changer.
   zenkuro: {
     platforms: ['iOS', 'Android'],
     localData: [
@@ -1551,34 +2086,90 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     updated: '2026-11-26',
   },
 
+  // Contrée 1.4.0 (14) — relu dans ~/StudioProjects/AppStore/Contree (`main`,
+  // d906d3f) le 29 novembre 2026. `project.yml` : GoogleMobileAds 13, UMP,
+  // adaptateurs de médiation Liftoff Monetize et Unity Ads, FirebaseAnalytics
+  // + FirebaseAnalyticsIdentitySupport (IDFA si ATT accepté) + Crashlytics,
+  // iPhone seul (`TARGETED_DEVICE_FAMILY` 1). `Ads/AdsManager.swift` : UMP puis
+  // ATT au lancement, interstitiel (une manche sur deux, 90 s minimum,
+  // `AdConfig.swift`) et vidéo récompensée (pause de 30 min sans pub, pièces,
+  // double gain, indice), aucune bannière, aucun `presentPrivacyOptionsForm`
+  // (`umpReopen: false`), aucune `RequestConfiguration` (`familyContent:
+  // false`). Médiation décrite dans `ads.notes`, pas dans `mediation` : le
+  // relais du consentement n'a pas été vérifié sur appareil.
+  // `Ads/AdRevenueReporter.swift` : revenu de chaque impression envoyé à
+  // Firebase. `Engine/AnalyticsService.swift` : aucun interrupteur dans l'app.
+  // `Store/StoreManager.swift` : removeads + 3 packs de pièces. Game Center :
+  // `GameCenterManager.swift` (connexion au lancement) et `MatchManager.swift`
+  // (GKMatch, partie rapide ou privée par code, aucun chat) ; aucun classement.
   contree: {
     platforms: ['iOS'],
-    localData: ['parties en cours', 'statistiques', 'réglages', 'pièces et dos de cartes'],
-    ads: adFunded(),
-    purchases: [
-      { kind: 'non-consumable', what: 'le retrait de la publicité', productId: 'com.appcraft31.contree.removeads' },
-      { kind: 'consumable', what: 'des pièces (3 packs)', productId: 'com.appcraft31.contree.coins.small' },
+    localData: [
+      { fr: 'partie et manche en cours', en: 'game and round in progress' },
+      { fr: 'statistiques de vos parties', en: 'your game statistics' },
+      { fr: 'pièces, dos de cartes et cosmétiques achetés', en: 'coins, card backs and cosmetics bought' },
+      { fr: 'progression du tutoriel', en: 'tutorial progress' },
+      {
+        fr: 'réglages, état de l’achat « Sans publicité », fin de la pause publicitaire et compteurs de la demande de note',
+        en: 'settings, “Ad-free” purchase status, end of the ad break and rating request counters',
+      },
     ],
-    // Firebase Analytics (avec IDFA si le suivi est accepté) et Crashlytics
-    // sont liés dans project.yml ; aucun réglage ne les coupe dans l'app.
+    ads: {
+      network: 'Google AdMob',
+      formats: ['interstitial', 'rewarded'],
+      ump: true,
+      att: true,
+      umpReopen: false,
+      familyContent: false,
+      // Pas de `removedBy` : « Sans publicité » retire l'interstitiel, mais les
+      // vidéos récompensées facultatives (pièces, double gain, indice) restent.
+      notes: [
+        {
+          fr: "Une annonce plein écran (interstitiel) peut s'afficher entre deux manches, au plus une manche sur deux et une fois toutes les 90 secondes, jamais pendant le jeu ; l'achat « Sans publicité » la supprime. La vidéo récompensée est toujours facultative : elle ne se lance que si vous touchez son bouton (une demi-heure sans publicité, des pièces, doubler le gain d'une victoire, un indice). Le jeu n'affiche pas de bannière.",
+          en: 'A full-screen ad (interstitial) may appear between two rounds, at most every other round and once every 90 seconds, never during play; the “Ad-free” purchase removes it. The rewarded video is always optional: it only starts if you tap its button (half an hour without ads, coins, doubling a win’s reward, a hint). The game shows no banners.',
+        },
+        {
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.io/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.io/privacy-policy/',
+        },
+      ],
+    },
+    purchases: [
+      { kind: 'non-consumable', what: { fr: 'le retrait des annonces plein écran (« Sans publicité »)', en: 'the removal of full-screen ads (“Ad-free”)' }, productId: 'com.appcraft31.contree.removeads' },
+      { kind: 'consumable', what: { fr: 'des pièces pour la boutique de dos de cartes (3 packs)', en: 'coins for the card back shop (3 packs)' }, productId: 'com.appcraft31.contree.coins.small' },
+    ],
     analytics: {
       vendors: ['Firebase Analytics', 'Firebase Crashlytics'],
       optOut: false,
       anonymous: false,
       purpose: {
-        fr: "mesurer l'usage du jeu (parties jouées, manches, achats, vidéos regardées) et recevoir les rapports de plantage, pour l'améliorer. L'identifiant publicitaire de l'appareil n'est associé à ces mesures que si vous avez accepté la demande de suivi",
-        en: 'measure how the game is used (games and rounds played, purchases, videos watched) and receive crash reports, in order to improve it. The device advertising identifier is only associated with these measurements if you accepted the tracking request',
+        fr: "comprendre comment le jeu est joué, l'améliorer et corriger ses plantages : parties et manches jouées, tutoriel, recherche et lancement de parties en ligne, pièces gagnées, achats et offre « Sans publicité », annonces demandées, affichées ou manquées, avec le revenu de chaque impression publicitaire, ainsi que les données automatiques de Firebase (identifiant d'instance, appareil, système, version, pays, sessions). Ces mesures servent aussi à suivre les revenus publicitaires du jeu. L'identifiant publicitaire de l'appareil (IDFA) ne leur est associé que si vous avez accepté la demande de suivi",
+        en: 'understanding how the game is played, improving it and fixing crashes: games and rounds played, tutorial, online game searches and starts, coins earned, purchases and the “Ad-free” offer, ads requested, shown or missed, with the revenue of each ad impression, plus Firebase’s automatic data (instance identifier, device, operating system, version, country, sessions). These measurements are also used to track the game’s ad revenue. The device advertising identifier (IDFA) is only associated with them if you accepted the tracking request',
       },
     },
     network: {
       purpose: {
-        fr: "le chargement des publicités et de leur écran de consentement, l'envoi des statistiques d'usage et des rapports de plantage à Firebase, et Game Center pour les parties en ligne et le classement. Le mode solo fonctionne hors ligne",
-        en: 'loading ads and their consent form, sending usage statistics and crash reports to Firebase, and Game Center for online games and the leaderboard. Solo mode works offline',
+        fr: "charger les annonces et leur écran de consentement (Google, Unity Ads, Liftoff), envoyer les statistiques d'usage et les rapports de plantage à Firebase (Google), traiter les achats (Apple) et, avec Game Center, trouver des adversaires et jouer en ligne. La partie en solo contre l'ordinateur se joue hors ligne",
+        en: 'loading ads and their consent form (Google, Unity Ads, Liftoff), sending usage statistics and crash reports to Firebase (Google), processing purchases (Apple) and, with Game Center, finding opponents and playing online. Solo games against the computer can be played offline',
       },
     },
-    accounts: { service: 'Game Center', what: 'le multijoueur et les parties entre amis' },
+    accounts: {
+      service: 'Game Center',
+      what: 'le multijoueur en ligne',
+      bodyTitle: 'service',
+      body: [
+        {
+          fr: "Contrée ne vous demande jamais de créer un compte. Au lancement, le jeu se connecte au compte Game Center déjà ouvert sur votre iPhone, s'il y en a un ; vous pouvez jouer en solo sans Game Center.",
+          en: 'Contrée never asks you to create an account. At launch, the game connects to the Game Center account already signed in on your iPhone, if there is one; you can play solo without Game Center.',
+        },
+        {
+          fr: "En ligne (partie rapide ou partie privée par code), Game Center, le service d'Apple, met les joueurs en relation : les autres joueurs de la table voient votre pseudonyme Game Center, et seuls les coups de jeu (enchères, cartes jouées) transitent entre les appareils. Il n'y a ni chat, ni message libre, ni classement. Ces échanges sont traités par Apple selon sa propre politique de confidentialité.",
+          en: 'Online (quick game or private game with a code), Game Center, Apple’s service, connects the players: the other players at the table see your Game Center nickname, and only game moves (bids, cards played) travel between devices. There is no chat, no free-text message and no leaderboard. These exchanges are handled by Apple under its own privacy policy.',
+        },
+      ],
+    },
     forChildren: false,
-    updated: REVIEWED,
+    updated: '2026-11-29',
   },
 
   // SquareLink 3.0 (Unity, slug historique `combo`) — lu dans
@@ -1988,19 +2579,86 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
   },
 
+  // Mots Fléchés Rétro 2.5.3 (build 15) — relu le 29 novembre 2026 dans
+  // ~/StudioProjects/AppStore/mot_fleche/mot_fleche_ios (commit 27bc0a9, puis
+  // a975c78 qui ne touche que `.gitignore`). `project.yml` : FirebaseCore,
+  // FirebaseAnalytics, FirebaseCrashlytics, GoogleMobileAds et les adaptateurs
+  // de médiation Unity Ads et Liftoff Monetize ; `GOOGLE_ANALYTICS_IDFA_
+  // COLLECTION_ENABLED: false` et `…_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS:
+  // false`. `Services/Telemetry.swift` + `FIREBASE.md` : collecte dès
+  // `FirebaseApp.configure()` au lancement, sans interrupteur, aucun texte saisi
+  // ni identifiant Game Center. `MotFlecheApp.swift` + `Services/AdManager.swift` :
+  // ATT une seconde après l'affichage puis démarrage d'AdMob, interstitiel
+  // (90 s d'écart, en quittant une grille ou entre deux grilles du marathon) et
+  // vidéo récompensée ; **aucun SDK UMP** (ni `UserMessagingPlatform` ni
+  // `ConsentInformation` dans le code), d'où `ump: false` et la médiation
+  // décrite en note plutôt que dans `mediation` (dont la phrase type parle
+  // d'un choix relayé depuis l'écran de consentement). Aucun
+  // `maxAdContentRating`. `StoreManager.swift` / `StarPack.swift` : 4 packs
+  // d'étoiles consommables et `removeads`, qui ne retire que l'interstitiel.
+  // `GameCenterManager.swift` : classements temps du défi du jour, série et
+  // marathon. `NotificationManager.swift` : rappels locaux. iPhone et iPad
+  // (`TARGETED_DEVICE_FAMILY = "1,2"`). La grille en cours n'est gardée qu'en
+  // mémoire (`PendingGameSession`), pas sur le disque.
   motfleche: {
-    platforms: ['iOS'],
-    localData: ['grilles en cours', 'étoiles', 'thèmes débloqués', 'réglages'],
-    ads: adFunded(),
-    purchases: [
-      { kind: 'consumable', what: 'des étoiles pour débloquer des thèmes (4 paliers)', productId: 'com.appcraft31.motfleche.stars.handful' },
-      { kind: 'non-consumable', what: 'le retrait de la publicité', productId: 'com.appcraft31.motfleche.removeads' },
+    platforms: ['iOS', 'iPadOS'],
+    localData: [
+      { fr: 'statistiques par difficulté (grilles terminées, meilleur score, indices utilisés, mots secrets trouvés)', en: 'statistics per difficulty level (grids completed, best score, hints used, secret words found)' },
+      { fr: 'étoiles gagnées, solde d’étoiles et thèmes débloqués', en: 'stars earned, star balance and unlocked themes' },
+      { fr: 'série et temps du défi du jour, records du contre-la-montre et du marathon', en: 'daily challenge streak and time, time attack and marathon records' },
+      { fr: 'compteurs de grilles résolues ou abandonnées, et l’état de la dernière grille commencée, pour les statistiques d’usage', en: 'counts of grids solved or abandoned, and the state of the last grid started, for usage statistics' },
+      { fr: 'achat du retrait de la publicité, réglage des rappels et date de la dernière demande d’avis', en: 'ad removal purchase, reminder setting and date of the last review request' },
     ],
-    analytics: null,
-    network: null,
-    accounts: { service: 'Game Center', what: 'le classement' },
+    ads: {
+      network: 'Google AdMob',
+      formats: ['interstitial', 'rewarded'],
+      ump: false,
+      att: true,
+      familyContent: false,
+      notes: [
+        {
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Lorsqu'une annonce leur est attribuée, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec l'annonce. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. When an ad is assigned to them, they may process IP address, device information, advertising or app-related identifiers and interactions with the ad. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+        },
+        {
+          fr: "Le jeu n'affiche pas d'écran de consentement publicitaire (Google User Messaging Platform n'est pas intégré) : le seul choix proposé est la demande de suivi d'Apple ci-dessus.",
+          en: 'The game does not show an advertising consent form (Google User Messaging Platform is not included): the only choice offered is Apple’s tracking request above.',
+        },
+        {
+          fr: "L'interstitiel s'affiche en quittant une grille ou entre deux grilles du marathon, au plus une fois toutes les 90 secondes. L'achat « Sans publicité » le supprime définitivement ; les vidéos facultatives qui donnent un indice ou des étoiles restent proposées.",
+          en: 'The interstitial appears when you leave a grid or between two marathon grids, at most once every 90 seconds. The “Sans publicité” (no ads) purchase removes it for good; optional videos that give a hint or stars are still offered.',
+        },
+      ],
+    },
+    purchases: [
+      { kind: 'consumable', what: { fr: 'des étoiles pour débloquer des thèmes (4 paliers, de 50 à 1 000 étoiles)', en: 'stars to unlock themes (4 tiers, from 50 to 1,000 stars)' }, productId: 'com.appcraft31.motfleche.stars.handful' },
+      { kind: 'non-consumable', what: { fr: 'le retrait des publicités entre les grilles', en: 'removal of the ads shown between grids' }, productId: 'com.appcraft31.motfleche.removeads' },
+    ],
+    analytics: {
+      vendors: ['Firebase Analytics', 'Firebase Crashlytics'],
+      optOut: false,
+      // Identifiant d'installation Firebase : pseudonyme, même sans IDFA.
+      anonymous: false,
+      purpose: {
+        fr: "comprendre comment le jeu est joué, l'améliorer et corriger ses plantages : grilles commencées, mises en pause, reprises, terminées ou abandonnées (mode, difficulté, résultat, score, durée, part de la grille remplie, indices), défi du jour réussi et série, parties de marathon, vidéos récompensées regardées, avec les mesures automatiques de Firebase (sessions, modèle et système de l'appareil, pays, version du jeu, identifiant propre à l'installation) et les rapports de plantage. Cette remontée démarre au lancement et le jeu ne propose pas de réglage pour la couper. Elle ne contient ni les lettres que vous tapez, ni votre identifiant Game Center, et l'identifiant publicitaire (IDFA) n'y est pas associé",
+        en: 'understand how the game is played, improve it and fix its crashes: grids started, paused, resumed, completed or abandoned (mode, difficulty, result, score, duration, share of the grid filled, hints), daily challenge completed and streak, marathon runs, rewarded videos watched, along with Firebase’s automatic measurements (sessions, device model and operating system, country, game version, an installation identifier) and crash reports. This starts at launch and the game offers no setting to turn it off. It contains neither the letters you type nor your Game Center identifier, and the advertising identifier (IDFA) is not linked to it',
+      },
+    },
+    network: {
+      purpose: {
+        fr: "le chargement des publicités (Google, Unity Ads, Liftoff), l'envoi des statistiques (Firebase Analytics) et des rapports de plantage (Firebase Crashlytics), les achats (App Store) et les classements (Game Center). Les grilles se jouent hors ligne",
+        en: 'loading ads (Google, Unity Ads, Liftoff), sending statistics (Firebase Analytics) and crash reports (Firebase Crashlytics), purchases (App Store) and leaderboards (Game Center). Grids can be played offline',
+      },
+    },
+    accounts: { service: 'Game Center', what: 'les classements (temps du défi du jour, série, marathon)' },
     forChildren: false,
-    updated: REVIEWED,
+    updated: '2026-11-29',
+    notes: [
+      {
+        fr: "Les rappels de la grille du jour sont des notifications locales : programmées par l'appareil, sans serveur. L'autorisation vous est demandée, et vous pouvez la retirer à tout moment dans les réglages de l'appareil.",
+        en: 'Daily grid reminders are local notifications: scheduled by the device, with no server involved. You are asked for permission, and you can withdraw it at any time in the device settings.',
+      },
+    ],
   },
 
   // randompix — relu le 9 novembre 2026 pour la 2.3.0 (~/StudioProjects/Multistore/randompix,
@@ -2090,11 +2748,24 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     // Pas d'`adFunded()` ici : l'aide déclare les trois formats, or Talon
     // n'affiche aucune bannière — c'est une promesse tenue par le code
     // (`lib/services/ads_service.dart`), pas une intention.
+    // Relu le 29 novembre 2026 sur la 2.0.1 Unity en ligne (~/StudioProjects/
+    // Multistore/Talon, `origin/release/play-2.0.0-prod`, dbe59be, build
+    // 2026111701) : la 2.0.1 ne change que la péremption des annonces
+    // préchargées (`AdFreshness.cs`, `InterstitialFlow.cs`). `AdMobAds.cs` :
+    // ATT puis UMP, interstitiel et vidéo récompensée, aucun appel à
+    // `ShowPrivacyOptionsForm` (la rubrique « Confidentialité » des réglages
+    // n'a que l'interrupteur de mesure, `SettingsPage.cs`) : `umpReopen: false`,
+    // que la politique du 13 novembre omettait. Vidéo récompensée = indice
+    // (`GamePage.ShowHint`), après un écran d'accord. `UnityIapStore.cs` :
+    // `com.appcraft31.talon.noads`. `FirebaseAnalyticsService.cs` : interrupteur
+    // des réglages, collecte seulement en build de production ; pas de
+    // Crashlytics (`Packages/manifest.json`).
     ads: {
       network: 'Google AdMob',
       formats: ['interstitial', 'rewarded'],
       ump: true,
       att: true,
+      umpReopen: false,
       removedBy: 'Sans publicité',
     },
     purchases: [
@@ -2116,11 +2787,11 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     accounts: null,
     forChildren: false,
-    updated: '2026-11-13',
+    updated: '2026-11-29',
     notes: [
       {
-        fr: 'Le jeu lui-même reste hors ligne : les donnes, la donne du jour et les codes de défi sont calculés sur l’appareil, et une partie se joue entièrement sans réseau. Seules la publicité et la mesure d’audience communiquent — une annonce entre deux parties, jamais pendant, jamais sur la donne du jour, et aucune bannière. L’achat « Sans publicité » retire définitivement la publicité, et un interrupteur des réglages coupe la mesure.',
-        en: 'The game itself stays offline: deals, the daily deal and challenge codes are computed on the device, and a game is played entirely without a network. Only advertising and analytics communicate — one ad between two games, never during play, never on the daily deal, and no banners. The “Remove ads” purchase permanently removes advertising, and a switch in the settings turns analytics off.',
+        fr: 'Le jeu lui-même reste hors ligne : les donnes, la donne du jour et les codes de défi sont calculés sur l’appareil, et une partie se joue entièrement sans réseau. Seules la publicité et la mesure d’audience communiquent — une annonce entre deux parties, jamais pendant, jamais sur la donne du jour, et aucune bannière. La vidéo récompensée, qui donne un indice, ne se lance que si vous la demandez et l’acceptez. L’achat « Sans publicité » retire définitivement la publicité, et un interrupteur des réglages coupe la mesure.',
+        en: 'The game itself stays offline: deals, the daily deal and challenge codes are computed on the device, and a game is played entirely without a network. Only advertising and analytics communicate — one ad between two games, never during play, never on the daily deal, and no banners. The rewarded video, which gives a hint, only starts if you ask for it and accept it. The “Remove ads” purchase permanently removes advertising, and a switch in the settings turns analytics off.',
       },
       {
         fr: "Les rappels (après quelques jours sans jouer) sont des notifications locales : programmées par l'appareil, sans serveur. Ils ne sont proposés qu'avec votre accord, et l'autorisation se retire à tout moment dans les réglages de l'appareil.",
@@ -2129,36 +2800,92 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
   },
 
+  // Keeply 4.1 (build 13) — relu le 29 novembre 2026 dans
+  // ~/StudioProjects/AppStore/Keeply/ios (commit 4e5ca42 ; 9ef05c1 et e5987e3
+  // ne touchent pas au code). `project.yml` : ZIPFoundation et FirebaseAnalytics
+  // seulement (ni publicité, ni Crashlytics), `FirebaseAnalyticsCollectionEnabled:
+  // false` dans l'Info.plist, app iPhone (`TARGETED_DEVICE_FAMILY: "1"`).
+  // `Core/Analytics/TrackingConsentService.swift` : la collecte Firebase n'est
+  // activée que si l'ATT est accepté (`collectionAllowed`), et réalignée à
+  // chaque lancement et retour au premier plan (`KeeplyApp.swift`).
+  // `Core/Analytics/AnalyticsService.swift` : écrans, décisions de tri,
+  // annulations, transferts, quota atteint, offre affichée, essai, achat.
+  // `Core/Store/StoreService.swift` : « Keeply Premium » est un achat unique à
+  // vie (`premium.lifetime`) depuis la 4.0 ; les abonnements mensuel et annuel
+  // ne sont plus vendus mais restent honorés. `TransferQuotaService.swift` et
+  // `TrialService.swift` : quota de 30 photos et date d'essai dans le trousseau
+  // (survivent à la désinstallation). `Core/WiFi/*` : serveur HTTP sur le
+  // réseau local, adresse à jeton de 128 bits ou code à 6 chiffres (5 essais).
+  // `DetectionStore.swift` (Application Support) : tailles, empreintes SHA-256,
+  // groupes de similaires ; `ZipExporter.swift` : archives dans Documents.
+  // `ReminderService.swift` : rappel local hebdomadaire (samedi).
   keeply: {
     platforms: ['iOS'],
-    localData: ['missions effectuées', 'corbeille de sécurité', 'réglages'],
+    localData: [
+      { fr: 'décisions de tri (photos gardées ou mises à la corbeille), dossiers et corbeille de sécurité', en: 'sorting decisions (photos kept or sent to the trash), folders and the safety trash' },
+      { fr: 'résultats de l’analyse de la photothèque (tailles des fichiers, empreintes des doublons, groupes de photos similaires), pour ne pas tout recalculer', en: 'results of the library analysis (file sizes, duplicate fingerprints, groups of similar photos), so that nothing has to be recomputed' },
+      { fr: 'archives ZIP que vous créez, jusqu’à ce que vous les supprimiez', en: 'ZIP archives you create, until you delete them' },
+      { fr: 'réglages et rappel hebdomadaire', en: 'settings and the weekly reminder' },
+      { fr: 'dans le trousseau de l’appareil : le nombre de photos déjà transférées gratuitement et, le cas échéant, la date de début de l’essai', en: 'in the device keychain: the number of photos already transferred for free and, if applicable, the trial start date' },
+    ],
     ads: null,
     purchases: [
-      { kind: 'subscription', what: 'l’abonnement Premium (mensuel ou annuel, avec période d’essai)', productId: 'com.appcraft31.keeply.premium.monthly' },
+      { kind: 'non-consumable', what: { fr: 'Keeply Premium, à vie : transferts illimités et suggestions Doublons, Photos similaires et Vidéos lourdes', en: 'Keeply Premium, for life: unlimited transfers and the Duplicates, Similar photos and Heavy videos suggestions' }, productId: 'com.appcraft31.keeply.premium.lifetime' },
     ],
-    analytics: null,
-    network: null,
+    analytics: {
+      vendors: ['Firebase Analytics'],
+      optOut: false,
+      anonymous: false,
+      purpose: {
+        fr: "mesurer l'audience et l'usage de l'application pour l'améliorer : écrans consultés, décisions de tri (garder ou supprimer, en flux libre ou dans une suggestion), annulations, transferts terminés (méthode et nombre d'éléments), limite gratuite atteinte, affichages de l'offre Premium, état de l'essai et achats, avec les mesures automatiques de Firebase (sessions, modèle et système de l'appareil, pays, version de l'app, identifiant propre à l'installation). Cette collecte n'est activée que si vous acceptez la demande de suivi d'Apple ; l'identifiant publicitaire de l'appareil peut alors y être associé. Si vous refusez, rien n'est collecté, et retirer l'autorisation dans Réglages → Confidentialité → Suivi l'arrête au prochain retour dans l'app. Aucune photo, aucun nom de fichier ni aucun contenu de votre photothèque n'en fait partie",
+        en: 'measure the app’s audience and usage in order to improve it: screens viewed, sorting decisions (keep or delete, in free flow or in a suggestion), undos, completed transfers (method and number of items), free limit reached, views of the Premium offer, trial status and purchases, along with Firebase’s automatic measurements (sessions, device model and operating system, country, app version, an installation identifier). This collection is only turned on if you accept Apple’s tracking request; the device’s advertising identifier may then be linked to it. If you decline, nothing is collected, and withdrawing permission in Settings → Privacy → Tracking stops it the next time you return to the app. No photo, file name or content from your library is ever part of it',
+      },
+    },
+    network: {
+      purpose: {
+        fr: "le transfert WiFi, les achats (App Store) et, si vous l'avez autorisé, l'envoi des statistiques (Firebase Analytics). Le tri et l'analyse de la photothèque se font sans connexion",
+        en: 'the WiFi transfer, purchases (App Store) and, if you have allowed it, sending statistics (Firebase Analytics). Sorting and analysing the library work without a connection',
+      },
+    },
     accounts: null,
     forChildren: false,
-    updated: REVIEWED,
+    updated: '2026-11-29',
     notes: [
       {
         fr: 'L’analyse de votre photothèque est faite entièrement sur l’appareil. Aucune photo, aucune vignette et aucune empreinte d’image n’est envoyée sur un serveur.',
         en: 'Your photo library is analysed entirely on the device. No photo, no thumbnail and no image fingerprint is ever sent to a server.',
       },
+      {
+        fr: "Le transfert WiFi ne passe par aucun serveur : pendant la séance, l'iPhone sert lui-même les photos de vos dossiers au navigateur d'un ordinateur connecté au même réseau. L'accès exige l'adresse secrète affichée par l'app (ou un code à 6 chiffres, à usage unique, verrouillé après 5 erreurs) et change à chaque séance. La connexion se fait en HTTP sur votre réseau local, sans chiffrement : utilisez-la sur un réseau de confiance.",
+        en: 'The WiFi transfer goes through no server: during the session, the iPhone itself serves the photos in your folders to the browser of a computer on the same network. Access requires the secret address shown by the app (or a single-use 6-digit code, locked after 5 failed attempts) and changes with every session. The connection uses plain HTTP on your local network, without encryption: use it on a network you trust.',
+      },
+      {
+        fr: "Le compteur de photos transférées gratuitement et la date d'essai sont gardés dans le trousseau de l'appareil : contrairement au reste, ils ne disparaissent pas si vous désinstallez l'application.",
+        en: 'The count of photos transferred for free and the trial date are kept in the device keychain: unlike everything else, they are not erased if you uninstall the app.',
+      },
+      {
+        fr: "Les anciens abonnements Keeply Premium (mensuel et annuel), qui ne sont plus proposés, restent valables jusqu'à leur terme ; ils se gèrent et se résilient dans les réglages de votre compte Apple.",
+        en: 'Former Keeply Premium subscriptions (monthly and yearly), which are no longer offered, remain valid until they end; they are managed and cancelled in your Apple account settings.',
+      },
     ],
   },
 
-  // Remindo 2.2 — relu dans ~/StudioProjects/Multistore/Remindo le 12 novembre
-  // 2026 (commits b3606f4 et b156f69) : Firebase Analytics et Crashlytics
-  // retirés d'Android et d'iOS, plus d'interrupteur de statistiques. Seul
-  // échange réseau : la validation de l'achat unique Remindo Plus
-  // (`remindo_plus_lifetime`) par RevenueCat (`purchases_flutter`), comme le
-  // décrit `docs/privacy.md`. Le seul marqueur « analytics » restant dans
-  // l'audit est `android/app/build.gradle.kts`, qui désactive les tâches
-  // GoogleServices et Crashlytics.
+  // Remindo 2.3.0 (14) — relu dans ~/StudioProjects/Multistore/Remindo (tag
+  // `v2.3.0`, en ligne sur iOS depuis le 13 novembre 2026) le 29 novembre 2026.
+  // Firebase Analytics et Crashlytics retirés (b3606f4) ; le seul marqueur
+  // « analytics » de l'audit est `android/app/build.gradle.kts`, qui désactive
+  // les tâches GoogleServices et Crashlytics. RevenueCat retiré à son tour
+  // (PR #9, 3c11e76) : l'achat Remindo Plus (`remindo_plus_lifetime`) passe
+  // directement par `in_app_purchase` (`lib/services/purchases_service.dart`).
+  // Seule connexion restante : `google_fonts` (`lib/theme.dart`, polices
+  // téléchargées chez Google, aucune police embarquée dans `pubspec.yaml`),
+  // comme le dit `docs/privacy.md`. Montres : `lib/services/watch_sync.dart`
+  // (Apple Watch par WatchConnectivity, cible `RemindoWatch` embarquée ; Wear OS
+  // par le Data Layer de `play-services-wearable`, module `:wear`). Sauvegarde
+  // Android : `rappel.sqlite` inclus dans la sauvegarde cloud et le transfert
+  // d'appareil (`res/xml/data_extraction_rules.xml`).
   remindo: {
-    platforms: ['iOS', 'Android'],
+    platforms: ['iOS', 'watchOS', 'Android', 'Wear OS'],
     localData: [
       { fr: 'notes', en: 'notes' },
       { fr: 'rappels', en: 'reminders' },
@@ -2181,28 +2908,54 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     analytics: null,
     network: {
       purpose: {
-        fr: 'valider et restaurer l’achat de Remindo Plus, et rien d’autre : l’application transmet à RevenueCat l’historique d’achat fourni par l’App Store ou Google Play et un identifiant d’achat anonyme, généré par l’application. Aucune donnée saisie dans Remindo ne fait partie de cet échange (politique de RevenueCat : https://www.revenuecat.com/privacy)',
-        en: 'validating and restoring the Remindo Plus purchase, and nothing else: the app sends RevenueCat the purchase history provided by the App Store or Google Play and an anonymous purchase identifier generated by the app. None of the data you enter in Remindo is part of this exchange (RevenueCat’s policy: https://www.revenuecat.com/privacy)',
+        fr: 'télécharger les polices de caractères de l’interface depuis Google Fonts (Google), qui reçoit à cette occasion l’adresse IP de l’appareil, et rien d’autre. Aucune donnée saisie dans Remindo ne fait partie de cet échange. L’achat de Remindo Plus est traité entièrement par l’App Store ou Google Play : l’application demande seulement à la boutique si l’achat a été fait, sans aucun service tiers entre les deux',
+        en: 'downloading the interface fonts from Google Fonts (Google), which receives the device’s IP address on that occasion, and nothing else. None of the data you enter in Remindo is part of this exchange. The Remindo Plus purchase is handled entirely by the App Store or Google Play: the app only asks the store whether the purchase was made, with no third-party service in between',
       },
     },
     accounts: null,
     forChildren: false,
-    updated: '2026-11-12',
+    updated: '2026-11-29',
     notes: [
       {
-        fr: 'Vos notes vivent dans une base de données locale et ne sont jamais envoyées nulle part. L’application n’intègre aucun outil de mesure d’audience ni de rapport de plantage.',
-        en: 'Your notes live in a local database and are never sent anywhere. The app includes no analytics and no crash reporting tool.',
+        fr: 'Vos notes vivent dans une base de données locale et ne sont envoyées à aucun serveur, ni d’AppCraft31 ni d’un tiers. L’application n’intègre aucun outil de mesure d’audience ni de rapport de plantage.',
+        en: 'Your notes live in a local database and are sent to no server, neither AppCraft31’s nor anyone else’s. The app includes no analytics and no crash reporting tool.',
+      },
+      {
+        fr: 'Si vous utilisez Remindo sur une Apple Watch ou une montre Wear OS, le téléphone envoie à votre montre jumelée un résumé de la journée (rappels, routines, objectifs), et la montre lui renvoie les actions que vous y faites. Cet échange passe par les services de jumelage d’Apple ou de Google, entre vos propres appareils.',
+        en: 'If you use Remindo on an Apple Watch or a Wear OS watch, the phone sends your paired watch a summary of the day (reminders, routines, goals), and the watch sends back the actions you take on it. This exchange goes through Apple’s or Google’s pairing services, between your own devices.',
+      },
+      {
+        fr: 'Sur Android, la base de données de Remindo est incluse dans la sauvegarde de votre appareil et dans le transfert vers un nouveau téléphone, pour que vos pense-bêtes ne soient pas perdus. Cette sauvegarde est faite par Android dans votre compte Google, selon vos réglages système ; nous n’y avons pas accès.',
+        en: 'On Android, Remindo’s database is included in your device backup and in the transfer to a new phone, so your notes are not lost. This backup is made by Android in your Google account, according to your system settings; we have no access to it.',
       },
     ],
   },
 
-  // Shizuku — relu dans ~/StudioProjects/timer_café le 22 septembre 2026 :
-  // `Bloom/Engine/StoreManager.swift` gère un achat unique « Shizuku Pro »
-  // (StoreKit 2) qui débloque bibliothèque complète, recettes personnalisées,
-  // pilotage vocal et Apple Watch. Aucune régie, aucune mesure d'audience.
+  // Shizuku 1.4 (7) — relu dans ~/StudioProjects/AppStore/timer_café (`main`,
+  // d46e41e) le 29 novembre 2026. `Bloom/Engine/StoreManager.swift` : achat
+  // unique « Shizuku Pro » (StoreKit 2, `com.appcraft31.bloom.pro`) et essai
+  // gratuit mémorisé localement. Aucun SDK tiers (`project.yml` : pas de
+  // paquet), aucun `URLSession`. Données : SwiftData (`Recipe`, `BrewSession`
+  // avec note et commentaire de dégustation, `BloomApp.swift`), UserDefaults
+  // (réglages, thème Zen, compteurs de la demande de note `ReviewPrompter`).
+  // `VoiceController.swift` : `SFSpeechRecognizer` sans
+  // `requiresOnDeviceRecognition`, d'où la note sur Apple. Montre :
+  // `ConnectivityManager.swift` (WatchConnectivity). Live Activity locale
+  // (`LiveActivityController.swift`). iPhone seul (`TARGETED_DEVICE_FAMILY` 1).
   shizuku: {
     platforms: ['iOS', 'watchOS'],
-    localData: ['recettes', 'historique de brassage', 'réglages'],
+    localData: [
+      { fr: 'recettes, dont celles que vous créez', en: 'recipes, including the ones you create' },
+      {
+        fr: 'journal de brassage (recette, dose, ratio, température, mouture, durée, note et commentaire de dégustation)',
+        en: 'brew journal (recipe, dose, ratio, temperature, grind, duration, tasting rating and comment)',
+      },
+      { fr: 'réglages (son, vibrations, écran allumé, thème)', en: 'settings (sound, haptics, screen awake, theme)' },
+      {
+        fr: 'nombre de brassages terminés et date de la dernière demande de note',
+        en: 'number of brews completed and date of the last rating request',
+      },
+    ],
     ads: null,
     purchases: [
       {
@@ -2215,11 +2968,15 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     network: null,
     accounts: null,
     forChildren: false,
-    updated: '2026-09-22',
+    updated: '2026-11-29',
     notes: [
       {
-        fr: 'La reconnaissance vocale utilise le service de dictée d’Apple, activé uniquement quand vous allumez le micro depuis l’écran de brassage.',
-        en: 'Voice recognition uses Apple’s speech service, active only while you turn the microphone on from the brew screen.',
+        fr: 'La commande vocale utilise la reconnaissance vocale d’Apple (Speech), active uniquement pendant que le micro est allumé depuis l’écran de brassage. Selon l’appareil et la langue, Apple peut traiter l’audio sur ses serveurs pour le transcrire, selon sa propre politique de confidentialité ; l’application n’en garde rien et ne cherche dans le texte que « suivant », « pause » ou « reprendre ».',
+        en: 'Voice control uses Apple’s speech recognition (Speech), active only while the microphone is on from the brew screen. Depending on the device and language, Apple may process the audio on its servers to transcribe it, under its own privacy policy; the app keeps none of it and only looks for “next”, “pause” or “resume” in the text.',
+      },
+      {
+        fr: 'Avec l’Apple Watch, l’iPhone et la montre échangent les recettes et l’état du brassage en cours par la liaison de jumelage d’Apple (WatchConnectivity), entre vos propres appareils. La Live Activity de l’écran verrouillé est calculée sur l’iPhone.',
+        en: 'With the Apple Watch, the iPhone and the watch exchange recipes and the current brew’s state over Apple’s pairing link (WatchConnectivity), between your own devices. The Lock Screen Live Activity is computed on the iPhone.',
       },
     ],
   },
@@ -2229,43 +2986,80 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // production) sur la liste des podcasts et sur le lecteur ; l'ID
   // d'application est déclaré dans `AndroidManifest.xml`. Aucun formulaire
   // UMP n'est implémenté : la politique ne promet donc aucun écran de choix.
+  // Relu le 29 novembre 2026 sur la 1.8.0 (versionCode 12, tag `v1.8.0` de
+  // ~/StudioProjects/PlayStore/poddroid), en production sur Google Play
+  // (`play-upload --check`). Ce qui a changé depuis septembre :
+  // `ads/AdsConsentManager.kt` (77743a3) — formulaire UMP au lancement, SDK et
+  // bannière seulement si `canRequestAds()`, entrée « Confidentialité des
+  // annonces » des Réglages qui appelle `showPrivacyOptionsForm` (3aaa18f,
+  // `ui/settings/SettingsScreen.kt`) ; sauvegarde Android de la base Room et des
+  // préférences, épisodes exclus (`res/xml/data_extraction_rules.xml`,
+  // `backup_rules.xml`) ; Chromecast (`playback/CastSupport.kt`, récepteur
+  // multimédia par défaut de Google) et widget « Ma journée » (Glance, local).
+  // Recherche : `data/network/ItunesApi.kt` (itunes.apple.com). Toujours aucun
+  // achat, aucune mesure d'audience, aucun compte (`app/build.gradle.kts`).
   poddroid: {
     platforms: ['Android'],
     localData: ['abonnements', 'progression d’écoute', 'épisodes téléchargés', 'réglages'],
     ads: {
       network: 'Google AdMob',
       formats: ['banner'],
-      ump: false,
+      ump: true,
       att: false,
-      umpReopen: false,
+      umpReopen: true,
       familyContent: false,
     },
     purchases: [],
     analytics: null,
     network: {
-      purpose:
-        'la recherche de podcasts, le téléchargement des flux RSS et des épisodes auxquels vous êtes abonné',
+      purpose: {
+        fr: "la recherche de podcasts et les classements « Populaires » (annuaire d'Apple, qui reçoit vos termes de recherche), le téléchargement des flux RSS, des pochettes et des épisodes directement chez leurs hébergeurs, et l'affichage de la bannière publicitaire et de son écran de consentement. Si vous diffusez un épisode sur un appareil Chromecast, c'est cet appareil qui le lit, via le service Google Cast",
+        en: "podcast search and the “Popular” charts (Apple’s directory, which receives your search terms), downloading RSS feeds, artwork and episodes directly from their hosts, and showing the advertising banner and its consent form. If you cast an episode to a Chromecast device, that device plays it, through the Google Cast service",
+      },
     },
     accounts: null,
     forChildren: false,
-    updated: '2026-09-22',
+    updated: '2026-11-29',
     notes: [
       {
-        fr: 'En dehors de la bannière publicitaire, l’application ne contacte que les serveurs des podcasts que vous écoutez et l’annuaire de recherche. Aucun compte, aucune mesure d’audience.',
-        en: 'Apart from the advertising banner, the app only contacts the servers of the podcasts you listen to and the search directory. No account, no analytics.',
+        fr: 'En dehors de la publicité, l’application ne contacte que les serveurs des podcasts que vous écoutez et l’annuaire de recherche. Aucun compte, aucune mesure d’audience.',
+        en: 'Apart from advertising, the app only contacts the servers of the podcasts you listen to and the search directory. No account, no analytics.',
+      },
+      {
+        fr: "Si la sauvegarde Google est activée sur votre téléphone, Android peut y inclure vos abonnements, votre progression d'écoute et vos préférences (chiffrés et rattachés à votre compte Google), et les copier lors d'un transfert vers un nouvel appareil. Les épisodes téléchargés en sont exclus, et nous n'avons aucun accès à cette sauvegarde, que vous gérez dans les paramètres d'Android.",
+        en: 'If Google backup is turned on for your phone, Android may include your subscriptions, listening progress and preferences in it (encrypted and tied to your Google account), and copy them during a transfer to a new device. Downloaded episodes are excluded, and we have no access to this backup, which you manage in Android settings.',
       },
     ],
   },
 
+  // EcoPompe — relu le 29 novembre 2026 : iOS 2.4.0 (build 12, tag `v2.4.0`
+  // de ~/StudioProjects/Multistore/Ecopompe/EcoPompe_iOS) et Android 2.4.0
+  // (versionCode 30, `main` d'EcoPompe_Android). Aucun SDK de mesure ni de
+  // régie : le seul « analytics » de l'audit est `vendor/bundle/…/Fastlane.swift`
+  // (outillage fastlane, pas l'app). Réseau : `NetworkService.swift` /
+  // `FuelRepository.kt` (roulez-eco.fr, data.gouv.fr), `RoutePlanner.swift` /
+  // `RoutePlanner.kt` (Mapbox : texte saisi, position en `proximity`, points de
+  // l'itinéraire), et sur Android seulement le fond de carte Google Maps
+  // (`play-services-maps`, `StationMapView.kt`, depuis 1872e4b) ; iOS affiche
+  // Plans d'Apple (`StationsMapView.swift`, MapKit). Position : dernier relevé
+  // en avant-plan gardé sur l'appareil pour la veille de fond et le widget
+  // (`StoredLocation.swift`/`.kt`, ignoré au-delà de 3 jours). iPhone et iPad
+  // (`TARGETED_DEVICE_FAMILY` 1,2), Android Auto (`EcoPompeCarAppService`) ;
+  // CarPlay codé mais désactivé (entitlement non accordé, `project.yml`).
   ecopompe: {
-    platforms: ['iOS', 'Android'],
+    platforms: ['iOS', 'iPadOS', 'Android', 'Android Auto'],
     localData: [
       'stations favorites',
       'carburant préféré',
       'capacité du réservoir et consommation du véhicule',
       'alertes de prix',
+      { fr: 'règles d’alerte de prix cible', en: 'target price alert rules' },
       'historique des prix des favoris',
       { fr: 'pleins saisis dans le suivi de budget', en: 'fill-ups entered in the budget tracker' },
+      {
+        fr: 'votre dernière position relevée pendant que l’app est ouverte, pour l’alerte « moins cher autour de vous » et le widget (ignorée au-delà de 3 jours)',
+        en: 'your last location recorded while the app is open, for the “cheaper around you” alert and the widget (ignored after 3 days)',
+      },
       'réglages',
     ],
     ads: null,
@@ -2285,17 +3079,21 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     // l'itinéraire depuis la position de départ.
     network: {
       purpose: {
-        fr: 'télécharger les prix publiés en données ouvertes par les stations-service françaises et, uniquement en mode « Sur mon trajet », calculer votre itinéraire avec Mapbox',
-        en: 'downloading the prices published as open data by French fuel stations and, only in the “On my route” mode, calculating your route with Mapbox',
+        fr: 'télécharger les prix publiés en données ouvertes par les stations-service françaises (donnees.roulez-eco.fr, data.gouv.fr), afficher le fond de la carte des stations (Plans d’Apple sur iPhone et iPad, Google Maps sur Android) et, uniquement en mode « Sur mon trajet », calculer votre itinéraire avec Mapbox',
+        en: 'downloading the prices published as open data by French fuel stations (donnees.roulez-eco.fr, data.gouv.fr), displaying the background of the stations map (Apple Maps on iPhone and iPad, Google Maps on Android) and, only in the “On my route” mode, calculating your route with Mapbox',
       },
     },
     accounts: null,
     forChildren: false,
-    updated: '2026-09-21',
+    updated: '2026-11-29',
     notes: [
       {
-        fr: 'Votre position sert, sur votre appareil, à trier les stations par distance. Elle n’est envoyée à aucun serveur, sauf lorsque vous utilisez le mode « Sur mon trajet » : la destination saisie, votre point de départ et les coordonnées de la destination sont alors envoyés à Mapbox, Inc. (États-Unis) pour proposer des adresses et calculer l’itinéraire, sans aucun identifiant vous concernant. Mapbox les traite selon sa propre politique de confidentialité : https://www.mapbox.com/legal/privacy',
-        en: 'Your location is used on your device to sort stations by distance. It is never sent to any server, except when you use the “On my route” mode: the destination you type, your starting point and the destination coordinates are then sent to Mapbox, Inc. (United States) to suggest addresses and calculate the route, without any identifier about you. Mapbox processes them under its own privacy policy: https://www.mapbox.com/legal/privacy',
+        fr: 'Votre position sert, sur votre appareil, à trier les stations par distance. L’application ne la demande jamais en arrière-plan : elle garde seulement le dernier relevé fait pendant que vous l’utilisez, pour la vérification quotidienne des prix et le widget. Elle n’est envoyée à aucun serveur d’AppCraft31, ni à aucun service, sauf lorsque vous utilisez le mode « Sur mon trajet » : le texte de la destination saisie, votre position (pour proposer des adresses proches), votre point de départ et les coordonnées de la destination sont alors envoyés à Mapbox, Inc. (États-Unis) pour proposer des adresses et calculer l’itinéraire, sans aucun identifiant vous concernant. Mapbox les traite selon sa propre politique de confidentialité : https://www.mapbox.com/legal/privacy',
+        en: 'Your location is used on your device to sort stations by distance. The app never requests it in the background: it only keeps the last reading taken while you use it, for the daily price check and the widget. It is not sent to any AppCraft31 server or to any service, except when you use the “On my route” mode: the destination text you type, your location (to suggest nearby addresses), your starting point and the destination coordinates are then sent to Mapbox, Inc. (United States) to suggest addresses and calculate the route, without any identifier about you. Mapbox processes them under its own privacy policy: https://www.mapbox.com/legal/privacy',
+      },
+      {
+        fr: 'Sur Android, la carte des stations est affichée par le SDK Google Maps : pour charger le fond de carte, Google reçoit la zone affichée et les informations techniques habituelles de l’appareil, selon sa propre politique (https://policies.google.com/privacy). Sur iPhone et iPad, la carte est celle de Plans d’Apple. L’application n’intègre aucun outil de mesure d’audience, aucun rapport de plantage et aucune régie publicitaire.',
+        en: 'On Android, the stations map is displayed by the Google Maps SDK: to load the map background, Google receives the area shown and the device’s usual technical information, under its own policy (https://policies.google.com/privacy). On iPhone and iPad, the map is Apple Maps. The app includes no analytics, no crash reporting and no ad network.',
       },
     ],
   },

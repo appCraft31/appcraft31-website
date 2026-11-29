@@ -6,6 +6,10 @@ import type { AppCopy, Lang } from '@/lib/types';
  * `~/StudioProjects/poddroid` affiche une bannière AdMob
  * (`ui/components/BannerAd.kt`). Restent exacts : aucun compte, aucun achat
  * intégré, aucune mesure d'audience.
+ *
+ * Revus le 29 novembre 2026 pour la 1.8.0 (`~/StudioProjects/PlayStore/poddroid`,
+ * tag `v1.8.0`) : Chromecast (`playback/CastSupport.kt`), widget « Ma journée »
+ * (Jetpack Glance), écran de consentement UMP et sauvegarde Android.
  */
 const fr: AppCopy = {
   tagline: 'Lecteur de podcasts · Android',
@@ -59,6 +63,14 @@ const fr: AppCopy = {
           body: 'Retrouvez vos podcasts et votre file « Ma journée » directement au volant.',
         },
         {
+          title: 'Chromecast',
+          body: 'Envoyez l’épisode en cours sur votre téléviseur ou votre enceinte compatible Chromecast, et pilotez-le depuis le lecteur.',
+        },
+        {
+          title: 'Widget « Ma journée »',
+          body: 'Lancez ou reprenez votre file du jour depuis l’écran d’accueil de votre téléphone.',
+        },
+        {
           title: 'Material You',
           body: 'Une interface moderne qui s’adapte aux couleurs et au thème de votre appareil.',
         },
@@ -68,7 +80,7 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Votre vie privée d’abord',
-      body: 'Pas de compte à créer, pas de mesure d’audience. Vos abonnements et votre progression restent sur votre appareil. L’application est financée par une bannière publicitaire Google AdMob ; le détail figure dans la politique de confidentialité.',
+      body: 'Pas de compte à créer, pas de mesure d’audience. Vos abonnements et votre progression restent sur votre appareil (et dans la sauvegarde Google du téléphone, si vous l’avez activée). L’application est financée par une bannière publicitaire Google AdMob, et l’écran de consentement se rouvre depuis les Réglages ; le détail figure dans la politique de confidentialité.',
     },
   ],
 
@@ -80,7 +92,7 @@ const fr: AppCopy = {
   meta: {
     title: 'PodDroid — vos podcasts, sans distraction',
     description:
-      'Un lecteur de podcasts Android sans compte : file « Ma journée », flux immersif, minuteur de sommeil, écoute hors-ligne et Android Auto.',
+      'Un lecteur de podcasts Android sans compte : file « Ma journée », flux immersif, minuteur de sommeil, écoute hors-ligne, Android Auto et Chromecast.',
   },
 
   chips: [],
@@ -138,6 +150,14 @@ const en: AppCopy = {
           body: 'Find your podcasts and your “My day” queue right on the dashboard.',
         },
         {
+          title: 'Chromecast',
+          body: 'Send the current episode to your Chromecast-enabled TV or speaker, and control it from the player.',
+        },
+        {
+          title: '“My day” widget',
+          body: 'Start or resume your daily queue from your phone’s home screen.',
+        },
+        {
           title: 'Material You',
           body: 'A modern interface that adapts to your device’s colours and theme.',
         },
@@ -147,7 +167,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Your privacy first',
-      body: 'No account to create, no analytics. Your subscriptions and progress stay on your device. The app is funded by a Google AdMob advertising banner; the details are in the privacy policy.',
+      body: 'No account to create, no analytics. Your subscriptions and progress stay on your device (and in your phone’s Google backup, if you turned it on). The app is funded by a Google AdMob advertising banner, and the consent form can be reopened from the Settings; the details are in the privacy policy.',
     },
   ],
 
@@ -159,7 +179,7 @@ const en: AppCopy = {
   meta: {
     title: 'PodDroid — your podcasts, without the distraction',
     description:
-      'An Android podcast player with no account: a “My day” queue, an immersive feed, a sleep timer, offline listening and Android Auto.',
+      'An Android podcast player with no account: a “My day” queue, an immersive feed, a sleep timer, offline listening, Android Auto and Chromecast.',
   },
 
   chips: [],

@@ -4,9 +4,13 @@ import type { AppCopy, Lang } from '@/lib/types';
  * Textes de la page `apps/pixelcraft.html`.
  *
  * Tout ce qui est chiffré ici se lit dans le code du jeu
- * (`~/StudioProjects/pixel_art`) : 120 dessins dans `lib/data/artworks/`,
- * 8 thèmes et 4 difficultés dans `lib/data/artworks.dart`, 13 trophées dans
- * `lib/data/badges.dart`, 5 ambiances dans `lib/data/palettes.dart`. Le
+ * (`~/StudioProjects/Multistore/pixel_art`, relu le 29 novembre 2026 sur la
+ * 1.4.1) : 188 dessins dans `lib/data/artworks/` (grilles 16, 20, 24 et 32),
+ * 9 thèmes et 4 difficultés dans `lib/data/artworks.dart`, 14 trophées dans
+ * `lib/data/badges.dart` (un par thème et 5 autres), 5 séries transversales
+ * dans `lib/data/collections.dart`, 5 ambiances dans `lib/data/palettes.dart`.
+ * Les statistiques ne partent qu'avec l'accord du joueur, mais Firebase y
+ * associe un identifiant d'installation : la page ne dit plus « anonymes ». Le
  * `pubspec.yaml` ne liste aucun achat intégré. Firebase Analytics et
  * Crashlytics y sont en revanche présents depuis le 27 août 2026 : la page ne
  * peut plus dire « pas de mesure d'audience », elle dit ce qui est mesuré et
@@ -27,9 +31,9 @@ const fr: AppCopy = {
     "Posez le pouce, une case se colore. Puis une autre. Au bout de quelques minutes, un dessin apparaît et la journée pèse un peu moins lourd. Pas de chrono, pas de pénalité, pas de bonne façon de faire : PixelCraft est un jeu de coloriage qui ne vous met jamais sous pression, et qui n'a jamais besoin de réseau.",
 
   stats: [
-    { value: '120', label: 'dessins' },
-    { value: '8', label: 'thèmes' },
-    { value: '13', label: 'trophées' },
+    { value: '188', label: 'dessins' },
+    { value: '9', label: 'thèmes' },
+    { value: '14', label: 'trophées' },
     { value: '100 %', label: 'hors ligne' },
   ],
 
@@ -80,7 +84,7 @@ const fr: AppCopy = {
         },
         {
           title: 'Des collections',
-          body: 'Huit thèmes à boucler, deux séries transversales, treize trophées, et vos statistiques de coloriage. Tout se gagne en jouant, rien ne s\'achète.',
+          body: 'Neuf thèmes à boucler, cinq séries transversales — hiver, nuit, Halloween, automne, Noël —, quatorze trophées, et vos statistiques de coloriage. Tout se gagne en jouant, rien ne s\'achète.',
         },
       ],
     },
@@ -88,19 +92,19 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Le jeu ne demande rien, et vous laissez le dernier mot',
-      body: "Pas de compte, pas de serveur de jeu : vos dessins, vos pièces et vos réglages restent sur l'appareil, et PixelCraft se joue hors ligne de bout en bout. Des statistiques d'usage anonymes et les rapports de plantage sont envoyés à Firebase pour corriger ce qui casse ; un réglage les coupe en un geste.",
+      body: "Pas de compte, pas de serveur de jeu : vos dessins, vos pièces et vos réglages restent sur l'appareil, et PixelCraft se joue hors ligne de bout en bout. Si vous l'acceptez, des statistiques d'usage et les rapports de plantage sont envoyés à Firebase pour corriger ce qui casse ; un réglage les coupe en un geste.",
     },
   ],
 
   cta: {
-    title: "Disponible sur l'App Store",
+    title: "Disponible sur l'App Store et Google Play",
     body: "PixelCraft se télécharge dès maintenant. Découvrez aussi nos autres jeux calmes, à jouer hors ligne.",
   },
 
   meta: {
     title: 'PixelCraft — coloriage pixel art par numéros, hors ligne',
     description:
-      "120 dessins pixel art à colorier case par case, sans chrono ni pénalité. Timelapse de chaque création, mode libre et cinq ambiances de couleurs. Jouable hors ligne, sans compte à créer.",
+      "188 dessins pixel art à colorier case par case, sans chrono ni pénalité. Timelapse de chaque création, mode libre et cinq ambiances de couleurs. Jouable hors ligne, sans compte à créer.",
   },
 
   chips: [],
@@ -118,9 +122,9 @@ const en: AppCopy = {
     "Put your thumb down and a cell fills in. Then another. A few minutes later a picture has appeared, and the day weighs a little less. No timer, no penalty, no right way to do it: PixelCraft is a colouring game that never puts you under pressure, and never needs a network.",
 
   stats: [
-    { value: '120', label: 'pictures' },
-    { value: '8', label: 'themes' },
-    { value: '13', label: 'trophies' },
+    { value: '188', label: 'pictures' },
+    { value: '9', label: 'themes' },
+    { value: '14', label: 'trophies' },
     { value: '100%', label: 'offline' },
   ],
 
@@ -171,7 +175,7 @@ const en: AppCopy = {
         },
         {
           title: 'Collections',
-          body: 'Eight themes to complete, two cross-theme sets, thirteen trophies and your colouring statistics. Everything is earned by playing; nothing is for sale.',
+          body: 'Nine themes to complete, five cross-theme sets — winter, night, Halloween, autumn, Christmas —, fourteen trophies and your colouring statistics. Everything is earned by playing; nothing is for sale.',
         },
       ],
     },
@@ -179,19 +183,19 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'The game asks for nothing, and leaves you the last word',
-      body: 'No account, no game server: your pictures, coins and settings stay on the device, and PixelCraft plays offline from start to finish. Anonymous usage statistics and crash reports go to Firebase so that what breaks can be fixed; one setting turns them off.',
+      body: 'No account, no game server: your pictures, coins and settings stay on the device, and PixelCraft plays offline from start to finish. If you agree, usage statistics and crash reports go to Firebase so that what breaks can be fixed; one setting turns them off.',
     },
   ],
 
   cta: {
-    title: 'Available on the App Store',
+    title: 'Available on the App Store and Google Play',
     body: 'PixelCraft is out now. Have a look at our other quiet games too, all playable offline.',
   },
 
   meta: {
     title: 'PixelCraft — offline pixel art colour by number',
     description:
-      '120 pixel art pictures to colour cell by cell, with no timer and no penalty. A timelapse of every creation, a free mode and five colour moods. Playable offline, with no account to create.',
+      '188 pixel art pictures to colour cell by cell, with no timer and no penalty. A timelapse of every creation, a free mode and five colour moods. Playable offline, with no account to create.',
   },
 
   chips: [],

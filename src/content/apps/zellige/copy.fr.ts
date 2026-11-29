@@ -53,7 +53,7 @@ export const copy: AppCopy = {
         },
         {
           title: 'La grille du jour',
-          body: "Une 12×12 experte, la même pour tout le monde, chaque jour. Terminez-la pour allonger votre série, et comparez votre temps sur le classement Game Center du jour.",
+          body: "Une 9×9 d'une dizaine de minutes, la même pour tout le monde, chaque jour. Terminez-la pour allonger votre série, rattrapez depuis le calendrier une grille manquée, et comparez votre temps sur le classement du jour, dans Game Center ou Google Play Jeux.",
         },
         {
           title: 'Notes, annulation, indices',
@@ -61,7 +61,7 @@ export const copy: AppCopy = {
         },
         {
           title: 'Dessiné, pas généré',
-          body: "Chaque icône est un tracé fait main, chaque case un carreau posé dans son joint. Le thème sombre n'est pas un négatif du clair : le joint y devient l'ombre entre les carreaux. La grille entière se lit avec VoiceOver, et une erreur ne se signale jamais par la seule couleur.",
+          body: "Chaque icône est un tracé fait main, chaque case un carreau posé dans son joint. Le thème sombre n'est pas un négatif du clair : le joint y devient l'ombre entre les carreaux. La grille entière se lit avec VoiceOver ou TalkBack, et une erreur ne se signale jamais par la seule couleur.",
         },
       ],
     },
@@ -69,7 +69,7 @@ export const copy: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Pas de compte, des grilles fabriquées sur place',
-      body: "Zellige ne demande ni compte ni inscription : progression, pièces, série et réglages restent sur l'appareil, et les grilles sont engendrées localement. Le jeu est gratuit grâce à la publicité (Google AdMob, un interstitiel toutes les deux grilles et une vidéo que vous choisissez de regarder), il remonte des mesures d'usage anonymes à Firebase Analytics, et Game Center ne sert qu'aux classements et aux succès. Tout est détaillé dans la politique de confidentialité.",
+      body: "Zellige ne demande ni compte ni inscription : progression, pièces, série et réglages restent sur l'appareil, et les grilles sont engendrées localement. Le jeu est gratuit grâce à la publicité (Google AdMob, un interstitiel toutes les deux grilles et des vidéos que vous choisissez de regarder), il remonte des statistiques d'usage à Firebase Analytics, et Game Center ou Google Play Jeux ne servent qu'aux classements et aux succès. Tout est détaillé dans la politique de confidentialité.",
     },
   ],
 

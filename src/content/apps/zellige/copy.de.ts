@@ -53,7 +53,7 @@ export const copy: AppCopy = {
         },
         {
           title: 'Das Gitter des Tages',
-          body: 'Ein 12×12 für Fortgeschrittene, jeden Tag, weltweit dasselbe. Lösen Sie es, um Ihre Serie zu verlängern, und vergleichen Sie Ihre Zeit in der Game-Center-Rangliste des Tages.',
+          body: 'Ein 9×9 für rund zehn Minuten, jeden Tag, weltweit dasselbe. Lösen Sie es, um Ihre Serie zu verlängern, holen Sie ein verpasstes Gitter über den Kalender nach, und vergleichen Sie Ihre Zeit in der Tagesrangliste, in Game Center oder Google Play Spiele.',
         },
         {
           title: 'Notizen, Rückgängig, Hinweise',
@@ -61,7 +61,7 @@ export const copy: AppCopy = {
         },
         {
           title: 'Gezeichnet, nicht generiert',
-          body: 'Jedes Symbol ist ein Strich von Hand, jedes Feld eine in ihre Fuge gesetzte Fliese. Das dunkle Thema ist kein Negativ des hellen: Dort wird die Fuge zum Schatten zwischen den Fliesen. Das ganze Gitter lässt sich mit VoiceOver lesen, und ein Fehler wird nie allein über die Farbe gemeldet.',
+          body: 'Jedes Symbol ist ein Strich von Hand, jedes Feld eine in ihre Fuge gesetzte Fliese. Das dunkle Thema ist kein Negativ des hellen: Dort wird die Fuge zum Schatten zwischen den Fliesen. Das ganze Gitter lässt sich mit VoiceOver oder TalkBack lesen, und ein Fehler wird nie allein über die Farbe gemeldet.',
         },
       ],
     },
@@ -69,7 +69,7 @@ export const copy: AppCopy = {
       id: 'privacy',
       kicker: 'Datenschutz',
       title: 'Ohne Konto, mit Gittern, die vor Ort entstehen',
-      body: 'Zellige verlangt weder Konto noch Anmeldung: Fortschritt, Münzen, Serie und Einstellungen bleiben auf dem Gerät, und die Gitter entstehen lokal. Kostenlos ist das Spiel dank Werbung (Google AdMob, eine bildschirmfüllende Anzeige alle zwei Gitter und ein Video, das Sie selbst wählen). Anonyme Nutzungsdaten gehen an Firebase Analytics, und Game Center dient allein den Ranglisten und Erfolgen. Alles Weitere steht in der Datenschutzerklärung.',
+      body: 'Zellige verlangt weder Konto noch Anmeldung: Fortschritt, Münzen, Serie und Einstellungen bleiben auf dem Gerät, und die Gitter entstehen lokal. Kostenlos ist das Spiel dank Werbung (Google AdMob, eine bildschirmfüllende Anzeige alle zwei Gitter und Videos, die Sie selbst wählen). Nutzungsstatistiken gehen an Firebase Analytics, und Game Center oder Google Play Spiele dienen allein den Ranglisten und Erfolgen. Alles Weitere steht in der Datenschutzerklärung.',
     },
   ],
 

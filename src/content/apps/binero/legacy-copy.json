@@ -6,7 +6,7 @@
     "c2": "Grille du jour",
     "c3": "Difficulté adaptative",
     "c4": "Classement mondial",
-    "c5": "100 % hors-ligne",
+    "c5": "Jouable hors ligne",
     "c6": "Indices & aide"
   },
   "en": {
@@ -16,7 +16,7 @@
     "c2": "Daily puzzle",
     "c3": "Adaptive difficulty",
     "c4": "Global leaderboard",
-    "c5": "100% offline",
+    "c5": "Playable offline",
     "c6": "Hints & help"
   },
   "ja": {
@@ -26,7 +26,7 @@
     "c2": "デイリーパズル",
     "c3": "適応型の難易度",
     "c4": "世界ランキング",
-    "c5": "100% オフライン",
+    "c5": "オフラインで遊べる",
     "c6": "ヒント & ヘルプ"
   },
   "ko": {
@@ -36,7 +36,7 @@
     "c2": "데일리 퍼즐",
     "c3": "적응형 난이도",
     "c4": "글로벌 순위표",
-    "c5": "100% 오프라인",
+    "c5": "오프라인 플레이",
     "c6": "힌트 & 도움말"
   },
   "es": {
@@ -46,7 +46,7 @@
     "c2": "Reto diario",
     "c3": "Dificultad adaptativa",
     "c4": "Ranking mundial",
-    "c5": "100 % sin conexión",
+    "c5": "Se juega sin conexión",
     "c6": "Pistas y ayuda"
   },
   "de": {
@@ -56,7 +56,7 @@
     "c2": "Tägliches Rätsel",
     "c3": "Adaptive Schwierigkeit",
     "c4": "Weltweite Rangliste",
-    "c5": "100 % offline",
+    "c5": "Offline spielbar",
     "c6": "Tipps & Hilfe"
   }
 }

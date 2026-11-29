@@ -3,19 +3,22 @@ import type { AppCopy, Lang } from '@/lib/types';
 /**
  * Textes de la page `apps/glowmi.html`.
  *
- * Écrits le 22 septembre 2026 d'après le code de `~/StudioProjects/tamagotchi`
- * (version 2.1) : 24 espèces (`Sources/Models/Species.swift`), 6 âges
- * (`LifeStage.swift`), 5 personnalités, 3 formes adultes, 4 mini-jeux
- * (`Views/ActivitiesView.swift`), 7 événements saisonniers, 6 niveaux de lien
- * (`Bond.swift`), cycle de fidélité de 7 jours (`DailyReward.swift`).
- * La publicité n'est faite que de vidéos récompensées, lancées par le joueur
- * (`Services/AdManager.swift`) ; les achats intégrés sont des packs de pièces.
- * Le formulaire de consentement n'a pas d'accès depuis les Réglages : aucune
- * phrase ne promet de le rouvrir. Langues de l'app : fr, en, ja, ko, zh ; les
- * pages ja et ko retombent sur l'anglais.
+ * Écrits le 22 septembre 2026 d'après la version SwiftUI 2.1, relus le
+ * 29 novembre 2026 pour la 3.1.0 (iOS et Android), qui est le projet Unity de
+ * `~/StudioProjects/Multistore/Glowmi/unity` : 24 espèces
+ * (`Core/Models/Species.cs`), 6 âges, 5 personnalités, 7 événements
+ * saisonniers (`Core/Models/Basics.cs`), 8 mini-jeux toute l'année plus
+ * « Cadeaux express » à Noël (`App/Screens/ActivitiesScreen.cs`), 3 thèmes
+ * (`Core/Models/Wardrobe.cs`). Publicité : vidéos récompensées lancées par le
+ * joueur et un interstitiel encadré à la sortie d'un mini-jeu, que le pack
+ * Premium supprime (`App/Platform/Ads.cs`) — la page ne dit donc plus « pas de
+ * publicité imposée ». Le compagnon n'est plus synchronisé dans iCloud (seuls
+ * pièces, possessions et série le sont, sur iOS). Widget : iOS seulement.
+ * Langues de l'app : fr, en, ja, ko, zh ; les pages ja et ko retombent sur
+ * l'anglais.
  */
 const fr: AppCopy = {
-  tagline: 'Animal virtuel kawaii · gratuit sur iPhone et iPad',
+  tagline: 'Animal virtuel kawaii · gratuit sur iPhone, iPad et Android',
 
   headline: {
     lead: 'Un œuf mystère,',
@@ -28,7 +31,7 @@ const fr: AppCopy = {
   stats: [
     { value: '24', label: 'espèces à faire éclore' },
     { value: '6', label: 'âges, de l’œuf à l’ancien' },
-    { value: '4', label: 'mini-jeux' },
+    { value: '8', label: 'mini-jeux' },
     { value: '7', label: 'événements saisonniers' },
   ],
 
@@ -56,8 +59,8 @@ const fr: AppCopy = {
       title: 'Des jeux, une garde-robe, un album',
       items: [
         {
-          title: 'Quatre mini-jeux',
-          body: 'Séquence, Mémo des paires, Attrape-gourmandises et Tempo : de quoi le rendre heureux et gagner des pièces, avec un classement Game Center pour chacun.',
+          title: 'Huit mini-jeux',
+          body: 'Séquence, Mémo des paires, Attrape-gourmandises, Tempo, Grimaces, 1, 2, 3… Glowmi !, Pêche aux poissons et Tour de dango — plus Cadeaux express à Noël : de quoi le rendre heureux et gagner des pièces, avec un classement Game Center ou Google Play Jeux pour chacun.',
         },
         {
           title: 'La garde-robe',
@@ -77,34 +80,34 @@ const fr: AppCopy = {
         },
         {
           title: 'Widget et Studio photo',
-          body: 'Nourrissez-le ou caressez-le depuis l’écran d’accueil, et composez des cartes à partager avec vos proches.',
+          body: 'Sur iPhone, nourrissez-le ou caressez-le depuis l’écran d’accueil ; partout, composez des cartes à partager avec vos proches.',
         },
       ],
     },
     {
       id: 'privacy',
       kicker: 'Vie privée',
-      title: 'Pas de compte, pas de publicité imposée',
-      body: 'Glowmi se joue sans compte et hors ligne. Votre compagnon est enregistré sur votre appareil et, si iCloud est activé, synchronisé dans votre espace iCloud privé. Les seules publicités sont des vidéos bonus, qui ne se lancent que si vous le choisissez. L’application mesure son audience avec Firebase Analytics ; le détail figure dans la politique de confidentialité.',
+      title: 'Pas de compte, pas de bannière',
+      body: 'Glowmi se joue sans compte et hors ligne. Votre compagnon est enregistré sur votre appareil ; sur iPhone et iPad, vos pièces et vos possessions peuvent suivre dans votre espace iCloud privé. Les vidéos bonus ne se lancent que si vous le choisissez ; une publicité peut passer à la sortie d’un mini-jeu, jamais le premier jour, et le pack Premium la supprime. L’application mesure son audience avec Firebase Analytics et reçoit ses rapports de plantage par Crashlytics ; le détail figure dans la politique de confidentialité.',
     },
   ],
 
   cta: {
     title: 'Votre œuf attend',
-    body: 'Glowmi se télécharge gratuitement sur l’App Store, pour iPhone et iPad.',
+    body: 'Glowmi se télécharge gratuitement sur l’App Store, pour iPhone et iPad, et sur Google Play.',
   },
 
   meta: {
     title: 'Glowmi — l’animal virtuel kawaii',
     description:
-      'Un animal virtuel gratuit sur iPhone et iPad : faites éclore l’une des 24 espèces, prenez soin d’elle jour après jour, jouez à 4 mini-jeux et habillez votre compagnon.',
+      'Un animal virtuel gratuit sur iPhone, iPad et Android : faites éclore l’une des 24 espèces, prenez soin d’elle jour après jour, jouez à 8 mini-jeux et habillez votre compagnon.',
   },
 
   chips: [],
 };
 
 const en: AppCopy = {
-  tagline: 'Kawaii virtual pet · free on iPhone and iPad',
+  tagline: 'Kawaii virtual pet · free on iPhone, iPad and Android',
 
   headline: {
     lead: 'A mystery egg,',
@@ -117,7 +120,7 @@ const en: AppCopy = {
   stats: [
     { value: '24', label: 'species to hatch' },
     { value: '6', label: 'life stages, from egg to elder' },
-    { value: '4', label: 'mini-games' },
+    { value: '8', label: 'mini-games' },
     { value: '7', label: 'seasonal events' },
   ],
 
@@ -145,8 +148,8 @@ const en: AppCopy = {
       title: 'Games, a wardrobe, an album',
       items: [
         {
-          title: 'Four mini-games',
-          body: 'Sequence, Pair Match, Treat Catch and Tempo: keep it happy and earn coins, with a Game Center leaderboard for each.',
+          title: 'Eight mini-games',
+          body: 'Sequence, Pair Match, Treat Catch, Tempo, Funny Faces, Red Light, Glowmi!, Goldfish Scooping and Dango Tower — plus Gift Express at Christmas: keep it happy and earn coins, with a Game Center or Google Play Games leaderboard for each.',
         },
         {
           title: 'The wardrobe',
@@ -166,27 +169,27 @@ const en: AppCopy = {
         },
         {
           title: 'Widget and photo studio',
-          body: 'Feed or pet it from your Home Screen, and design cards to share with friends and family.',
+          body: 'On iPhone, feed or pet it from your Home Screen; everywhere, design cards to share with friends and family.',
         },
       ],
     },
     {
       id: 'privacy',
       kicker: 'Privacy',
-      title: 'No account, no forced ads',
-      body: 'Glowmi works without an account and offline. Your companion is saved on your device and, if iCloud is on, synced to your private iCloud storage. The only ads are bonus videos, which only play if you choose to watch them. The app measures its audience with Firebase Analytics; the details are in the privacy policy.',
+      title: 'No account, no banners',
+      body: 'Glowmi works without an account and offline. Your companion is saved on your device; on iPhone and iPad, your coins and belongings can follow you through your private iCloud storage. Bonus videos only play if you choose to watch them; an ad may appear when you leave a mini-game, never on the first day, and the Premium pack removes it. The app measures its audience with Firebase Analytics and receives crash reports through Crashlytics; the details are in the privacy policy.',
     },
   ],
 
   cta: {
     title: 'Your egg is waiting',
-    body: 'Glowmi is a free download on the App Store, for iPhone and iPad.',
+    body: 'Glowmi is a free download on the App Store, for iPhone and iPad, and on Google Play.',
   },
 
   meta: {
     title: 'Glowmi — the kawaii virtual pet',
     description:
-      'A free virtual pet for iPhone and iPad: hatch one of 24 species, look after it day after day, play 4 mini-games and dress up your companion.',
+      'A free virtual pet for iPhone, iPad and Android: hatch one of 24 species, look after it day after day, play 8 mini-games and dress up your companion.',
   },
 
   chips: [],
