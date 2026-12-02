@@ -13,7 +13,7 @@
  *
  * Les rubriques suivent l'ordre attendu par les stores : responsable, données
  * locales, publicité, achats intégrés, mesure d'audience, réseau, comptes,
- * enfants, droits, modifications, contact.
+ * rubriques propres à l'app, enfants, droits, modifications, contact.
  */
 
 import { strings as fr } from './privacy-strings/fr';
@@ -191,6 +191,16 @@ export function privacySections(
     });
   }
 
+  /* 7 bis — Rubriques propres à l'app ------------------------------------ */
+  for (const extra of facts.extraSections ?? []) {
+    sections.push({
+      id: extra.id,
+      title: loc(lang, extra.title),
+      body: extra.body.map((b) => loc(lang, b)),
+      items: extra.items?.map((i) => loc(lang, i)),
+    });
+  }
+
   /* 8 — Enfants ----------------------------------------------------------- */
   sections.push({
     id: 'enfants',
@@ -206,7 +216,11 @@ export function privacySections(
     id: 'droits',
     title: s.rightsTitle,
     body: [
-      facts.cloudSync ? s.rightsUninstallCloud : s.rightsUninstall,
+      facts.rightsUninstallDetail
+        ? loc(lang, facts.rightsUninstallDetail)
+        : facts.cloudSync
+          ? s.rightsUninstallCloud
+          : s.rightsUninstall,
       s.rightsGdpr(contactEmail),
       ...(facts.ads
         ? [

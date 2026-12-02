@@ -163,6 +163,18 @@ export interface PrivacyFacts {
    * et la désinstallation ne les efface pas : le gabarit le dit.
    */
   cloudSync?: boolean;
+  /**
+   * Remplace la phrase type sur la désinstallation (rubrique « Vos droits »),
+   * quand elle ne vaut pas pour toutes les plateformes : la copie iCloud de
+   * `cloudSync` n'existe que sur iOS (Orbis, distribué aussi sur Android).
+   */
+  rightsUninstallDetail?: Localized;
+  /**
+   * Rubriques propres à l'app, insérées après « Comptes et services de jeu » :
+   * par exemple ce qui ne vaut que pour une plateforme (Orbis : « Android et
+   * Google Play »), que les phrases types ne savent pas dire.
+   */
+  extraSections?: ExtraSection[];
   /** L'app est-elle destinée aux enfants de moins de 13 ans ? */
   forChildren: boolean;
   /** Date de dernière mise à jour de la politique, au format ISO. */
@@ -173,4 +185,13 @@ export interface PrivacyFacts {
    * randompix, position d'EcoPompe…).
    */
   notes?: Localized[];
+}
+
+/** Rubrique rédigée en entier pour une app (voir `PrivacyFacts.extraSections`). */
+export interface ExtraSection {
+  /** Ancre de la rubrique dans la page (`#android`). */
+  id: string;
+  title: Localized;
+  body: Localized[];
+  items?: Localized[];
 }
