@@ -2424,9 +2424,25 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // n'a pas été vérifié sur appareil. « Supprimer les pubs » ne coupe que les
   // interstitiels (`AdPacing`), d'où une note plutôt que `removedBy`.
   // Sauvegarde : `orbis_save.json` dans persistentDataPath, copié par la
-  // sauvegarde iCloud de l'appareil (d'où `cloudSync`).
+  // sauvegarde iCloud de l'appareil sur iOS (d'où `cloudSync`).
+  //
+  // Android ajouté le 2 décembre 2026 (`com.appcraft31.orbis`, nouvelle app
+  // Google Play, même jeu Unity que la 3.0 iOS). AdMob + UMP, interstitiel et
+  // vidéo récompensée, identifiant publicitaire Android (AD_ID) ; pas de
+  // médiation Unity Ads ni Liftoff sur Android pour l'instant, pas d'ATT.
+  // Firebase (projet orbis-3b4c6) et Unity Analytics avec les mêmes règles de
+  // consentement ; `TrackingGate` n'attend rien sur Android, d'où Crashlytics
+  // actif sans demande de suivi. Achats par Google Play Billing (Unity IAP),
+  // mêmes produits. Sauvegarde dans le stockage privé de l'app, sans iCloud :
+  // `rightsUninstallDetail` remplace la phrase type sur la copie iCloud. Rien
+  // n'est affirmé sur la sauvegarde Google de l'appareil. Notifications locales
+  // (autorisation demandée sur Android 13+). Ni Google Play Jeux ni compte.
+  // Fiche « Sécurité des données » : position approximative, historique des
+  // achats, interactions, journaux de plantage, diagnostics, identifiants
+  // d'appareil ; chiffrées en transit ; partage avec AdMob ; suppression sur
+  // demande par e-mail.
   orbis: {
-    platforms: ['iOS'],
+    platforms: ['iOS', 'Android'],
     cloudSync: true,
     localData: [
       { fr: 'progression, meilleurs scores, missions et défi du jour', en: 'progress, best scores, missions and daily challenge' },
@@ -2441,8 +2457,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       familyContent: false,
       notes: [
         {
-          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
-          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+          fr: "Sur iOS, le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/. La version Android n'intègre pas ces deux régies : seul Google AdMob y diffuse les annonces.",
+          en: 'On iOS, through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/. The Android version does not include these two networks: only Google AdMob serves ads there.',
+          ja: 'iOS 版では、AdMob メディエーションを通じて Unity Ads（Unity Technologies）と Liftoff Monetize（Vungle）の SDK も組み込まれています。これらはオークションと配信する広告のために、IP アドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。各社のポリシー（権利の行使もこちらから可能です）：https://unity.com/legal/game-player-and-app-user-privacy-policy および https://liftoff.ai/privacy-policy/ 。Android 版にはこの 2 社は組み込まれておらず、広告を配信するのは Google AdMob だけです。',
+          ko: 'iOS 버전에는 AdMob 미디에이션을 통해 Unity Ads(Unity Technologies)와 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이들은 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 각 사의 정책(권리 행사도 가능): https://unity.com/legal/game-player-and-app-user-privacy-policy 및 https://liftoff.ai/privacy-policy/ . Android 버전에는 이 두 광고 네트워크가 포함되어 있지 않으며, 광고는 Google AdMob만 게재합니다.',
+          es: 'En iOS, el juego también integra, mediante la mediación de AdMob, los SDK de Unity Ads (Unity Technologies) y Liftoff Monetize (Vungle). Para las subastas y los anuncios que muestran, pueden tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Sus políticas, donde también puedes ejercer tus derechos: https://unity.com/legal/game-player-and-app-user-privacy-policy y https://liftoff.ai/privacy-policy/. La versión para Android no integra estas dos redes: allí solo Google AdMob muestra anuncios.',
+          de: 'Unter iOS enthält das Spiel über die AdMob-Vermittlung außerdem die SDKs von Unity Ads (Unity Technologies) und Liftoff Monetize (Vungle). Für die Auktionen und die von ihnen ausgelieferten Anzeigen können sie die IP-Adresse, Informationen über das Gerät, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Ihre Richtlinien, bei denen Sie auch Ihre Rechte ausüben können: https://unity.com/legal/game-player-and-app-user-privacy-policy und https://liftoff.ai/privacy-policy/. Die Android-Version enthält diese beiden Netzwerke nicht: Dort liefert nur Google AdMob Anzeigen aus.',
         },
         {
           fr: "L'achat « Supprimer les pubs » et le pack de démarrage retirent les publicités entre les parties. Les vidéos facultatives qui donnent une récompense restent proposées.",
@@ -2467,17 +2487,137 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "le chargement des publicités (Google, Unity Ads, Liftoff) et de l'écran de consentement, l'envoi des statistiques (Firebase Analytics, Unity Analytics) et des rapports de plantage (Firebase Crashlytics), les achats (App Store) et les classements (Game Center). Le jeu lui-même se joue hors ligne",
-        en: 'loading ads (Google, Unity Ads, Liftoff) and the consent form, sending statistics (Firebase Analytics, Unity Analytics) and crash reports (Firebase Crashlytics), purchases (App Store) and leaderboards (Game Center). The game itself can be played offline',
+        fr: "le chargement des publicités (Google, ainsi que Unity Ads et Liftoff sur iOS) et de l'écran de consentement, l'envoi des statistiques (Firebase Analytics, Unity Analytics) et des rapports de plantage (Firebase Crashlytics), les achats (App Store ou Google Play) et, sur iOS, les classements (Game Center). Le jeu lui-même se joue hors ligne",
+        en: 'loading ads (Google, plus Unity Ads and Liftoff on iOS) and the consent form, sending statistics (Firebase Analytics, Unity Analytics) and crash reports (Firebase Crashlytics), purchases (App Store or Google Play) and, on iOS, leaderboards (Game Center). The game itself can be played offline',
+        ja: '広告（Google、iOS 版ではさらに Unity Ads と Liftoff）と同意画面の読み込み、統計（Firebase Analytics、Unity Analytics）とクラッシュレポート（Firebase Crashlytics）の送信、購入（App Store または Google Play）、そして iOS 版ではランキング（Game Center）。ゲーム自体はオフラインでも遊べます',
+        ko: '광고(Google, iOS에서는 Unity Ads와 Liftoff도 포함)와 동의 화면 불러오기, 통계(Firebase Analytics, Unity Analytics)와 비정상 종료 보고서(Firebase Crashlytics) 전송, 구매(App Store 또는 Google Play), 그리고 iOS에서는 순위표(Game Center). 게임 자체는 오프라인으로도 즐길 수 있습니다',
+        es: 'cargar los anuncios (Google y, en iOS, también Unity Ads y Liftoff) y la pantalla de consentimiento, enviar las estadísticas (Firebase Analytics, Unity Analytics) y los informes de fallos (Firebase Crashlytics), las compras (App Store o Google Play) y, en iOS, las clasificaciones (Game Center). El juego en sí se puede jugar sin conexión',
+        de: 'das Laden der Werbung (Google sowie unter iOS Unity Ads und Liftoff) und des Einwilligungsformulars, das Senden der Statistiken (Firebase Analytics, Unity Analytics) und der Absturzberichte (Firebase Crashlytics), Käufe (App Store oder Google Play) und unter iOS die Bestenlisten (Game Center). Das Spiel selbst lässt sich offline spielen',
       },
     },
-    accounts: { service: 'Game Center', what: 'les classements et les succès' },
+    accounts: {
+      service: 'Game Center',
+      what: 'les classements et les succès',
+      bodyTitle: 'service',
+      body: [
+        {
+          fr: "Orbis ne vous demande jamais de créer un compte. Sur iOS, Game Center est utilisé pour les classements et les succès : dans ce cadre, seul votre pseudonyme Game Center et vos scores sont transmis, par le service d'Apple. Sur Android, le jeu n'utilise pas Google Play Jeux et ne propose aucune connexion.",
+          en: 'Orbis never asks you to create an account. On iOS, Game Center is used for leaderboards and achievements: only your Game Center nickname and your scores are sent, through Apple’s service. On Android, the game does not use Google Play Games and offers no sign-in.',
+          ja: 'Orbis がアカウントの作成を求めることはありません。iOS 版では、ランキングと実績のために Game Center が使われます。その範囲で送信されるのは Game Center のニックネームとスコアだけであり、送信は Apple のサービスを通じて行われます。Android 版では Google Play ゲームは使われず、ログインの仕組みもありません。',
+          ko: 'Orbis는 계정 생성을 요구하지 않습니다. iOS에서는 순위표와 업적을 위해 Game Center가 쓰이며, 그 범위에서 전송되는 것은 Game Center 닉네임과 점수뿐이고 전송은 Apple의 서비스를 통해 이루어집니다. Android에서는 Google Play 게임즈를 사용하지 않으며 로그인 기능도 없습니다.',
+          es: 'Orbis nunca te pide crear una cuenta. En iOS, Game Center se usa para las clasificaciones y los logros: en ese marco solo se transmiten tu apodo de Game Center y tus puntuaciones, a través del servicio de Apple. En Android, el juego no usa Google Play Juegos y no ofrece ningún inicio de sesión.',
+          de: 'Orbis verlangt nie, ein Konto anzulegen. Unter iOS wird Game Center für Bestenlisten und Erfolge genutzt: In diesem Rahmen werden nur Ihr Game-Center-Spitzname und Ihre Punktzahlen übermittelt, über den Dienst von Apple. Unter Android nutzt das Spiel Google Play Spiele nicht und bietet keine Anmeldung an.',
+        },
+      ],
+    },
+    extraSections: [
+      {
+        id: 'android',
+        title: { fr: 'Android et Google Play', en: 'Android and Google Play', ja: 'Android と Google Play', ko: 'Android와 Google Play', es: 'Android y Google Play', de: 'Android und Google Play' },
+        body: [
+          {
+            fr: "La version Android d'Orbis (com.appcraft31.orbis, distribuée sur Google Play) est le même jeu que la version iOS. Les rubriques ci-dessus s'y appliquent, avec les différences suivantes.",
+            en: 'The Android version of Orbis (com.appcraft31.orbis, distributed on Google Play) is the same game as the iOS version. The sections above apply to it, with the following differences.',
+            ja: 'Orbis の Android 版（com.appcraft31.orbis、Google Play で配信）は iOS 版と同じゲームです。上記の各項目が適用されますが、次の点が異なります。',
+            ko: 'Orbis의 Android 버전(com.appcraft31.orbis, Google Play에서 배포)은 iOS 버전과 같은 게임입니다. 위의 각 항목이 적용되며, 다음과 같은 차이가 있습니다.',
+            es: 'La versión para Android de Orbis (com.appcraft31.orbis, distribuida en Google Play) es el mismo juego que la versión para iOS. Los apartados anteriores se le aplican, con las siguientes diferencias.',
+            de: 'Die Android-Version von Orbis (com.appcraft31.orbis, über Google Play vertrieben) ist dasselbe Spiel wie die iOS-Version. Die obigen Abschnitte gelten auch für sie, mit folgenden Unterschieden.',
+          },
+          {
+            fr: "Pour en savoir plus : politique de confidentialité de Google (https://policies.google.com/privacy), utilisation par Google des données des sites et applications partenaires (https://policies.google.com/technologies/partner-sites), confidentialité de Firebase (https://firebase.google.com/support/privacy) et politique d'Unity (https://unity.com/legal/game-player-and-app-user-privacy-policy).",
+            en: 'To learn more: Google’s privacy policy (https://policies.google.com/privacy), how Google uses information from sites or apps that use its services (https://policies.google.com/technologies/partner-sites), Firebase privacy (https://firebase.google.com/support/privacy) and Unity’s policy (https://unity.com/legal/game-player-and-app-user-privacy-policy).',
+            ja: '詳しくは、Google のプライバシーポリシー（https://policies.google.com/privacy）、Google のサービスを使用するサイトやアプリから収集した情報の Google による使用（https://policies.google.com/technologies/partner-sites）、Firebase のプライバシー（https://firebase.google.com/support/privacy）、Unity のポリシー（https://unity.com/legal/game-player-and-app-user-privacy-policy）をご覧ください。',
+            ko: '자세한 내용: Google 개인정보처리방침(https://policies.google.com/privacy), Google 서비스를 사용하는 사이트 또는 앱의 정보를 Google이 사용하는 방법(https://policies.google.com/technologies/partner-sites), Firebase 개인정보 보호(https://firebase.google.com/support/privacy), Unity 정책(https://unity.com/legal/game-player-and-app-user-privacy-policy).',
+            es: 'Para saber más: política de privacidad de Google (https://policies.google.com/privacy), cómo usa Google la información de los sitios o aplicaciones que utilizan sus servicios (https://policies.google.com/technologies/partner-sites), privacidad de Firebase (https://firebase.google.com/support/privacy) y política de Unity (https://unity.com/legal/game-player-and-app-user-privacy-policy).',
+            de: 'Mehr dazu: Datenschutzerklärung von Google (https://policies.google.com/privacy), wie Google Daten von Websites oder Apps verwendet, die Google-Dienste nutzen (https://policies.google.com/technologies/partner-sites), Datenschutz bei Firebase (https://firebase.google.com/support/privacy) und Richtlinie von Unity (https://unity.com/legal/game-player-and-app-user-privacy-policy).',
+          },
+        ],
+        items: [
+          {
+            fr: "Publicité : les annonces (interstitiels entre les parties et vidéos récompensées facultatives) sont diffusées par Google AdMob seul, sans autre régie. Google peut utiliser l'identifiant publicitaire Android, que vous pouvez réinitialiser ou supprimer dans les réglages de l'appareil (Google → Annonces). L'écran de consentement Google (RGPD) est le même que sur iOS ; il n'y a pas de demande de suivi App Tracking Transparency, propre à iOS.",
+            en: 'Advertising: ads (interstitials between games and optional rewarded videos) are served by Google AdMob alone, with no other network. Google may use the Android advertising ID, which you can reset or delete in the device settings (Google → Ads). The Google consent form (GDPR) is the same as on iOS; there is no App Tracking Transparency prompt, which is specific to iOS.',
+            ja: '広告：広告（ゲームの合間のインタースティシャル広告と任意のリワード動画）は Google AdMob のみが配信し、ほかの広告ネットワークは使われません。Google は Android の広告 ID を使用することがあり、この ID は端末の設定（Google → 広告）でリセットまたは削除できます。Google の同意画面（GDPR）は iOS 版と同じです。iOS 固有の App Tracking Transparency の確認はありません。',
+            ko: '광고: 광고(판과 판 사이의 전면 광고와 선택형 보상형 동영상)는 다른 광고 네트워크 없이 Google AdMob만 게재합니다. Google은 Android 광고 ID를 사용할 수 있으며, 이 ID는 기기 설정(Google → 광고)에서 재설정하거나 삭제할 수 있습니다. Google 동의 화면(GDPR)은 iOS와 같으며, iOS 전용인 App Tracking Transparency 요청은 없습니다.',
+            es: 'Publicidad: los anuncios (intersticiales entre partidas y vídeos con recompensa opcionales) los muestra únicamente Google AdMob, sin ninguna otra red. Google puede usar el ID de publicidad de Android, que puedes restablecer o eliminar en los ajustes del dispositivo (Google → Anuncios). La pantalla de consentimiento de Google (RGPD) es la misma que en iOS; no hay solicitud de App Tracking Transparency, propia de iOS.',
+            de: 'Werbung: Die Anzeigen (Interstitials zwischen den Partien und freiwillige Videos mit Belohnung) werden ausschließlich von Google AdMob ausgeliefert, ohne weiteres Netzwerk. Google kann die Android-Werbe-ID verwenden, die Sie in den Geräteeinstellungen (Google → Anzeigen) zurücksetzen oder löschen können. Das Einwilligungsformular von Google (DSGVO) ist dasselbe wie unter iOS; eine Abfrage per App Tracking Transparency, die es nur unter iOS gibt, entfällt.',
+          },
+          {
+            fr: "Mesure d'audience : Firebase Analytics et Unity Analytics suivent les mêmes règles que sur iOS. Là où un consentement est requis, ils ne collectent qu'avec votre accord donné dans l'écran de consentement. Les rapports de plantage (Firebase Crashlytics) sont envoyés quel que soit ce choix.",
+            en: 'Analytics: Firebase Analytics and Unity Analytics follow the same rules as on iOS. Where consent is required, they only collect with the agreement you give in the consent form. Crash reports (Firebase Crashlytics) are sent whatever that choice.',
+            ja: '利用状況の計測：Firebase Analytics と Unity Analytics には iOS 版と同じルールが適用されます。同意が必要な地域では、同意画面で同意した場合にのみ収集が行われます。クラッシュレポート（Firebase Crashlytics）は、この選択にかかわらず送信されます。',
+            ko: '이용 통계: Firebase Analytics와 Unity Analytics에는 iOS와 같은 규칙이 적용됩니다. 동의가 필요한 지역에서는 동의 화면에서 동의하신 경우에만 수집합니다. 비정상 종료 보고서(Firebase Crashlytics)는 이 선택과 관계없이 전송됩니다.',
+            es: 'Medición de audiencia: Firebase Analytics y Unity Analytics siguen las mismas reglas que en iOS. Donde se requiere consentimiento, solo recogen datos con el acuerdo que des en la pantalla de consentimiento. Los informes de fallos (Firebase Crashlytics) se envían sea cual sea esa elección.',
+            de: 'Reichweitenmessung: Für Firebase Analytics und Unity Analytics gelten dieselben Regeln wie unter iOS. Wo eine Einwilligung erforderlich ist, erheben sie Daten nur mit der Zustimmung, die Sie im Einwilligungsformular geben. Absturzberichte (Firebase Crashlytics) werden unabhängig von dieser Entscheidung gesendet.',
+          },
+          {
+            fr: "Achats intégrés : ils passent par Google Play Billing. Les produits sont les mêmes que sur iOS (coffres, Éclats, suppression des publicités, pack de démarrage). Les données de paiement sont traitées par Google Play ; nous ne les recevons pas.",
+            en: 'In-app purchases: they go through Google Play Billing. The products are the same as on iOS (chests, Shards, ad removal, starter pack). Payment data is processed by Google Play; we do not receive it.',
+            ja: 'アプリ内購入：Google Play Billing を通じて行われます。商品は iOS 版と同じです（宝箱、星のかけら、広告の削除、スターターパック）。支払いデータは Google Play が処理し、当方が受け取ることはありません。',
+            ko: '인앱 구매: Google Play 결제 시스템(Google Play Billing)을 통해 이루어집니다. 상품은 iOS와 같습니다(상자, 별조각, 광고 제거, 스타터 팩). 결제 데이터는 Google Play가 처리하며, 저희는 받지 않습니다.',
+            es: 'Compras integradas: se realizan a través de Google Play Billing. Los productos son los mismos que en iOS (cofres, Fragmentos estelares, eliminación de anuncios, pack de inicio). Los datos de pago los trata Google Play; nosotros no los recibimos.',
+            de: 'In-App-Käufe: Sie laufen über Google Play Billing. Die Produkte sind dieselben wie unter iOS (Truhen, Sternsplitter, Entfernen der Werbung, Starterpaket). Die Zahlungsdaten verarbeitet Google Play; wir erhalten sie nicht.',
+          },
+          {
+            fr: "Sauvegarde : la progression est enregistrée uniquement sur l'appareil, dans le stockage privé de l'application. Il n'y a pas d'iCloud sur Android ; désinstaller le jeu efface ces données.",
+            en: 'Saving: progress is stored only on the device, in the app’s private storage. There is no iCloud on Android; uninstalling the game erases this data.',
+            ja: 'セーブ：進行状況は端末上のアプリ専用ストレージにのみ保存されます。Android には iCloud はなく、ゲームを削除するとこのデータは消えます。',
+            ko: '저장: 진행 상황은 기기 안의 앱 전용 저장 공간에만 저장됩니다. Android에는 iCloud가 없으며, 게임을 삭제하면 이 데이터는 지워집니다.',
+            es: 'Guardado: el progreso se guarda únicamente en el dispositivo, en el almacenamiento privado de la aplicación. En Android no hay iCloud; desinstalar el juego borra estos datos.',
+            de: 'Speichern: Der Fortschritt wird nur auf dem Gerät gespeichert, im privaten Speicher der App. Unter Android gibt es kein iCloud; wenn Sie das Spiel deinstallieren, werden diese Daten gelöscht.',
+          },
+          {
+            fr: "Notifications : le rappel du défi du jour est une notification locale, programmée sur l'appareil. Sur Android 13 et versions ultérieures, le jeu vous demande l'autorisation d'afficher des notifications ; vous pouvez la retirer à tout moment dans les réglages de l'appareil.",
+            en: 'Notifications: the daily challenge reminder is a local notification, scheduled on the device. On Android 13 and later, the game asks for permission to show notifications; you can revoke it at any time in the device settings.',
+            ja: '通知：デイリーチャレンジのリマインダーは、端末上で予約されるローカル通知です。Android 13 以降では、ゲームが通知の表示の許可を求めます。この許可は端末の設定からいつでも取り消せます。',
+            ko: '알림: 오늘의 도전 알림은 기기에서 예약되는 로컬 알림입니다. Android 13 이상에서는 게임이 알림 표시 권한을 요청하며, 이 권한은 기기 설정에서 언제든지 철회할 수 있습니다.',
+            es: 'Notificaciones: el recordatorio del reto del día es una notificación local, programada en el dispositivo. En Android 13 y versiones posteriores, el juego te pide permiso para mostrar notificaciones; puedes retirarlo en cualquier momento en los ajustes del dispositivo.',
+            de: 'Benachrichtigungen: Die Erinnerung an die Tagesherausforderung ist eine lokale Benachrichtigung, die auf dem Gerät geplant wird. Ab Android 13 bittet das Spiel um die Erlaubnis, Benachrichtigungen anzuzeigen; Sie können sie jederzeit in den Geräteeinstellungen widerrufen.',
+          },
+          {
+            fr: "Ce que le jeu n'utilise pas : ni compte ni connexion, ni Google Play Jeux, ni position précise, ni caméra, ni micro, ni contacts.",
+            en: 'What the game does not use: no account or sign-in, no Google Play Games, no precise location, camera, microphone or contacts.',
+            ja: 'ゲームが使わないもの：アカウントやログイン、Google Play ゲーム、正確な位置情報、カメラ、マイク、連絡先は使いません。',
+            ko: '게임이 사용하지 않는 것: 계정이나 로그인, Google Play 게임즈, 정확한 위치, 카메라, 마이크, 연락처를 사용하지 않습니다.',
+            es: 'Lo que el juego no usa: ni cuenta ni inicio de sesión, ni Google Play Juegos, ni ubicación precisa, ni cámara, ni micrófono, ni contactos.',
+            de: 'Was das Spiel nicht nutzt: weder Konto noch Anmeldung, weder Google Play Spiele noch genauen Standort, Kamera, Mikrofon oder Kontakte.',
+          },
+          {
+            fr: "Fiche « Sécurité des données » de Google Play : elle déclare la collecte de la position approximative, de l'historique des achats, des interactions avec l'application, des journaux de plantage, des diagnostics et des identifiants de l'appareil. Ces données sont chiffrées pendant leur transfert, et certaines sont partagées avec des partenaires publicitaires (Google AdMob). Vous pouvez en demander la suppression en écrivant à appcraft31@gmail.com.",
+            en: 'Google Play “Data safety” section: it declares the collection of approximate location, purchase history, app interactions, crash logs, diagnostics and device identifiers. This data is encrypted in transit, and some of it is shared with advertising partners (Google AdMob). You can ask for it to be deleted by writing to appcraft31@gmail.com.',
+            ja: 'Google Play の「データ セーフティ」欄：おおよその位置情報、購入履歴、アプリ内のアクション、クラッシュログ、診断情報、端末の識別子の収集を申告しています。これらのデータは転送時に暗号化され、一部は広告パートナー（Google AdMob）と共有されます。削除を希望される場合は appcraft31@gmail.com までご連絡ください。',
+            ko: 'Google Play ‘데이터 보안’ 항목: 대략적인 위치, 구매 기록, 앱 상호작용, 비정상 종료 로그, 진단 정보, 기기 식별자의 수집을 신고하고 있습니다. 이 데이터는 전송 중에 암호화되며, 일부는 광고 파트너(Google AdMob)와 공유됩니다. 삭제를 원하시면 appcraft31@gmail.com으로 연락해 주십시오.',
+            es: 'Apartado «Seguridad de los datos» de Google Play: declara la recogida de la ubicación aproximada, el historial de compras, las interacciones con la aplicación, los registros de fallos, los diagnósticos y los identificadores del dispositivo. Estos datos se cifran durante la transferencia y algunos se comparten con socios publicitarios (Google AdMob). Puedes pedir que se eliminen escribiendo a appcraft31@gmail.com.',
+            de: 'Abschnitt „Datensicherheit“ bei Google Play: Er gibt die Erhebung des ungefähren Standorts, des Kaufverlaufs, der App-Interaktionen, der Absturzprotokolle, der Diagnosedaten und der Gerätekennungen an. Diese Daten werden bei der Übertragung verschlüsselt, und einige werden mit Werbepartnern (Google AdMob) geteilt. Sie können ihre Löschung beantragen, indem Sie an appcraft31@gmail.com schreiben.',
+          },
+        ],
+      },
+    ],
+    rightsUninstallDetail: {
+      fr: "Désinstaller l'application efface les données enregistrées sur l'appareil. Sur iOS, leur copie iCloud, elle, se supprime depuis les réglages iCloud de votre appareil (gestion du stockage).",
+      en: 'Uninstalling the app erases the data stored on the device. On iOS, its iCloud copy is deleted from your device’s iCloud settings (Manage Storage).',
+      ja: 'アプリを削除すると、端末に保存されたデータは消えます。iOS 版では、iCloud 上のコピーは端末の iCloud 設定（ストレージの管理）から削除できます。',
+      ko: '앱을 삭제하면 기기에 저장된 데이터가 지워집니다. iOS에서는 iCloud 사본을 기기의 iCloud 설정(저장 공간 관리)에서 삭제할 수 있습니다.',
+      es: 'Desinstalar la aplicación borra los datos guardados en el dispositivo. En iOS, su copia en iCloud se elimina desde los ajustes de iCloud del dispositivo (gestión del almacenamiento).',
+      de: 'Wenn Sie die App deinstallieren, werden die auf dem Gerät gespeicherten Daten gelöscht. Unter iOS löschen Sie die iCloud-Kopie in den iCloud-Einstellungen Ihres Geräts (Speicher verwalten).',
+    },
     forChildren: false,
-    updated: '2026-11-22',
+    updated: '2026-12-02',
     notes: [
       {
-        fr: "À partir de la version 3.0.2, Firebase Analytics et Unity Analytics ne démarrent qu'après votre réponse aux écrans de consentement et de suivi. Là où le RGPD s'applique, ils exigent votre accord au stockage sur l'appareil et à la mesure des annonces et des contenus. Vous pouvez le retirer dans Réglages → Confidentialité : la collecte s'arrête, sans effacer les données déjà envoyées, dont vous pouvez demander la suppression en nous écrivant. Là où aucun consentement n'est requis, le jeu ne propose pas de réglage pour couper ces statistiques. Les rapports de plantage (Crashlytics) partent après la réponse à la demande de suivi, quel que soit votre choix.",
-        en: 'From version 3.0.2, Firebase Analytics and Unity Analytics only start after you answer the consent and tracking prompts. Where GDPR applies, they require your agreement to storage on the device and to measurement of ads and content. You can withdraw it in Settings → Privacy: collection stops, without erasing data already sent, which you can ask us to delete by writing to us. Where no consent is required, the game offers no setting to turn these statistics off. Crash reports (Crashlytics) are sent after you answer the tracking prompt, whatever your choice.',
+        fr: "Sur iOS, ces données peuvent être copiées par la sauvegarde iCloud de l'appareil, si elle est activée. Sur Android, elles restent dans le stockage privé de l'application, sans iCloud (voir la rubrique « Android et Google Play »).",
+        en: 'On iOS, this data may be copied by the device’s iCloud backup, if enabled. On Android, it stays in the app’s private storage, without iCloud (see the “Android and Google Play” section).',
+        ja: 'iOS 版では、これらのデータは端末の iCloud バックアップが有効な場合、そこにコピーされることがあります。Android 版では iCloud はなく、アプリ専用ストレージに保存されます（「Android と Google Play」の項目を参照）。',
+        ko: 'iOS에서는 기기의 iCloud 백업이 켜져 있으면 이 데이터가 복사될 수 있습니다. Android에서는 iCloud 없이 앱 전용 저장 공간에 보관됩니다(‘Android와 Google Play’ 항목 참조).',
+        es: 'En iOS, estos datos pueden copiarse en la copia de seguridad de iCloud del dispositivo, si está activada. En Android, se quedan en el almacenamiento privado de la aplicación, sin iCloud (consulta el apartado «Android y Google Play»).',
+        de: 'Unter iOS können diese Daten von der iCloud-Sicherung des Geräts kopiert werden, sofern sie aktiviert ist. Unter Android bleiben sie im privaten Speicher der App, ohne iCloud (siehe Abschnitt „Android und Google Play“).',
+      },
+      {
+        fr: "À partir de la version 3.0.2, Firebase Analytics et Unity Analytics ne démarrent qu'après votre réponse à l'écran de consentement et, sur iOS, à la demande de suivi. Là où le RGPD s'applique, ils exigent votre accord au stockage sur l'appareil et à la mesure des annonces et des contenus. Vous pouvez le retirer dans Réglages → Confidentialité : la collecte s'arrête, sans effacer les données déjà envoyées, dont vous pouvez demander la suppression en nous écrivant. Là où aucun consentement n'est requis, le jeu ne propose pas de réglage pour couper ces statistiques. Sur iOS, les rapports de plantage (Crashlytics) partent après la réponse à la demande de suivi, quel que soit votre choix.",
+        en: 'From version 3.0.2, Firebase Analytics and Unity Analytics only start after you answer the consent form and, on iOS, the tracking prompt. Where GDPR applies, they require your agreement to storage on the device and to measurement of ads and content. You can withdraw it in Settings → Privacy: collection stops, without erasing data already sent, which you can ask us to delete by writing to us. Where no consent is required, the game offers no setting to turn these statistics off. On iOS, crash reports (Crashlytics) are sent after you answer the tracking prompt, whatever your choice.',
+        ja: 'バージョン 3.0.2 以降、Firebase Analytics と Unity Analytics は、同意画面と（iOS 版では）トラッキングの確認に回答したあとにのみ開始されます。GDPR が適用される地域では、端末への保存と、広告およびコンテンツの効果測定への同意が必要です。同意は「設定 → プライバシー」から取り消せます。収集は止まりますが、すでに送信されたデータは消去されません。その削除は当方への連絡で依頼できます。同意が不要な地域では、これらの統計を停止する設定はありません。iOS 版では、クラッシュレポート（Crashlytics）はトラッキングの確認に回答したあと、選択にかかわらず送信されます。',
+        ko: '버전 3.0.2부터 Firebase Analytics와 Unity Analytics는 동의 화면과 (iOS에서는) 추적 요청에 응답하신 뒤에만 시작됩니다. GDPR이 적용되는 지역에서는 기기 내 저장과 광고·콘텐츠 측정에 대한 동의가 필요합니다. 동의는 설정 → 개인정보 보호에서 철회할 수 있으며, 수집은 중단되지만 이미 전송된 데이터는 지워지지 않습니다. 그 삭제는 저희에게 연락하여 요청하실 수 있습니다. 동의가 필요하지 않은 지역에서는 이 통계를 끄는 설정이 없습니다. iOS에서는 비정상 종료 보고서(Crashlytics)가 추적 요청에 응답하신 뒤 선택과 관계없이 전송됩니다.',
+        es: 'A partir de la versión 3.0.2, Firebase Analytics y Unity Analytics solo se inician después de que respondas a la pantalla de consentimiento y, en iOS, a la solicitud de seguimiento. Donde se aplica el RGPD, requieren tu acuerdo para el almacenamiento en el dispositivo y la medición de anuncios y contenidos. Puedes retirarlo en Ajustes → Privacidad: la recogida se detiene, sin borrar los datos ya enviados, cuya eliminación puedes pedirnos por escrito. Donde no se requiere consentimiento, el juego no ofrece ningún ajuste para desactivar estas estadísticas. En iOS, los informes de fallos (Crashlytics) se envían después de responder a la solicitud de seguimiento, sea cual sea tu elección.',
+        de: 'Ab Version 3.0.2 starten Firebase Analytics und Unity Analytics erst, nachdem Sie auf das Einwilligungsformular und unter iOS auf die Tracking-Abfrage geantwortet haben. Wo die DSGVO gilt, benötigen sie Ihre Zustimmung zur Speicherung auf dem Gerät und zur Messung von Anzeigen und Inhalten. Sie können sie unter Einstellungen → Datenschutz widerrufen: Die Erhebung endet, ohne bereits gesendete Daten zu löschen, deren Löschung Sie bei uns schriftlich beantragen können. Wo keine Einwilligung erforderlich ist, bietet das Spiel keine Einstellung, um diese Statistiken abzuschalten. Unter iOS werden Absturzberichte (Crashlytics) nach der Antwort auf die Tracking-Abfrage gesendet, unabhängig von Ihrer Wahl.',
       },
     ],
   },
