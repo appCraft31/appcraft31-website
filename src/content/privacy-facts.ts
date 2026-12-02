@@ -413,7 +413,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // événements levelStarted, levelFinished, adWatched. `Core/GameState.cs` :
   // `save.json` dans persistentDataPath. Aucun achat intégré, aucun compte.
   perfectdemolition: {
-    platforms: ['iOS'],
+    platforms: ['iOS', 'Android'],
     localData: [
       {
         fr: 'pièces gagnées et niveau de chaque outil',

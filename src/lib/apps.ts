@@ -78,7 +78,7 @@ export const APPS: AppData[] = [
   /* Perfect Demolition — sur l'App Store depuis octobre 2026
      (com.appcraft31.perfectdemolition, iPhone et iPad). Depuis la 2.0
      (23 novembre 2026), c'est le portage Unity d'`AppStore/PerfectDemolition/unity`.
-     Aucune fiche Google Play n'est publique. */
+     Fiche Google Play créée le 2 décembre 2026, pas encore publique. */
   {
     slug: 'perfectdemolition',
     name: 'Perfect Demolition',
@@ -96,7 +96,7 @@ export const APPS: AppData[] = [
       { src: '/assets/perfectdemolition-screen-defi-du-jour.webp', alt: 'L’accueil : le titre en lettres 3D au-dessus d’un château à démolir, 315 niveaux, le défi du jour Maison en pain d’épices avec une série de 3 jours et le bouton « JOUER · Niveau 7 · Château »' },
     ],
     sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: false },
-    privacyUpdated: '2026-11-29',
+    privacyUpdated: '2026-12-02',
   },
   /* Capsule Collector — sur l'App Store depuis le 27 octobre 2026 et sur
      Google Play (com.appcraft31.capsulecollector). L'app est déclarée iPhone uniquement (elle ne tourne
