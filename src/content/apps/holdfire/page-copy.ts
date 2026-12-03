@@ -119,6 +119,44 @@ const fr: AppCopy = {
       title: 'Aucun compte à créer, rien à configurer',
       body: 'Le jeu se joue hors ligne et votre progression — record, fragments, modules, réglages — reste sur votre appareil. Hold Fire est gratuit et financé par la publicité : à partir de la quatrième partie, une annonce peut s’afficher toutes les cinq vagues repoussées, entre deux vagues, le jeu en pause — jamais au milieu d’une vague —, et une autre en revenant à l’accueil, au plus une fois toutes les deux parties. Les deux vidéos récompensées restent à votre choix : reprendre la vague où vous êtes tombé, ou doubler vos fragments en fin de partie. Regarder une annonce ne rend jamais votre canon plus fort. Des statistiques de partie et les rapports de plantage sont envoyés à Firebase (Google) pour équilibrer le jeu et corriger les erreurs.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Hold Fire, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Hold Fire ?',
+      answer:
+        'Hold Fire est un jeu de tower defense pour iPhone et Android, édité par AppCraft31, studio indépendant de Toulouse. Sa particularité : en plus des tourelles, vous pilotez un canon. En maintenant le doigt sur l’écran, il vise, chauffe et tire ; viser le noyau blanc des ennemis fait trois fois plus de dégâts, et la surchauffe oblige à doser ses tirs. Entre deux vagues, une phase de construction permet de poser cinq types de tourelles — gatling, mortier, DCA, tesla, missiles — le long des couloirs. La campagne compte cent vagues réparties en dix secteurs, vingt-deux ennemis dont dix boss, jusqu’au Léviathan. Après chaque boss, un pacte change les règles de la partie, et les fragments gagnés achètent dix-sept modules permanents. Le jeu s’adresse aux amateurs de stratégie qui veulent aussi de l’adresse. Il se joue hors ligne, sans compte, en cinq langues. Hold Fire est gratuit et financé par la publicité, sans achat intégré.',
+    },
+    {
+      question: 'Hold Fire est-il gratuit ?',
+      answer:
+        'Oui. Hold Fire est gratuit sur l’App Store et Google Play, et ne propose aucun achat intégré : tout se débloque en jouant.',
+    },
+    {
+      question: 'Y a-t-il de la publicité dans Hold Fire ?',
+      answer:
+        'Oui, Hold Fire est financé par la publicité. À partir de la quatrième partie, une annonce peut s’afficher entre deux vagues, le jeu en pause, jamais au milieu d’une vague, et une autre en revenant à l’accueil ; deux vidéos facultatives permettent de reprendre la vague perdue ou de doubler vos fragments.',
+    },
+    {
+      question: 'Peut-on jouer à Hold Fire hors ligne ?',
+      answer:
+        'Oui. Hold Fire se joue sans connexion, et votre progression reste sur l’appareil. Le réseau ne sert qu’à la publicité et à l’envoi de statistiques et de rapports de plantage.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Hold Fire ?',
+      answer:
+        'Non. Hold Fire ne demande aucune inscription : record, fragments, modules et réglages sont enregistrés sur votre appareil.',
+    },
+    {
+      question: 'Sur quels appareils et en quelles langues peut-on jouer à Hold Fire ?',
+      answer:
+        'Hold Fire est disponible sur iPhone (App Store) et sur Android (Google Play), en français, anglais, espagnol, japonais et coréen.',
+    },
   ],
 
   cta: {
@@ -225,6 +263,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'No account to create, nothing to configure',
       body: 'The game runs offline and your progress — best score, fragments, modules, settings — stays on your device. Hold Fire is free and funded by advertising: from the fourth run on, an ad may appear every five waves held, between two waves, with the game paused — never in the middle of a wave — and another when you return to the home screen, at most once every two runs. The two rewarded videos are always your choice: resume the wave you fell on, or double your fragments at the end of a run. Watching an ad never makes your cannon stronger. Run statistics and crash reports are sent to Firebase (Google) to balance the game and fix errors.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Hold Fire, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Hold Fire?',
+      answer:
+        'Hold Fire is a tower defense game for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. What sets it apart: on top of the turrets, you control a cannon. Hold your finger on the screen and it aims, heats up and fires; hitting an enemy’s white core deals three times the damage, and overheating forces you to pace your shots. Between waves, a build phase lets you place five types of turret — gatling, mortar, anti-air, tesla, missiles — along the lanes. The campaign spans a hundred waves across ten sectors, with twenty-two enemies including ten bosses, up to the Leviathan. After each boss, a pact changes the rules of the run, and the fragments you earn buy seventeen permanent modules. The game is aimed at strategy fans who also want a test of skill. It plays offline, with no account, in five languages. Hold Fire is free and funded by advertising, with no in-app purchases.',
+    },
+    {
+      question: 'Is Hold Fire free?',
+      answer:
+        'Yes. Hold Fire is free on the App Store and Google Play, with no in-app purchases: everything is unlocked by playing.',
+    },
+    {
+      question: 'Are there ads in Hold Fire?',
+      answer:
+        'Yes, Hold Fire is funded by advertising. From the fourth run on, an ad may appear between two waves, with the game paused, never in the middle of a wave, and another when you return to the home screen; two optional videos let you resume the wave you lost or double your fragments.',
+    },
+    {
+      question: 'Can I play Hold Fire offline?',
+      answer:
+        'Yes. Hold Fire plays with no connection, and your progress stays on the device. The network is only used for ads and for sending statistics and crash reports.',
+    },
+    {
+      question: 'Do I need an account to play Hold Fire?',
+      answer:
+        'No. Hold Fire requires no sign-up: best score, fragments, modules and settings are saved on your device.',
+    },
+    {
+      question: 'Which devices and languages is Hold Fire available in?',
+      answer:
+        'Hold Fire is available on iPhone (App Store) and Android (Google Play), in French, English, Spanish, Japanese and Korean.',
     },
   ],
 

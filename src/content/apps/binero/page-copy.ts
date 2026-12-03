@@ -88,6 +88,11 @@ const fr: AppCopy = {
 
   faq: [
     {
+      question: 'Qu’est-ce que Binero ?',
+      answer:
+        'Binero est un jeu de logique pour iPhone, iPad et Android, édité par AppCraft31, studio indépendant de Toulouse. C’est un Takuzu, aussi appelé Binairo ou sudoku binaire : on remplit une grille de 0 et de 1 par pure déduction, sans rien deviner. Trois contraintes suffisent : jamais plus de deux chiffres identiques côte à côte, autant de 0 que de 1 sur chaque ligne et chaque colonne, et toutes les lignes comme toutes les colonnes différentes. Le mode histoire enchaîne des niveaux sans fin, du 6×6 au 14×14, avec une difficulté qui s’ajuste au joueur. Chaque jour, trois défis communs à tous — Facile 6×6, Normal 10×10, Expert 14×14 — ont leur propre classement. Le jeu s’adresse aux amateurs de sudoku et de casse-tête au calme ; il se joue hors ligne et sans inscription, et aussi dans le navigateur. Binero est gratuit et financé par la publicité ; l’achat intégré « mode libre » permet de choisir la difficulté et supprime les publicités entre les grilles.',
+    },
+    {
       question: 'Binero est-il gratuit ?',
       answer:
         'Oui. Binero est gratuit à télécharger sur iOS et Android, et financé par la publicité. Un seul achat intégré, le « mode libre », permet de choisir la difficulté des grilles et supprime les publicités entre les grilles ; des vidéos facultatives rapportent 50 pièces, qui servent à acheter des indices.',
@@ -196,6 +201,11 @@ const en: AppCopy = {
   ],
 
   faq: [
+    {
+      question: 'What is Binero?',
+      answer:
+        'Binero is a logic game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It is a Takuzu, also known as Binairo or binary sudoku: you fill a grid with 0s and 1s by pure deduction, never needing to guess. Three constraints are enough: never more than two identical digits side by side, as many 0s as 1s on every row and every column, and every row — like every column — different from the others. Story mode offers endless levels, from 6×6 to 14×14, with a difficulty that adjusts to the player. Every day, three challenges shared by everyone — Easy 6×6, Normal 10×10, Expert 14×14 — have their own leaderboard. The game is aimed at sudoku fans and lovers of calm puzzles; it plays offline with no sign-up, and in the browser too. Binero is free and funded by advertising; the “free mode” in-app purchase lets you choose the difficulty and removes the ads between grids.',
+    },
     {
       question: 'Is Binero free?',
       answer:

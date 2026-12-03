@@ -29,7 +29,7 @@ export const APPS: AppData[] = [
       { src: '/assets/ghosthunt-screen-accueil.webp', alt: 'L’accueil : le titre Ghost Hunt, un fantôme entre deux citrouilles, les boutons Jouer et Défi du jour' },
     ],
     sdk: { ads: true, purchases: false, analytics: true, network: true, accounts: false },
-    privacyUpdated: '2026-11-22',
+    privacyUpdated: '2026-12-03',
   },
   /* Fioles & Poisons — sur l'App Store depuis le 9 novembre 2026
      (com.appcraft31.fioleetpoison, jeu Godot 4.7, iPhone seulement :
@@ -475,7 +475,7 @@ export const APPS: AppData[] = [
       { src: '/assets/orbis-screen-carte-du-ciel.webp', alt: 'La carte du ciel : la constellation du Cygne, 8 étoiles allumées sur 10, les niveaux 11 à 20 et « Constellation complète : un coffre d’or offert »' },
       { src: '/assets/orbis-screen-victoire.webp', alt: '« Niveau 2 complet » : trois étoiles, +50 Éclats, et les boutons Suivant, « Doubler mes Éclats » et Carte du ciel' },
     ],
-    sdk: { ads: true, purchases: true, analytics: false, network: false, accounts: true },
+    sdk: { ads: true, purchases: true, analytics: true, network: false, accounts: true },
     privacyUpdated: '2026-11-22',
   },
   {

@@ -10,6 +10,7 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "check:urls": "node scripts/check-urls.mjs",
+    "update:versions": "node scripts/update-store-versions.mjs",
     "check:content": "node scripts/check-content.mjs",
     "audit:sdk": "node scripts/audit-sdk.mjs",
     "verify": "npm run build && npm run check:urls && npm run check:content && npm run check:claims && npm run check:seo && npm run check:lang && npm run check:binero && npm run check:zellige",

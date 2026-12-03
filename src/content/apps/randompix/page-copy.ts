@@ -67,6 +67,11 @@ const fr: AppCopy = {
 
   faq: [
     {
+      question: 'Qu’est-ce que randompix ?',
+      answer:
+        'randompix est un party game pour iPhone et Android, édité par AppCraft31, studio indépendant de Toulouse. Le principe : chaque joueur valide quelques photos tirées au hasard de sa propre galerie, puis, à chaque manche, le groupe doit deviner à qui appartient la photo affichée, parmi quatre noms et en quinze secondes. Plus la réponse est rapide, plus elle rapporte de points, et les bonnes réponses enchaînées déclenchent des combos. Une partie réunit de 2 à 10 joueurs, chacun sur son téléphone, autour d’une table ou à distance : l’hôte crée un salon et partage un code à six chiffres, iPhone et Android mélangés. D’autres modes renouvellent le jeu, comme Blitz, Dézoom ou Qui de nous. Il ne faut aucun compte, et les photos envoyées sont supprimées du serveur à la fin de la partie. randompix est gratuit, avec publicité et 3 parties par jour ; des achats uniques facultatifs, dont « Illimité », lèvent la limite et retirent la publicité.',
+    },
+    {
       question: 'Comment se joue randompix ?',
       answer:
         'randompix est un party game où l’on devine à qui appartient une photo tirée de la galerie d’un des joueurs. L’hôte crée un salon et partage son code à six chiffres, chacun valide quelques photos de sa galerie, puis à chaque manche il faut retrouver le propriétaire de la photo parmi quatre noms. D’autres modes de jeu sont proposés : Blitz, Dézoom, Chronologie, Légende de choc et Qui de nous.',
@@ -79,7 +84,7 @@ const fr: AppCopy = {
     {
       question: 'randompix est-il gratuit ?',
       answer:
-        'Oui, randompix est gratuit à télécharger sur l’App Store et sur Google Play. La version gratuite permet 3 parties par jour et affiche de la publicité : une pub plein écran en fin de partie, jamais pendant une manche, et une bannière sur certains écrans hors jeu. Des achats uniques facultatifs existent : « Illimité » (parties illimitées, sans publicité, tous les emojis), le « Pack Médium » (15 parties par jour, publicité maintenue) et deux packs d’emojis.',
+        'Oui, randompix est gratuit à télécharger sur l’App Store et sur Google Play. La version gratuite permet 3 parties par jour et affiche de la publicité : une pub plein écran en fin de partie, jamais pendant une manche, et une bannière sur certains écrans hors jeu. Des achats uniques facultatifs existent : « Illimité » (parties illimitées, publicité retirée, tous les emojis), le « Pack Médium » (15 parties par jour, publicité maintenue) et deux packs d’emojis.',
     },
     {
       question: 'Mes photos sont-elles conservées sur un serveur ?',
@@ -178,6 +183,11 @@ const en: AppCopy = {
 
   faq: [
     {
+      question: 'What is randompix?',
+      answer:
+        'randompix is a party game for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. The idea: each player approves a few photos drawn at random from their own gallery, then, every round, the group has to guess who owns the photo on screen, from four names and within fifteen seconds. The faster the answer, the more points it earns, and chains of correct answers trigger combos. A game brings together 2 to 10 players, each on their own phone, around a table or far apart: the host creates a room and shares a six-digit code, with iPhone and Android mixed. Other modes keep things fresh, such as Blitz, Zoom out or Who of us. No account is needed, and uploaded photos are deleted from the server when the game ends. randompix is free, with ads and 3 games a day; optional one-time purchases, including “Unlimited”, lift the limit and remove the ads.',
+    },
+    {
       question: 'How do you play randompix?',
       answer:
         'randompix is a party game where you guess who owns a photo drawn from one of the players’ galleries. The host creates a room and shares its six-digit code, everyone approves a few photos from their gallery, then each round you have to pick the photo’s owner from four names. Other game modes are available too: Blitz, Zoom out, Timeline, Caption battle and Who of us.',
@@ -190,7 +200,7 @@ const en: AppCopy = {
     {
       question: 'Is randompix free?',
       answer:
-        'Yes, randompix is free to download on the App Store and Google Play. The free version allows 3 games a day and shows ads: a full-screen ad at the end of a game, never during a round, and a banner on some screens outside the game. Optional one-time purchases are available: “Unlimited” (unlimited games, no ads, every emoji), the “Medium Pack” (15 games a day, ads stay on) and two emoji packs.',
+        'Yes, randompix is free to download on the App Store and Google Play. The free version allows 3 games a day and shows ads: a full-screen ad at the end of a game, never during a round, and a banner on some screens outside the game. Optional one-time purchases are available: “Unlimited” (unlimited games, ads removed, every emoji), the “Medium Pack” (15 games a day, ads stay on) and two emoji packs.',
     },
     {
       question: 'Are my photos kept on a server?',

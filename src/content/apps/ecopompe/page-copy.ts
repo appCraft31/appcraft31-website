@@ -86,6 +86,11 @@ const fr: AppCopy = {
 
   faq: [
     {
+      question: 'Qu’est-ce qu’EcoPompe ?',
+      answer:
+        'EcoPompe est une application gratuite pour iPhone et Android qui compare les prix des carburants dans les quelque 10 000 stations-service de France. Les tarifs proviennent des données ouvertes officielles du site gouvernemental prix-carburants, déclarés par les stations elles-mêmes, et l’heure de dernière mise à jour s’affiche pour chaque station. L’app indique la station la moins chère autour de vous en tenant compte de la distance, suit six carburants (Gazole, SP95, SP98, E10, E85 et GPLc), garde vos stations favorites et trace l’historique de leurs prix. Elle prévient quand une favorite passe sous votre prix cible, suit votre budget carburant et fonctionne avec Android Auto. Elle s’adresse aux automobilistes qui font le plein régulièrement et veulent payer moins sans y passer de temps. EcoPompe ne contient aucune publicité ni traceur et ne demande aucun compte ; un achat unique facultatif, EcoPompe Pro, ajoute notamment le mode « Sur mon trajet » et l’historique sur 90 jours. Elle est éditée par AppCraft31, studio indépendant de Toulouse.',
+    },
+    {
       question: 'D’où viennent les prix des carburants d’EcoPompe ?',
       answer:
         'EcoPompe utilise les données ouvertes officielles du site gouvernemental prix-carburants (flux instantané de donnees.roulez-eco.fr), où les stations-service déclarent elles-mêmes leurs tarifs. L’app recharge ces prix dès que les siens datent de plus de 30 minutes, et affiche l’heure de dernière mise à jour de chaque station.',
@@ -207,6 +212,11 @@ const en: AppCopy = {
   ],
 
   faq: [
+    {
+      question: 'What is EcoPompe?',
+      answer:
+        'EcoPompe is a free app for iPhone and Android that compares fuel prices across the roughly 10,000 petrol stations in France. Prices come from the official open data of the French government’s prix-carburants service, declared by the stations themselves, and each station shows when its prices were last updated. The app shows the cheapest station around you, taking distance into account, tracks six fuels (Diesel, SP95, SP98, E10, E85 and LPG), keeps your favourite stations and charts their price history. It alerts you when a favourite drops below your target price, tracks your fuel budget and works with Android Auto. It is made for drivers who fill up regularly and want to pay less without spending time on it. EcoPompe has no ads or trackers and needs no account; an optional one-time purchase, EcoPompe Pro, adds features such as the “On my route” mode and 90-day price history. The app is in French and is published by AppCraft31, an independent studio based in Toulouse, France.',
+    },
     {
       question: 'Where do EcoPompe’s fuel prices come from?',
       answer:

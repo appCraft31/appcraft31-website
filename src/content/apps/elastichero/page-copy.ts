@@ -19,6 +19,11 @@ import type { AppCopy, Lang } from '@/lib/types';
  * ~/StudioProjects/AppStore/Elastic_Hero) est en ligne ; Android n'est pas
  * publié (branche `feat/android-play` en cours), d'où le retrait des mentions
  * Android et du « bientôt » de l'appel à l'action.
+ *
+ * FAQ ajoutée le 3 décembre 2026 : la 2.0.0 en ligne (1er décembre 2026) est le
+ * portage Unity à l'identique (`~/StudioProjects/AppStore/Elastic_Hero/unity`) :
+ * mêmes classements Unity Gaming Services (`Core/Online/LeaderboardConfig.cs`),
+ * 45 langues, AdMob, aucun achat ; iPhone et iPad, Android non publié.
  */
 const fr: AppCopy = {
   tagline: 'Jeu d’escalade élastique · gratuit sur iPhone et iPad',
@@ -100,6 +105,44 @@ const fr: AppCopy = {
       kicker: 'Vie privée',
       title: 'Pas de compte, un pseudo et c’est tout',
       body: 'Records, bonbons, boutique et défis sont enregistrés sur l’appareil. Pour le classement, le jeu crée un joueur anonyme chez Unity Gaming Services et y envoie vos scores sous votre pseudo. La publicité (Google AdMob) et la mesure d’audience (Firebase Analytics, sans identifiant publicitaire) complètent les échanges. En Europe, l’écran de consentement vous laisse le choix dès le premier lancement, et le bouton « Confidentialité » des Réglages le rouvre.',
+    },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Elastic Hero, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce qu’Elastic Hero ?',
+      answer:
+        'Elastic Hero est un jeu d’escalade sans fin pour iPhone et iPad, édité par AppCraft31, studio indépendant de Toulouse. On y guide un héros en gelée rose aux bras et aux jambes élastiques : on tire une main vers une boule en bonbon pour s’y accrocher, on étire un pied, puis on lâche pour être catapulté vers le haut comme avec une fronde. La tour n’a pas de sommet et chaque mètre gravi rapporte dix points ; il faut éviter abeilles, piques et barres tournantes, en jouant avec quatre sortes de prises et cinq bonus. Neuf défis apprennent le jeu avant des défis sans fin, et deux classements mondiaux, celui de la semaine et celui de tous les temps, comparent les scores sous un pseudo. Le jeu se joue d’un seul doigt, en parties courtes, et en 45 langues. Il est gratuit, financé par la publicité, sans aucun achat intégré : la boutique de couleurs, de chapeaux et de traînées se paie avec les bonbons ramassés en jouant.',
+    },
+    {
+      question: 'Elastic Hero est-il gratuit ?',
+      answer:
+        'Oui. Elastic Hero est gratuit sur iPhone et iPad, financé par la publicité, sans aucun achat en argent réel. Une vidéo facultative permet de continuer une partie perdue, une fois par partie.',
+    },
+    {
+      question: 'Elastic Hero existe-t-il sur Android ?',
+      answer:
+        'Pas encore. Elastic Hero est disponible sur iPhone et iPad, sur l’App Store ; la version Android est en préparation.',
+    },
+    {
+      question: 'Comment monter plus haut dans Elastic Hero ?',
+      answer:
+        'Dans Elastic Hero, plus l’étirement est fort, plus le saut est grand, et une seule prise tient à la fois. Enchaîner les prises sans se poser fait monter le combo, et le bonus Étoile double le score.',
+    },
+    {
+      question: 'Faut-il un compte pour jouer à Elastic Hero ?',
+      answer:
+        'Non. Elastic Hero ne demande aucune inscription : pour les classements, le jeu crée un joueur anonyme chez Unity Gaming Services et y envoie vos scores sous le pseudo que vous choisissez.',
+    },
+    {
+      question: 'Quand les classements d’Elastic Hero sont-ils remis à zéro ?',
+      answer:
+        'Elastic Hero a deux classements mondiaux, communs à l’iPhone et à l’iPad : la SEMAINE, remise à zéro chaque lundi, et TOUJOURS, qui ne l’est jamais. Chacun montre le top 50 et votre rang.',
     },
   ],
 
@@ -197,6 +240,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'No account, just a nickname',
       body: 'Records, candies, shop and challenges are saved on the device. For the leaderboard, the game creates an anonymous player with Unity Gaming Services and sends your scores there under your nickname. Advertising (Google AdMob) and analytics (Firebase Analytics, without the advertising identifier) make up the rest of the traffic. In Europe, the consent form lets you choose from the first launch, and the “Privacy” button in the Settings reopens it.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Elastic Hero, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Elastic Hero?',
+      answer:
+        'Elastic Hero is an endless climbing game for iPhone and iPad, published by AppCraft31, an independent studio based in Toulouse, France. You guide a pink jelly hero with stretchy arms and legs: pull a hand towards a candy knob to grab it, stretch a foot, then let go to be flung upwards like a slingshot. The tower has no top and every meter climbed is worth ten points; you dodge bees, spikes and spinning bars, using four kinds of knobs and five power-ups. Nine challenges teach the game before endless ones take over, and two global leaderboards, one weekly and one all-time, compare scores under a nickname. It is played with one finger, in short runs, and in 45 languages. It is free, funded by advertising, with no in-app purchases at all: the shop’s colors, hats and trails are paid for with candies collected while playing.',
+    },
+    {
+      question: 'Is Elastic Hero free?',
+      answer:
+        'Yes. Elastic Hero is free on iPhone and iPad, funded by advertising, with no real-money purchases. An optional video lets you continue a lost run, once per run.',
+    },
+    {
+      question: 'Is Elastic Hero available on Android?',
+      answer:
+        'Not yet. Elastic Hero is available on iPhone and iPad, on the App Store; the Android version is in the works.',
+    },
+    {
+      question: 'How do you climb higher in Elastic Hero?',
+      answer:
+        'In Elastic Hero, the harder the stretch, the bigger the jump, and only one grip holds at a time. Chaining grabs without landing builds your combo, and the Star power-up doubles your score.',
+    },
+    {
+      question: 'Do you need an account to play Elastic Hero?',
+      answer:
+        'No. Elastic Hero requires no sign-up: for the leaderboards, the game creates an anonymous player with Unity Gaming Services and sends your scores there under the nickname you choose.',
+    },
+    {
+      question: 'When are the Elastic Hero leaderboards reset?',
+      answer:
+        'Elastic Hero has two global leaderboards, shared by iPhone and iPad: WEEK, reset every Monday, and ALL TIME, which is never reset. Each shows the top 50 and your rank.',
     },
   ],
 

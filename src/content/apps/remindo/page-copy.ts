@@ -67,6 +67,44 @@ const fr: AppCopy = {
       title: 'Vos notes ne sortent pas de votre téléphone',
       body: 'Remindo n’a ni compte, ni cloud, ni publicité. Vos notes vivent dans une base de données locale et ne sont envoyées à aucun serveur. Aucune statistique d’usage, aucun rapport de plantage, aucun intermédiaire pour l’achat de Remindo Plus, réglé directement avec l’App Store ou Google Play : la seule connexion de l’app sert à télécharger ses polices de caractères.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Remindo, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Remindo ?',
+      answer:
+        'Remindo est une application de pense-bête pour iPhone et Android, éditée par AppCraft31, studio indépendant de Toulouse. Elle réunit quatre façons de ne rien oublier : des notes mises en forme, des rappels à une date et une heure, des routines qui reviennent d’elles-mêmes et se cochent chaque jour, et des objectifs chiffrés dont on suit la progression au fil de la journée. Cortex, une petite mascotte en forme de cerveau rose, envoie des relances discrètes aux horaires choisis et se tait dès que tout est fait. Remindo s’adresse à ceux qui ont la tête pleine et veulent tout noter sans rien configurer : ni compte, ni cloud, ni publicité, et les notes restent dans une base de données locale. L’app propose un widget d’écran d’accueil, existe sur Apple Watch et Wear OS, et parle quinze langues. Elle est gratuite jusqu’à quinze pense-bêtes actifs ; l’achat unique Remindo Plus lève les limites.',
+    },
+    {
+      question: 'Remindo est-il gratuit ?',
+      answer:
+        'Oui. Remindo est gratuit à télécharger et sans publicité, jusqu’à quinze pense-bêtes actifs. Au-delà, l’achat unique Remindo Plus, réglé directement avec l’App Store ou Google Play, débloque tout pour toujours : ce n’est pas un abonnement.',
+    },
+    {
+      question: 'Faut-il créer un compte pour utiliser Remindo ?',
+      answer:
+        'Non, Remindo ne demande ni compte ni configuration : on ouvre l’app et on écrit. Rien n’est envoyé dans un cloud.',
+    },
+    {
+      question: 'Remindo fonctionne-t-il sans connexion ?',
+      answer:
+        'Oui. Remindo fonctionne sans réseau, et ses rappels sont des notifications programmées sur le téléphone lui-même. La seule connexion de l’app sert à télécharger ses polices de caractères.',
+    },
+    {
+      question: 'Où sont stockées mes notes Remindo ?',
+      answer:
+        'Vos notes Remindo vivent dans une base de données locale, sur votre téléphone, et ne sont envoyées à aucun serveur. L’app n’envoie ni statistiques d’usage ni rapports de plantage.',
+    },
+    {
+      question: 'Remindo fonctionne-t-il sur une montre connectée ?',
+      answer:
+        'Oui. Remindo existe sur Apple Watch, associée à un iPhone, et sur les montres Wear OS, associées à un téléphone Android.',
+    },
   ],
 
   cta: {
@@ -142,6 +180,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'Your notes never leave your phone',
       body: 'Remindo has no account, no cloud and no advertising. Your notes live in a local database and are sent to no server. No usage statistics, no crash reports, no middleman for the Remindo Plus purchase, made directly with the App Store or Google Play: the app’s only connection is used to download its fonts.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Remindo, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Remindo?',
+      answer:
+        'Remindo is a memo app for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. It brings together four ways to forget nothing: formatted notes, reminders set for a date and time, routines that come back on their own to be ticked off each day, and numeric goals whose progress you track through the day. Cortex, a small mascot shaped like a pink brain, sends quiet nudges at the times you choose and goes silent once everything is done. Remindo is for people whose heads are full and who want to jot everything down with no setup: no account, no cloud, no ads, and notes stay in a local database. The app offers a home-screen widget, runs on Apple Watch and Wear OS, and speaks fifteen languages. It is free for up to fifteen active memos; the one-time Remindo Plus purchase lifts the limits.',
+    },
+    {
+      question: 'Is Remindo free?',
+      answer:
+        'Yes. Remindo is free to download and ad-free, for up to fifteen active memos. Beyond that, the one-time Remindo Plus purchase, made directly with the App Store or Google Play, unlocks everything for good: it is not a subscription.',
+    },
+    {
+      question: 'Do I need an account to use Remindo?',
+      answer:
+        'No, Remindo needs no account and no setup: open the app and write. Nothing is sent to a cloud.',
+    },
+    {
+      question: 'Does Remindo work offline?',
+      answer:
+        'Yes. Remindo works with no network, and its reminders are notifications scheduled on the phone itself. The app’s only connection is used to download its fonts.',
+    },
+    {
+      question: 'Where are my Remindo notes stored?',
+      answer:
+        'Your Remindo notes live in a local database on your phone and are sent to no server. The app sends no usage statistics and no crash reports.',
+    },
+    {
+      question: 'Does Remindo work on a smartwatch?',
+      answer:
+        'Yes. Remindo runs on Apple Watch, paired with an iPhone, and on Wear OS watches, paired with an Android phone.',
     },
   ],
 

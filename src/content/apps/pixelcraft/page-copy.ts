@@ -94,6 +94,44 @@ const fr: AppCopy = {
       title: 'Le jeu ne demande rien, et vous laissez le dernier mot',
       body: "Pas de compte, pas de serveur de jeu : vos dessins, vos pièces et vos réglages restent sur l'appareil, et PixelCraft se joue hors ligne de bout en bout. Si vous l'acceptez, des statistiques d'usage et les rapports de plantage sont envoyés à Firebase pour corriger ce qui casse ; un réglage les coupe en un geste.",
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'PixelCraft, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que PixelCraft ?',
+      answer:
+        'PixelCraft est un jeu de coloriage pixel art par numéros pour iPhone, iPad et Android, édité par AppCraft31, studio indépendant de Toulouse. Chaque dessin est une grille de cases numérotées : on choisit une couleur, on touche ou on glisse sur les cases correspondantes, et l’image apparaît peu à peu. La couleur ne se pose que là où elle doit aller, sans chrono ni pénalité, ce qui en fait un jeu calme, pour se détendre quelques minutes ou une soirée. Le catalogue compte 188 dessins répartis en 9 thèmes, sur des grilles de 16×16 à 32×32, avec un dessin du jour, des collections et 14 trophées. Chaque dessin terminé se rejoue en timelapse et se rouvre en mode libre, avec cinq ambiances de couleurs ; une photo peut aussi être transformée en grille à colorier. PixelCraft est gratuit, sans achat intégré, financé par la publicité, et se joue hors ligne, sans compte.',
+    },
+    {
+      question: 'PixelCraft est-il gratuit ?',
+      answer:
+        'Oui. PixelCraft est gratuit sur l’App Store et Google Play, et ne propose aucun achat intégré. Il est financé par la publicité : un interstitiel au plus toutes les deux complétions de dessin et jamais moins de quatre minutes après le précédent, et des vidéos facultatives qui rapportent des indices, des pièces ou un dessin.',
+    },
+    {
+      question: 'Peut-on jouer à PixelCraft hors ligne ?',
+      answer:
+        'Oui. PixelCraft se joue entièrement sans connexion : les dessins sont dans l’app et votre progression reste sur l’appareil. Internet ne sert qu’aux publicités et, si vous l’acceptez, aux statistiques d’usage.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à PixelCraft ?',
+      answer:
+        'Non. PixelCraft ne demande ni compte ni inscription ; vos dessins, vos pièces et vos réglages sont enregistrés sur l’appareil.',
+    },
+    {
+      question: 'Peut-on se tromper de couleur dans PixelCraft ?',
+      answer:
+        'Non. Dans PixelCraft, une couleur ne se pose que sur les cases qui lui correspondent ; une case touchée avec la mauvaise teinte se signale d’un reflet, sans rien vous faire perdre.',
+    },
+    {
+      question: 'Quelles données PixelCraft collecte-t-il ?',
+      answer:
+        'PixelCraft n’envoie des statistiques d’usage et des rapports de plantage à Firebase que si vous l’acceptez, et un réglage les coupe. Les publicités passent par Google AdMob.',
+    },
   ],
 
   cta: {
@@ -184,6 +222,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'The game asks for nothing, and leaves you the last word',
       body: 'No account, no game server: your pictures, coins and settings stay on the device, and PixelCraft plays offline from start to finish. If you agree, usage statistics and crash reports go to Firebase so that what breaks can be fixed; one setting turns them off.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'PixelCraft, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is PixelCraft?',
+      answer:
+        'PixelCraft is a pixel art colour-by-number game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. Each picture is a grid of numbered cells: pick a colour, tap or swipe across the matching cells, and the image gradually appears. A colour only lands where it belongs, with no timer and no penalty, which makes it a calm game for unwinding over a few minutes or a whole evening. The catalogue holds 188 pictures across 9 themes, on grids from 16×16 to 32×32, with a picture of the day, collections and 14 trophies. Every finished picture replays as a timelapse and reopens in free mode, with five colour moods; a photo can also be turned into a grid to colour. PixelCraft is free, has no in-app purchases, is funded by ads, and plays offline, without an account.',
+    },
+    {
+      question: 'Is PixelCraft free?',
+      answer:
+        'Yes. PixelCraft is free on the App Store and Google Play, and has no in-app purchases. It is funded by ads: an interstitial at most once every two finished pictures and never within four minutes of the previous one, plus optional videos that give you hints, coins or a picture.',
+    },
+    {
+      question: 'Can I play PixelCraft offline?',
+      answer:
+        'Yes. PixelCraft plays entirely without a connection: the pictures are built into the app and your progress stays on the device. The internet is only used for ads and, if you agree, usage statistics.',
+    },
+    {
+      question: 'Do I need an account to play PixelCraft?',
+      answer:
+        'No. PixelCraft needs no account and no sign-up; your pictures, coins and settings are saved on the device.',
+    },
+    {
+      question: 'Can I use the wrong colour in PixelCraft?',
+      answer:
+        'No. In PixelCraft, a colour only lands on the cells that match it; a cell tapped with the wrong shade shows a glint, and you lose nothing.',
+    },
+    {
+      question: 'What data does PixelCraft collect?',
+      answer:
+        'PixelCraft only sends usage statistics and crash reports to Firebase if you agree, and one setting turns them off. Ads are served through Google AdMob.',
     },
   ],
 

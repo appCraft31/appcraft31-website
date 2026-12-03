@@ -79,6 +79,11 @@ const fr: AppCopy = {
 
   faq: [
     {
+      question: 'Qu’est-ce que Contrée ?',
+      answer:
+        'Contrée : Belote & Coinche est un jeu de cartes gratuit pour iPhone qui reproduit la belote contrée, aussi appelée coinche, avec toutes ses règles : annonces de 80 à 160 puis capot à 250, contre et surcontre, obligation de fournir, de couper et de monter à l’atout, belote-rebelote et dix de der. En solo, on joue à quatre, en deux équipes, avec un partenaire et deux adversaires tenus par une IA en trois niveaux ; en Difficile, elle retient les cartes tombées. Un tutoriel interactif de dix leçons apprend le jeu aux débutants. Le multijoueur en ligne passe par Game Center, en partie rapide ou entre amis. Le solo se joue hors ligne, sans compte, et l’app est compatible VoiceOver. Le jeu est financé par une publicité plein écran entre certaines manches et par des vidéos facultatives ; un achat intégré retire la publicité, et des packs de pièces sont proposés. Il est édité par AppCraft31, studio indépendant de Toulouse.',
+    },
+    {
       question: 'Peut-on apprendre la belote contrée avec Contrée ?',
       answer:
         'Oui. Le bouton « Apprendre à jouer » ouvre un tutoriel interactif de dix leçons : le but du jeu, l’atout, les enchères, fournir, couper, monter à l’atout, belote-rebelote et dix de der, contre et surcontre. Chaque exercice se fait sur de vraies cartes et chaque réponse est expliquée ; il se termine par une première partie en mode Facile.',
@@ -227,6 +232,11 @@ const en: AppCopy = {
   ],
 
   faq: [
+    {
+      question: 'What is Contrée?',
+      answer:
+        'Contrée: Belote & Coinche is a free card game for iPhone that recreates belote contrée, also known as coinche, the French trick-taking game, with all its rules: bids from 80 to 160 then capot at 250, double and redouble, the obligation to follow suit, trump and overtrump, belote-rebelote and the last-trick bonus. In solo play, four players compete in two teams, with a partner and two opponents controlled by an AI at three levels; on Hard, it remembers the cards already played. An interactive ten-lesson tutorial teaches beginners the game. Online multiplayer runs through Game Center, as a quick match or a private game with friends. Solo play works offline, without an account, and the app supports VoiceOver. The game is funded by a full-screen ad between some rounds and by optional videos; an in-app purchase removes the ads, and coin packs are offered. It is published by AppCraft31, an independent studio based in Toulouse, France.',
+    },
     {
       question: 'Can I learn belote contrée with Contrée?',
       answer:

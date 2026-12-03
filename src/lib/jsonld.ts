@@ -22,6 +22,7 @@
 import { SOCIAL } from '@/components/site/social';
 import { CONTACT_EMAIL } from '@/components/site/Footer';
 import { appPath, privacyPath } from './apps';
+import { storeVersion } from './store-versions';
 import { localizedUrl, translator } from './i18n';
 import { LANG_META, type AppCopy, type AppData, type Lang } from './types';
 
@@ -61,6 +62,36 @@ export function organization() {
   };
 }
 
+/** Le site lui-même, publié par le studio. */
+export function website(lang: Lang) {
+  return {
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    name: 'AppCraft31',
+    url: absolute(localizedUrl(lang, '/')),
+    inLanguage: LANG_META[lang].htmlLang,
+    publisher: { '@id': STUDIO_ID },
+  };
+}
+
+/**
+ * Le catalogue de l'accueil : une entrée par produit listé, dans l'ordre de la
+ * page, pointant vers sa page produit.
+ */
+export function catalog(lang: Lang, apps: AppData[]) {
+  return {
+    '@type': 'ItemList',
+    name: 'AppCraft31',
+    numberOfItems: apps.length,
+    itemListElement: apps.map((app, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: app.name,
+      url: absolute(localizedUrl(lang, appPath(app))),
+    })),
+  };
+}
+
 /** Une application ou un jeu. */
 export function softwareApplication(
   app: AppData,
@@ -74,6 +105,7 @@ export function softwareApplication(
     app.store.android ? 'Android' : null,
   ].filter(Boolean);
   const stores = [app.store.ios, app.store.android].filter((url): url is string => !!url);
+  const live = storeVersion(app.slug);
 
   return {
     '@type': app.category === 'game' ? 'GameApplication' : 'MobileApplication',
@@ -110,6 +142,8 @@ export function softwareApplication(
       ? { alternateName: one(copy.schema.alternateName) }
       : {}),
     ...(copy.schema?.featureList?.length ? { featureList: copy.schema.featureList } : {}),
+    // Version et date de la fiche App Store, relevées par `update:versions`.
+    ...(live ? { softwareVersion: live.version, dateModified: live.updated } : {}),
     publisher: { '@id': STUDIO_ID },
     privacyPolicy: absolute(localizedUrl(lang, privacyPath(app))),
   };

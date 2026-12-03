@@ -96,6 +96,39 @@ const fr: AppCopy = {
       title: 'Pas de compte, un nom de pilote',
       body: 'Ni compte ni e-mail : votre progression reste sur l’appareil. Pour les classements, les fantômes et les courses en ligne, le jeu crée un joueur anonyme chez Unity Gaming Services ; votre nom de pilote, votre vaisseau et vos meilleurs temps y sont visibles des autres joueurs. Le jeu est gratuit grâce à la publicité (Google AdMob), sans aucun achat intégré ; le formulaire de consentement se rouvre depuis PARAMÈTRES.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Vroomics, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Vroomics ?',
+      answer:
+        'Vroomics est un jeu de course de vaisseaux anti-gravité pour iPhone, édité par AppCraft31, studio indépendant de Toulouse. Tout y est dessiné comme une bande dessinée : ciels tramés, contours à l’encre, onomatopées à chaque explosion. Chaque course réunit douze pilotes sur l’un des 11 circuits du jeu — désert de dunes, monde de glace, planète volcanique, mégapole néon… — et le mode Compétition enchaîne quatre coupes, de la Coupe Bronze au Grand Tour, avec un rival attitré à battre en duel. Six bonus, dont des roquettes à tête chercheuse et un météore qui frappe le meneur, s’adaptent à votre place pour relancer la course. S’y ajoutent un contre-la-montre face à votre fantôme, avec classement mondial, et des courses en ligne jusqu’à huit joueurs. Au garage, coque, moteur, ailes et arme se combinent et s’améliorent avec les crédits gagnés. Vroomics se joue au doigt, en paysage, en 15 langues ; il est gratuit, financé par la publicité, sans aucun achat intégré.',
+    },
+    {
+      question: 'Vroomics est-il gratuit ?',
+      answer:
+        'Oui. Vroomics est gratuit et ne contient aucun achat intégré : il est financé par la publicité. Une annonce plein écran peut s’afficher entre deux courses — au plus une toutes les trois courses, jamais au milieu d’une coupe — et une vidéo facultative double vos crédits à l’arrivée.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Vroomics ?',
+      answer:
+        'Non. Vroomics ne demande ni compte ni e-mail. Pour les classements, les fantômes et les courses en ligne, le jeu crée un joueur anonyme chez Unity Gaming Services ; votre nom de pilote, votre vaisseau et vos meilleurs temps y sont visibles des autres joueurs.',
+    },
+    {
+      question: 'Peut-on jouer à Vroomics avec des amis ?',
+      answer:
+        'Oui. Vroomics propose des courses en ligne jusqu’à huit joueurs : une course ouverte à tous en un toucher, complétée par des robots s’il manque des pilotes, ou un salon privé que vos amis rejoignent avec un code. Les courses en ligne, les classements et les fantômes partagés demandent une connexion Internet.',
+    },
+    {
+      question: 'Sur quels appareils peut-on jouer à Vroomics ?',
+      answer:
+        'Vroomics est disponible sur iPhone, sur l’App Store. Il se joue en mode paysage, avec quatre commandes au doigt : gauche, droite, BOOST et TIR.',
+    },
   ],
 
   cta: {
@@ -188,6 +221,39 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'No account, just a pilot name',
       body: 'No account, no email: your progress stays on the device. For leaderboards, ghosts and online races, the game creates an anonymous player with Unity Gaming Services; your pilot name, ship and best times are visible to other players there. The game is free thanks to advertising (Google AdMob), with no in-app purchases at all; the consent form can be reopened from SETTINGS.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Vroomics, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Vroomics?',
+      answer:
+        'Vroomics is an anti-gravity ship racing game for iPhone, published by AppCraft31, an independent studio based in Toulouse, France. Everything is drawn like a comic book: halftone skies, inked outlines, sound effects bursting out of every explosion. Each race lines up twelve pilots on one of the game’s 11 tracks — dune desert, ice world, volcanic planet, neon megacity… — and Competition mode strings together four cups, from the Bronze Cup to the Grand Tour, with a sworn rival to beat head-to-head. Six power-ups, including homing rockets and a meteor that strikes the leader, adapt to your position to shake up the race. On top of that come a time trial against your own ghost, with a global leaderboard, and online races for up to eight players. In the garage, hull, engine, wings and weapon can be mixed and upgraded with the credits you earn. Vroomics is played by touch, in landscape, in 15 languages; it is free, funded by advertising, with no in-app purchases at all.',
+    },
+    {
+      question: 'Is Vroomics free?',
+      answer:
+        'Yes. Vroomics is free and has no in-app purchases at all: it is funded by advertising. A full-screen ad may appear between two races — at most one every three races, never in the middle of a cup — and an optional video doubles your credits at the finish.',
+    },
+    {
+      question: 'Do I need an account to play Vroomics?',
+      answer:
+        'No. Vroomics asks for no account and no email. For leaderboards, ghosts and online races, the game creates an anonymous player with Unity Gaming Services; your pilot name, ship and best times are visible to other players there.',
+    },
+    {
+      question: 'Can I play Vroomics with friends?',
+      answer:
+        'Yes. Vroomics offers online races for up to eight players: an open race you join with a single tap, with bots filling the grid if drivers are missing, or a private lobby your friends join with a code. Online races, leaderboards and shared ghosts need an internet connection.',
+    },
+    {
+      question: 'Which devices can I play Vroomics on?',
+      answer:
+        'Vroomics is available on iPhone, on the App Store. It is played in landscape, with four touch controls: left, right, BOOST and FIRE.',
     },
   ],
 

@@ -25,6 +25,11 @@ import type { AppCopy, Lang } from '@/lib/types';
  * jusqu'au 6 janvier 2027 par `Economy.limitedLastDay`), album numéroté
  * jusqu'à No.064, et Firebase Analytics + Crashlytics (`lib/core/telemetry.dart`) :
  * « pas de mesure d'audience » et « bientôt disponible » ont été retirés.
+ *
+ * FAQ ajoutée le 3 décembre 2026 d'après la 2.0.0 en ligne (2 décembre 2026),
+ * portage Unity à l'identique : `~/StudioProjects/Multistore/capsule_collector_unity`
+ * (pouvoirs des compagnons `Core/…/Power*.cs`, AdMob interstitiel + récompensée,
+ * Firebase, aucun achat, iPhone seul).
  */
 const fr: AppCopy = {
   tagline: 'Puzzle de tri et capsules à collectionner · sur iPhone et Android',
@@ -114,6 +119,44 @@ const fr: AppCopy = {
       kicker: 'Vie privée',
       title: 'Pas de compte, et rien à acheter',
       body: 'Pièces, figurines, progression et chambre sont enregistrées sur l’appareil, et le jeu se joue hors ligne. La connexion sert à charger les publicités (Google AdMob) et leur formulaire de consentement, et à envoyer des statistiques d’usage et des rapports de plantage (Firebase Analytics et Crashlytics), qui démarrent au lancement. Aucun achat intégré, aucun compte. Au lancement, le formulaire de consentement de Google puis, sur iPhone, la demande de suivi d’Apple vous laissent le choix pour la publicité, et là où le consentement est requis, le bouton « Choix de confidentialité des pubs » des Réglages le rouvre.',
+    },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Capsule Collector, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Capsule Collector ?',
+      answer:
+        'Capsule Collector est un jeu de puzzle de tri et de collection pour iPhone et Android, édité par AppCraft31, studio indépendant de Toulouse. On range des capsules colorées d’un tube à l’autre jusqu’à ce que chaque tube ne contienne plus qu’une couleur ; chaque niveau réussi rapporte une pièce, et deux pièces font tourner la poignée d’une machine à capsules à la japonaise, qui livre une figurine kawaii. Le jeu compte 200 niveaux vérifiés solubles par un solveur, puis des variantes sans fin, et 48 figurines en quatre séries, de la commune N à la SECRET. Les doublons font monter les figurines de niveau, la figurine choisie comme compagnon prête un pouvoir dans les puzzles, et la collection s’expose dans une chambre à décorer. Sans chrono ni échec, il convient aux petites pauses. Il est gratuit, financé par la publicité, sans aucun achat intégré, et se joue hors ligne, en français, anglais, japonais et coréen.',
+    },
+    {
+      question: 'Capsule Collector est-il gratuit ?',
+      answer:
+        'Oui. Capsule Collector est gratuit et financé par la publicité, sans aucun achat intégré : les pièces se gagnent uniquement en jouant. Des vidéos facultatives offrent trois annulations de plus ou doublent les pièces d’un niveau.',
+    },
+    {
+      question: 'Peut-on jouer à Capsule Collector hors ligne ?',
+      answer:
+        'Oui. Capsule Collector se joue sans connexion : pièces, figurines, progression et chambre sont enregistrées sur l’appareil. La connexion ne sert qu’aux publicités, aux statistiques d’usage et aux rapports de plantage.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Capsule Collector ?',
+      answer:
+        'Non. Capsule Collector ne demande ni compte ni inscription.',
+    },
+    {
+      question: 'Quelles sont les chances d’obtenir une figurine rare dans Capsule Collector ?',
+      answer:
+        'Dans Capsule Collector, chaque machine tire ses figurines à 55 % pour les N, 25 % pour les R, 14 % pour les SR, 5 % pour les SSR et 1 % pour la SECRET. Après quatre doublons d’affilée sur une machine, le tirage suivant donne forcément une figurine jamais obtenue.',
+    },
+    {
+      question: 'Sur quels appareils peut-on jouer à Capsule Collector ?',
+      answer:
+        'Capsule Collector est disponible sur iPhone (App Store) et sur Android (Google Play).',
     },
   ],
 
@@ -219,6 +262,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'No account, nothing to buy',
       body: 'Coins, figures, progress and room are saved on the device, and the game plays offline. The connection is used to load ads (Google AdMob) and their consent form, and to send usage statistics and crash reports (Firebase Analytics and Crashlytics), which start at launch. No in-app purchases, no account. At launch, Google’s consent form and then, on iPhone, Apple’s tracking request let you choose for advertising, and where consent is required, the “Ad privacy choices” button in Settings reopens it.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Capsule Collector, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Capsule Collector?',
+      answer:
+        'Capsule Collector is a sorting and collecting puzzle game for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. You move colorful capsules from tube to tube until each tube holds a single color; every level you clear earns a coin, and two coins turn the handle of a Japanese-style capsule machine that drops a kawaii figure. The game has 200 levels, each checked solvable by a solver, then endless variations, and 48 figures across four series, from common N to SECRET. Duplicates level your figures up, the figure you pick as a companion lends you a power in the puzzles, and your collection goes on display in a room you can decorate. With no timer and no failing, it suits short breaks. It is free, funded by advertising, with no in-app purchases at all, and plays offline, in English, French, Japanese and Korean.',
+    },
+    {
+      question: 'Is Capsule Collector free?',
+      answer:
+        'Yes. Capsule Collector is free and funded by advertising, with no in-app purchases: coins are only earned by playing. Optional videos give you three extra undos or double a level’s coins.',
+    },
+    {
+      question: 'Can you play Capsule Collector offline?',
+      answer:
+        'Yes. Capsule Collector plays without a connection: coins, figures, progress and room are saved on the device. The connection is only used for ads, usage statistics and crash reports.',
+    },
+    {
+      question: 'Do you need an account to play Capsule Collector?',
+      answer:
+        'No. Capsule Collector requires no account and no sign-up.',
+    },
+    {
+      question: 'What are the odds of getting a rare figure in Capsule Collector?',
+      answer:
+        'In Capsule Collector, each machine draws N figures at 55%, R at 25%, SR at 14%, SSR at 5% and the SECRET at 1%. After four duplicates in a row on one machine, the next draw is guaranteed to be a figure you have never had.',
+    },
+    {
+      question: 'Which devices can you play Capsule Collector on?',
+      answer:
+        'Capsule Collector is available on iPhone (App Store) and Android (Google Play).',
     },
   ],
 

@@ -41,6 +41,7 @@ export const dict = {
   "apps.title": "Des outils du quotidien",
   "apps.subtitle": "Utiles, rapides, sans superflu.",
   "portfolio.title": "Nos Créations",
+  "app.storeVersion": "Version {version} sur l’App Store, mise à jour le {date}",
   "portfolio.subtitle": "Des applications utiles et des jeux soignés, respectueux de votre vie privée.",
   "portfolio.filter_all": "Tout",
   "portfolio.filter_apps": "Applications",

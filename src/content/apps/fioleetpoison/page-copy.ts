@@ -98,6 +98,44 @@ const fr: AppCopy = {
       title: 'Pas de compte',
       body: 'Votre progression reste sur l’iPhone. Le jeu se joue hors ligne : la connexion ne sert qu’aux publicités (Google AdMob) et, si vous y êtes connecté, à Game Center. Aucun achat intégré, aucune statistique.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Fioles & Poisons, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Fioles & Poisons ?',
+      answer:
+        'Fioles & Poisons est un jeu de puzzle de tri de couleurs, de la famille des « water sort », pour iPhone, édité par AppCraft31, studio indépendant de Toulouse. Dans le laboratoire d’une apprentie sorcière, on verse les potions d’une fiole à l’autre jusqu’à ce que chacune ne contienne plus qu’une couleur : quatre doses identiques, et la potion est scellée. Sa particularité est le chaudron, qui mélange les couleurs (rouge et bleu donnent du violet) et purifie le poison, une potion qu’on ne peut jamais sceller. Les niveaux sont sans fin, chacun vérifié par un solveur, regroupés en chapitres de dix, avec des fioles givrées, fêlées ou caméléons, des malédictions comme la brume ou le corbeau, et trois étoiles à viser selon le nombre de coups. Le jeu se joue hors ligne, en français et en anglais, avec classements et succès sur Game Center. Il est gratuit, financé par la publicité, sans aucun achat intégré ni compte à créer.',
+    },
+    {
+      question: 'Fioles & Poisons est-il gratuit ?',
+      answer:
+        'Oui. Fioles & Poisons est gratuit sur iPhone, financé par la publicité, sans aucun achat intégré. Une vidéo facultative rend un antidote quand vous n’en avez plus.',
+    },
+    {
+      question: 'Quelles sont les recettes du chaudron dans Fioles & Poisons ?',
+      answer:
+        'Le chaudron de Fioles & Poisons connaît trois mélanges : rouge + bleu = violet, rouge + jaune = orange, jaune + bleu = vert. Il purifie aussi le poison : poison + vert = deux verts.',
+    },
+    {
+      question: 'Peut-on jouer à Fioles & Poisons hors ligne ?',
+      answer:
+        'Oui. Fioles & Poisons se joue sans connexion, et votre progression reste sur l’iPhone. La connexion ne sert qu’aux publicités et, si vous y êtes connecté, à Game Center.',
+    },
+    {
+      question: 'Faut-il un compte pour jouer à Fioles & Poisons ?',
+      answer:
+        'Non. Fioles & Poisons ne demande ni compte ni inscription, et n’envoie aucune statistique d’usage. Game Center, facultatif, ne sert qu’aux classements et aux succès.',
+    },
+    {
+      question: 'Fioles & Poisons existe-t-il sur Android ?',
+      answer:
+        'Pas pour l’instant : Fioles & Poisons est disponible uniquement sur iPhone, sur l’App Store.',
+    },
   ],
 
   cta: {
@@ -198,6 +236,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'No account',
       body: 'Your progress stays on your iPhone. The game plays offline: the connection is only used for ads (Google AdMob) and, if you are signed in, Game Center. No in-app purchases, no analytics.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Fioles & Poisons, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Fioles & Poisons?',
+      answer:
+        'Fioles & Poisons is a color sorting puzzle game in the “water sort” family, for iPhone, published by AppCraft31, an independent studio based in Toulouse, France. In an apprentice witch’s laboratory, you pour potions from one flask to another until each holds a single color: four identical doses, and the potion is sealed. What sets it apart is the cauldron, which mixes colors (red and blue make purple) and purifies poison, a potion that can never be sealed. Levels are endless, each checked by a solver, grouped in chapters of ten, with frozen, cracked or chameleon flasks, curses such as the mist or the raven, and three stars to aim for depending on your number of moves. The game plays offline, in French and English, with leaderboards and achievements on Game Center. It is free, funded by advertising, with no in-app purchases and no account to create.',
+    },
+    {
+      question: 'Is Fioles & Poisons free?',
+      answer:
+        'Yes. Fioles & Poisons is free on iPhone, funded by advertising, with no in-app purchases. An optional video gives you an antidote when you run out.',
+    },
+    {
+      question: 'What are the cauldron recipes in Fioles & Poisons?',
+      answer:
+        'The Fioles & Poisons cauldron knows three mixes: red + blue = purple, red + yellow = orange, yellow + blue = green. It also purifies poison: poison + green = two greens.',
+    },
+    {
+      question: 'Can you play Fioles & Poisons offline?',
+      answer:
+        'Yes. Fioles & Poisons plays without a connection, and your progress stays on your iPhone. The connection is only used for ads and, if you are signed in, Game Center.',
+    },
+    {
+      question: 'Do you need an account to play Fioles & Poisons?',
+      answer:
+        'No. Fioles & Poisons requires no account and no sign-up, and sends no usage statistics. Game Center is optional and only used for leaderboards and achievements.',
+    },
+    {
+      question: 'Is Fioles & Poisons available on Android?',
+      answer:
+        'Not for now: Fioles & Poisons is only available on iPhone, on the App Store.',
     },
   ],
 
