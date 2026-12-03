@@ -28,4 +28,9 @@ export const SOCIAL: SocialLink[] = [
     href: 'https://x.com/appcraft31',
     logoIsName: true,
   },
+  {
+    id: 'tiktok',
+    label: 'TikTok',
+    href: 'https://www.tiktok.com/@appcraft31',
+  },
 ];

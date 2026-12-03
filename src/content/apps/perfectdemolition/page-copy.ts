@@ -103,6 +103,44 @@ const fr: AppCopy = {
       title: 'Pas de compte',
       body: 'Votre progression reste sur l’appareil. Le jeu se joue hors ligne : la connexion sert aux publicités (Google AdMob) et à des statistiques de jeu (Unity Analytics), soumises à votre accord là où le RGPD s’applique. Aucun achat intégré.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Perfect Demolition, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Perfect Demolition ?',
+      answer:
+        'Perfect Demolition est un jeu de démolition en 3D pour iPhone et iPad, édité par AppCraft31, studio indépendant de Toulouse. Chaque niveau pose une structure sur un socle — tour de briques, château de cartes, pièce montée, robot géant — et le joueur dispose d’un nombre limité de coups pour la faire tomber : il choisit un outil, vise le point faible, et la simulation physique fait le reste. À 75 % de destruction, le niveau est réussi ; à 98 %, c’est une démolition parfaite. Le jeu compte 315 niveaux répartis en 14 zones, 12 outils améliorables, du marteau au canon à chats, et 14 matières qui réagissent chacune à leur façon, avec un mode Arcade et un défi du jour. Il se joue par parties courtes, pour qui aime les casse-tête physiques et le plaisir de tout faire tomber. Perfect Demolition est gratuit, financé par la publicité, sans aucun achat intégré ; il se joue hors ligne, sans compte, en 15 langues.',
+    },
+    {
+      question: 'Perfect Demolition est-il gratuit ?',
+      answer:
+        'Oui. Perfect Demolition est gratuit sur l’App Store et ne propose aucun achat intégré : il est financé par la publicité. Un interstitiel peut s’afficher entre deux parties, jamais avant d’avoir joué trois niveaux différents ni plus d’une fois toutes les deux minutes ; des vidéos facultatives doublent les pièces d’une partie ou en offrent à l’atelier.',
+    },
+    {
+      question: 'Peut-on jouer à Perfect Demolition hors ligne ?',
+      answer:
+        'Oui. Perfect Demolition se joue sans connexion. Internet ne sert qu’aux publicités et aux statistiques de jeu, soumises à votre accord là où le RGPD s’applique.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Perfect Demolition ?',
+      answer:
+        'Non. Perfect Demolition se joue sans inscription ni connexion à un compte : votre progression est enregistrée sur l’appareil.',
+    },
+    {
+      question: 'Perfect Demolition existe-t-il sur Android ?',
+      answer:
+        'Pas encore. Perfect Demolition est disponible sur l’App Store, pour iPhone et iPad ; aucune version n’est publiée sur Google Play à ce jour.',
+    },
+    {
+      question: 'Comment obtenir trois étoiles dans Perfect Demolition ?',
+      answer:
+        'Dans Perfect Demolition, un niveau est réussi à 75 % de la structure détruite, la deuxième étoile tombe à 90 % et la troisième à 98 %, avec un trophée. Une pièce compte quand elle vole en éclats, tombe du socle ou dégringole de la structure.',
+    },
   ],
 
   cta: {
@@ -207,6 +245,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'No account',
       body: 'Your progress stays on the device. The game plays offline: the connection is used for ads (Google AdMob) and gameplay statistics (Unity Analytics), subject to your consent where the GDPR applies. No in-app purchases.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Perfect Demolition, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Perfect Demolition?',
+      answer:
+        'Perfect Demolition is a 3D demolition game for iPhone and iPad, published by AppCraft31, an independent studio based in Toulouse, France. Every level sets a structure on a platform — a brick tower, a house of cards, a wedding cake, a giant robot — and the player has a limited number of strikes to bring it down: pick a tool, aim for the weak spot, and the physics simulation does the rest. At 75% destroyed the level is cleared; at 98% it is a perfect demolition. The game has 315 levels across 14 zones, 12 upgradable tools, from the hammer to the cat cannon, and 14 materials that each react their own way, plus an Arcade mode and a daily challenge. It plays in short rounds, for anyone who enjoys physics puzzles and the satisfaction of knocking everything down. Perfect Demolition is free, funded by ads, with no in-app purchases; it plays offline, without an account, in 15 languages.',
+    },
+    {
+      question: 'Is Perfect Demolition free?',
+      answer:
+        'Yes. Perfect Demolition is free on the App Store and has no in-app purchases: it is funded by ads. An interstitial may appear between two rounds, never before you have played three different levels and never more than once every two minutes; optional videos double a round’s coins or give you coins in the workshop.',
+    },
+    {
+      question: 'Can I play Perfect Demolition offline?',
+      answer:
+        'Yes. Perfect Demolition plays without a connection. The internet is only used for ads and gameplay statistics, subject to your consent where the GDPR applies.',
+    },
+    {
+      question: 'Do I need an account to play Perfect Demolition?',
+      answer:
+        'No. Perfect Demolition needs no sign-up and no account: your progress is saved on the device.',
+    },
+    {
+      question: 'Is Perfect Demolition available on Android?',
+      answer:
+        'Not yet. Perfect Demolition is available on the App Store, for iPhone and iPad; no version has been released on Google Play so far.',
+    },
+    {
+      question: 'How do I get three stars in Perfect Demolition?',
+      answer:
+        'In Perfect Demolition, a level is cleared once 75% of the structure is destroyed, the second star comes at 90% and the third at 98%, along with a trophy. A piece counts once it shatters, falls off the platform or tumbles down the structure.',
     },
   ],
 

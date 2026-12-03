@@ -1,21 +1,21 @@
 {
   "fr": {
-    "tagline": "Puzzle logique couleur",
-    "desc": "Un puzzle de déduction pure : 300 grilles logiques vérifiées, des indices malins, zéro hasard. Chaque grille cache un coloriage secret à solution unique — on ne devine jamais, on déduit.",
+    "tagline": "Trois jeux de logique couleur",
+    "desc": "Trois jeux de logique à solution unique : Couronnes (Star Battle), Duo (takuzu en couleurs) et Tinta. 800 niveaux vérifiés par un moteur logique, un Défi du jour avec classement mondial, zéro hasard — on ne devine jamais, on déduit.",
     "c1": "Zéro hasard",
-    "c2": "300 niveaux",
+    "c2": "800 niveaux",
     "c3": "Indices malins",
-    "c4": "Mode expert",
+    "c4": "Défi du jour",
     "c5": "Symboles accessibles",
     "c6": "Clair & sombre"
   },
   "en": {
-    "tagline": "Colour logic puzzle",
-    "desc": "A pure-deduction puzzle: 300 verified logic grids, smart hints, zero guessing. Each grid hides a secret colouring with a unique solution — you never guess, you deduce.",
+    "tagline": "Three color logic games",
+    "desc": "Three logic games with a single solution: Crowns (Star Battle), Duo (takuzu in color) and Tinta. 800 levels verified by a logic engine, a Daily challenge with a global leaderboard, zero guessing — you never guess, you deduce.",
     "c1": "Zero guessing",
-    "c2": "300 levels",
+    "c2": "800 levels",
     "c3": "Smart hints",
-    "c4": "Expert mode",
+    "c4": "Daily challenge",
     "c5": "Accessible symbols",
     "c6": "Light & dark"
   }

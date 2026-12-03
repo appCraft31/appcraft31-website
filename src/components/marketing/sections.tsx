@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CONTACT_EMAIL } from '@/components/site/Footer';
 import { privacyPath } from '@/lib/apps';
-import { localizedUrl } from '@/lib/i18n';
+import { localizedUrl, translator } from '@/lib/i18n';
+import { formatUpdated, storeVersion } from '@/lib/store-versions';
 import type { AppCopy, AppData, CopySection, Lang, Stat } from '@/lib/types';
 import { GameMotif, hasMotif } from './GameMotif';
 import { hasArtwork } from './HeroVisual';
@@ -298,12 +299,29 @@ export function FinalCta({
           <h2 className={styles.ctaTitle}>{copy.cta.title}</h2>
           <p className={styles.sectionBody}>{copy.cta.body}</p>
           <StoreLinks app={app} lang={lang} size="large" align="center" />
+          <StoreVersionLine slug={app.slug} lang={lang} />
           <p className={styles.ctaBack}>
             <Link href={localizedUrl(lang, '/#creations')}>← {backLabel}</Link>
           </p>
         </div>
       </div>
     </section>
+  );
+}
+
+/** « Version 2.4.0 sur l’App Store, mise à jour le 1 décembre 2026 ». */
+function StoreVersionLine({ slug, lang }: { slug: string; lang: Lang }) {
+  const live = storeVersion(slug);
+  if (!live) return null;
+  const [before, after] = translator(lang)('app.storeVersion')
+    .replace('{version}', live.version)
+    .split('{date}');
+  return (
+    <p className={styles.ctaVersion}>
+      {before}
+      <time dateTime={live.updated}>{formatUpdated(lang, live.updated)}</time>
+      {after}
+    </p>
   );
 }
 

@@ -71,6 +71,11 @@ const fr: AppCopy = {
 
   faq: [
     {
+      question: 'Qu’est-ce que Mêliz ?',
+      answer:
+        'Mêliz est un jeu de mots mêlés gratuit pour iPhone, iPad et Android, également jouable dans le navigateur sur appcraft31.app. Il faut retrouver des mots cachés dans une grille de lettres, sur 30 thèmes et en trois difficultés, de la grille de 8 × 8 lue de gauche à droite à celle de 15 × 15 où les mots courent dans les huit directions. Mêliz y ajoute un second jeu, le Labymel, où tous les mots forment une seule chaîne et où les lettres restantes répondent à une énigme, un mode histoire en chapitres et un défi du jour avec classement. Le jeu se joue hors ligne et sans compte, en six langues : français, anglais, allemand, espagnol, italien et portugais. Il s’adresse à qui cherche une pause calme, dans un design pastel avec mode sombre. Mêliz est financé par une publicité plein écran en fin de partie et par des vidéos facultatives ; un achat intégré retire ces publicités. Il est édité par AppCraft31, studio indépendant de Toulouse.',
+    },
+    {
       question: 'Mêliz est-il gratuit ?',
       answer:
         'Oui, Mêliz est gratuit à télécharger sur iPhone et sur Android. Le jeu est financé par une publicité plein écran en fin de partie, jamais pendant une grille et sans bannière, et par des vidéos facultatives qui rapportent des pièces. L’achat intégré « Retirer les publicités » supprime définitivement ces publicités plein écran ; des packs de 100, 300 ou 800 pièces sont aussi proposés pour les indices, passer un niveau ou débloquer un chapitre.',
@@ -185,6 +190,11 @@ const en: AppCopy = {
   ],
 
   faq: [
+    {
+      question: 'What is Mêliz?',
+      answer:
+        'Mêliz is a free word search game for iPhone, iPad and Android, which can also be played in the browser at appcraft31.app. You find words hidden in a grid of letters, across 30 themes and three difficulty levels, from an 8 × 8 grid read left to right to a 15 × 15 grid where words run in all eight directions. Mêliz adds a second game, Labymel, where all the words form a single chain and the leftover letters answer a riddle, as well as a story mode in chapters and a daily challenge with a leaderboard. The game works offline and without an account, in six languages: French, English, German, Spanish, Italian and Portuguese. It is made for anyone looking for a calm break, with a pastel design and a dark mode. Mêliz is funded by a full-screen ad at the end of a round and by optional videos; an in-app purchase removes those ads. It is published by AppCraft31, an independent studio based in Toulouse, France.',
+    },
     {
       question: 'Is Mêliz free?',
       answer:

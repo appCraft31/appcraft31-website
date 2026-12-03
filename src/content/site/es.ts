@@ -42,6 +42,7 @@ export const dict: SiteDict = {
   "apps.title": "Herramientas para el día a día",
   "apps.subtitle": "Útiles, rápidas, sin complicaciones.",
   "portfolio.title": "Nuestras Creaciones",
+  "app.storeVersion": "Versión {version} en la App Store, actualizada el {date}",
   "portfolio.subtitle": "Aplicaciones útiles y juegos cuidados, respetuosos con su privacidad.",
   "portfolio.filter_all": "Todos",
   "portfolio.filter_apps": "Aplicaciones",

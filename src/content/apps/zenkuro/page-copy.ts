@@ -70,6 +70,44 @@ const fr: AppCopy = {
       title: 'Ce que Zenkuro enregistre',
       body: 'Ta progression, tes records et tes réglages restent sur l’appareil, et le jeu se joue hors ligne. Des statistiques d’usage et des rapports de plantage (Firebase) nous aident à l’améliorer, et la publicité respecte ton choix de consentement. Le détail figure dans la politique de confidentialité.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Zenkuro, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Zenkuro ?',
+      answer:
+        'Zenkuro est un jeu de kakuro pour iPhone, iPad et Android, édité par AppCraft31, studio indépendant de Toulouse. Le kakuro, ce sont des mots croisés en chiffres : on remplit chaque suite de cases avec des chiffres de 1 à 9 pour atteindre la somme indiquée, sans répéter un chiffre dans la même suite. Zenkuro propose deux façons de jouer : le jardin de Momo, 60 niveaux en 5 chapitres où chaque grille réussie fait pousser un jardin zen et rapporte jusqu’à trois étoiles, et la partie libre, des grilles générées à l’infini en trois difficultés — Facile, Moyen et Difficile —, toujours à solution unique. Mode crayon pour noter les candidats, annulation, indices et chrono avec meilleur temps accompagnent chaque grille, dans un décor pastel animé par Momo, la mascotte. Zenkuro se joue hors ligne et existe en 9 langues. Il est gratuit et financé par la publicité ; l’achat unique « Sans publicité » la retire et rend les indices illimités.',
+    },
+    {
+      question: 'Zenkuro est-il gratuit ?',
+      answer:
+        'Oui. Zenkuro est gratuit au téléchargement et financé par la publicité : aucune annonce sur tes deux premières victoires, puis au plus une à la fin d’une grille sur deux. Tu reçois 2 indices offerts par jour, une courte vidéo facultative en ajoute un, et l’achat unique « Sans publicité » retire la publicité et rend les indices illimités.',
+    },
+    {
+      question: 'Quelles sont les règles du kakuro ?',
+      answer:
+        'Au kakuro, chaque indice donne la somme des cases de sa ligne ou de sa colonne. On les remplit avec les chiffres de 1 à 9 pour atteindre cette somme, sans jamais répéter un chiffre dans une même suite ; dans Zenkuro, un tutoriel pas à pas l’explique au premier lancement et se rouvre avec le bouton « ? ».',
+    },
+    {
+      question: 'Peut-on jouer à Zenkuro hors ligne ?',
+      answer:
+        'Oui. Zenkuro se joue entièrement sans connexion : les grilles sont générées sur l’appareil, et ta progression, tes records et tes réglages y restent.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Zenkuro ?',
+      answer:
+        'Non. Zenkuro se joue sans compte ni inscription : il n’a pas de classement en ligne, et rien n’est à créer pour commencer une grille.',
+    },
+    {
+      question: 'Sur quels appareils peut-on jouer à Zenkuro ?',
+      answer:
+        'Zenkuro est disponible sur iPhone et iPad (App Store) et sur Android (Google Play).',
+    },
   ],
 
   cta: {
@@ -144,6 +182,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'What Zenkuro stores',
       body: 'Your progress, records and settings stay on the device, and the game runs offline. Usage statistics and crash reports (Firebase) help us improve it, and ads respect your consent choice. Full details are in the privacy policy.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Zenkuro, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Zenkuro?',
+      answer:
+        'Zenkuro is a kakuro game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. Kakuro is a crossword made of numbers: you fill each run of cells with digits from 1 to 9 to reach the sum shown, without repeating a digit within the same run. Zenkuro offers two ways to play: Momo’s garden, 60 levels across 5 chapters where every solved grid makes a zen garden grow and earns up to three stars, and free play, endless generated grids in three difficulties — Easy, Medium and Hard — always with a single solution. Pencil mode for candidate notes, undo, hints and a timer with your best time come with every grid, in a pastel setting brought to life by Momo, the mascot. Zenkuro plays offline and comes in 9 languages. It is free and funded by advertising; the one-time “No ads” purchase takes the ads away and makes hints unlimited.',
+    },
+    {
+      question: 'Is Zenkuro free?',
+      answer:
+        'Yes. Zenkuro is free to download and funded by advertising: the first ad only comes after your first two wins, then at most one at the end of every other grid. You get 2 free hints a day, a short optional video adds one more, and the one-time “No ads” purchase removes the ads and makes hints unlimited.',
+    },
+    {
+      question: 'What are the rules of kakuro?',
+      answer:
+        'In kakuro, each clue gives the sum of the cells in its row or column. You fill them with digits from 1 to 9 to reach that sum, never repeating a digit within the same run; in Zenkuro, a step-by-step tutorial explains it on first launch and can be reopened with the “?” button.',
+    },
+    {
+      question: 'Can I play Zenkuro offline?',
+      answer:
+        'Yes. Zenkuro plays entirely offline: grids are generated on the device, and your progress, records and settings stay there.',
+    },
+    {
+      question: 'Do I need an account to play Zenkuro?',
+      answer:
+        'No. Zenkuro needs no account and no sign-up: it has no online leaderboard, and there is nothing to create before starting a grid.',
+    },
+    {
+      question: 'Which devices can I play Zenkuro on?',
+      answer:
+        'Zenkuro is available on iPhone and iPad (App Store) and on Android (Google Play).',
     },
   ],
 

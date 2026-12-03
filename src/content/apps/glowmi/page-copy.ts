@@ -99,6 +99,11 @@ const fr: AppCopy = {
 
   faq: [
     {
+      question: 'Qu’est-ce que Glowmi ?',
+      answer:
+        'Glowmi est un jeu d’animal virtuel au style kawaii, gratuit sur iPhone, iPad et Android. Tout commence par un œuf mystère : l’espèce qui en sort, parmi vingt-quatre, ne se révèle qu’à l’éclosion. Il faut ensuite nourrir son compagnon, le laver, le coucher et le soigner, car ses besoins baissent avec le temps, même application fermée. Il traverse six âges, de l’œuf à l’ancien, et sa forme adulte dépend de la qualité des soins reçus ; sa personnalité, tirée à la naissance, change ce dont il a besoin. Huit mini-jeux rapportent des pièces pour la garde-robe, et sept événements saisonniers, de Hanami à Tsukimi, rythment l’année. Glowmi se joue sans compte et hors ligne, et s’adresse à qui aime retrouver chaque jour un petit compagnon à choyer. Le jeu est financé par des vidéos bonus facultatives et une publicité à la sortie d’un mini-jeu ; des achats intégrés facultatifs (pack Premium, thème Kira Kira, pièces) sont proposés. Glowmi est édité par AppCraft31, studio indépendant de Toulouse.',
+    },
+    {
       question: 'Glowmi est-il gratuit ?',
       answer:
         'Oui, Glowmi se télécharge gratuitement sur l’App Store, pour iPhone et iPad, et sur Google Play. Les achats intégrés sont facultatifs : le pack Premium (plus de publicité imposée, pièces des mini-jeux doublées), une offre de bienvenue (thème Kira Kira et 400 pièces), le thème Kira Kira seul et trois lots de pièces. Les pièces se gagnent aussi en jouant aux mini-jeux.',
@@ -225,6 +230,11 @@ const en: AppCopy = {
   ],
 
   faq: [
+    {
+      question: 'What is Glowmi?',
+      answer:
+        'Glowmi is a kawaii virtual pet game, free on iPhone, iPad and Android. It all starts with a mystery egg: the species inside, one of twenty-four, is only revealed when it hatches. You then feed your companion, wash it, put it to bed and nurse it, because its needs drop over time, even when the app is closed. It goes through six life stages, from egg to elder, and its adult form depends on the quality of the care it received; its personality, drawn at birth, changes what it needs. Eight mini-games earn coins for the wardrobe, and seven seasonal events, from Hanami to Tsukimi, mark the year. Glowmi plays without an account and offline, and suits anyone who enjoys caring for a little companion every day. The game is funded by optional bonus videos and an ad when leaving a mini-game; optional in-app purchases (Premium pack, Kira Kira theme, coins) are offered. Glowmi is published by AppCraft31, an independent studio based in Toulouse, France.',
+    },
     {
       question: 'Is Glowmi free?',
       answer:

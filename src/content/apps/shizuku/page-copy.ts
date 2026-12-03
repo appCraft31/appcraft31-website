@@ -65,6 +65,44 @@ const fr: AppCopy = {
       title: 'Vos recettes vous appartiennent',
       body: 'Vos recettes, votre journal et vos réglages restent sur vos appareils : ni compte, ni publicité, ni statistiques. Seule la commande vocale, quand vous allumez le micro, passe par la reconnaissance vocale d’Apple. Le détail figure dans la politique de confidentialité.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Shizuku, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Shizuku ?',
+      answer:
+        'Shizuku est un minuteur de café filtre pour iPhone et Apple Watch, édité par AppCraft31, studio indépendant de Toulouse. Il guide chaque étape d’une extraction à la main — pré-infusion, versements successifs, écoulement — en annonçant la durée et le volume d’eau de chaque versée, puis en passant seul à l’étape suivante : les mains restent sur la bouilloire. Sa bibliothèque couvre les grandes méthodes, du V60 au Chemex, en passant par la Kalita Wave, l’Origami, le Kono, l’AeroPress, la cafetière à piston ou le siphon, avec des recettes comme la méthode 4:6 de Tetsu Kasuya. Le calculateur de ratio réajuste les volumes quand on change la dose de café, et l’on peut composer ses propres recettes. Shizuku s’adresse aux amateurs de café de spécialité, débutants comme confirmés. L’app est gratuite au téléchargement, sans publicité ni compte, avec des recettes offertes ; l’achat unique Shizuku Pro débloque toute la bibliothèque, les recettes personnalisées, la commande vocale et l’Apple Watch.',
+    },
+    {
+      question: 'Shizuku est-il gratuit ?',
+      answer:
+        'Oui, Shizuku se télécharge gratuitement sur l’App Store, sans publicité, avec une sélection de recettes offertes. Shizuku Pro, un achat unique et non un abonnement, débloque toute la bibliothèque, les recettes personnalisées, la commande vocale et le pilotage depuis l’Apple Watch.',
+    },
+    {
+      question: 'Comment fonctionnent les commandes vocales de Shizuku ?',
+      answer:
+        'Sur l’écran d’extraction de Shizuku, activez le micro puis dites « suivant », « pause » ou « reprendre ». La commande vocale, incluse dans Shizuku Pro, passe par la reconnaissance vocale d’Apple, et seulement quand le micro est allumé.',
+    },
+    {
+      question: 'Peut-on créer ses propres recettes dans Shizuku ?',
+      answer:
+        'Oui, Shizuku Pro permet de partir d’une recette existante ou de construire la vôtre, étape par étape, avec la durée et le volume de chaque versement. Le calculateur de ratio réajuste ensuite les volumes quand vous changez la dose de café.',
+    },
+    {
+      question: 'Faut-il créer un compte pour utiliser Shizuku ?',
+      answer:
+        'Non. Shizuku ne demande aucun compte : vos recettes, votre journal et vos réglages restent sur vos appareils.',
+    },
+    {
+      question: 'Shizuku existe-t-il sur Android ?',
+      answer:
+        'Non, Shizuku est disponible uniquement sur l’App Store, pour iPhone sous iOS 17 ou plus récent, avec son app pour Apple Watch.',
+    },
   ],
 
   cta: {
@@ -135,6 +173,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'Your recipes are yours',
       body: 'Your recipes, journal and settings stay on your devices: no account, no ads, no analytics. Only voice control, when you turn the microphone on, goes through Apple’s speech recognition. The details are in the privacy policy.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Shizuku, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Shizuku?',
+      answer:
+        'Shizuku is a pour over coffee timer for iPhone and Apple Watch, published by AppCraft31, an independent studio based in Toulouse, France. It guides every step of a manual brew — bloom, successive pours, drawdown — announcing the duration and water volume of each pour, then moving on to the next step by itself, so your hands stay on the kettle. Its library covers the main methods, from V60 to Chemex, by way of Kalita Wave, Origami, Kono, AeroPress, French press and siphon, with recipes such as Tetsu Kasuya’s 4:6 method. The ratio calculator rescales the volumes when you change the coffee dose, and you can build your own recipes. Shizuku is aimed at specialty coffee lovers, beginners and experienced brewers alike. The app is free to download, with no ads and no account, and includes free recipes; the one-time Shizuku Pro purchase unlocks the full library, custom recipes, voice control and the Apple Watch.',
+    },
+    {
+      question: 'Is Shizuku free?',
+      answer:
+        'Yes, Shizuku is free to download on the App Store, with no ads and a selection of free recipes. Shizuku Pro, a one-time purchase rather than a subscription, unlocks the full library, custom recipes, voice control and control from the Apple Watch.',
+    },
+    {
+      question: 'How do Shizuku’s voice commands work?',
+      answer:
+        'On Shizuku’s brew screen, enable the mic and say “next”, “pause” or “resume”. Voice control, included in Shizuku Pro, goes through Apple’s speech recognition, and only while the microphone is on.',
+    },
+    {
+      question: 'Can I create my own recipes in Shizuku?',
+      answer:
+        'Yes, Shizuku Pro lets you start from an existing recipe or build your own, step by step, with the duration and volume of each pour. The ratio calculator then rescales the volumes when you change the coffee dose.',
+    },
+    {
+      question: 'Do I need an account to use Shizuku?',
+      answer:
+        'No. Shizuku needs no account: your recipes, journal and settings stay on your devices.',
+    },
+    {
+      question: 'Is Shizuku available on Android?',
+      answer:
+        'No, Shizuku is available only on the App Store, for iPhone running iOS 17 or later, with its Apple Watch app.',
     },
   ],
 

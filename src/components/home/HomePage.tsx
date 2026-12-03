@@ -1,6 +1,6 @@
 import { VISIBLE_APPS } from '@/lib/apps';
 import { JsonLd } from '@/components/site/JsonLd';
-import { organization } from '@/lib/jsonld';
+import { catalog, organization, website } from '@/lib/jsonld';
 import { shortCopy } from '@/lib/copy';
 import { translator } from '@/lib/i18n';
 import { getTheme } from '@/content/themes';
@@ -19,7 +19,7 @@ export function HomePage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <JsonLd nodes={[organization()]} />
+      <JsonLd nodes={[organization(), website(lang), catalog(lang, VISIBLE_APPS)]} />
       <Header lang={lang} path="/" />
 
       <main id="content">

@@ -87,7 +87,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'starfield',
     shape: { radius: 24, border: 'soft' },
     motion: 'medium',
-    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'cta'],
+    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'faq', 'cta'],
   },
   /* ── Vroomics : la palette BD du jeu — violet nuit #12002E du ciel de la
      Mégapole néon (`Catalog.PLANETS.neon.sky_top`), crème #FFFDF2 de
@@ -109,7 +109,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'neon-grid',
     shape: { radius: 6, border: 'hard' },
     motion: 'high',
-    layout: ['hero-full', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'cta'],
+    layout: ['hero-full', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'faq', 'cta'],
   },
   /* ── Perfect Demolition : la palette de scripts/ui.gd — marine #1F2A44 pour
      le texte et les contours, crème #FFF8EA des cartes, orange #FF8A3D des
@@ -133,7 +133,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'soft-bubbles',
     shape: { radius: 24, border: 'soft' },
     motion: 'high',
-    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'cta'],
+    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'faq', 'cta'],
   },
   /* ── Capsule Collector : la palette « jouet en plastique » de
      lib/core/theme.dart — crème #FFF6E8, encre chocolat #3B2F2F, rouge capsule
@@ -155,7 +155,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'soft-bubbles',
     shape: { radius: 22, border: 'soft' },
     motion: 'medium',
-    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'cta'],
+    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'faq', 'cta'],
   },
 
   /* ── Elastic Hero : les menus du jeu (lib/ui/menu_style.dart) — nuit violette
@@ -178,7 +178,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'soft-bubbles',
     shape: { radius: 22, border: 'soft' },
     motion: 'high',
-    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'cta'],
+    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'faq', 'cta'],
   },
 
   /* ── Ding! : la palette de lib/config/palette.dart — sarcelle de nuit, texte
@@ -196,7 +196,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'blueprint',
     shape: { radius: 14, border: 'soft' },
     motion: 'medium',
-    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'cta'],
+    layout: ['hero-split', 'stat-band', 'how-it-plays', 'gallery-device', 'features', 'privacy', 'faq', 'cta'],
   },
 
   /* ── Glowmi : le rose et le violet de l'app (SettingsView, ShareCard), la
@@ -233,7 +233,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'paper-ink',
     shape: { radius: 6, border: 'soft' },
     motion: 'calm',
-    layout: ['hero-split', 'rules', 'stat-band', 'gallery-stack', 'features', 'privacy', 'cta'],
+    layout: ['hero-split', 'rules', 'stat-band', 'gallery-stack', 'features', 'privacy', 'faq', 'cta'],
   },
   /* ── Coloriage pixel : la palette « Candy Pop » de lib/theme/candy_theme.dart ── */
   pixelcraft: {
@@ -250,7 +250,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'soft-bubbles',
     shape: { radius: 22, border: 'soft' },
     motion: 'calm',
-    layout: ['hero-offset', 'stat-band', 'how-it-plays', 'gallery-stack', 'features', 'privacy', 'cta'],
+    layout: ['hero-offset', 'stat-band', 'how-it-plays', 'gallery-stack', 'features', 'privacy', 'faq', 'cta'],
   },
   /* ── Tower defense « Signal magenta » : lib/config/palette.dart et
      lib/ui/theme/chrome.dart. Noir violet, magenta pour la signature (et la
@@ -275,7 +275,7 @@ export const THEMES: Record<string, AppTheme> = {
     // Plaques arrondies et pilules : le jeu n'a aucun coin coupé.
     shape: { radius: 16, border: 'soft' },
     motion: 'medium',
-    layout: ['hero-full', 'stat-band', 'how-it-plays', 'gallery-tilt', 'diagram', 'privacy', 'cta'],
+    layout: ['hero-full', 'stat-band', 'how-it-plays', 'gallery-tilt', 'diagram', 'privacy', 'faq', 'cta'],
   },
 
   /* ── Sudoku : papier crème et encre, palette de theme.dart ─────────────── */
@@ -292,7 +292,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'paper-ink',
     shape: { radius: 2, border: 'soft' },
     motion: 'calm',
-    layout: ['hero-offset', 'rules', 'stat-band', 'features', 'gallery-stack', 'privacy', 'cta'],
+    layout: ['hero-offset', 'rules', 'stat-band', 'features', 'gallery-stack', 'privacy', 'faq', 'cta'],
   },
 
   /* ── tenGO : bulles pastel sur beige, l'icône donne le ton ─────────────── */
@@ -310,7 +310,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'soft-bubbles',
     shape: { radius: 26, border: 'organic' },
     motion: 'medium',
-    layout: ['hero-split', 'how-it-plays', 'stat-band', 'gallery-device', 'privacy', 'cta'],
+    layout: ['hero-split', 'how-it-plays', 'stat-band', 'gallery-device', 'privacy', 'faq', 'cta'],
   },
 
   remindo: {
@@ -326,7 +326,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'zen',
     shape: { radius: 24, border: 'organic' },
     motion: 'calm',
-    layout: ['hero-split', 'features', 'gallery-device', 'privacy', 'cta'],
+    layout: ['hero-split', 'features', 'gallery-device', 'privacy', 'faq', 'cta'],
   },
 
   talon: {
@@ -342,7 +342,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'card-felt',
     shape: { radius: 10, border: 'soft' },
     motion: 'calm',
-    layout: ['hero-offset', 'how-it-plays', 'stat-band', 'gallery-stack', 'privacy', 'cta'],
+    layout: ['hero-offset', 'how-it-plays', 'stat-band', 'gallery-stack', 'privacy', 'faq', 'cta'],
   },
 
   tinta: {
@@ -359,7 +359,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'paper-ink',
     shape: { radius: 8, border: 'soft' },
     motion: 'calm',
-    layout: ['hero-offset', 'rules', 'gallery-tilt', 'privacy', 'cta'],
+    layout: ['hero-offset', 'rules', 'gallery-tilt', 'privacy', 'faq', 'cta'],
   },
 
   binero: {
@@ -392,7 +392,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'starfield',
     shape: { radius: 6, border: 'soft' },
     motion: 'medium',
-    layout: ['hero-full', 'rules', 'stat-band', 'gallery-tilt', 'privacy', 'cta'],
+    layout: ['hero-full', 'rules', 'stat-band', 'gallery-tilt', 'privacy', 'faq', 'cta'],
   },
 
   zenkuro: {
@@ -408,7 +408,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'paper-ink',
     shape: { radius: 4, border: 'soft' },
     motion: 'calm',
-    layout: ['hero-offset', 'rules', 'stat-band', 'gallery-stack', 'privacy', 'cta'],
+    layout: ['hero-offset', 'rules', 'stat-band', 'gallery-stack', 'privacy', 'faq', 'cta'],
   },
 
   contree: {
@@ -440,7 +440,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'blueprint',
     shape: { radius: 14, border: 'soft' },
     motion: 'medium',
-    layout: ['hero-split', 'how-it-plays', 'stat-band', 'gallery-device', 'privacy', 'cta'],
+    layout: ['hero-split', 'how-it-plays', 'stat-band', 'gallery-device', 'privacy', 'faq', 'cta'],
   },
 
   combo: {
@@ -457,7 +457,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'soft-bubbles',
     shape: { radius: 20, border: 'organic' },
     motion: 'medium',
-    layout: ['hero-split', 'how-it-plays', 'gallery-device', 'privacy', 'cta'],
+    layout: ['hero-split', 'how-it-plays', 'gallery-device', 'privacy', 'faq', 'cta'],
   },
 
   randompix: {
@@ -490,7 +490,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'neon-grid',
     shape: { radius: 0, border: 'hard' },
     motion: 'high',
-    layout: ['hero-full', 'how-it-plays', 'stat-band', 'gallery-tilt', 'privacy', 'cta'],
+    layout: ['hero-full', 'how-it-plays', 'stat-band', 'gallery-tilt', 'privacy', 'faq', 'cta'],
   },
 
   orbis: {
@@ -506,7 +506,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'starfield',
     shape: { radius: 999, border: 'none' },
     motion: 'high',
-    layout: ['hero-full', 'how-it-plays', 'stat-band', 'gallery-tilt', 'privacy', 'cta'],
+    layout: ['hero-full', 'how-it-plays', 'stat-band', 'gallery-tilt', 'privacy', 'faq', 'cta'],
   },
 
   meliz: {
@@ -540,7 +540,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'paper-ink',
     shape: { radius: 4, border: 'soft' },
     motion: 'calm',
-    layout: ['hero-offset', 'rules', 'stat-band', 'gallery-stack', 'privacy', 'cta'],
+    layout: ['hero-offset', 'rules', 'stat-band', 'gallery-stack', 'privacy', 'faq', 'cta'],
   },
 
   shizuku: {
@@ -556,7 +556,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'zen',
     shape: { radius: 16, border: 'none' },
     motion: 'calm',
-    layout: ['hero-full', 'how-it-plays', 'features', 'gallery-device', 'privacy', 'cta'],
+    layout: ['hero-full', 'how-it-plays', 'features', 'gallery-device', 'privacy', 'faq', 'cta'],
   },
 
   poddroid: {
@@ -572,7 +572,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'waveform',
     shape: { radius: 18, border: 'soft' },
     motion: 'medium',
-    layout: ['hero-split', 'features', 'stat-band', 'gallery-device', 'privacy', 'cta'],
+    layout: ['hero-split', 'features', 'stat-band', 'gallery-device', 'privacy', 'faq', 'cta'],
   },
 
   ecopompe: {

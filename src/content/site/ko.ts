@@ -42,6 +42,7 @@ export const dict: SiteDict = {
   "apps.title": "일상을 위한 도구",
   "apps.subtitle": "유용하고 빠르며, 군더더기가 없습니다.",
   "portfolio.title": "우리의 작품",
+  "app.storeVersion": "App Store 버전 {version}, {date} 업데이트",
   "portfolio.subtitle": "개인정보를 존중하고 정성스럽게 만든 유용한 앱과 게임.",
   "portfolio.filter_all": "전체",
   "portfolio.filter_apps": "앱",

@@ -75,6 +75,44 @@ const fr: AppCopy = {
       title: 'Gratuit, financé par la publicité',
       body: 'Aucun compte à créer et aucune connexion nécessaire pour jouer. Le jeu est gratuit et financé par la publicité, et il envoie des statistiques d’usage et des rapports de plantage (Firebase) ; le détail des SDK et du consentement figure dans la politique de confidentialité.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Mots Fléchés, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Mots Fléchés ?',
+      answer:
+        'Mots Fléchés, publié sur l’App Store sous le nom Mots Fléchés Rétro, est un jeu de mots fléchés en français pour iPhone et iPad, édité par AppCraft31, studio indépendant de Toulouse. Chaque case de départ porte une définition et une flèche ; on remplit la grille lettre par lettre, et les mots croisés confirment ou contredisent les réponses. Les grilles, au style d’une « édition censurée » de 1952, puisent dans plus de 7 000 mots. Quatre façons de jouer : partie libre en trois difficultés, grille du jour, contre-la-montre et marathon. Les étoiles gagnées en finissant les grilles débloquent dix-sept thèmes en plus du Classique — Nature, Animaux, Cuisine, Espace, Cinéma & Séries… Le jeu s’adresse aux amateurs de mots fléchés qui veulent jouer à leur rythme, sans compte et sans connexion. Mots Fléchés est gratuit et financé par la publicité ; des achats intégrés retirent les annonces entre les grilles ou ajoutent des étoiles.',
+    },
+    {
+      question: 'Mots Fléchés est-il gratuit ?',
+      answer:
+        'Oui. Mots Fléchés est gratuit à télécharger sur l’App Store. Les achats intégrés sont facultatifs : des packs d’étoiles et le retrait des publicités entre les grilles.',
+    },
+    {
+      question: 'Comment obtenir des indices dans Mots Fléchés ?',
+      answer:
+        'Dans Mots Fléchés, chaque grille offre une lettre gratuite. Au-delà, une vidéo publicitaire facultative révèle une lettre ou un mot entier.',
+    },
+    {
+      question: 'Peut-on jouer à Mots Fléchés hors ligne ?',
+      answer:
+        'Oui. Mots Fléchés se joue sans connexion ; seuls les indices par vidéo, la boutique et Game Center ont besoin d’Internet.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Mots Fléchés ?',
+      answer:
+        'Non. Mots Fléchés ne demande aucune inscription et sauvegarde votre partie automatiquement sur l’appareil. Les classements passent par Game Center, si vous y êtes connecté.',
+    },
+    {
+      question: 'Sur quels appareils peut-on jouer à Mots Fléchés ?',
+      answer:
+        'Mots Fléchés est disponible sur iPhone et iPad, sur l’App Store (iOS 17 ou plus récent). Les grilles et les définitions sont en français.',
+    },
   ],
 
   cta: {
@@ -151,6 +189,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'Free, funded by advertising',
       body: 'No account to create and no connection needed to play. The game is free and ad-funded, and it sends usage statistics and crash reports (Firebase); the details of the SDKs and of consent are in the privacy policy.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Mots Fléchés, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Mots Fléchés?',
+      answer:
+        'Mots Fléchés, listed on the App Store as Mots Fléchés Rétro, is a French arrow-word puzzle game for iPhone and iPad, published by AppCraft31, an independent studio based in Toulouse, France. Each starting cell holds a clue and an arrow; you fill the grid letter by letter, and the crossing words confirm or contradict your answers. The grids, styled as a 1952 “censored edition”, draw on more than 7,000 words. There are four ways to play: free play in three difficulty levels, the daily grid, time attack and marathon. The stars you earn by finishing grids unlock seventeen themes on top of Classic — Nature, Animals, Cooking, Space, Film & TV… The game is aimed at arrow-word fans who want to play at their own pace, with no account and no connection. Mots Fléchés is free and funded by advertising; in-app purchases remove the ads between grids or add stars.',
+    },
+    {
+      question: 'Is Mots Fléchés free?',
+      answer:
+        'Yes. Mots Fléchés is free to download on the App Store. In-app purchases are optional: star packs and removal of the ads between grids.',
+    },
+    {
+      question: 'How do I get hints in Mots Fléchés?',
+      answer:
+        'In Mots Fléchés, each grid offers one free letter. Beyond that, an optional video ad reveals a letter or a whole word.',
+    },
+    {
+      question: 'Can I play Mots Fléchés offline?',
+      answer:
+        'Yes. Mots Fléchés plays with no connection; only video hints, the shop and Game Center need the internet.',
+    },
+    {
+      question: 'Do I need an account to play Mots Fléchés?',
+      answer:
+        'No. Mots Fléchés requires no sign-up and saves your game automatically on the device. Leaderboards go through Game Center, if you are signed in.',
+    },
+    {
+      question: 'Which devices can I play Mots Fléchés on?',
+      answer:
+        'Mots Fléchés is available on iPhone and iPad, on the App Store (iOS 17 or later). The grids and clues are in French.',
     },
   ],
 

@@ -16,6 +16,12 @@ import type { AppCopy, Lang } from '@/lib/types';
  * « Elevator Boss », `ding_Unity/CLAUDE.md`), en 2.0.0 Unity ; l'App Store
  * sert encore la 1.0.0. Catalogue inchangé en 2.0 (30 missions, 3 immeubles,
  * `Resources/missions.json`), 5 langues (`strings.json`, `locales`).
+ *
+ * FAQ ajoutée le 3 décembre 2026 : la 2.0.0 est désormais aussi sur l'App Store
+ * (2 décembre 2026, iPhone seul, `targetDevice: 0`). Étoiles par mission
+ * (`Core/Progress/PlayerProgress.V2.cs`), vidéos récompensées pour des crédits
+ * et la seconde chance (`Core/Ads/AdPolicy.cs`, `App/Screens/RewardedAdIntro.cs`),
+ * défi du jour calculé sur l'appareil (`Core/Missions/DailyService.cs`).
  */
 const fr: AppCopy = {
   tagline: 'Jeu de gestion d’ascenseur · gratuit sur iPhone et Android',
@@ -89,6 +95,39 @@ const fr: AppCopy = {
       kicker: 'Vie privée',
       title: 'Votre progression reste sur votre téléphone',
       body: 'Pas de compte, pas de serveur de jeu : la carrière, l’Atelier et les défis sont enregistrés sur l’appareil. Seules la publicité, la mesure d’audience et les rapports de plantage communiquent. En Europe, l’écran de consentement vous laisse le choix dès le premier lancement, et les Réglages le rouvrent à tout moment.',
+    },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Ding!, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Ding! ?',
+      answer:
+        'Ding! est un jeu de gestion d’ascenseur pour iPhone et Android, où il s’appelle « Elevator Boss », édité par AppCraft31, studio indépendant de Toulouse. On y pilote la cabine d’un immeuble : on touche un étage pour l’y envoyer, les passagers descendent puis montent, et il faut regrouper les destinations, surveiller la patience de chacun et garder de la place pour les valises et les cartons. Chaque seconde passée à bord coûte des points, si bien que chaque arrêt est une décision. La carrière compte 30 missions réparties dans trois immeubles, de la Résidence des Tilleuls au Grand Hôtel, notées jusqu’à trois étoiles ; s’y ajoutent un défi du jour, un entraînement libre de trois minutes et un Atelier pour équiper la cabine. Il s’adresse aux amateurs de casse-tête et de gestion qui aiment les parties courtes. Il est gratuit, financé par la publicité, sans achat intégré ni compte, en français, anglais, espagnol, allemand et italien.',
+    },
+    {
+      question: 'Ding! est-il gratuit ?',
+      answer:
+        'Oui. Ding! est gratuit sur iPhone et sur Android, financé par la publicité, sans aucun achat intégré. Des vidéos facultatives rapportent des crédits pour l’Atelier ou offrent une seconde chance après un échec.',
+    },
+    {
+      question: 'Pourquoi Ding! s’appelle-t-il Elevator Boss sur Android ?',
+      answer:
+        'Ding! et Elevator Boss sont le même jeu : il s’appelle « Ding! » sur l’App Store et « Elevator Boss » sur Google Play. Les missions et les règles sont identiques.',
+    },
+    {
+      question: 'Comment marque-t-on des points dans Ding! ?',
+      answer:
+        'Dans Ding!, chaque passager perd 5 points par seconde à bord, avec un minimum de 25 points à la dépose. Il faut donc regrouper les destinations et éviter les détours ; à patience nulle, la personne prend l’escalier.',
+    },
+    {
+      question: 'Peut-on jouer à Ding! hors ligne ?',
+      answer:
+        'Oui. Ding! n’a ni compte ni serveur de jeu : la carrière, l’Atelier et les défis sont enregistrés sur l’appareil. La connexion sert seulement à la publicité, à la mesure d’audience et aux rapports de plantage.',
     },
   ],
 
@@ -178,6 +217,39 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'Your progress stays on your phone',
       body: 'No account, no game server: your career, Workshop and challenges are saved on the device. Only advertising, analytics and crash reports communicate. In Europe, the consent form lets you choose from the first launch, and the Settings reopen it at any time.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Ding!, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Ding!?',
+      answer:
+        'Ding! is an elevator management game for iPhone and Android, where it is called “Elevator Boss”, published by AppCraft31, an independent studio based in Toulouse, France. You run a building’s elevator car: tap a floor to send it there, passengers get off and then on, and you have to group destinations, watch everyone’s patience and save room for suitcases and boxes. Every second spent aboard costs points, so every stop is a decision. The career has 30 missions across three buildings, from Linden Court to the Grand Hotel, each rated up to three stars; on top of that come a daily challenge, a three-minute free practice mode and a Workshop to equip your car. It is made for fans of puzzles and management games who like short sessions. It is free, funded by advertising, with no in-app purchases and no account, in English, French, Spanish, German and Italian.',
+    },
+    {
+      question: 'Is Ding! free?',
+      answer:
+        'Yes. Ding! is free on iPhone and Android, funded by advertising, with no in-app purchases. Optional videos earn credits for the Workshop or give you a second chance after a failed mission.',
+    },
+    {
+      question: 'Why is Ding! called Elevator Boss on Android?',
+      answer:
+        'Ding! and Elevator Boss are the same game: it is called “Ding!” on the App Store and “Elevator Boss” on Google Play. The missions and rules are identical.',
+    },
+    {
+      question: 'How do you score points in Ding!?',
+      answer:
+        'In Ding!, each passenger loses 5 points per second aboard, with at least 25 points at drop-off. So group destinations and avoid detours; when someone’s patience runs out, they take the stairs.',
+    },
+    {
+      question: 'Can you play Ding! offline?',
+      answer:
+        'Yes. Ding! has no account and no game server: your career, Workshop and challenges are saved on the device. The connection is only used for advertising, analytics and crash reports.',
     },
   ],
 

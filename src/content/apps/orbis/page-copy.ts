@@ -1,6 +1,18 @@
 import type { AppCopy, Lang } from '@/lib/types';
 
-/** Textes repris de l'ancienne page `apps/orbis.html`. */
+/**
+ * Textes repris de l'ancienne page `apps/orbis.html`, relus le 3 décembre 2026
+ * dans la 3.0 Unity (`~/StudioProjects/En_developpement/Orbis_Unity`,
+ * `origin/main`) : modes Histoire, Survie, L'Étau, Rythme, Bombe et défi du
+ * jour (`Core/Rules/GameMode.cs`), classements Game Center séparés iPhone et
+ * iPad par mode (`Core/Meta/LeaderboardIds.cs`), un tutoriel
+ * (`Core/Meta/TutorialProgress.cs`), son synthétisé sans fichier audio
+ * (`Scripts/Audio/`), 33 langues (`Resources/Localization/strings.json`),
+ * AdMob, Firebase Analytics et Crashlytics, Unity Analytics, achats
+ * « Supprimer les pubs », coffres, Éclats et pack de démarrage
+ * (`src/content/privacy-facts.ts`). La version Android est en test interne :
+ * aucun lien Google Play dans `src/lib/apps.ts`, la page n'en parle pas.
+ */
 const fr: AppCopy = {
   tagline: 'Arcade · réflexes · iOS',
 
@@ -27,7 +39,7 @@ const fr: AppCopy = {
       items: [
         {
           title: 'Un geste unique',
-          body: 'Appuie et maintiens pour grandir. Relâche pour t’ancrer. Aucun tutoriel nécessaire — le jeu s’explique par lui-même en une seconde.',
+          body: 'Appuie et maintiens pour grandir. Relâche pour t’ancrer. Un court tutoriel, et le jeu s’explique en quelques secondes.',
         },
         {
           title: 'Niveaux infinis',
@@ -39,7 +51,7 @@ const fr: AppCopy = {
         },
         {
           title: 'Game Center',
-          body: 'Classements séparés iPhone et iPad, pour un score global et un score par niveau.',
+          body: 'Classements séparés iPhone et iPad — score, niveaux et chaque mode de jeu — et un classement du défi du jour.',
         },
         {
           title: 'Design zen',
@@ -59,7 +71,45 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Sans compte',
-      body: 'Ta progression reste sur l’appareil ; seuls les classements passent par Game Center. Le détail des SDK intégrés figure dans la politique de confidentialité.',
+      body: 'Aucun compte à créer : ta progression reste sur l’appareil, et les classements passent par Game Center. Orbis est gratuit et financé par la publicité ; il envoie des statistiques d’usage et des rapports de plantage (Firebase, Unity Analytics). Le détail des SDK intégrés figure dans la politique de confidentialité.',
+    },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Orbis, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce qu’Orbis ?',
+      answer:
+        'Orbis est un jeu d’arcade et de réflexes pour iPhone et iPad, édité par AppCraft31, studio indépendant de Toulouse. Tout se joue d’un seul geste : maintenir le doigt sur l’écran fait grandir un cercle de lumière, le relâcher l’ancre dans l’arène. Il faut couvrir une part de l’arène — 75 % à partir du quatrième niveau — sans qu’un ennemi touche le cercle pendant qu’il grandit, sinon il éclate. Les niveaux s’enchaînent sans fin sur une carte du ciel organisée en constellations, avec rochers, courants et astres qui changent la donne. S’y ajoutent les modes Survie, L’Étau, Rythme et Bombe, ainsi qu’un défi du jour de 90 secondes. Tous les sons sont synthétisés en temps réel, sans fichier audio. Le jeu, traduit en 33 langues, se joue d’une main et hors connexion. Orbis est gratuit et financé par la publicité ; des achats intégrés retirent les publicités entre les parties ou ajoutent des Éclats et des coffres.',
+    },
+    {
+      question: 'Orbis est-il gratuit ?',
+      answer:
+        'Oui. Orbis est gratuit à télécharger sur l’App Store. Les achats intégrés sont facultatifs : la suppression des publicités entre les parties, un pack de démarrage, des coffres et des Éclats, la monnaie du jeu.',
+    },
+    {
+      question: 'Y a-t-il de la publicité dans Orbis ?',
+      answer:
+        'Oui. Orbis affiche des annonces entre les parties, que l’achat « Supprimer les pubs » retire. Les vidéos qui donnent une récompense, comme doubler ses Éclats, restent facultatives.',
+    },
+    {
+      question: 'Peut-on jouer à Orbis hors ligne ?',
+      answer:
+        'Oui. Orbis se joue sans connexion ; le réseau sert aux publicités, aux achats, aux statistiques et aux classements Game Center.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Orbis ?',
+      answer:
+        'Non. Orbis ne demande jamais de créer un compte : votre progression reste sur l’appareil. Les classements et les succès passent par Game Center, si vous y êtes connecté.',
+    },
+    {
+      question: 'Sur quels appareils peut-on jouer à Orbis ?',
+      answer:
+        'Orbis est disponible sur iPhone et iPad, sur l’App Store. Les classements sont séparés entre iPhone et iPad, car l’arène est plus grande sur tablette.',
     },
   ],
 
@@ -103,7 +153,7 @@ const en: AppCopy = {
       items: [
         {
           title: 'A single gesture',
-          body: 'Press and hold to grow. Release to anchor. No tutorial needed — the game explains itself in a second.',
+          body: 'Press and hold to grow. Release to anchor. A short tutorial, and the game explains itself in seconds.',
         },
         {
           title: 'Endless levels',
@@ -115,7 +165,7 @@ const en: AppCopy = {
         },
         {
           title: 'Game Center',
-          body: 'Separate iPhone and iPad leaderboards, for an overall score and a per-level score.',
+          body: 'Separate iPhone and iPad leaderboards — score, levels and each game mode — plus a daily challenge leaderboard.',
         },
         {
           title: 'Zen design',
@@ -135,7 +185,45 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account',
-      body: 'Your progress stays on the device; only leaderboards go through Game Center. The full list of included SDKs is in the privacy policy.',
+      body: 'No account to create: your progress stays on the device, and leaderboards go through Game Center. Orbis is free and funded by advertising; it sends usage statistics and crash reports (Firebase, Unity Analytics). The full list of included SDKs is in the privacy policy.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Orbis, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Orbis?',
+      answer:
+        'Orbis is an arcade reflex game for iPhone and iPad, published by AppCraft31, an independent studio based in Toulouse, France. Everything is played with a single gesture: holding your finger on the screen grows a circle of light, releasing it anchors the circle in the arena. You must cover part of the arena — 75% from the fourth level on — without letting an enemy touch the circle while it grows, or it bursts. Levels follow one another endlessly on a sky map arranged in constellations, with rocks, currents and celestial bodies that change the rules. On top of that come the Survival, Vise, Rhythm and Bomb modes, plus a 90-second daily challenge. Every sound is synthesised in real time, with no audio files. The game, translated into 33 languages, plays one-handed and offline. Orbis is free and funded by advertising; in-app purchases remove the ads between games or add Shards and chests.',
+    },
+    {
+      question: 'Is Orbis free?',
+      answer:
+        'Yes. Orbis is free to download on the App Store. In-app purchases are optional: removal of the ads between games, a starter pack, chests and Shards, the in-game currency.',
+    },
+    {
+      question: 'Are there ads in Orbis?',
+      answer:
+        'Yes. Orbis shows ads between games, which the “Remove ads” purchase removes. Videos that give a reward, such as doubling your Shards, remain optional.',
+    },
+    {
+      question: 'Can I play Orbis offline?',
+      answer:
+        'Yes. Orbis plays with no connection; the network is used for ads, purchases, statistics and Game Center leaderboards.',
+    },
+    {
+      question: 'Do I need an account to play Orbis?',
+      answer:
+        'No. Orbis never asks you to create an account: your progress stays on the device. Leaderboards and achievements go through Game Center, if you are signed in.',
+    },
+    {
+      question: 'Which devices can I play Orbis on?',
+      answer:
+        'Orbis is available on iPhone and iPad, on the App Store. Leaderboards are separate for iPhone and iPad, because the arena is larger on a tablet.',
     },
   ],
 

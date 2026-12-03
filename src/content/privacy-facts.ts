@@ -82,15 +82,15 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
     ads: {
       network: 'Google AdMob',
-      formats: ['rewarded'],
+      formats: ['interstitial', 'rewarded'],
       ump: true,
       att: true,
       umpReopen: true,
       familyContent: false,
       notes: [
         {
-          fr: "La vidéo est toujours facultative : elle ne se lance que si vous touchez son bouton, et rapporte un indice. Le jeu n'affiche ni bannière ni interstitiel.",
-          en: 'The video is always optional: it only starts if you tap its button, and earns one hint. The game shows no banners or interstitials.',
+          fr: "La vidéo est toujours facultative : elle ne se lance que si vous touchez son bouton, et rapporte un indice. Une publicité plein écran passe aussi après certaines grilles réussies, à partir de la troisième. Le jeu n'affiche pas de bannière.",
+          en: 'The video is always optional: it only starts if you tap its button, and earns one hint. A full-screen ad also appears after some completed grids, from the third one on. The game shows no banners.',
         },
         {
           fr: "Dans l'écran de consentement, le refus et la personnalisation se font depuis « Gérer les options ».",

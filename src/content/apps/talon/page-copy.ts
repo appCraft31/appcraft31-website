@@ -101,6 +101,44 @@ const fr: AppCopy = {
       title: 'Le jeu ne demande rien, la régie se déclare',
       body: 'Pas de compte, pas de serveur de jeu : vos parties et vos statistiques restent sur l’appareil. Seules la publicité et une mesure d’audience anonyme communiquent : vous décidez de la première au premier lancement — l’achat « Sans publicité » y met fin pour de bon — et la seconde se coupe dans les réglages. Les rappels, si vous les acceptez, sont programmés par l’appareil, sans serveur.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Talon, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Qu’est-ce que Talon ?',
+      answer:
+        'Talon est un jeu de solitaire pour iPhone, iPad et Android, édité par AppCraft31, studio indépendant de Toulouse. Il réunit les deux variantes les plus connues de la réussite : le Klondike, en pioche d’une ou de trois cartes, et le Spider, à une, deux ou quatre familles. Sa particularité : chaque donne du Klondike et du Spider à une ou deux familles a été résolue à l’avance par un solveur, elle est donc gagnable, et le nombre de coups de sa solution s’affiche pendant la partie, comme le par au golf. S’y ajoutent une donne du jour identique pour tous les joueurs, des défis par code court, des statistiques détaillées, quatre thèmes, un jeu à quatre couleurs et un mode une main. Talon s’adresse aux amateurs de patience comme à ceux qui veulent battre le solveur. Il est gratuit, financé par la publicité, sans bannière ni coupure en pleine partie, et un achat unique retire les annonces. Il se joue hors ligne, sans compte, en 13 langues.',
+    },
+    {
+      question: 'Talon est-il gratuit ?',
+      answer:
+        'Oui. Talon est gratuit et complet dès le premier lancement, sur l’App Store et Google Play. Il est financé par la publicité : au plus une annonce toutes les trois parties libres, jamais pendant une partie ni sur la donne du jour, et des indices contre une courte vidéo. Un achat unique retire toutes les annonces et donne les indices directement.',
+    },
+    {
+      question: 'Toutes les donnes de Talon sont-elles gagnables ?',
+      answer:
+        'Dans Talon, toutes les donnes du Solitaire (Klondike) et du Spider à une ou deux familles ont été résolues à l’avance : elles sont gagnables et affichent leur par. Le Spider à quatre familles distribue au hasard, sans par.',
+    },
+    {
+      question: 'Peut-on jouer à Talon hors ligne ?',
+      answer:
+        'Oui. Talon se joue entièrement sans réseau : les donnes, la donne du jour et les codes de défi sont calculés sur l’appareil. Sans connexion, un indice par partie reste disponible.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Talon ?',
+      answer:
+        'Non. Talon ne demande ni compte ni données personnelles ; vos parties, vos statistiques et vos réglages restent sur l’appareil. Pour défier quelqu’un, il suffit de lui envoyer le code de la donne.',
+    },
+    {
+      question: 'Quelles données Talon envoie-t-il ?',
+      answer:
+        'Talon envoie des statistiques d’usage à Firebase, qu’un interrupteur dans les réglages coupe entièrement, et ce dont la régie publicitaire Google AdMob a besoin pour afficher une annonce. Les options de confidentialité publicitaire se modifient à tout moment dans les réglages.',
+    },
   ],
 
   cta: {
@@ -207,6 +245,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'The game asks for nothing, the ad network declares itself',
       body: 'No account, no game server: your games and statistics stay on the device. Only advertising and anonymous analytics communicate: you decide about the former on first launch — the “Remove ads” purchase ends it for good — and the latter can be turned off in the settings. Reminders, if you accept them, are scheduled by the device, with no server.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Talon, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'What is Talon?',
+      answer:
+        'Talon is a solitaire game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It brings together the two best-known patience variants: Klondike, with one-card or three-card draw, and Spider, with one, two or four suits. What sets it apart: every Klondike deal and every one- or two-suit Spider deal has been solved in advance by a solver, so it can be won, and the number of moves in its solution is shown during play, like par in golf. On top of that come a daily deal that is the same for every player, challenges by short code, detailed statistics, four themes, a four-colour deck and a one-handed mode. Talon suits patience regulars as well as players who want to beat the solver. It is free, funded by ads, with no banners and no interruptions mid-game, and a one-time purchase removes the ads. It plays offline, without an account, in 13 languages.',
+    },
+    {
+      question: 'Is Talon free?',
+      answer:
+        'Yes. Talon is free and complete from the first launch, on the App Store and Google Play. It is funded by ads: at most one ad every three free games, never during a game or on the daily deal, plus hints for watching a short video. A one-time purchase removes all ads and gives hints directly.',
+    },
+    {
+      question: 'Can every deal in Talon be won?',
+      answer:
+        'In Talon, every Solitaire (Klondike) deal and every one- or two-suit Spider deal has been solved in advance: they can be won and show their par. Four-suit Spider deals at random, without a par.',
+    },
+    {
+      question: 'Can I play Talon offline?',
+      answer:
+        'Yes. Talon plays entirely without a network: deals, the daily deal and challenge codes are computed on the device. Without a connection, one hint per game remains available.',
+    },
+    {
+      question: 'Do I need an account to play Talon?',
+      answer:
+        'No. Talon asks for no account and no personal data; your games, statistics and settings stay on the device. To challenge someone, just send them the deal’s code.',
+    },
+    {
+      question: 'What data does Talon send?',
+      answer:
+        'Talon sends usage statistics to Firebase, which a switch in the settings turns off completely, and what the Google AdMob ad network needs to show an ad. Ad privacy options can be changed at any time in the settings.',
     },
   ],
 
