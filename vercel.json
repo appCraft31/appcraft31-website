@@ -15,6 +15,9 @@
     { "source": "/:lang(en|ja|ko|es|de)/mood", "destination": "/:lang/mood.html" }
   ],
   "redirects": [
+    { "source": "/ig", "destination": "/en/mood?utm_source=instagram", "permanent": false },
+    { "source": "/tt", "destination": "/en/mood?utm_source=tiktok", "permanent": false },
+    { "source": "/fb", "destination": "/en/mood?utm_source=facebook", "permanent": false },
     { "source": "/:lang(en|ja|ko|es|de)", "destination": "/:lang.html", "permanent": true },
     { "source": "/:lang(en|ja|ko|es|de)/", "destination": "/:lang.html", "permanent": true },
     { "source": "/binero-index.html", "destination": "/apps/binero.html", "permanent": true },
