@@ -10,9 +10,13 @@
  * déjà écrits. En particulier **pas d'`aggregateRating`** : on n'a pas de
  * notes, et les inventer serait à la fois un mensonge et une violation des
  * règles de Google. Un balisage exact sans vignette vaut mieux qu'une vignette
- * fausse. Une `offers` n'est déclarée que pour une app marquée `free` dans le
- * registre — gratuite et sans achat intégré, vérifié dans son code : le prix
- * nul est alors un fait, pas une estimation.
+ * fausse.
+ *
+ * Toutes les apps du studio sont gratuites au téléchargement : une app publiée
+ * (avec au moins un lien store) déclare donc une `offers` à 0 €. C'est le prix
+ * affiché sur sa fiche store, un fait vérifiable ; les achats intégrés
+ * éventuels ne changent pas ce prix d'entrée (`free` dans le registre garde
+ * son sens propre : gratuite *et* sans achat intégré).
  */
 
 import { SOCIAL } from '@/components/site/social';
@@ -23,6 +27,16 @@ import { LANG_META, type AppCopy, type AppData, type Lang } from './types';
 
 const SITE = 'https://appcraft31.app';
 const STUDIO_ID = `${SITE}/#studio`;
+
+/**
+ * Les pages éditeur du studio sur les stores : le signal le plus sûr, pour un
+ * moteur ou une IA, que ces apps et ce site ont le même auteur. Absentes de
+ * `SOCIAL`, qui alimente les icônes du pied de page.
+ */
+const STORE_PROFILES = [
+  'https://apps.apple.com/fr/developer/nicolas-zanette/id1889444367',
+  'https://play.google.com/store/apps/dev?id=4620702038985708352',
+];
 
 function absolute(path: string): string {
   return path.startsWith('http') ? path : `${SITE}${path}`;
@@ -43,12 +57,18 @@ export function organization() {
       addressRegion: 'Haute-Garonne',
       addressCountry: 'FR',
     },
-    sameAs: SOCIAL.map((account) => account.href),
+    sameAs: [...SOCIAL.map((account) => account.href), ...STORE_PROFILES],
   };
 }
 
 /** Une application ou un jeu. */
-export function softwareApplication(app: AppData, copy: AppCopy, lang: Lang) {
+export function softwareApplication(
+  app: AppData,
+  copy: AppCopy,
+  lang: Lang,
+  /** Langue réelle du texte, si la page reprend une autre langue. */
+  copyLang: Lang = lang,
+) {
   const platforms = [
     app.store.ios ? 'iOS' : null,
     app.store.android ? 'Android' : null,
@@ -68,14 +88,14 @@ export function softwareApplication(app: AppData, copy: AppCopy, lang: Lang) {
     ...(app.screenshots.length
       ? { screenshot: app.screenshots.map((shot) => absolute(shot.src)) }
       : {}),
-    inLanguage: LANG_META[lang].htmlLang,
+    inLanguage: LANG_META[copyLang].htmlLang,
     // Les fiches store sont la même œuvre à une autre adresse.
     ...(stores.length ? { sameAs: stores } : {}),
     // Le lien store est l'adresse de téléchargement et d'installation.
     ...(stores.length
       ? { downloadUrl: one(stores), installUrl: one(stores) }
       : {}),
-    ...(app.free
+    ...(stores.length
       ? {
           offers: {
             '@type': 'Offer',
@@ -106,12 +126,14 @@ function one<T>(values: T[]): T | T[] {
  * Construit depuis `copy.faq`, le même tableau que rend le bloc `faq` : le
  * balisage ne peut donc pas diverger du texte visible, ce que Google exige.
  */
-export function faqPage(copy: AppCopy, lang: Lang, path: string) {
+export function faqPage(copy: AppCopy, lang: Lang, path: string, copyLang: Lang = lang) {
   if (!copy.faq?.length) return null;
   return {
     '@type': 'FAQPage',
     url: absolute(localizedUrl(lang, path)),
-    inLanguage: LANG_META[lang].htmlLang,
+    // Les questions sont dans la langue du texte, pas forcément dans celle de
+    // l'adresse : une page /ja/ sans traduction reprend l'anglais.
+    inLanguage: LANG_META[copyLang].htmlLang,
     mainEntity: copy.faq.map((entry) => ({
       '@type': 'Question',
       name: entry.question,

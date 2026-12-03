@@ -10,12 +10,12 @@ const fr: AppCopy = {
   },
 
   intro:
-    'Mêliz est un jeu de mots mêlés au design tout en douceur. Six univers colorés, trois niveaux de difficulté, et une expérience pensée pour que chaque partie soit un petit moment pour soi.',
+    'Mêliz est un jeu de mots mêlés au design tout en douceur. Trente thèmes colorés, trois niveaux de difficulté, et une expérience pensée pour que chaque partie soit un petit moment pour soi.',
 
   stats: [
-    { value: '6', label: 'univers' },
+    { value: '30', label: 'thèmes' },
     { value: '3', label: 'difficultés' },
-    { value: '2', label: 'langues' },
+    { value: '6', label: 'langues' },
     { value: '0 €', label: 'pour jouer' },
   ],
 
@@ -43,11 +43,11 @@ const fr: AppCopy = {
           body: 'Chaque sélection, chaque mot trouvé, chaque victoire est ponctué d’une vibration discrète.',
         },
         {
-          title: 'Bilingue FR / EN',
-          body: 'Joue en français ou en anglais. Les banques de mots sont adaptées à chaque langue, pas seulement traduites.',
+          title: 'En six langues',
+          body: 'Joue en français, anglais, allemand, espagnol, italien ou portugais. Les banques de mots sont adaptées à chaque langue, pas seulement traduites.',
         },
         {
-          title: 'Six univers',
+          title: 'Trente thèmes',
           body: 'Animaux, fruits, couleurs, sports, métiers, espace, pays, transports, musique — chaque thème puise dans sa propre banque de mots.',
         },
       ],
@@ -62,6 +62,44 @@ const fr: AppCopy = {
       title: 'Ni compte ni e-mail',
       body: 'Ta progression reste sur ton téléphone, et le jeu ne te demande ni compte ni adresse e-mail : les classements passent par un pseudo anonyme. Le jeu est gratuit et financé par la publicité, avec un écran de consentement clair et révisable à tout moment.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Les mots mêlés avec Mêliz, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Mêliz est-il gratuit ?',
+      answer:
+        'Oui, Mêliz est gratuit à télécharger sur iPhone et sur Android. Le jeu est financé par une publicité plein écran en fin de partie, jamais pendant une grille et sans bannière, et par des vidéos facultatives qui rapportent des pièces. L’achat intégré « Retirer les publicités » supprime définitivement ces publicités plein écran ; des packs de 100, 300 ou 800 pièces sont aussi proposés pour les indices, passer un niveau ou débloquer un chapitre.',
+    },
+    {
+      question: 'Peut-on jouer aux mots mêlés en ligne, sans rien installer ?',
+      answer:
+        'Oui : Mêliz existe en version web gratuite, jouable directement dans le navigateur sur appcraft31.app/play/meliz, sur ordinateur, tablette ou téléphone. Elle propose le défi du jour, neuf thèmes et trois difficultés, en français ou en anglais. Le Labymel et le mode histoire sont réservés aux applications iPhone et Android.',
+    },
+    {
+      question: 'Quels thèmes et quelles difficultés propose Mêliz ?',
+      answer:
+        'Mêliz propose 30 thèmes, des animaux aux contes en passant par la cuisine, le cinéma ou l’espace, plus un thème de saison selon la période : Halloween, Noël, Saint-Valentin, Pâques ou été. Il y a trois difficultés : Facile (grille de 8 × 8, 6 mots, à lire de gauche à droite et de haut en bas), Moyen (12 × 12, 10 mots) et Difficile (15 × 15, 14 mots, dans les huit directions). Sur tablette, une grille XXL de 18 × 18 s’y ajoute.',
+    },
+    {
+      question: 'Qu’est-ce que le Labymel ?',
+      answer:
+        'Le Labymel est le second jeu de Mêliz : tous les mots s’enchaînent en une seule chaîne, du départ marqué jusqu’à la case d’arrivée, en glissant de case en case, jamais en diagonale. Les lettres qui restent forment la réponse d’une énigme. Il se joue en niveaux, chapitre par chapitre, et en contre-la-montre.',
+    },
+    {
+      question: 'Peut-on jouer à Mêliz hors ligne ?',
+      answer:
+        'Oui, Mêliz se joue sans connexion : les grilles sont créées sur le téléphone, en mode histoire, en mode libre, au Labymel comme au défi du jour. Seuls les classements demandent Internet ; hors ligne, un défi du jour réussi compte pour ta série mais n’est pas classé.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Mêliz ?',
+      answer:
+        'Non, Mêliz ne demande ni compte ni adresse e-mail. Les classements (défi du jour, étoiles, Labymel contre-la-montre) affichent un nom anonyme, sans lien avec ton identité, et réunissent les joueurs iPhone, iPad et Android.',
+    },
   ],
 
   cta: {
@@ -72,7 +110,7 @@ const fr: AppCopy = {
   meta: {
     title: 'Mêliz — jeu de mots mêlés gratuit (iPhone, Android et en ligne)',
     description:
-      'Un jeu de mots mêlés au design pastel : six univers, trois difficultés, chrono et scores conservés par thème. Jouable sur iPhone, Android et directement en ligne.',
+      'Un jeu de mots mêlés au design pastel : trente thèmes, trois difficultés, chrono et scores conservés par thème. Jouable sur iPhone, Android et directement en ligne.',
   },
 
   chips: [],
@@ -87,12 +125,12 @@ const en: AppCopy = {
   },
 
   intro:
-    'Mêliz is a word search game with a soft, gentle design. Six colourful worlds, three difficulty levels, and an experience built so every round is a small moment for yourself.',
+    'Mêliz is a word search game with a soft, gentle design. Thirty colourful themes, three difficulty levels, and an experience built so every round is a small moment for yourself.',
 
   stats: [
-    { value: '6', label: 'worlds' },
+    { value: '30', label: 'themes' },
     { value: '3', label: 'difficulties' },
-    { value: '2', label: 'languages' },
+    { value: '6', label: 'languages' },
     { value: '£0', label: 'to play' },
   ],
 
@@ -120,11 +158,11 @@ const en: AppCopy = {
           body: 'Every selection, every word found, every win comes with a discreet little buzz.',
         },
         {
-          title: 'Bilingual FR / EN',
-          body: 'Play in French or English. The word banks are built for each language, not merely translated.',
+          title: 'In six languages',
+          body: 'Play in French, English, German, Spanish, Italian or Portuguese. The word banks are built for each language, not merely translated.',
         },
         {
-          title: 'Six worlds',
+          title: 'Thirty themes',
           body: 'Animals, fruit, colours, sports, jobs, space, countries, transport, music — each theme draws on its own word bank.',
         },
       ],
@@ -139,6 +177,44 @@ const en: AppCopy = {
       title: 'No account, no email',
       body: 'Your progress stays on your phone, and the game never asks for an account or an email address: leaderboards use an anonymous nickname. The game is free and ad-funded, with a clear consent screen you can revisit at any time.',
     },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Word search with Mêliz, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Is Mêliz free?',
+      answer:
+        'Yes, Mêliz is free to download on iPhone and Android. The game is funded by a full-screen ad at the end of a round, never during a grid and with no banner ads, and by optional videos that earn coins. The “Remove ads” in-app purchase removes those full-screen ads for good; packs of 100, 300 or 800 coins are also offered for hints, skipping a level or unlocking a chapter.',
+    },
+    {
+      question: 'Can I play word search online without installing anything?',
+      answer:
+        'Yes: Mêliz has a free web version you can play straight in the browser at appcraft31.app/play/meliz, on a computer, tablet or phone. It offers the daily challenge, nine themes and three difficulty levels, in French or English. Labymel and story mode are only in the iPhone and Android apps.',
+    },
+    {
+      question: 'What themes and difficulty levels does Mêliz have?',
+      answer:
+        'Mêliz has 30 themes, from animals to fairy tales by way of the kitchen, movies and space, plus a seasonal theme depending on the time of year: Halloween, Christmas, Valentine’s Day, Easter or summer. There are three difficulty levels: Easy (8 × 8 grid, 6 words, read left to right and top to bottom), Medium (12 × 12, 10 words) and Hard (15 × 15, 14 words, in all eight directions). On tablets, an 18 × 18 XXL grid is added.',
+    },
+    {
+      question: 'What is Labymel?',
+      answer:
+        'Labymel is Mêliz’s second game: all the words link up into a single chain, from the marked start to the finish square, sliding from square to square, never diagonally. The letters left over spell the answer to a riddle. It is played level by level, chapter by chapter, and against the clock.',
+    },
+    {
+      question: 'Can I play Mêliz offline?',
+      answer:
+        'Yes, Mêliz works without a connection: grids are created on the phone, in story mode, free play, Labymel and the daily challenge alike. Only the leaderboards need the internet; offline, a completed daily challenge still counts towards your streak but is not ranked.',
+    },
+    {
+      question: 'Do I need an account to play Mêliz?',
+      answer:
+        'No, Mêliz never asks for an account or an email address. Leaderboards (daily challenge, stars, Labymel against the clock) show an anonymous name with no link to your identity, and bring together players on iPhone, iPad and Android.',
+    },
   ],
 
   cta: {
@@ -149,7 +225,7 @@ const en: AppCopy = {
   meta: {
     title: 'Mêliz — free word search game (iPhone, Android and online)',
     description:
-      'A pastel word search game: six worlds, three difficulties, timer and scores kept per theme. Playable on iPhone, Android and directly online.',
+      'A pastel word search game: thirty themes, three difficulties, timer and scores kept per theme. Playable on iPhone, Android and directly online.',
   },
 
   chips: [],

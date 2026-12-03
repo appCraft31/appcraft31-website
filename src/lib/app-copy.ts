@@ -89,6 +89,18 @@ export function slugsWithoutCopy(slugs: string[]): string[] {
   return slugs.filter((s) => !hasFullCopy(s));
 }
 
+/**
+ * La langue dans laquelle `appCopy` est réellement écrit : une page japonaise
+ * sans traduction reprend le texte anglais, et le balisage doit le dire.
+ */
+export function appCopyLang(app: AppData, lang: Lang): Lang {
+  const perLang = FULL[app.slug];
+  if (!perLang) return lang;
+  if (perLang[lang]) return lang;
+  if (perLang.en) return 'en';
+  return perLang[DEFAULT_LANG] ? DEFAULT_LANG : lang;
+}
+
 export function appCopy(app: AppData, lang: Lang): AppCopy {
   const perLang = FULL[app.slug];
   const full = perLang?.[lang] ?? perLang?.en ?? perLang?.[DEFAULT_LANG];

@@ -4,6 +4,7 @@ import { Backdrop } from '@/components/backdrops/Backdrop';
 import { Footer } from '@/components/site/Footer';
 import { Header } from '@/components/site/Header';
 import { Reveal } from '@/components/site/Reveal';
+import { appCopyLang } from '@/lib/app-copy';
 import { appPath } from '@/lib/apps';
 import { fontClassesFor } from '@/lib/fonts-universe';
 import { translator } from '@/lib/i18n';
@@ -47,14 +48,17 @@ export function AppPage({
   const byId = new Map(copy.sections.map((s) => [s.id, s]));
   // La FAQ n'est balisée que si le gabarit l'affiche : un `FAQPage` sans
   // texte visible correspondant serait un balisage trompeur.
-  const faq = theme.layout.includes('faq') ? faqPage(copy, lang, appPath(app)) : null;
+  const copyLang = appCopyLang(app, lang);
+  const faq = theme.layout.includes('faq')
+    ? faqPage(copy, lang, appPath(app), copyLang)
+    : null;
 
   return (
     <>
       <JsonLd
         nodes={[
           organization(),
-          softwareApplication(app, copy, lang),
+          softwareApplication(app, copy, lang, copyLang),
           breadcrumbList(lang, [{ name: app.name, path: appPath(app) }]),
           ...(faq ? [faq] : []),
         ]}
