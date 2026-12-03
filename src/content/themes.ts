@@ -215,7 +215,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'soft-bubbles',
     shape: { radius: 24, border: 'soft' },
     motion: 'calm',
-    layout: ['hero-offset', 'stat-band', 'how-it-plays', 'gallery-stack', 'features', 'privacy', 'cta'],
+    layout: ['hero-offset', 'stat-band', 'how-it-plays', 'gallery-stack', 'features', 'privacy', 'faq', 'cta'],
   },
 
   /* ── Tectonic en faïence : la palette claire de lib/ui/theme/tectonic_theme.dart ── */
@@ -376,7 +376,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'blueprint',
     shape: { radius: 6, border: 'hard' },
     motion: 'medium',
-    layout: ['hero-split', 'rules', 'stat-band', 'gallery-stack', 'privacy', 'cta'],
+    layout: ['hero-split', 'rules', 'stat-band', 'gallery-stack', 'privacy', 'faq', 'cta'],
   },
 
   glyphe: {
@@ -474,7 +474,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'soft-bubbles',
     shape: { radius: 22, border: 'organic' },
     motion: 'high',
-    layout: ['hero-full', 'how-it-plays', 'stat-band', 'gallery-tilt', 'privacy', 'cta'],
+    layout: ['hero-full', 'how-it-plays', 'stat-band', 'gallery-tilt', 'privacy', 'faq', 'cta'],
   },
 
   graviwords: {
@@ -523,7 +523,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'soft-bubbles',
     shape: { radius: 24, border: 'organic' },
     motion: 'calm',
-    layout: ['hero-split', 'how-it-plays', 'stat-band', 'gallery-device', 'privacy', 'cta'],
+    layout: ['hero-split', 'how-it-plays', 'stat-band', 'gallery-device', 'privacy', 'faq', 'cta'],
   },
 
   motfleche: {
@@ -588,7 +588,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'road',
     shape: { radius: 14, border: 'soft' },
     motion: 'medium',
-    layout: ['hero-split', 'features', 'stat-band', 'gallery-device', 'privacy', 'cta'],
+    layout: ['hero-split', 'features', 'stat-band', 'gallery-device', 'privacy', 'faq', 'cta'],
   },
 
   /* ── Tableau de bord AdMob : la palette de ui/theme/Theme.kt, telle quelle ─ */

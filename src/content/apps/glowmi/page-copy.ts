@@ -90,6 +90,44 @@ const fr: AppCopy = {
       title: 'Pas de compte, pas de bannière',
       body: 'Glowmi se joue sans compte et hors ligne. Votre compagnon est enregistré sur votre appareil ; sur iPhone et iPad, vos pièces et vos possessions peuvent suivre dans votre espace iCloud privé. Les vidéos bonus ne se lancent que si vous le choisissez ; une publicité peut passer à la sortie d’un mini-jeu, jamais le premier jour, et le pack Premium la supprime. L’application mesure son audience avec Firebase Analytics et reçoit ses rapports de plantage par Crashlytics ; le détail figure dans la politique de confidentialité.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Glowmi, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Glowmi est-il gratuit ?',
+      answer:
+        'Oui, Glowmi se télécharge gratuitement sur l’App Store, pour iPhone et iPad, et sur Google Play. Les achats intégrés sont facultatifs : le pack Premium (plus de publicité imposée, pièces des mini-jeux doublées), une offre de bienvenue (thème Kira Kira et 400 pièces), le thème Kira Kira seul et trois lots de pièces. Les pièces se gagnent aussi en jouant aux mini-jeux.',
+    },
+    {
+      question: 'Y a-t-il des publicités dans Glowmi ?',
+      answer:
+        'Glowmi n’affiche aucune bannière, et ses vidéos bonus ne se lancent que si vous appuyez sur leur bouton. Seule exception : une publicité plein écran peut passer à la sortie d’un mini-jeu, jamais le premier jour et au plus cinq fois par jour. Le pack Premium la supprime.',
+    },
+    {
+      question: 'Mon Glowmi peut-il mourir si je ne m’en occupe pas ?',
+      answer:
+        'Oui, un compagnon Glowmi peut mourir si sa santé tombe à zéro faute de soins ; il est protégé pendant ses 48 premières heures, et une vidéo facultative peut le remettre sur pied quand il va mal. S’il meurt, vous pouvez le rappeler à la vie une seule fois, ou faire éclore un nouvel œuf ; son souvenir reste dans l’album.',
+    },
+    {
+      question: 'Combien d’espèces peut-on faire éclore dans Glowmi ?',
+      answer:
+        'Glowmi compte vingt-quatre espèces, et l’œuf ne dit pas laquelle il contient : elle se révèle à l’éclosion. Chaque espèce découverte rejoint la collection, et à l’âge adulte, la qualité de vos soins fixe sa forme — brillante, équilibrée ou grincheuse.',
+    },
+    {
+      question: 'Faut-il un compte ou une connexion Internet ?',
+      answer:
+        'Non, Glowmi se joue sans compte et hors ligne : votre compagnon est enregistré sur votre appareil. Les classements des mini-jeux passent par Game Center ou Google Play Jeux, et sur iPhone et iPad, vos pièces et vos possessions peuvent suivre dans votre espace iCloud privé.',
+    },
+    {
+      question: 'Glowmi a-t-il un widget ?',
+      answer:
+        'Oui, sur iPhone : le widget Glowmi, pour l’écran d’accueil et l’écran verrouillé, permet de nourrir ou de caresser votre compagnon sans ouvrir l’app. Il n’existe pas de widget sur Android.',
+    },
   ],
 
   cta: {
@@ -178,6 +216,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'No account, no banners',
       body: 'Glowmi works without an account and offline. Your companion is saved on your device; on iPhone and iPad, your coins and belongings can follow you through your private iCloud storage. Bonus videos only play if you choose to watch them; an ad may appear when you leave a mini-game, never on the first day, and the Premium pack removes it. The app measures its audience with Firebase Analytics and receives crash reports through Crashlytics; the details are in the privacy policy.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Glowmi, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Is Glowmi free?',
+      answer:
+        'Yes, Glowmi is a free download on the App Store, for iPhone and iPad, and on Google Play. In-app purchases are optional: the Premium pack (no more forced ads, double coins from mini-games), a welcome offer (the Kira Kira theme and 400 coins), the Kira Kira theme on its own and three coin packs. Coins can also be earned by playing the mini-games.',
+    },
+    {
+      question: 'Are there ads in Glowmi?',
+      answer:
+        'Glowmi shows no banner ads, and its bonus videos only play when you tap their button. The one exception: a full-screen ad may appear when you leave a mini-game, never on the first day and at most five times a day. The Premium pack removes it.',
+    },
+    {
+      question: 'Can my Glowmi die if I don’t look after it?',
+      answer:
+        'Yes, a Glowmi companion can die if its health drops to zero from lack of care; it is protected for its first 48 hours, and an optional video can nurse it back when it is unwell. If it dies, you can bring it back to life once, or hatch a new egg; its memory stays in the album.',
+    },
+    {
+      question: 'How many species can you hatch in Glowmi?',
+      answer:
+        'Glowmi has twenty-four species, and the egg gives nothing away: the species is revealed when it hatches. Every species you discover joins the collection, and in adulthood, the quality of your care sets its form — radiant, balanced or grumpy.',
+    },
+    {
+      question: 'Do I need an account or an internet connection?',
+      answer:
+        'No, Glowmi works without an account and offline: your companion is saved on your device. Mini-game leaderboards go through Game Center or Google Play Games, and on iPhone and iPad, your coins and belongings can follow you through your private iCloud storage.',
+    },
+    {
+      question: 'Does Glowmi have a widget?',
+      answer:
+        'Yes, on iPhone: the Glowmi widget, for the Home Screen and the Lock Screen, lets you feed or pet your companion without opening the app. There is no widget on Android.',
     },
   ],
 

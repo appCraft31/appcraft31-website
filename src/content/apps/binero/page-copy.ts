@@ -79,6 +79,44 @@ const fr: AppCopy = {
       title: 'Sans inscription',
       body: 'Les grilles se génèrent sur l’appareil et le jeu se joue sans connexion. Le classement du jour passe par un compte anonyme de Unity, avec un pseudo tiré au hasard ; sur iPhone et iPad, votre niveau va à Game Center. Le jeu est gratuit grâce à la publicité et envoie des statistiques d’usage à Firebase et à Unity. Le détail des SDK figure dans la politique de confidentialité.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'Le Takuzu sur mobile, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Binero est-il gratuit ?',
+      answer:
+        'Oui. Binero est gratuit à télécharger sur iOS et Android, et financé par la publicité. Un seul achat intégré, le « mode libre », permet de choisir la difficulté des grilles et supprime les publicités entre les grilles ; des vidéos facultatives rapportent 50 pièces, qui servent à acheter des indices.',
+    },
+    {
+      question: 'Quelle différence entre Takuzu, Binairo et Binero ?',
+      answer:
+        'Aucune : Takuzu, Binairo et Binero sont trois noms du même casse-tête logique, qu’on appelle aussi sudoku binaire. On remplit une grille de 0 et de 1 en suivant les mêmes règles ; l’app Binero en propose du 6×6 au 14×14.',
+    },
+    {
+      question: 'Quelles sont les règles du Binero ?',
+      answer:
+        'Au Binero, on remplit chaque case d’un 0 ou d’un 1 en respectant trois contraintes : jamais plus de deux 0 ou deux 1 côte à côte, autant de 0 que de 1 sur chaque ligne et chaque colonne, et toutes les lignes — comme toutes les colonnes — différentes. Chaque grille se résout par pure déduction, jamais au hasard.',
+    },
+    {
+      question: 'Peut-on jouer à Binero hors ligne ?',
+      answer:
+        'Oui. Binero se joue sans connexion, car les grilles sont générées sur l’appareil. Seul le classement du jour demande Internet.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à Binero ?',
+      answer:
+        'Non, Binero se joue sans inscription. Le classement du jour passe par un compte anonyme de Unity, créé automatiquement avec un pseudo tiré au hasard ; sur iPhone et iPad, votre niveau va à Game Center.',
+    },
+    {
+      question: 'Sur quels appareils peut-on jouer à Binero ?',
+      answer:
+        'Binero est disponible sur iPhone et iPad (App Store) et sur Android (Google Play). Une version se joue aussi directement dans le navigateur, sur appcraft31.app, sans téléchargement ni inscription.',
+    },
   ],
 
   cta: {
@@ -149,6 +187,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'No sign-up',
       body: 'Grids are generated on the device and the game runs with no connection. The daily leaderboard uses an anonymous Unity account, with a randomly picked nickname; on iPhone and iPad, your level goes to Game Center. The game is free thanks to advertising and sends usage statistics to Firebase and Unity. The full SDK list is in the privacy policy.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'Takuzu on mobile, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Is Binero free?',
+      answer:
+        'Yes. Binero is free to download on iOS and Android, and funded by advertising. A single in-app purchase, “free mode”, lets you choose the difficulty of your grids and removes the ads between grids; optional videos earn 50 coins, which you spend on hints.',
+    },
+    {
+      question: 'What is the difference between Takuzu, Binairo and Binero?',
+      answer:
+        'None: Takuzu, Binairo and Binero are three names for the same logic puzzle, also called binary sudoku. You fill a grid with 0s and 1s following the same rules; the Binero app offers grids from 6×6 to 14×14.',
+    },
+    {
+      question: 'What are the rules of Binero?',
+      answer:
+        'In Binero, you fill every cell with a 0 or a 1 under three constraints: never more than two 0s or two 1s side by side, as many 0s as 1s on every row and every column, and every row — like every column — different from the others. Every grid is solved by pure deduction, never by guessing.',
+    },
+    {
+      question: 'Can I play Binero offline?',
+      answer:
+        'Yes. Binero plays with no connection, because grids are generated on the device. Only the daily leaderboard needs the internet.',
+    },
+    {
+      question: 'Do I need an account to play Binero?',
+      answer:
+        'No, Binero needs no sign-up. The daily leaderboard uses an anonymous Unity account, created automatically with a randomly picked nickname; on iPhone and iPad, your level goes to Game Center.',
+    },
+    {
+      question: 'Which devices can I play Binero on?',
+      answer:
+        'Binero is available on iPhone and iPad (App Store) and on Android (Google Play). A version can also be played right in your browser, on appcraft31.app, with no download or sign-up.',
     },
   ],
 

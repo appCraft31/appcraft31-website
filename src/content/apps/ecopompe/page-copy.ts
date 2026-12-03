@@ -77,6 +77,44 @@ const fr: AppCopy = {
       title: 'Aucune publicité, aucun tracker',
       body: 'Aucune régie publicitaire n’est intégrée à l’application, et votre position sert à chercher les stations autour de vous, sur l’appareil. Seul le mode « Sur mon trajet » transmet votre destination et votre point de départ à Mapbox pour calculer l’itinéraire, sans identifiant. Vos favoris, vos alertes et vos pleins restent sur l’appareil.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'EcoPompe, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'D’où viennent les prix des carburants d’EcoPompe ?',
+      answer:
+        'EcoPompe utilise les données ouvertes officielles du site gouvernemental prix-carburants (flux instantané de donnees.roulez-eco.fr), où les stations-service déclarent elles-mêmes leurs tarifs. L’app recharge ces prix dès que les siens datent de plus de 30 minutes, et affiche l’heure de dernière mise à jour de chaque station.',
+    },
+    {
+      question: 'EcoPompe est-elle gratuite ? Y a-t-il de la publicité ?',
+      answer:
+        'EcoPompe est gratuite sur iPhone et sur Android, sans aucune publicité. Un achat unique facultatif, EcoPompe Pro, débloque le mode « Sur mon trajet », l’historique sur 90 jours, les alertes de prix illimitées, le budget illimité et son export CSV, le widget « Moins cher autour de moi » et l’écran « Moins cher » dans la voiture.',
+    },
+    {
+      question: 'Quels carburants EcoPompe compare-t-elle ?',
+      answer:
+        'EcoPompe suit six carburants : Gazole, SP95, SP98, E10 (SP95-E10), E85 (superéthanol) et GPLc. Vous choisissez votre carburant préféré au premier lancement, et vous pouvez en changer à tout moment.',
+    },
+    {
+      question: 'EcoPompe fonctionne-t-elle avec Android Auto ou CarPlay ?',
+      answer:
+        'EcoPompe fonctionne avec Android Auto : vos stations favorites s’affichent sur l’écran de la voiture et, avec EcoPompe Pro, la station la moins chère autour de vous. CarPlay n’est pas disponible pour l’instant sur iPhone.',
+    },
+    {
+      question: 'EcoPompe collecte-t-elle mes données de localisation ?',
+      answer:
+        'Non : EcoPompe utilise votre position sur l’appareil pour trouver les stations autour de vous, sans l’envoyer à un serveur, et ne la demande jamais en arrière-plan. Seul le mode « Sur mon trajet » transmet votre destination et votre point de départ à Mapbox pour calculer l’itinéraire, sans identifiant.',
+    },
+    {
+      question: 'Faut-il créer un compte pour utiliser EcoPompe ?',
+      answer:
+        'Non, EcoPompe ne demande aucun compte. Vos favoris, vos alertes et vos pleins sont enregistrés sur votre téléphone.',
+    },
   ],
 
   cta: {
@@ -160,6 +198,44 @@ const en: AppCopy = {
       kicker: 'Privacy',
       title: 'No ads, no trackers',
       body: 'No ad network is built into the app, and your location is used on the device to look for stations around you. Only the “On my route” mode sends your destination and starting point to Mapbox to calculate the route, without any identifier. Your favourites, alerts and fill-ups stay on the device.',
+    },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'EcoPompe, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Where do EcoPompe’s fuel prices come from?',
+      answer:
+        'EcoPompe uses the official open data of the French government’s prix-carburants service (the live feed at donnees.roulez-eco.fr), where petrol stations declare their own prices. The app reloads these prices as soon as its copy is more than 30 minutes old, and shows each station’s last update time.',
+    },
+    {
+      question: 'Is EcoPompe free? Does it show ads?',
+      answer:
+        'EcoPompe is free on iPhone and Android, with no ads at all. An optional one-time purchase, EcoPompe Pro, unlocks the “On my route” mode, 90-day price history, unlimited price alerts, the unlimited budget tracker and its CSV export, the “Cheapest around me” widget and the “Cheapest” screen in the car.',
+    },
+    {
+      question: 'Which fuels does EcoPompe compare?',
+      answer:
+        'EcoPompe tracks six fuels: diesel (Gazole), SP95, SP98, E10, E85 (bioethanol) and LPG (GPLc). You pick your preferred fuel at first launch and can change it at any time.',
+    },
+    {
+      question: 'Does EcoPompe work with Android Auto or CarPlay?',
+      answer:
+        'EcoPompe works with Android Auto: your favourite stations appear on the car’s screen and, with EcoPompe Pro, the cheapest station around you. CarPlay is not available on iPhone for now.',
+    },
+    {
+      question: 'Does EcoPompe collect my location data?',
+      answer:
+        'No: EcoPompe uses your location on the device to find stations around you, without sending it to any server, and never asks for it in the background. Only the “On my route” mode sends your destination and starting point to Mapbox to calculate the route, without any identifier.',
+    },
+    {
+      question: 'Do I need an account to use EcoPompe?',
+      answer:
+        'No, EcoPompe requires no account. Your favourites, alerts and fill-ups are stored on your phone.',
     },
   ],
 

@@ -2,7 +2,7 @@ import type { AppCopy, Lang } from '@/lib/types';
 
 /** Textes repris de l'ancienne page `apps/randompix.html`. */
 const fr: AppCopy = {
-  tagline: 'Party game · 2 à 10 joueurs · iPhone',
+  tagline: 'Party game · 2 à 10 joueurs · iPhone et Android',
 
   headline: {
     lead: 'Devine',
@@ -14,7 +14,7 @@ const fr: AppCopy = {
 
   stats: [
     { value: '2 → 10', label: 'joueurs' },
-    { value: '10 s', label: 'pour deviner' },
+    { value: '15 s', label: 'pour deviner' },
     { value: '1000', label: 'points maximum' },
     { value: '6', label: 'chiffres pour le code' },
   ],
@@ -58,6 +58,44 @@ const fr: AppCopy = {
       title: 'Des photos éphémères',
       body: 'Aucun compte, aucune inscription. Vos photos sont chiffrées le temps d’une partie, puis supprimées automatiquement — elles ne servent qu’à la manche en cours.',
     },
+    {
+      id: 'faq',
+      kicker: 'Questions fréquentes',
+      title: 'randompix, en pratique',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'Comment se joue randompix ?',
+      answer:
+        'randompix est un party game où l’on devine à qui appartient une photo tirée de la galerie d’un des joueurs. L’hôte crée un salon et partage son code à six chiffres, chacun valide quelques photos de sa galerie, puis à chaque manche il faut retrouver le propriétaire de la photo parmi quatre noms. D’autres modes de jeu sont proposés : Blitz, Dézoom, Chronologie, Légende de choc et Qui de nous.',
+    },
+    {
+      question: 'À combien de joueurs peut-on jouer à randompix ?',
+      answer:
+        'Une partie de randompix réunit de 2 à 10 joueurs, chacun sur son propre téléphone, autour d’une table ou à distance. Les modes Légende de choc et Qui de nous demandent au moins 3 joueurs.',
+    },
+    {
+      question: 'randompix est-il gratuit ?',
+      answer:
+        'Oui, randompix est gratuit à télécharger sur l’App Store et sur Google Play. La version gratuite permet 3 parties par jour et affiche de la publicité : une pub plein écran en fin de partie, jamais pendant une manche, et une bannière sur certains écrans hors jeu. Des achats uniques facultatifs existent : « Illimité » (parties illimitées, sans publicité, tous les emojis), le « Pack Médium » (15 parties par jour, publicité maintenue) et deux packs d’emojis.',
+    },
+    {
+      question: 'Mes photos sont-elles conservées sur un serveur ?',
+      answer:
+        'Non, randompix ne conserve pas les photos : seules celles que vous avez validées sont envoyées, le temps de la partie, puis supprimées du serveur dès qu’elle se termine. Par sécurité, un salon inactif expire au bout de deux heures et les photos qui y restent sont effacées automatiquement.',
+    },
+    {
+      question: 'Faut-il créer un compte pour jouer à randompix ?',
+      answer:
+        'Non, randompix ne demande ni inscription, ni e-mail, ni mot de passe. Un prénom suffit pour créer ou rejoindre un salon.',
+    },
+    {
+      question: 'Peut-on jouer à randompix entre iPhone et Android ?',
+      answer:
+        'Oui, les joueurs iPhone et Android de randompix peuvent se retrouver dans le même salon. Il suffit de saisir le code à six chiffres de la partie, quel que soit son téléphone.',
+    },
   ],
 
   cta: {
@@ -68,14 +106,14 @@ const fr: AppCopy = {
   meta: {
     title: 'randompix — devine à qui est la photo',
     description:
-      'Le party game qui pioche dans vos vraies photos : de 2 à 10 joueurs, un code à six chiffres, dix secondes pour deviner, combos et podium animé. Photos éphémères et sans compte.',
+      'Le party game qui pioche dans vos vraies photos : de 2 à 10 joueurs, un code à six chiffres, quinze secondes pour deviner, combos et podium animé. Photos éphémères et sans compte.',
   },
 
   chips: [],
 };
 
 const en: AppCopy = {
-  tagline: 'Party game · 2 to 10 players · iPhone',
+  tagline: 'Party game · 2 to 10 players · iPhone and Android',
 
   headline: {
     lead: 'Guess',
@@ -87,7 +125,7 @@ const en: AppCopy = {
 
   stats: [
     { value: '2 → 10', label: 'players' },
-    { value: '10 s', label: 'to guess' },
+    { value: '15 s', label: 'to guess' },
     { value: '1000', label: 'points max' },
     { value: '6', label: 'digits in the code' },
   ],
@@ -131,6 +169,44 @@ const en: AppCopy = {
       title: 'Photos that do not stay',
       body: 'No account, no sign-up. Your photos are encrypted for the duration of a game, then deleted automatically — they only serve the round being played.',
     },
+    {
+      id: 'faq',
+      kicker: 'FAQ',
+      title: 'randompix, in practice',
+    },
+  ],
+
+  faq: [
+    {
+      question: 'How do you play randompix?',
+      answer:
+        'randompix is a party game where you guess who owns a photo drawn from one of the players’ galleries. The host creates a room and shares its six-digit code, everyone approves a few photos from their gallery, then each round you have to pick the photo’s owner from four names. Other game modes are available too: Blitz, Zoom out, Timeline, Caption battle and Who of us.',
+    },
+    {
+      question: 'How many players can play randompix?',
+      answer:
+        'A game of randompix brings together 2 to 10 players, each on their own phone, around a table or far apart. The Caption battle and Who of us modes need at least 3 players.',
+    },
+    {
+      question: 'Is randompix free?',
+      answer:
+        'Yes, randompix is free to download on the App Store and Google Play. The free version allows 3 games a day and shows ads: a full-screen ad at the end of a game, never during a round, and a banner on some screens outside the game. Optional one-time purchases are available: “Unlimited” (unlimited games, no ads, every emoji), the “Medium Pack” (15 games a day, ads stay on) and two emoji packs.',
+    },
+    {
+      question: 'Are my photos kept on a server?',
+      answer:
+        'No, randompix does not keep your photos: only the ones you approve are uploaded, for the length of the game, then deleted from the server as soon as it ends. As a safeguard, an inactive room expires after two hours and any photos left in it are erased automatically.',
+    },
+    {
+      question: 'Do I need an account to play randompix?',
+      answer:
+        'No, randompix asks for no sign-up, no email and no password. A first name is all you need to create or join a room.',
+    },
+    {
+      question: 'Can iPhone and Android players play randompix together?',
+      answer:
+        'Yes, randompix players on iPhone and Android can join the same room. Just enter the game’s six-digit code, whatever phone you use.',
+    },
   ],
 
   cta: {
@@ -141,7 +217,7 @@ const en: AppCopy = {
   meta: {
     title: 'randompix — guess whose photo it is',
     description:
-      'The party game built on your real photos: 2 to 10 players, a six-digit code, ten seconds to guess, combos and an animated podium. Ephemeral photos, no account.',
+      'The party game built on your real photos: 2 to 10 players, a six-digit code, fifteen seconds to guess, combos and an animated podium. Ephemeral photos, no account.',
   },
 
   chips: [],
