@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { VISIBLE_APPS, appPath, getApp, privacyPath } from '@/lib/apps';
 import { alternates, localizedUrl } from '@/lib/i18n';
+import { moodUrls } from '@/lib/mood';
 import { tintaPlayUrls } from '@/lib/play';
 import { DEFAULT_LANG, type AppData } from '@/lib/types';
 
@@ -94,6 +95,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: Object.fromEntries([
           ...Object.entries(tintaPlayUrls()).map(([lang, url]) => [lang, `${SITE}${url}`]),
           ['x-default', `${SITE}${tintaPlayUrls().fr}`],
+        ]),
+      },
+    },
+    // La page « humeur », lien des bios des réseaux sociaux.
+    {
+      url: `${SITE}${moodUrls().fr}`,
+      lastModified: new Date('2026-12-03'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+      alternates: {
+        languages: Object.fromEntries([
+          ...Object.entries(moodUrls()).map(([lang, url]) => [lang, `${SITE}${url}`]),
+          ['x-default', `${SITE}${moodUrls().fr}`],
         ]),
       },
     },

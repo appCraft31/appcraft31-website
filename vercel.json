@@ -10,7 +10,9 @@
     { "source": "/shizuku.html", "destination": "/apps/shizuku.html" },
     { "source": "/shizuku-privacy.html", "destination": "/privacy/shizuku.html" },
     { "source": "/jouer/tinta", "destination": "/jouer/tinta.html" },
-    { "source": "/:lang(en|ja|ko|es|de)/play/tinta", "destination": "/:lang/play/tinta.html" }
+    { "source": "/:lang(en|ja|ko|es|de)/play/tinta", "destination": "/:lang/play/tinta.html" },
+    { "source": "/humeur", "destination": "/humeur.html" },
+    { "source": "/:lang(en|ja|ko|es|de)/mood", "destination": "/:lang/mood.html" }
   ],
   "redirects": [
     { "source": "/:lang(en|ja|ko|es|de)", "destination": "/:lang.html", "permanent": true },

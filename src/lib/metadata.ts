@@ -136,3 +136,36 @@ export function tintaPlayMetadata(
     robots: robots(false),
   };
 }
+
+/** Page « humeur » : même schéma que la grille de Tinta, avec le logo du studio en image. */
+export function moodMetadata(
+  lang: Lang,
+  copy: { metaTitle: string; metaDescription: string },
+  urls: Record<Lang, string>,
+): Metadata {
+  const url = urls[lang];
+  return {
+    title: { absolute: copy.metaTitle },
+    description: copy.metaDescription,
+    alternates: {
+      canonical: url,
+      languages: { ...urls, 'x-default': urls.fr },
+    },
+    openGraph: {
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      url,
+      siteName: SITE_NAME,
+      locale: LANG_META[lang].ogLocale,
+      type: 'website',
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
+    robots: robots(false),
+  };
+}
