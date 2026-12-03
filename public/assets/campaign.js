@@ -8,8 +8,9 @@
  *     (`referrer`, lu par la Play Console) ;
  *  2. la conserver quand le visiteur passe d'une page du site à l'autre, en
  *     la recopiant dans l'adresse du lien (rien n'est mémorisé) ;
- *  3. compter les clics vers les boutiques dans Vercel Web Analytics :
- *     un événement `store_click` et une page virtuelle `/go/<boutique>/<app>/<source>`.
+ *  3. compter dans Vercel Web Analytics les arrivées de campagne (page
+ *     virtuelle `/from/<source>/<page>`) et les clics vers les boutiques
+ *     (événement `store_click` et page virtuelle `/go/<boutique>/<app>/<source>`).
  *
  * Sans campagne dans l'adresse, les liens sont marqués `site` : cela mesure ce
  * que le site apporte de lui-même.
@@ -37,6 +38,19 @@
     function () {
       (window.vaq = window.vaq || []).push(arguments);
     };
+
+  // Arrivée depuis une campagne : une page virtuelle `/from/<source>/<page>`,
+  // lisible dans l'onglet « Pages » (le panneau UTM de Vercel est payant).
+  if (hasCampaign) {
+    try {
+      window.va('pageview', {
+        route: '/from/[source]',
+        path: '/from/' + source + location.pathname,
+      });
+    } catch (error) {
+      /* Sans conséquence pour le visiteur. */
+    }
+  }
 
   function appOf(link, fallback) {
     var holder = link.closest('[data-app]');
