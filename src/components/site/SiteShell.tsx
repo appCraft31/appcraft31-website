@@ -20,6 +20,8 @@ export function SiteShell({ lang, children }: { lang: Lang; children: ReactNode 
         {children}
         {/* Vercel Web Analytics : mesure d'audience sans cookie, servie par Vercel. */}
         <Analytics />
+        {/* Campagnes : reporte les UTM sur les liens boutique et compte les clics (voir le fichier). */}
+        <script src="/assets/campaign.js" defer />
       </body>
     </html>
   );

@@ -25,7 +25,7 @@ export function BineroChallengeLink({ lang }: { lang: string }) {
     title: challenge.current ? 'Your Binero challenge awaits' : 'This challenge has ended',
     body: 'Find the daily puzzle in Binero.', action: 'Download Binero',
   };
-  return <aside aria-label={copy.title} style={{padding: '24px', margin: '24px 0', border: '1px solid currentColor', borderRadius: 20}}>
+  return <aside data-app="binero" aria-label={copy.title} style={{padding: '24px', margin: '24px 0', border: '1px solid currentColor', borderRadius: 20}}>
     <h2>{copy.title}</h2><p>{copy.body}</p>
     <p><a href="https://apps.apple.com/app/id6782013644">{copy.action} — App Store</a></p>
     <p><a href="https://play.google.com/store/apps/details?id=com.appcraft31.binero&referrer=utm_source%3Ddaily_share">{copy.action} — Google Play</a></p>
