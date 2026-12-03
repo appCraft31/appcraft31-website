@@ -60,6 +60,7 @@ export function StoreLinks({
 
   return (
     <div
+      data-app={app.slug}
       className={`${styles.links} ${styles[size]} ${styles[align]}`}
       style={{ '--badge-h': `${height}px` } as never}
     >

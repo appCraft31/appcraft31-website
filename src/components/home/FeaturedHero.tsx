@@ -104,7 +104,7 @@ function Slide({ app, rank, lang }: { app: AppData; rank: number; lang: Lang }) 
 
         <p className="featured-desc">{copy.description}</p>
 
-        <div className="featured-actions">
+        <div className="featured-actions" data-app={app.slug}>
           <Link href={href} className="featured-cta">
             {t('featured.discover')} {app.name} →
           </Link>

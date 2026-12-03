@@ -129,7 +129,7 @@ export function MoodPicker({
             <span className={styles.gameBlurb}>{featured.blurb}</span>
           </span>
         </a>
-        <div className={styles.ctas}>
+        <div className={styles.ctas} data-app={featured.slug}>
           {stores.map((s) => (
             <a key={s.href} href={s.href} className={styles.cta} target="_blank" rel="noopener">
               {s.label}

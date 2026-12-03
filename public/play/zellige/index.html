@@ -728,7 +728,7 @@
       <section class="card">
         <h2 data-i18n="cta.title">Envie d’aller plus loin ?</h2>
         <p class="muted" data-i18n="cta.sub"></p>
-        <div class="stores">
+        <div class="stores" data-app="zellige">
           <a href="https://apps.apple.com/fr/app/zellige-tectonic-suguru/id6806969470" target="_blank" rel="noopener">App Store</a>
           <a class="play" href="https://play.google.com/store/apps/details?id=com.appcraft31.zellige" target="_blank" rel="noopener">Google Play</a>
         </div>
@@ -800,6 +800,9 @@
   }
   </script>
 
+  <!-- Mesure d'audience sans cookie (Vercel Web Analytics) et suivi des campagnes. -->
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/campaign.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -77,7 +77,7 @@ export function AppCard({
             déjà l'app ne devrait pas avoir à ouvrir sa page pour l'installer.
             `z-index` les place au-dessus du lien qui couvre toute la carte. */}
         {(app.store.ios || app.store.android) && (
-          <span className="app-card-stores">
+          <span className="app-card-stores" data-app={app.slug}>
             {app.store.ios && (
               <a
                 href={app.store.ios}
