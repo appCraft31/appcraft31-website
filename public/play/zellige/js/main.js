@@ -5,10 +5,13 @@
  * case, l'indice corrige la sélection si elle est vide ou fausse, sinon la
  * case perfectible la plus proche (distance de Tchebychev), et l'annulation
  * ramène la sélection sur la case défaite. Le moteur est dans engine.js.
+ *
+ * Le web ne propose que la grille du jour (12×12, celle de l'app), jouable une
+ * fois par jour ; le mode histoire et les autres tailles sont dans l'app.
  */
 
 import {
-  RegionMap, computeConflicts, difficultyForLevel, generateDaily, generateLevel, localDayKey,
+  RegionMap, computeConflicts, generateDaily, generateLevel, localDayKey,
 } from './engine.js';
 import { createTranslator, detectLanguage } from './strings.js';
 import * as store from './store.js';
@@ -21,25 +24,6 @@ const EMPTY = 0;
 const HINTS_PER_GAME = 3;
 const UNDO_LIMIT = 200;
 
-/**
- * Paliers du mode libre, chacun au premier niveau du palier dans l'app. Le web
- * s'arrête au 9×9 : l'Expert (10×10 puis 12×12 sans fin) est le mode histoire
- * de l'app. La grille du jour, elle, est la 12×12 de l'app.
- */
-const TIERS = [
-  { id: 'initiation', level: 1 },
-  { id: 'facile', level: 6 },
-  { id: 'moyen', level: 13 },
-  { id: 'difficile', level: 23 },
-  { id: 'expert', level: 36, locked: true },
-];
-const WEB_FREE = TIERS.filter((tier) => !tier.locked).map((tier) => tier.id);
-const tierById = (id) => TIERS.find((tier) => tier.id === id);
-const sizeLabel = (level) => {
-  const d = difficultyForLevel(level);
-  return `${d.width}×${d.height}`;
-};
-
 const el = (id) => document.getElementById(id);
 const refs = {
   menu: el('menu'), board: el('board'), victory: el('victory'),
@@ -48,6 +32,7 @@ const refs = {
   hint: el('hint'), hintCount: el('hint-count'), undo: el('undo'), clear: el('clear'),
   notes: el('notes'), restart: el('restart'), pause: el('pause'), quit: el('quit'),
   pauseOverlay: el('pause-overlay'), pad: el('pad'), status: el('status'),
+  menuTop: el('menu-top'), mobileCta: el('mobile-cta'),
 };
 
 let game = null;
@@ -65,7 +50,7 @@ let requestId = 0;
 const pending = new Map();
 
 function generateSync(request) {
-  return request.mode === 'daily' ? generateDaily(request.dayKey) : generateLevel(request.level);
+  return generateDaily(request.dayKey);
 }
 
 /** Génère dans un worker ; à défaut (worker refusé), sur le fil principal. */
@@ -104,28 +89,12 @@ function applyI18n() {
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     node.textContent = t(node.dataset.i18n);
   });
+  document.querySelectorAll('[data-i18n-alt]').forEach((node) => {
+    node.alt = t(node.dataset.i18nAlt);
+  });
 }
 
 // ------------------------------------------------------------------- menu
-
-function segmented(container, items, active, onPick) {
-  container.innerHTML = '';
-  for (const item of items) {
-    const button = document.createElement(item.href ? 'a' : 'button');
-    if (item.href) button.href = item.href;
-    else button.type = 'button';
-    button.className = 'seg' + (item.id === active ? ' active' : '') + (item.locked ? ' locked' : '');
-    button.innerHTML = `<strong>${item.label}</strong><span>${item.sub}</span>`;
-    if (!item.locked) {
-      button.addEventListener('click', () => {
-        container.querySelectorAll('.seg').forEach((b) => b.classList.remove('active'));
-        button.classList.add('active');
-        onPick(item.id);
-      });
-    }
-    container.appendChild(button);
-  }
-}
 
 function renderMenu() {
   const prefs = store.prefs();
@@ -137,60 +106,36 @@ function renderMenu() {
   });
   const result = store.dailyResult(dayKey);
   const saved = store.loadGame('daily', dayKey);
-  el('daily-status').textContent = result
-    ? t('menu.daily_done', { time: formatTime(result.time) })
-    : saved ? t('menu.daily_resume') : t('menu.daily_todo');
-  el('daily-status').classList.toggle('done', Boolean(result));
+  // Une seule partie par jour : une fois faite, plus de bouton Jouer.
+  const done = Boolean(result) && !saved;
+  el('daily-status').textContent = saved ? t('menu.daily_resume') : t('menu.daily_todo');
+  el('daily-status').hidden = done;
   el('daily-play').textContent = saved ? t('menu.resume') : t('menu.play');
+  el('daily-play').hidden = done;
+  el('daily-done').textContent = done ? t('menu.daily_done', { time: formatTime(result.time) }) : '';
+  el('daily-done').hidden = !done;
+  refs.menuTop.classList.toggle('done', done);
 
   const streak = store.activeStreak(dayKey);
   el('daily-streak').textContent = t('menu.streak', { n: streak });
   el('daily-streak').hidden = streak === 0;
 
-  const freeId = WEB_FREE.includes(prefs.free) ? prefs.free : 'facile';
-  const pickFree = (id) => {
-    store.savePrefs({ free: id });
-    el('free-play').textContent = store.loadGame(`free.${id}`, id) ? t('menu.resume') : t('menu.play');
-  };
-  segmented(
-    el('free-list'),
-    TIERS.map((tier) => ({
-      id: tier.id,
-      label: t(`tier.${tier.id}`),
-      sub: tier.locked ? `🔒 ${t('menu.locked')}` : sizeLabel(tier.level),
-      locked: tier.locked,
-      href: tier.locked ? '../../apps/zellige.html' : null,
-    })),
-    freeId,
-    pickFree,
-  );
-  pickFree(freeId);
-
   el('opt-help').checked = prefs.help;
-  renderRecords();
 }
 
-function renderRecords() {
-  const list = el('records');
-  const records = store.records();
-  list.innerHTML = '';
-  const entries = WEB_FREE.filter((id) => records[id]);
-  if (!entries.length) {
-    list.innerHTML = `<p class="muted">${t('menu.no_records')}</p>`;
-    return;
-  }
-  for (const id of entries) {
-    const row = document.createElement('div');
-    row.className = 'record-row';
-    row.innerHTML =
-      `<span>${t(`tier.${id}`)} · ${sizeLabel(tierById(id).level)}</span>` +
-      `<span class="muted">× ${records[id].solved}</span>` +
-      `<strong>${formatTime(records[id].time)}</strong>`;
-    list.appendChild(row);
+/** Le bloc « disponible sur mobile » suit l'écran : fin de victoire, ou menu une fois la grille faite. */
+function placeMobileCta(screen) {
+  if (screen === 'victory') {
+    refs.victory.appendChild(refs.mobileCta);
+    refs.mobileCta.hidden = false;
+  } else if (screen === 'menu') {
+    refs.menuTop.appendChild(refs.mobileCta);
+    refs.mobileCta.hidden = !refs.menuTop.classList.contains('done');
   }
 }
 
 function show(screen) {
+  placeMobileCta(screen);
   refs.menu.hidden = screen !== 'menu';
   refs.board.hidden = screen !== 'board';
   refs.victory.hidden = screen !== 'victory';
@@ -199,17 +144,21 @@ function show(screen) {
 
 // ----------------------------------------------------------------- partie
 
-async function startGame(mode, tier) {
+async function startDaily() {
   const dayKey = localDayKey();
-  const slot = mode === 'daily' ? 'daily' : `free.${tier}`;
-  const context = mode === 'daily' ? dayKey : tier;
+  const slot = 'daily';
+  const context = dayKey;
   const saved = store.loadGame(slot, context);
+  // Déjà faite aujourd'hui (autre onglet, menu périmé) : retour au menu.
+  if (!saved && store.dailyResult(dayKey)) {
+    renderMenu();
+    show('menu');
+    return;
+  }
   const mine = ++token;
 
-  refs.title.textContent = mode === 'daily' ? t('game.daily_title') : t(`tier.${tier}`);
-  refs.subtitle.textContent = mode === 'daily'
-    ? `12×12 · ${t('tier.expert')}`
-    : `${t('game.free_title')} · ${sizeLabel(tierById(tier).level)}`;
+  refs.title.textContent = t('game.daily_title');
+  refs.subtitle.textContent = `12×12 · ${t('tier.expert')}`;
 
   game = null;
   refs.grid.innerHTML = '';
@@ -217,15 +166,13 @@ async function startGame(mode, tier) {
   refs.board.classList.add('is-loading');
   show('board');
 
-  const puzzle = saved
-    ? saved.puzzle
-    : await generate(mode === 'daily' ? { mode, dayKey } : { mode, level: tierById(tier).level });
+  const puzzle = saved ? saved.puzzle : await generate({ mode: 'daily', dayKey });
   if (mine !== token) return; // le joueur est reparti entre-temps
 
   refs.loading.hidden = true;
   refs.board.classList.remove('is-loading');
   game = {
-    mode, tier, dayKey, slot, context, puzzle,
+    dayKey, slot, context, puzzle,
     regions: new RegionMap(puzzle.width, puzzle.height, puzzle.regionOf),
     board: saved ? saved.board : puzzle.givens.slice(),
     notes: saved ? saved.notes : new Array(puzzle.givens.length).fill(0),
@@ -477,14 +424,13 @@ function commit() {
   render();
 }
 
-/** Recommencer : cases et notes vidées ; les indices restent comptés, le chrono du jour continue. */
+/** Recommencer : cases et notes vidées ; les indices restent comptés, le chrono continue. */
 function restart() {
   if (!game || game.finished) return;
   game.board = game.puzzle.givens.slice();
   game.notes = game.notes.map(() => 0);
   game.history = [];
   game.selected = -1;
-  if (game.mode !== 'daily') game.elapsed = 0;
   game.paused = false;
   persist();
   render();
@@ -528,22 +474,11 @@ function finish() {
   render();
   refs.grid.classList.add('solved');
 
-  const isDaily = game.mode === 'daily';
-  let streak = 0;
-  let isBest = false;
-  if (isDaily) streak = store.completeDaily(game.dayKey, game.elapsed, game.hintsUsed);
-  else isBest = store.completeFree(game.tier, game.elapsed);
+  const streak = store.completeDaily(game.dayKey, game.elapsed, game.hintsUsed);
 
   el('victory-time').textContent = formatTime(game.elapsed);
   el('victory-hints').textContent = game.hintsUsed;
   el('victory-streak').textContent = streak;
-  el('victory-streak-row').hidden = !isDaily;
-  const best = store.records()[game.tier];
-  el('victory-best').textContent = best ? formatTime(best.time) : '—';
-  el('victory-best-row').hidden = isDaily;
-  el('victory-badge').hidden = !isBest;
-  el('share').hidden = !isDaily;
-  el('victory-next').hidden = isDaily;
 
   // Un temps pour voir le carrelage s'illuminer avant l'écran de fin.
   setTimeout(() => {
@@ -630,13 +565,8 @@ refs.pause.addEventListener('click', togglePause);
 refs.pauseOverlay.addEventListener('click', togglePause);
 refs.quit.addEventListener('click', backToMenu);
 
-el('daily-play').addEventListener('click', () => startGame('daily'));
-el('free-play').addEventListener('click', () => {
-  const id = store.prefs().free;
-  startGame('free', WEB_FREE.includes(id) ? id : 'facile');
-});
+el('daily-play').addEventListener('click', startDaily);
 el('opt-help').addEventListener('change', (e) => store.savePrefs({ help: e.target.checked }));
-el('victory-next').addEventListener('click', () => startGame('free', game.tier));
 el('victory-menu').addEventListener('click', backToMenu);
 el('share').addEventListener('click', share);
 

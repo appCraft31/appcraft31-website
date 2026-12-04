@@ -11,7 +11,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tectonic en ligne gratuit — Suguru et grille du jour | Zellige</title>
-  <meta name="description" content="Jouez au Tectonic (Suguru) en ligne gratuitement : la grille du jour en 12×12, la même que dans l’app Zellige, et des parties libres du 5×5 au 9×9, toutes à solution unique. Directement dans le navigateur, sans téléchargement ni inscription." />
+  <meta name="description" content="Jouez au Tectonic (Suguru) en ligne gratuitement : chaque jour une grille 12×12 à solution unique, la même que dans l’app Zellige. Directement dans le navigateur, sans téléchargement ni inscription. Le mode histoire est dans l’app iPhone et Android." />
   <link rel="canonical" href="https://appcraft31.app/play/zellige/" />
   <link rel="alternate" hreflang="fr" href="https://appcraft31.app/play/zellige/" />
   <link rel="alternate" hreflang="en" href="https://appcraft31.app/play/zellige/?lang=en" />
@@ -235,6 +235,7 @@
 
     .menu-grid { display: grid; gap: 16px; margin-bottom: 16px; }
     .menu-grid .card { margin-bottom: 0; }
+    .menu-grid.secondary { align-items: start; }
 
     /* La grille du jour, en bleu de Delft plein comme le bloc « Continuer » de l'accueil. */
     .card.daily { background: var(--accent); color: var(--on-accent); }
@@ -249,24 +250,14 @@
     .tag.done { background: var(--t2); color: var(--ink); }
     .tag.streak { background: var(--selection); color: var(--ink); }
     .daily-size { display: flex; gap: 10px; align-items: baseline; margin-top: 18px; font-weight: 700; }
+    .daily-done {
+      margin-top: 18px; padding: 14px 16px; border-radius: var(--radius-btn);
+      background: color-mix(in srgb, currentColor 12%, transparent); font-weight: 700; line-height: 1.35;
+    }
+    .daily-done strong { font-variant-numeric: tabular-nums; }
     .daily-size strong { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
     .card.daily .btn { background: var(--on-accent); color: var(--accent); box-shadow: 0 4px 0 color-mix(in srgb, var(--on-accent) 55%, var(--accent)); }
     .card.daily .btn:active:not(:disabled) { box-shadow: 0 1px 0 color-mix(in srgb, var(--on-accent) 55%, var(--accent)); }
-
-    .seg-list { display: grid; gap: 8px; margin-top: 14px; grid-template-columns: repeat(3, 1fr); }
-    .seg {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      padding: 11px 6px; border-radius: 12px;
-      border: 2px solid var(--line); background: var(--bg); text-align: center;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
-    }
-    .seg:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
-    .seg:active { transform: scale(0.97); }
-    .seg strong { font-size: 1rem; font-weight: 700; }
-    .seg span { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
-    .seg.active { border-color: var(--accent); background: var(--accent-soft); }
-    .seg.locked { border-style: dashed; color: var(--ink-soft); }
-    .seg.locked:hover { color: var(--ink); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -303,16 +294,6 @@
       display: block; font-size: 0.78rem; font-weight: 800; color: var(--ink-soft);
       text-transform: uppercase; letter-spacing: 0.08em; margin-top: 20px;
     }
-    .record-row {
-      display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 600;
-    }
-    .record-row:last-child { border-bottom: none; }
-    .record-row strong {
-      font-weight: 800; font-variant-numeric: tabular-nums;
-      background: var(--accent-soft); color: var(--ink); padding: 2px 12px; border-radius: 6px;
-    }
-
     .rules { display: grid; gap: 16px; margin-top: 14px; }
     .rule { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: center; }
     .rule .mini { justify-self: center; }
@@ -419,35 +400,47 @@
 
     #victory { text-align: center; }
     #victory .card:first-child { animation: card-in 0.5s cubic-bezier(.3,1.4,.5,1); }
-    #victory .card:first-child h2 { font-size: 2.2rem; letter-spacing: -0.02em; }
+    #victory .card:first-child h2 { font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
     @keyframes card-in { from { transform: translateY(16px) scale(0.96); opacity: 0; } }
     .victory-tiles { --mw: 150px; margin: 0 auto 16px; }
-    .badge { display: inline-block; margin-top: 8px; padding: 4px 14px; border-radius: 6px; background: var(--selection); color: var(--ink); font-weight: 800; font-size: 0.85rem; }
     .result-grid { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 20px 0 6px; }
     .result-grid > div { display: flex; flex-direction: column; min-width: 100px; padding: 12px 18px; border-radius: 12px; color: #1E2F44; }
     .result-grid .r-time { background: var(--t0); }
     .result-grid .r-hints { background: var(--t1); }
-    .result-grid .r-streak, .result-grid .r-best { background: var(--t2); }
+    .result-grid .r-streak { background: var(--t2); }
     @media (prefers-color-scheme: dark) { .result-grid > div { color: var(--ink); } }
     .result-grid .label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
     .result-grid .value { font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
 
-    .stores { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
-    .stores a {
-      display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px;
-      font-weight: 800; font-size: 0.95rem; background: var(--ink); color: var(--bg); transition: transform 0.12s ease;
+    .victory-next-day { margin-top: 10px; font-weight: 600; }
+
+    /* Le bloc « disponible sur mobile » : fin de victoire, et menu une fois la grille du jour faite. */
+    .card.mobile-cta {
+      text-align: center; box-shadow: inset 0 0 0 2px var(--accent), var(--shadow);
+      background: linear-gradient(160deg, var(--accent-soft), var(--surface) 70%);
     }
+    .mobile-cta h2 { font-size: 1.45rem; line-height: 1.2; text-wrap: balance; }
+    .mobile-cta h2 svg { display: inline-block; width: 26px; height: 26px; margin-right: 6px; vertical-align: -4px; color: var(--accent); }
+    .mobile-cta p { margin: 6px auto 0; max-width: 46ch; }
+    .stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .stores a { display: inline-flex; border-radius: 10px; transition: transform 0.12s ease; }
     .stores a:hover { transform: translateY(-2px); }
-    .stores a.play { background: var(--accent); color: var(--on-accent); }
+    .stores img { display: block; height: 52px; width: auto; }
 
     /* ----------------------------------------------------- grand écran */
 
     @media (min-width: 900px) {
       .wrap { max-width: 1000px; padding-top: 28px; }
       .menu-grid { grid-template-columns: 1fr 1fr; }
-      .menu-grid .card.daily { display: flex; flex-direction: column; }
-      .menu-grid .card.daily .btn { margin-top: auto; }
-      .menu-grid .card.daily .daily-size { margin-bottom: 22px; }
+      /* Seule, la grille du jour s'étale : le texte à gauche, le bouton à droite. */
+      .menu-grid.top { grid-template-columns: 1fr; }
+      .card.daily { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: end; }
+      .card.daily .daily-size { margin-top: 0; }
+      /* Faite, elle cède la moitié au bloc mobile. */
+      .menu-grid.top.done { grid-template-columns: 1fr 1fr; }
+      .menu-grid.top.done .card.daily { grid-template-columns: 1fr; gap: 0; }
+      .menu-grid.top.done .card.daily .daily-size { margin-top: 18px; }
+      .menu-grid.top.done .card.mobile-cta { display: flex; flex-direction: column; justify-content: center; }
       #emblem { --mw: 170px; }
 
       #board { width: fit-content; margin: 0 auto; }
@@ -477,7 +470,7 @@
       .chip { padding: 0 10px; gap: 6px; }
       .pad button { height: 54px; }
       .actions button { font-size: 0.9rem; gap: 6px; }
-      .seg strong { font-size: 0.92rem; }
+      .stores img { height: 48px; }
     }
     @media (max-width: 380px) {
       .chip svg { display: none; }
@@ -527,37 +520,37 @@
         <div>
           <h1 data-i18n="seo.h1">Tectonic en ligne</h1>
           <p class="muted" data-i18n="seo.intro">Le Tectonic — aussi appelé Suguru — se joue ici gratuitement,
-            dans le navigateur, sans téléchargement ni inscription. Une grille découpée en blocs, des chiffres
-            de 1 à 5 à poser par pure déduction : chaque grille a une solution unique, jamais besoin de deviner.</p>
+            dans le navigateur, sans téléchargement ni inscription : une grille 12×12 par jour, la même pour tous.
+            Des blocs, des chiffres de 1 à 5 à poser par pure déduction : chaque grille a une solution unique,
+            jamais besoin de deviner.</p>
         </div>
         <div class="tiles mini" id="emblem" aria-hidden="true"></div>
       </header>
 
-      <div class="menu-grid">
+      <div class="menu-grid top" id="menu-top">
         <section class="card daily">
-          <h2>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/><path d="M7 14h4v4H7z" fill="currentColor" stroke="none"/></svg>
-            <span data-i18n="menu.daily">Grille du jour</span>
-          </h2>
-          <p class="muted" data-i18n="menu.daily_sub">La même grille que dans l’app, pour tout le monde. Une nouvelle chaque jour à minuit.</p>
-          <div class="daily-meta">
-            <span class="tag" id="daily-date"></span>
-            <span class="tag" id="daily-status"></span>
-            <span class="tag streak" id="daily-streak" hidden></span>
+          <div>
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/><path d="M7 14h4v4H7z" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="menu.daily">Grille du jour</span>
+            </h2>
+            <p class="muted" data-i18n="menu.daily_sub">Une seule grille par jour, la même que dans l’app et pour tout le monde. La suivante arrive à minuit.</p>
+            <div class="daily-meta">
+              <span class="tag" id="daily-date"></span>
+              <span class="tag" id="daily-status"></span>
+              <span class="tag streak" id="daily-streak" hidden></span>
+            </div>
           </div>
-          <p class="daily-size"><strong>12×12</strong><span data-i18n="tier.expert">Expert</span></p>
-          <button class="btn" id="daily-play" type="button">Jouer</button>
+          <div>
+            <p class="daily-size"><strong>12×12</strong><span data-i18n="tier.expert">Expert</span></p>
+            <button class="btn" id="daily-play" type="button">Jouer</button>
+            <p class="daily-done" id="daily-done" role="status" hidden></p>
+          </div>
         </section>
-
-        <section class="card">
-          <h2 data-i18n="menu.free">Partie libre</h2>
-          <p class="muted" data-i18n="menu.free_sub">Une grille neuve à chaque partie, toujours à solution unique.</p>
-          <div class="seg-list" id="free-list"></div>
-          <button class="btn" id="free-play" type="button">Jouer</button>
-        </section>
+        <!-- La grille du jour faite, le bloc « disponible sur mobile » vient ici. -->
       </div>
 
-      <div class="menu-grid">
+      <div class="menu-grid secondary">
         <section class="card">
           <h2 data-i18n="rules.title">Les règles, en trois points</h2>
           <div class="rules">
@@ -593,8 +586,6 @@
             </div>
             <label class="switch"><input type="checkbox" id="opt-help" aria-labelledby="opt-help-label" /><span></span></label>
           </div>
-          <span class="field" data-i18n="menu.records">Meilleurs temps</span>
-          <div id="records"></div>
         </section>
       </div>
 
@@ -618,8 +609,9 @@
 
         <h2 data-i18n="seo.daily_title">La grille du jour</h2>
         <p data-i18n="seo.daily_body">Chaque jour, une grille 12×12 de niveau Expert, la même pour tous les joueurs,
-          sur ce site comme dans l’app Zellige. Elle change à minuit, à votre heure. Terminez-la plusieurs jours
-          d’affilée pour faire grimper votre série.</p>
+          sur ce site comme dans l’app Zellige. Elle se joue une fois et change à minuit, à votre heure. Terminez-la
+          plusieurs jours d’affilée pour faire grimper votre série. Le mode histoire, dont les grilles grandissent
+          du 5×5 jusqu’au 12×12, est dans l’app.</p>
 
         <h2 data-i18n="seo.faq_title">Questions fréquentes</h2>
         <dl>
@@ -712,25 +704,32 @@
         <div class="tiles mini victory-tiles" style="--w:4;--h:1" aria-hidden="true">
           <i class="cell bt bb bl" data-tint="0">1</i><i class="cell bt bb br" data-tint="0">2</i><i class="cell bt bb bl" data-tint="3">3</i><i class="cell bt bb br" data-tint="3">1</i>
         </div>
-        <h2 data-i18n="victory.title">Grille résolue !</h2>
-        <span class="badge" id="victory-badge" data-i18n="victory.new_best" hidden>Nouveau record !</span>
+        <h2 data-i18n="victory.title">Grille du jour résolue !</h2>
         <div class="result-grid">
           <div class="r-time"><span class="label" data-i18n="victory.time">Temps</span><span class="value" id="victory-time">00:00</span></div>
           <div class="r-hints"><span class="label" data-i18n="victory.hints">Indices</span><span class="value" id="victory-hints">0</span></div>
-          <div class="r-streak" id="victory-streak-row"><span class="label" data-i18n="victory.streak">Série</span><span class="value" id="victory-streak">0</span></div>
-          <div class="r-best" id="victory-best-row"><span class="label" data-i18n="victory.best">Record</span><span class="value" id="victory-best">—</span></div>
+          <div class="r-streak"><span class="label" data-i18n="victory.streak">Série</span><span class="value" id="victory-streak">0</span></div>
         </div>
-        <button class="btn" id="victory-next" type="button" data-i18n="victory.next">Grille suivante</button>
+        <p class="muted victory-next-day" data-i18n="victory.tomorrow">Nouvelle grille demain, à minuit.</p>
         <button class="btn" id="share" type="button" data-i18n="victory.share">Partager</button>
         <button class="btn ghost" id="victory-menu" type="button" data-i18n="victory.menu">Menu</button>
       </section>
 
-      <section class="card">
-        <h2 data-i18n="cta.title">Envie d’aller plus loin ?</h2>
-        <p class="muted" data-i18n="cta.sub"></p>
+      <!-- Un seul bloc « disponible sur mobile » : main.js le déplace entre la
+           victoire et le menu (grille du jour faite). -->
+      <section class="card mobile-cta" id="mobile-cta">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 2h10v20H7zM11 18.5h2"/></svg>
+          <span data-i18n="mobile.title">Zellige est disponible sur mobile</span>
+        </h2>
+        <p class="muted" data-i18n="mobile.sub">Le mode histoire, du 5×5 jusqu’au 12×12, les classements et le jeu hors ligne : tout le reste est dans l’app.</p>
         <div class="stores" data-app="zellige">
-          <a href="https://apps.apple.com/fr/app/zellige-tectonic-suguru/id6806969470" target="_blank" rel="noopener">App Store</a>
-          <a class="play" href="https://play.google.com/store/apps/details?id=com.appcraft31.zellige" target="_blank" rel="noopener">Google Play</a>
+          <a href="https://apps.apple.com/fr/app/zellige-tectonic-suguru/id6806969470" target="_blank" rel="noopener">
+            <img src="/assets/app-store-badge.svg" alt="Télécharger dans l’App Store" data-i18n-alt="mobile.appstore_alt" width="156" height="52" />
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.appcraft31.zellige" target="_blank" rel="noopener">
+            <img src="/assets/google-play-badge.svg" alt="Disponible sur Google Play" data-i18n-alt="mobile.play_alt" width="176" height="52" />
+          </a>
         </div>
       </section>
     </main>
@@ -749,7 +748,7 @@
         "name": "Zellige — Tectonic en ligne",
         "alternateName": ["Zellige", "Tectonic", "Suguru"],
         "url": "https://appcraft31.app/play/zellige/",
-        "description": "Tectonic (Suguru) gratuit jouable dans le navigateur : la grille du jour en 12×12, identique à celle de l’app Zellige, et des parties libres du 5×5 au 9×9 à solution unique, sans téléchargement ni inscription.",
+        "description": "Tectonic (Suguru) gratuit jouable dans le navigateur : une grille 12×12 par jour, à solution unique et identique à celle de l’app Zellige, sans téléchargement ni inscription. Le mode histoire, les classements et le jeu hors ligne sont dans l’app iPhone et Android.",
         "image": "https://appcraft31.app/assets/zellige-play-og.png",
         "inLanguage": ["fr", "en"],
         "genre": ["Puzzle", "Jeu de logique", "Tectonic"],

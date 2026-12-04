@@ -1,11 +1,13 @@
 /**
  * Tout ce que le jeu retient, dans le navigateur seulement (localStorage) :
- * préférences, partie en cours par emplacement, résultats de la grille du jour
- * et série, meilleurs temps du mode libre. Rien ne part vers un serveur.
+ * préférences, partie en cours, résultats de la grille du jour et série. Rien
+ * ne part vers un serveur.
  *
- * La série suit `DailyStore` de l'app : terminer une grille du jour (quelle que
- * soit sa difficulté) la prolonge si la veille avait été jouée, la remet à 1
- * sinon ; elle s'éteint si ni aujourd'hui ni hier n'ont été joués.
+ * La série suit `DailyStore` de l'app : terminer la grille du jour la prolonge
+ * si la veille avait été jouée, la remet à 1 sinon ; elle s'éteint si ni
+ * aujourd'hui ni hier n'ont été joués. Elle ne dépend que du dernier jour joué
+ * (`lastDay`) : les résultats Facile ou Expert des versions précédentes, qui
+ * proposaient trois grilles, continuent de compter sans rien migrer.
  */
 
 const PREFIX = 'binero.web.';
@@ -31,7 +33,7 @@ function remove(key) {
   try { localStorage.removeItem(PREFIX + key); } catch { /* idem */ }
 }
 
-const DEFAULT_PREFS = { daily: 'easy', free: 'facile', help: true, look: 'digits' };
+const DEFAULT_PREFS = { help: true, look: 'digits' };
 
 export function prefs() {
   return { ...DEFAULT_PREFS, ...read('prefs', {}) };
@@ -94,20 +96,4 @@ export function completeDaily(dayKey, difficulty, time, hints) {
   for (const old of keys.slice(0, Math.max(0, keys.length - 180))) delete value.results[old];
   write('daily', value);
   return value.streak;
-}
-
-// ----------------------------------------------------------- mode libre
-
-export function records() {
-  return read('records', {});
-}
-
-/** Enregistre un temps du mode libre ; vrai s'il bat le record. */
-export function completeFree(difficulty, time) {
-  const value = records();
-  const best = value[difficulty];
-  const isBest = !best || time < best.time;
-  value[difficulty] = { time: isBest ? time : best.time, solved: (best?.solved ?? 0) + 1 };
-  write('records', value);
-  return isBest;
 }

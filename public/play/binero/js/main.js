@@ -1,14 +1,13 @@
 /**
- * Binero web : menu, partie, victoire. La logique de partie suit
- * `GameViewModel.swift` (cycle vide → 0 → 1 → vide, indices qui révèlent une
- * case juste, recommencer sans effacer les indices ni le chrono du jour,
- * aide au placement coupée en Expert) ; le moteur est dans engine.js.
+ * Binero web : menu, partie, victoire. Le site ne propose qu'une grille : la
+ * grille du jour Normal (10×10), jouable une fois par jour ; le reste (mode
+ * libre, Facile et Expert du jour, mode histoire) est dans l'app. La logique de
+ * partie suit `GameViewModel.swift` (cycle vide → 0 → 1 → vide, indices qui
+ * révèlent une case juste, recommencer sans effacer les indices ni le chrono) ;
+ * le moteur est dans engine.js.
  */
 
-import {
-  DAILY_DIFFICULTIES, FREE_DIFFICULTIES, computeConflicts, currentDayKey,
-  generateDaily, generateFree,
-} from './engine.js';
+import { DAILY_DIFFICULTIES, computeConflicts, currentDayKey, generateDaily } from './engine.js';
 import { createTranslator, detectLanguage } from './strings.js';
 import * as store from './store.js';
 
@@ -17,14 +16,19 @@ const t = createTranslator(lang);
 document.documentElement.lang = lang;
 
 const HINTS_PER_GAME = 3;
-/** Le mode libre du web s'arrête au 10×10 : 12×12 et 14×14 restent l'argument de l'app. */
-const WEB_FREE = ['initiation', 'facile', 'moyen'];
+/** La seule grille du site. Le slot `daily.normal` reste celui des versions précédentes. */
+const DAILY_ID = 'normal';
+const DAILY_SLOT = `daily.${DAILY_ID}`;
+const STORE_LINKS = {
+  appStore: 'https://apps.apple.com/fr/app/binero-sudoku-binaire/id6782013644',
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.appcraft31.binero',
+};
 
 const el = (id) => document.getElementById(id);
 const refs = {
   menu: el('menu'), board: el('board'), victory: el('victory'),
   grid: el('grid'), timer: el('timer'), progress: el('progress'),
-  title: el('board-title'), subtitle: el('board-subtitle'), helpNote: el('help-note'),
+  title: el('board-title'), subtitle: el('board-subtitle'),
   hint: el('hint'), hintCount: el('hint-count'), undo: el('undo'), restart: el('restart'),
   pause: el('pause'), quit: el('quit'), pauseOverlay: el('pause-overlay'),
 };
@@ -42,11 +46,22 @@ function applyI18n() {
   });
 }
 
-/** Heure locale du changement de grille : 7 h UTC, soit 8 h ou 9 h en France selon la saison. */
-function resetHour() {
+/** Prochain changement de grille : 7 h UTC, soit 8 h ou 9 h en France selon la saison. */
+function nextReset() {
   const now = new Date();
   const reset = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 7));
-  return reset.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
+  if (reset <= now) reset.setUTCDate(reset.getUTCDate() + 1);
+  return reset;
+}
+
+/** Heure locale du changement de grille. */
+function resetHour() {
+  return nextReset().toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' });
+}
+
+/** Vrai si la prochaine grille arrive avant minuit, heure locale (on joue entre 0 h et 8 h). */
+function resetIsToday() {
+  return nextReset().toDateString() === new Date().toDateString();
 }
 
 // ------------------------------------------------------------------- menu
@@ -54,82 +69,62 @@ function resetHour() {
 function segmented(container, items, active, onPick) {
   container.innerHTML = '';
   for (const item of items) {
-    const button = document.createElement(item.href ? 'a' : 'button');
-    if (item.href) button.href = item.href;
-    else button.type = 'button';
-    button.className = 'seg' + (item.id === active ? ' active' : '') + (item.locked ? ' locked' : '');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'seg' + (item.id === active ? ' active' : '');
     button.innerHTML = `<strong>${item.label}</strong><span>${item.sub}</span>`;
-    if (!item.locked) {
-      button.addEventListener('click', () => {
-        container.querySelectorAll('.seg').forEach((b) => b.classList.remove('active'));
-        button.classList.add('active');
-        onPick(item.id);
-      });
-    }
+    button.addEventListener('click', () => {
+      container.querySelectorAll('.seg').forEach((b) => b.classList.remove('active'));
+      button.classList.add('active');
+      onPick(item.id);
+    });
     container.appendChild(button);
   }
 }
 
-function dailyStatus(dayKey, id) {
-  const result = store.dailyResult(dayKey, id);
-  if (result) return { done: true, text: t('menu.daily_done', { time: formatTime(result.time) }) };
-  if (store.loadGame(`daily.${id}`, dayKey)) return { done: false, text: t('menu.daily_resume') };
-  return { done: false, text: t('menu.daily_todo') };
+/** Bloc « Binero est disponible sur mobile » : écran de victoire et menu une fois la grille faite. */
+function renderMobile(container) {
+  container.innerHTML =
+    `<h2>${t('mobile.title')}</h2>` +
+    `<p class="muted">${t('mobile.sub')}</p>` +
+    `<div class="badges" data-app="binero">` +
+    `<a href="${STORE_LINKS.appStore}" target="_blank" rel="noopener">` +
+    `<img src="/assets/app-store-badge.svg" alt="${t('mobile.app_store')}" width="150" height="50" /></a>` +
+    `<a href="${STORE_LINKS.googlePlay}" target="_blank" rel="noopener">` +
+    `<img src="/assets/google-play-badge.svg" alt="${t('mobile.google_play')}" width="169" height="50" /></a>` +
+    `</div>`;
 }
 
 function renderMenu() {
   const prefs = store.prefs();
   const dayKey = currentDayKey();
+  const { size } = DAILY_DIFFICULTIES[DAILY_ID];
+  const result = store.dailyResult(dayKey, DAILY_ID);
+  const saved = store.loadGame(DAILY_SLOT, dayKey);
 
-  el('daily-sub').textContent = t('menu.daily_sub', { hour: resetHour() });
+  el('daily-sub').textContent = result
+    ? t(resetIsToday() ? 'menu.daily_done_soon' : 'menu.daily_done_long', { time: formatTime(result.time), hour: resetHour() })
+    : t('menu.daily_sub', { hour: resetHour() });
   el('daily-date').textContent = new Date(`${dayKey}T12:00:00Z`).toLocaleDateString(lang, {
     weekday: 'long', day: 'numeric', month: 'long',
   });
+  el('daily-size').textContent = `${t('daily.normal')} · ${size}×${size}`;
 
-  const pickDaily = (id) => {
-    store.savePrefs({ daily: id });
-    const status = dailyStatus(dayKey, id);
-    el('daily-play').textContent = store.loadGame(`daily.${id}`, dayKey) ? t('menu.resume') : t('menu.play');
-    el('daily-status').textContent = status.text;
-    el('daily-status').classList.toggle('done', status.done);
-  };
-  segmented(
-    el('daily-list'),
-    Object.values(DAILY_DIFFICULTIES).map((d) => {
-      const status = dailyStatus(dayKey, d.id);
-      return {
-        id: d.id,
-        label: `${status.done ? '✓ ' : ''}${t(`daily.${d.id}`)}`,
-        sub: `${d.size}×${d.size}`,
-      };
-    }),
-    prefs.daily,
-    pickDaily,
-  );
-  pickDaily(prefs.daily);
+  const status = el('daily-status');
+  status.textContent = result
+    ? t('menu.daily_done', { time: formatTime(result.time) })
+    : t(saved ? 'menu.daily_resume' : 'menu.daily_todo');
+  status.hidden = Boolean(result); // le sous-titre donne déjà le temps
 
   const streak = store.activeStreak(dayKey);
   el('daily-streak').textContent = t('menu.streak', { n: streak });
   el('daily-streak').hidden = streak === 0;
 
-  const freeId = WEB_FREE.includes(prefs.free) ? prefs.free : 'facile';
-  const pickFree = (id) => {
-    store.savePrefs({ free: id });
-    el('free-play').textContent = store.loadGame(`free.${id}`, id) ? t('menu.resume') : t('menu.play');
-  };
-  segmented(
-    el('free-list'),
-    Object.values(FREE_DIFFICULTIES).map((d) => ({
-      id: d.id,
-      label: t(`free.${d.id}`),
-      sub: WEB_FREE.includes(d.id) ? `${d.size}×${d.size}` : `🔒 ${t('menu.locked')}`,
-      locked: !WEB_FREE.includes(d.id),
-      href: WEB_FREE.includes(d.id) ? null : '../../apps/binero.html',
-    })),
-    freeId,
-    pickFree,
-  );
-  pickFree(freeId);
+  // Une seule partie par jour : grille faite, plus de bouton Jouer, place aux stores.
+  el('daily-play').hidden = Boolean(result);
+  el('daily-play').textContent = saved ? t('menu.resume') : t('menu.play');
+  el('menu-mobile').hidden = !result;
+  if (result) renderMobile(el('menu-mobile'));
 
   el('opt-help').checked = prefs.help;
   segmented(
@@ -139,8 +134,6 @@ function renderMenu() {
     (id) => { store.savePrefs({ look: id }); applyLook(); },
   );
   applyLook();
-
-  renderRecords();
 }
 
 function lookSample(id) {
@@ -154,27 +147,6 @@ function applyLook() {
   document.querySelectorAll('.legend').forEach((node) => { node.dataset.look = look; });
 }
 
-function renderRecords() {
-  const list = el('records');
-  const records = store.records();
-  list.innerHTML = '';
-  const entries = WEB_FREE.filter((id) => records[id]);
-  if (!entries.length) {
-    list.innerHTML = `<p class="muted">${t('menu.no_records')}</p>`;
-    return;
-  }
-  for (const id of entries) {
-    const row = document.createElement('div');
-    row.className = 'record-row';
-    const size = FREE_DIFFICULTIES[id].size;
-    row.innerHTML =
-      `<span>${t(`free.${id}`)} · ${size}×${size}</span>` +
-      `<span class="muted">× ${records[id].solved}</span>` +
-      `<strong>${formatTime(records[id].time)}</strong>`;
-    list.appendChild(row);
-  }
-}
-
 function show(screen) {
   refs.menu.hidden = screen !== 'menu';
   refs.board.hidden = screen !== 'board';
@@ -184,23 +156,15 @@ function show(screen) {
 
 // ----------------------------------------------------------------- partie
 
-function slotOf(mode, difficulty) { return `${mode}.${difficulty}`; }
-
-function startGame(mode, difficulty) {
+function startGame() {
   const dayKey = currentDayKey();
-  const slot = slotOf(mode, difficulty);
-  const context = mode === 'daily' ? dayKey : difficulty;
-  const saved = store.loadGame(slot, context);
-
-  let puzzle;
-  if (saved) {
-    puzzle = saved.puzzle;
-  } else {
-    puzzle = mode === 'daily' ? generateDaily(dayKey, difficulty) : generateFree(difficulty);
-  }
+  // Déjà faite aujourd'hui (autre onglet, retour arrière) : on reste au menu.
+  if (store.dailyResult(dayKey, DAILY_ID)) { renderMenu(); show('menu'); return; }
+  const saved = store.loadGame(DAILY_SLOT, dayKey);
+  const puzzle = saved ? saved.puzzle : generateDaily(dayKey, DAILY_ID);
 
   game = {
-    mode, difficulty, dayKey, slot, context, puzzle,
+    difficulty: DAILY_ID, dayKey, slot: DAILY_SLOT, context: dayKey, puzzle,
     board: saved ? saved.board : puzzle.givens.slice(),
     elapsed: saved ? saved.elapsed : 0,
     hintsUsed: saved ? saved.hintsUsed : 0,
@@ -212,23 +176,13 @@ function startGame(mode, difficulty) {
   };
 
   const n = puzzle.size;
-  const d = mode === 'daily' ? DAILY_DIFFICULTIES[difficulty] : FREE_DIFFICULTIES[difficulty];
-  refs.title.textContent = mode === 'daily' ? t('game.daily_title') : t(`free.${difficulty}`);
-  refs.subtitle.textContent = mode === 'daily'
-    ? `${t(`daily.${difficulty}`)} · ${d.size}×${d.size}`
-    : `${t('game.free_title')} · ${d.size}×${d.size}`;
-  refs.helpNote.hidden = !(mode === 'daily' && difficulty === 'expert');
+  refs.title.textContent = t('game.daily_title');
+  refs.subtitle.textContent = `${t('daily.normal')} · ${n}×${n}`;
 
   buildGrid(n);
   show('board');
   persist();
   render();
-}
-
-/** Aide au placement : réglage du joueur, toujours coupée en Expert du jour (comme l'app). */
-function helpActive() {
-  if (game.mode === 'daily' && game.difficulty === 'expert') return false;
-  return store.prefs().help;
 }
 
 function persist() {
@@ -259,7 +213,7 @@ function buildGrid(n) {
 function render() {
   if (!game) return;
   const { puzzle, board } = game;
-  const conflicts = helpActive() ? computeConflicts(board, puzzle.size) : new Set();
+  const conflicts = store.prefs().help ? computeConflicts(board, puzzle.size) : new Set();
 
   for (let i = 0; i < cells.length; i++) {
     const cell = cells[i];
@@ -346,12 +300,11 @@ function undo() {
   afterMove();
 }
 
-/** Recommencer : cases vidées ; les indices restent comptés, le chrono du jour continue. */
+/** Recommencer : cases vidées ; les indices restent comptés, le chrono continue. */
 function restart() {
   if (!game || game.finished) return;
   game.board = game.puzzle.givens.slice();
   game.history = [];
-  if (game.mode !== 'daily') game.elapsed = 0;
   game.paused = false;
   persist();
   render();
@@ -379,22 +332,12 @@ function finish() {
   render();
   refs.grid.classList.add('solved');
 
-  const isDaily = game.mode === 'daily';
-  let streak = 0;
-  let isBest = false;
-  if (isDaily) streak = store.completeDaily(game.dayKey, game.difficulty, game.elapsed, game.hintsUsed);
-  else isBest = store.completeFree(game.difficulty, game.elapsed);
+  const streak = store.completeDaily(game.dayKey, game.difficulty, game.elapsed, game.hintsUsed);
 
   el('victory-time').textContent = formatTime(game.elapsed);
   el('victory-hints').textContent = game.hintsUsed;
   el('victory-streak').textContent = streak;
-  el('victory-streak-row').hidden = !isDaily;
-  const best = store.records()[game.difficulty];
-  el('victory-best').textContent = best ? formatTime(best.time) : '—';
-  el('victory-best-row').hidden = isDaily;
-  el('victory-badge').hidden = !isBest;
-  el('share').hidden = !isDaily;
-  el('victory-next').hidden = isDaily;
+  renderMobile(el('victory-mobile'));
 
   // Un temps pour voir la grille résolue s'illuminer avant l'écran de fin.
   setTimeout(() => {
@@ -478,13 +421,8 @@ refs.pause.addEventListener('click', togglePause);
 refs.pauseOverlay.addEventListener('click', togglePause);
 refs.quit.addEventListener('click', backToMenu);
 
-el('daily-play').addEventListener('click', () => startGame('daily', store.prefs().daily));
-el('free-play').addEventListener('click', () => {
-  const id = store.prefs().free;
-  startGame('free', WEB_FREE.includes(id) ? id : 'facile');
-});
+el('daily-play').addEventListener('click', startGame);
 el('opt-help').addEventListener('change', (e) => store.savePrefs({ help: e.target.checked }));
-el('victory-next').addEventListener('click', () => startGame('free', game.difficulty));
 el('victory-menu').addEventListener('click', backToMenu);
 el('share').addEventListener('click', share);
 

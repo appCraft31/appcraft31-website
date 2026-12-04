@@ -11,7 +11,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Binero en ligne gratuit — Takuzu et grille du jour, sans inscription</title>
-  <meta name="description" content="Jouez au Binero (Takuzu, Binairo) en ligne gratuitement : la grille du jour en 6×6, 10×10 ou 14×14, la même que dans l’app, et des parties libres à solution unique. Directement dans le navigateur, sans téléchargement ni inscription." />
+  <meta name="description" content="Jouez au Binero (Takuzu, Binairo) en ligne gratuitement : chaque jour, une grille 10×10 à solution unique, la même que dans l’app. Directement dans le navigateur, sans téléchargement ni inscription." />
   <link rel="canonical" href="https://appcraft31.app/play/binero/" />
   <link rel="alternate" hreflang="fr" href="https://appcraft31.app/play/binero/" />
   <link rel="alternate" hreflang="en" href="https://appcraft31.app/play/binero/?lang=en" />
@@ -19,7 +19,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/binero.svg" />
   <meta property="og:title" content="Binero en ligne — la grille du jour, gratuite" />
-  <meta property="og:description" content="Takuzu en ligne : autant de 0 que de 1, jamais trois pareils à la suite. La grille du jour, la même que dans l’app, jouable dans le navigateur." />
+  <meta property="og:description" content="Takuzu en ligne : autant de 0 que de 1, jamais trois pareils à la suite. Chaque jour, une grille 10×10, la même que dans l’app, jouable dans le navigateur." />
   <meta property="og:image" content="https://appcraft31.app/assets/binero-play-og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -184,12 +184,8 @@
       display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px;
       font-size: 0.8rem; font-weight: 800; background: color-mix(in srgb, currentColor 12%, transparent);
     }
-    .tag.done { background: var(--mint); color: var(--tile-ink); }
     .tag.streak { background: var(--sunny); color: var(--tile-ink); }
-    .card.daily .seg { background: color-mix(in srgb, currentColor 8%, transparent); border-color: transparent; color: inherit; }
-    .card.daily .seg span { color: color-mix(in srgb, currentColor 65%, transparent); }
-    .card.daily .seg.active { background: color-mix(in srgb, var(--mint) 25%, transparent); border-color: var(--mint); }
-    .card.daily .seg:hover:not(.active) { border-color: color-mix(in srgb, currentColor 25%, transparent); }
+    .card.daily .tag.size { background: color-mix(in srgb, var(--mint) 30%, transparent); }
 
     .field {
       display: block; font-size: 0.78rem; font-weight: 900; color: var(--ink-soft);
@@ -197,8 +193,6 @@
     }
 
     .seg-list { display: grid; gap: 8px; margin-top: 10px; }
-    #daily-list { grid-template-columns: repeat(3, 1fr); }
-    #free-list { grid-template-columns: repeat(3, 1fr); }
     #look-list { grid-template-columns: repeat(3, 1fr); }
     .seg {
       display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -211,8 +205,6 @@
     .seg strong { font-size: 0.98rem; font-weight: 900; }
     .seg span { font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); display: flex; gap: 4px; align-items: center; }
     .seg.active { border-color: var(--mint-deep); background: color-mix(in srgb, var(--mint) 30%, var(--surface)); }
-    .seg.locked { opacity: 0.65; border-style: dashed; }
-    .seg.locked:hover { opacity: 0.9; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -255,15 +247,6 @@
     .sample.look-bw.v0 { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
     .sample.look-bw.v1 { background: var(--black); }
 
-    .record-row {
-      display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 700;
-    }
-    .record-row:last-child { border-bottom: none; }
-    .record-row strong {
-      font-weight: 900; font-variant-numeric: tabular-nums;
-      background: var(--mint); color: var(--tile-ink); padding: 2px 12px; border-radius: 999px;
-    }
 
     .rules { display: grid; gap: 14px; margin-top: 12px; }
     .rule { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
@@ -401,10 +384,6 @@
     .legend[data-look="bw"] .sample.v0 { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
     .legend[data-look="bw"] .sample.v1 { background: var(--black); }
     .keys { display: none; color: var(--ink-soft); font-size: 0.82rem; text-align: center; }
-    .note {
-      text-align: center; font-weight: 800; font-size: 0.88rem;
-      color: var(--ink); background: var(--peach-soft); border-radius: 999px; padding: 8px 14px;
-    }
     .side-actions { display: flex; justify-content: center; }
     .side-actions .btn { width: auto; margin-top: 0; padding: 11px 22px; }
 
@@ -424,22 +403,32 @@
     .victory-tiles i:nth-child(even) { background: var(--peach); }
     .victory-tiles i:nth-child(2) { animation-delay: 0.06s; } .victory-tiles i:nth-child(3) { animation-delay: 0.12s; }
     .victory-tiles i:nth-child(4) { animation-delay: 0.18s; }
-    .badge { display: inline-block; margin-top: 8px; padding: 4px 14px; border-radius: 999px; background: var(--sunny); color: var(--tile-ink); font-weight: 900; font-size: 0.85rem; }
     .result-grid { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 20px 0 6px; }
     .result-grid > div { display: flex; flex-direction: column; min-width: 100px; padding: 12px 18px; border-radius: var(--radius-md); color: var(--tile-ink); }
     .result-grid .r-time { background: var(--peach); }
     .result-grid .r-hints { background: var(--sunny); }
-    .result-grid .r-streak, .result-grid .r-best { background: var(--mint); }
+    .result-grid .r-streak { background: var(--mint); }
     .result-grid .label { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
     .result-grid .value { font-size: 1.8rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; }
 
-    .stores { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
-    .stores a {
-      display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
-      font-weight: 900; font-size: 0.95rem; background: var(--ink); color: var(--bg); transition: transform 0.12s ease;
+    /* « Binero est disponible sur mobile » : badges officiels, jamais recolorés. */
+    .mobile { text-align: center; }
+    .mobile h2 { font-size: 1.35rem; }
+    .mobile p { max-width: 46ch; margin: 6px auto 0; }
+    .badges { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+    .badges a { display: block; border-radius: 9px; transition: transform 0.12s ease; }
+    .badges a:hover { transform: translateY(-2px); }
+    .badges img { display: block; height: 52px; width: auto; }
+    .card.mobile {
+      background: color-mix(in srgb, var(--mint) 38%, var(--surface));
+      box-shadow: var(--shadow), inset 0 0 0 2px var(--mint-deep);
     }
-    .stores a:hover { transform: translateY(-2px); }
-    .stores a.play { background: var(--mint-deep); color: #fff; }
+    #victory .card.mobile { animation: card-in 0.5s 0.15s cubic-bezier(.3,1.4,.5,1) backwards; }
+    .card.daily .mobile {
+      margin-top: 20px; padding: 18px 16px; border-radius: var(--radius-md);
+      background: color-mix(in srgb, currentColor 9%, transparent);
+    }
+    .card.daily .mobile h2 { font-size: 1.15rem; display: block; }
 
     /* ----------------------------------------------------------- grand écran */
 
@@ -448,7 +437,8 @@
       .menu-grid { grid-template-columns: 1fr 1fr; }
       .menu-grid .card.daily { display: flex; flex-direction: column; }
       .menu-grid .card.daily .btn { margin-top: auto; }
-      .menu-grid .card.daily #daily-list { margin-bottom: 22px; }
+      .options-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: start; }
+      .options-cols .field { margin-top: 14px; }
 
       #board { width: fit-content; margin: 0 auto; }
       .board-layout { grid-template-columns: auto 260px; align-items: start; justify-items: stretch; }
@@ -472,7 +462,9 @@
       .chip { padding: 0 12px; gap: 6px; }
       .chip svg, .round svg { width: 17px; height: 17px; }
       .board-panel { padding: 6px; border-radius: 18px; }
-      #free-list .seg strong { font-size: 0.88rem; }
+      .badges img { height: 46px; }
+      .result-grid > div { min-width: 84px; padding: 12px; }
+      .result-grid .value { font-size: 1.6rem; }
     }
     @media (max-width: 400px) {
       .chip svg { display: none; }
@@ -535,22 +527,14 @@
           <p class="muted" id="daily-sub"></p>
           <div class="daily-meta">
             <span class="tag" id="daily-date"></span>
+            <span class="tag size" id="daily-size">Normal · 10×10</span>
             <span class="tag" id="daily-status"></span>
             <span class="tag streak" id="daily-streak" hidden></span>
           </div>
-          <div class="seg-list" id="daily-list"></div>
-          <button class="btn" id="daily-play" type="button">Jouer</button>
+          <div class="mobile" id="menu-mobile" hidden></div>
+          <button class="btn" id="daily-play" type="button" data-i18n="menu.play">Jouer</button>
         </section>
 
-        <section class="card">
-          <h2 data-i18n="menu.free">Partie libre</h2>
-          <p class="muted" data-i18n="menu.free_sub">Une grille neuve à chaque partie, toujours à solution unique.</p>
-          <div class="seg-list" id="free-list"></div>
-          <button class="btn" id="free-play" type="button">Jouer</button>
-        </section>
-      </div>
-
-      <div class="menu-grid">
         <section class="card">
           <h2 data-i18n="rules.title">Les trois règles</h2>
           <div class="rules">
@@ -571,23 +555,24 @@
             </div>
           </div>
         </section>
+      </div>
 
-        <section class="card">
-          <h2 data-i18n="menu.options">Options</h2>
+      <section class="card">
+        <h2 data-i18n="menu.options">Options</h2>
+        <div class="options-cols">
           <div class="switch-row">
             <div>
               <strong id="opt-help-label" data-i18n="menu.help">Signaler les erreurs</strong>
-              <span class="muted" data-i18n="menu.help_sub">Les cases qui enfreignent une règle passent en rouge (jamais en Expert).</span>
+              <span class="muted" data-i18n="menu.help_sub">Les cases qui enfreignent une règle passent en rouge.</span>
             </div>
             <label class="switch"><input type="checkbox" id="opt-help" aria-labelledby="opt-help-label" /><span></span></label>
           </div>
-          <span class="field" data-i18n="menu.look">Apparence des cases</span>
-          <div class="seg-list" id="look-list"></div>
-
-          <span class="field" data-i18n="menu.records">Meilleurs temps</span>
-          <div id="records"></div>
-        </section>
-      </div>
+          <div>
+            <span class="field" data-i18n="menu.look">Apparence des cases</span>
+            <div class="seg-list" id="look-list"></div>
+          </div>
+        </div>
+      </section>
 
       <!-- Contenu éditorial : décrit le jeu à qui arrive par une recherche, et
            donne aux moteurs un texte à indexer, le jeu étant construit en JS. -->
@@ -607,10 +592,10 @@
         </ul>
 
         <h2 data-i18n="seo.daily_title">La grille du jour</h2>
-        <p data-i18n="seo.daily_body">Chaque jour, trois grilles du jour — Facile en 6×6, Normal en 10×10 et
-          Expert en 14×14 — identiques pour tous les joueurs, sur ce site comme dans l’app Binero. En Expert,
-          aucune erreur n’est signalée : un vrai défi de logique pure. Terminez une grille du jour plusieurs
-          jours d’affilée pour faire grimper votre série.</p>
+        <p data-i18n="seo.daily_body">Chaque jour, une nouvelle grille 10×10 (niveau Normal), identique pour
+          tous les joueurs, sur ce site comme dans l’app Binero. Elle se joue une fois par jour : terminez-la
+          plusieurs jours d’affilée pour faire grimper votre série. L’app ajoute les grilles du jour Facile en
+          6×6 et Expert en 14×14, des grilles à volonté et le mode histoire.</p>
 
         <h2 data-i18n="seo.faq_title">Questions fréquentes</h2>
         <dl>
@@ -677,7 +662,6 @@
             <span data-i18n="game.legend">Touchez une case pour la changer</span>
           </div>
           <p class="keys" data-i18n="game.legend_keys"></p>
-          <p class="note" id="help-note" data-i18n="game.no_help" hidden></p>
           <div class="side-actions">
             <button class="btn ghost" id="restart" type="button" data-i18n="game.restart">Recommencer</button>
           </div>
@@ -692,26 +676,17 @@
       <section class="card">
         <div class="victory-tiles" aria-hidden="true"><i>1</i><i>0</i><i>1</i><i>0</i></div>
         <h2 data-i18n="victory.title">Grille résolue !</h2>
-        <span class="badge" id="victory-badge" data-i18n="victory.new_best" hidden>Nouveau record !</span>
         <div class="result-grid">
           <div class="r-time"><span class="label" data-i18n="victory.time">Temps</span><span class="value" id="victory-time">00:00</span></div>
           <div class="r-hints"><span class="label" data-i18n="victory.hints">Indices</span><span class="value" id="victory-hints">0</span></div>
-          <div class="r-streak" id="victory-streak-row"><span class="label" data-i18n="victory.streak">Série</span><span class="value" id="victory-streak">0</span></div>
-          <div class="r-best" id="victory-best-row"><span class="label" data-i18n="victory.best">Record</span><span class="value" id="victory-best">—</span></div>
+          <div class="r-streak"><span class="label" data-i18n="victory.streak">Série</span><span class="value" id="victory-streak">0</span></div>
         </div>
-        <button class="btn" id="victory-next" type="button" data-i18n="victory.next">Grille suivante</button>
         <button class="btn" id="share" type="button" data-i18n="victory.share">Partager</button>
         <button class="btn ghost" id="victory-menu" type="button" data-i18n="victory.menu">Menu</button>
       </section>
 
-      <section class="card">
-        <h2 data-i18n="cta.title">Envie d’aller plus loin ?</h2>
-        <p class="muted" data-i18n="cta.sub"></p>
-        <div class="stores" data-app="binero">
-          <a href="https://apps.apple.com/fr/app/binero-takuzu-binairo/id6782013644" target="_blank" rel="noopener">App Store</a>
-          <a class="play" href="https://play.google.com/store/apps/details?id=com.appcraft31.binero" target="_blank" rel="noopener">Google Play</a>
-        </div>
-      </section>
+      <!-- Rempli par renderMobile() (main.js), comme le bloc du menu une fois la grille faite. -->
+      <section class="card mobile" id="victory-mobile"></section>
     </main>
 
   </div>
@@ -728,7 +703,7 @@
         "name": "Binero — Takuzu en ligne",
         "alternateName": ["Binero", "Takuzu", "Binairo"],
         "url": "https://appcraft31.app/play/binero/",
-        "description": "Binero (Takuzu, Binairo) gratuit jouable dans le navigateur : la grille du jour en 6×6, 10×10 et 14×14, identique à celle de l’app, et des parties libres à solution unique, sans téléchargement ni inscription.",
+        "description": "Binero (Takuzu, Binairo) gratuit jouable dans le navigateur : chaque jour, une grille 10×10 à solution unique, identique à la grille du jour Normal de l’app, sans téléchargement ni inscription.",
         "image": "https://appcraft31.app/assets/binero-play-og.png",
         "inLanguage": ["fr", "en"],
         "genre": ["Puzzle", "Jeu de logique", "Takuzu"],

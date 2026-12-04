@@ -1,11 +1,12 @@
 /**
  * Tout ce que le jeu retient, dans le navigateur seulement (localStorage) :
- * préférences, partie en cours par emplacement, grille du jour et série,
- * meilleurs temps du mode libre. Rien ne part vers un serveur.
+ * préférences, partie du jour en cours, résultats de la grille du jour et
+ * série. Rien ne part vers un serveur.
  *
  * La série suit `ProgressNotifier.completeDaily` de l'app : elle se prolonge
- * si la veille a été jouée, repart à 1 sinon ; rejouer la grille du jour ne
- * garde que le meilleur temps.
+ * si la veille a été jouée, repart à 1 sinon. La grille du jour ne se joue
+ * qu'une fois sur le web ; si elle était tout de même refinie (autre onglet),
+ * seul le meilleur temps est gardé.
  */
 
 const PREFIX = 'zellige.web.';
@@ -31,7 +32,7 @@ function remove(key) {
   try { localStorage.removeItem(PREFIX + key); } catch { /* idem */ }
 }
 
-const DEFAULT_PREFS = { free: 'facile', help: true };
+const DEFAULT_PREFS = { help: true };
 
 export function prefs() {
   return { ...DEFAULT_PREFS, ...read('prefs', {}) };
@@ -93,20 +94,4 @@ export function completeDaily(dayKey, time, hints) {
   for (const old of keys.slice(0, Math.max(0, keys.length - 90))) delete value.results[old];
   write('daily', value);
   return value.streak;
-}
-
-// ----------------------------------------------------------- mode libre
-
-export function records() {
-  return read('records', {});
-}
-
-/** Enregistre un temps du mode libre ; vrai s'il bat le record. */
-export function completeFree(tier, time) {
-  const value = records();
-  const best = value[tier];
-  const isBest = !best || time < best.time;
-  value[tier] = { time: isBest ? time : best.time, solved: (best?.solved ?? 0) + 1 };
-  write('records', value);
-  return isBest;
 }
