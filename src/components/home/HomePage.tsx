@@ -69,7 +69,12 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="container about-grid">
             <div className="reveal">
               <h2 className="section-title">{t('about.title')}</h2>
-              <p className="about-p">{t('about.p1')}</p>
+              {/* Les nombres viennent du registre : une phrase qu'une IA peut citer telle quelle, jamais périmée. */}
+              <p className="about-p">
+                {t('about.p1')
+                  .replace('{apps}', String(VISIBLE_APPS.filter((a) => a.category === 'app').length))
+                  .replace('{games}', String(VISIBLE_APPS.filter((a) => a.category === 'game').length))}
+              </p>
               {/* Le texte d'origine porte des <strong> : on le rend tel quel. */}
               <p className="about-p" dangerouslySetInnerHTML={{ __html: t('about.p2') }} />
             </div>
