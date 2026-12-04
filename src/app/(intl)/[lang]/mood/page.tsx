@@ -5,11 +5,11 @@ import { MoodPage } from '@/components/mood/MoodPage';
 import { isLang } from '@/lib/i18n';
 import { moodMetadata } from '@/lib/metadata';
 import { moodUrls } from '@/lib/mood';
-import { DEFAULT_LANG, LANGS } from '@/lib/types';
+import { LANGS } from '@/lib/types';
 
-/** `/<lang>/mood.html` — la page « humeur », dans les cinq autres langues. */
+/** `/<lang>/mood.html` — la page « humeur », hors français (`/humeur.html`, `/jouer/tinta.html`). */
 export function generateStaticParams() {
-  return LANGS.filter((l) => l !== DEFAULT_LANG).map((lang) => ({ lang }));
+  return LANGS.filter((l) => l !== 'fr').map((lang) => ({ lang }));
 }
 
 export async function generateMetadata({
@@ -24,6 +24,6 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  if (!isLang(lang) || lang === DEFAULT_LANG) notFound();
+  if (!isLang(lang) || lang === 'fr') notFound();
   return <MoodPage lang={lang} />;
 }

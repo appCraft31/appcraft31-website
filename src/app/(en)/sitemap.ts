@@ -87,27 +87,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // La grille du jour de Tinta : un chemin traduit par langue.
     {
-      url: `${SITE}${tintaPlayUrls().fr}`,
+      url: `${SITE}${tintaPlayUrls().en}`,
       lastModified: new Date('2026-10-14'),
       changeFrequency: 'daily' as const,
       priority: 0.9,
       alternates: {
         languages: Object.fromEntries([
           ...Object.entries(tintaPlayUrls()).map(([lang, url]) => [lang, `${SITE}${url}`]),
-          ['x-default', `${SITE}${tintaPlayUrls().fr}`],
+          ['x-default', `${SITE}${tintaPlayUrls().en}`],
         ]),
       },
     },
     // La page « humeur », lien des bios des réseaux sociaux.
     {
-      url: `${SITE}${moodUrls().fr}`,
+      url: `${SITE}${moodUrls().en}`,
       lastModified: new Date('2026-12-03'),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
       alternates: {
         languages: Object.fromEntries([
           ...Object.entries(moodUrls()).map(([lang, url]) => [lang, `${SITE}${url}`]),
-          ['x-default', `${SITE}${moodUrls().fr}`],
+          ['x-default', `${SITE}${moodUrls().en}`],
         ]),
       },
     },

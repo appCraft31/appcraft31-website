@@ -159,7 +159,7 @@ export default function Page() {
                 </li>
               </ul>
               <p>
-                Details: <Link href="/en/privacy/graviwords">GraviWords privacy policy</Link>.
+                Details: <Link href="/privacy/graviwords.html">GraviWords privacy policy</Link>.
               </p>
             </section>
           </div>

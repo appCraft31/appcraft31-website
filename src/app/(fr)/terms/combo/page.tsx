@@ -213,7 +213,7 @@ export default function Page() {
               <h2>7. Personal data</h2>
               <p>
                 How your data is processed is described in the{' '}
-                <Link href="/en/privacy/combo">SquareLink privacy policy</Link>.
+                <Link href="/privacy/combo.html">SquareLink privacy policy</Link>.
               </p>
             </section>
 

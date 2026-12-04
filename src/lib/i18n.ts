@@ -28,8 +28,9 @@ export function translator(lang: Lang) {
 }
 
 /**
- * Préfixe d'URL de la langue. Le français n'en a pas : ses adresses sont celles
- * du site historique, déclarées dans les fiches store.
+ * Préfixe d'URL de la langue. L'anglais (DEFAULT_LANG) n'en a pas : il occupe
+ * les adresses du site historique, déclarées dans les fiches store. Le français
+ * y était jusqu'au 04/12/2026 ; il est désormais sous `/fr/…`.
  */
 export function langPrefix(lang: Lang): string {
   return lang === DEFAULT_LANG ? '' : `/${lang}`;

@@ -154,7 +154,7 @@ export default function Page() {
                 </li>
               </ul>
               <p>
-                Details: <Link href="/en/privacy/tinta">Tinta privacy policy</Link>.
+                Details: <Link href="/privacy/tinta.html">Tinta privacy policy</Link>.
               </p>
             </section>
           </div>

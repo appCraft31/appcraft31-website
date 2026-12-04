@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import '../../globals.css';
 import { SiteShell } from '@/components/site/SiteShell';
 import { isLang } from '@/lib/i18n';
-import { DEFAULT_LANG, LANGS } from '@/lib/types';
+import { LANGS } from '@/lib/types';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://appcraft31.app'),
@@ -31,9 +31,14 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-/** Le français est servi sans préfixe par le layout `(fr)`. */
+/**
+ * Toutes les langues : l'accueil, les pages produit et les politiques de
+ * l'anglais (DEFAULT_LANG) sont servis sans préfixe par le groupe `(en)`, mais
+ * `/en/mood.html` et `/en/play/tinta.html` vivent ici. Chaque page filtre ses
+ * propres langues.
+ */
 export function generateStaticParams() {
-  return LANGS.filter((l) => l !== DEFAULT_LANG).map((lang) => ({ lang }));
+  return LANGS.map((lang) => ({ lang }));
 }
 
 export default async function LocalizedRootLayout({
@@ -44,6 +49,6 @@ export default async function LocalizedRootLayout({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  if (!isLang(lang) || lang === DEFAULT_LANG) notFound();
+  if (!isLang(lang)) notFound();
   return <SiteShell lang={lang}>{children}</SiteShell>;
 }

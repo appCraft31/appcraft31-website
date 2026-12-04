@@ -39,7 +39,7 @@ import { pageCopy as tengo } from '@/content/apps/tengo/page-copy';
 import { pageCopy as tinta } from '@/content/apps/tinta/page-copy';
 import { pageCopy as zenkuro } from '@/content/apps/zenkuro/page-copy';
 import { shortCopy } from './copy';
-import { DEFAULT_LANG, type AppCopy, type AppData, type Lang } from './types';
+import { SOURCE_LANG, type AppCopy, type AppData, type Lang } from './types';
 import { pageCopy as vroomics } from '@/content/apps/vroomics/page-copy';
 import { pageCopy as zellige } from '@/content/apps/zellige/page-copy';
 
@@ -98,12 +98,12 @@ export function appCopyLang(app: AppData, lang: Lang): Lang {
   if (!perLang) return lang;
   if (perLang[lang]) return lang;
   if (perLang.en) return 'en';
-  return perLang[DEFAULT_LANG] ? DEFAULT_LANG : lang;
+  return perLang[SOURCE_LANG] ? SOURCE_LANG : lang;
 }
 
 export function appCopy(app: AppData, lang: Lang): AppCopy {
   const perLang = FULL[app.slug];
-  const full = perLang?.[lang] ?? perLang?.en ?? perLang?.[DEFAULT_LANG];
+  const full = perLang?.[lang] ?? perLang?.en ?? perLang?.[SOURCE_LANG];
   if (full) return full;
 
   return fallbackCopy(app, lang);

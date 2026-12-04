@@ -119,6 +119,7 @@ for (const slug of readdirSync(contentDir)) {
  * charge AdMob.
  */
 const GLOBAL_FILES = [
+  'src/app/(en)/layout.tsx',
   'src/app/(fr)/layout.tsx',
   'src/app/(intl)/[lang]/layout.tsx',
   'src/content/site/fr.ts',

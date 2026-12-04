@@ -8,8 +8,8 @@ import { homeMetadata } from '@/lib/metadata';
  * grappe `hreflang` : la page la plus importante, et la seule que ses
  * traductions déclaraient sans qu'elle les déclare en retour.
  */
-export const metadata: Metadata = homeMetadata('fr');
+export const metadata: Metadata = homeMetadata('en');
 
 export default function Page() {
-  return <HomePage lang="fr" />;
+  return <HomePage lang="en" />;
 }

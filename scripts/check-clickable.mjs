@@ -29,7 +29,7 @@ const PAGES = [
   '/apps/holdfire.html',
   '/apps/ecopompe.html',
   '/privacy/tengo.html',
-  '/en/apps/meliz.html',
+  '/fr/apps/meliz.html',
 ];
 
 const chrome = spawn(CHROME, [

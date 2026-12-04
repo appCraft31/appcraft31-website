@@ -34,7 +34,7 @@ import talon from '@/content/apps/talon/legacy-copy.json';
 import tengo from '@/content/apps/tengo/legacy-copy.json';
 import tinta from '@/content/apps/tinta/legacy-copy.json';
 import zenkuro from '@/content/apps/zenkuro/legacy-copy.json';
-import { DEFAULT_LANG, type Lang } from './types';
+import { SOURCE_LANG, type Lang } from './types';
 import vroomics from '@/content/apps/vroomics/legacy-copy.json';
 import zellige from '@/content/apps/zellige/legacy-copy.json';
 
@@ -89,7 +89,7 @@ const SHORT: Record<string, Partial<Record<Lang, ShortCopy>>> = {
 export function shortCopy(slug: string, lang: Lang) {
   const perLang = SHORT[slug] ?? {};
   const wanted = perLang[lang] ?? {};
-  const fallback = perLang[DEFAULT_LANG] ?? {};
+  const fallback = perLang[SOURCE_LANG] ?? {};
   const pick = (key: keyof ShortCopy) => wanted[key] ?? fallback[key] ?? '';
 
   return {
