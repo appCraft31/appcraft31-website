@@ -21,10 +21,12 @@
 
 import { SOCIAL } from '@/components/site/social';
 import { CONTACT_EMAIL } from '@/components/site/Footer';
-import { appPath, privacyPath } from './apps';
+import { APP_FACTS } from '@/content/app-facts';
+import { appPath, getApp, privacyPath } from './apps';
+import { guideUrl, type Guide, type GuideLang } from './guides';
 import { storeVersion } from './store-versions';
 import { localizedUrl, translator } from './i18n';
-import { LANG_META, type AppCopy, type AppData, type Lang } from './types';
+import { DEFAULT_LANG, LANG_META, type AppCopy, type AppData, type Lang } from './types';
 
 const SITE = 'https://appcraft31.app';
 const STUDIO_ID = `${SITE}/#studio`;
@@ -107,16 +109,34 @@ export function softwareApplication(
   const stores = [app.store.ios, app.store.android].filter((url): url is string => !!url);
   const live = storeVersion(app.slug);
 
+  const facts = APP_FACTS[app.slug];
+  const devices = [
+    app.store.ios ? 'iPhone' : null,
+    app.store.ios && live?.ipad ? 'iPad' : null,
+    app.store.android ? 'Android' : null,
+  ].filter((device): device is string => !!device);
+  const url = absolute(localizedUrl(copyLang, appPath(app)));
+
   return {
     '@type': app.category === 'game' ? 'GameApplication' : 'MobileApplication',
+    // Identifiant stable, que les guides citent par `about`.
+    '@id': `${absolute(localizedUrl(DEFAULT_LANG, appPath(app)))}#app`,
     name: app.name,
     description: copy.meta.description,
-    url: absolute(localizedUrl(lang, appPath(app))),
-    image: absolute(app.ogImage ?? app.icon),
+    // L'adresse canonique : celle de la langue du texte (une page /ja/ sans
+    // traduction reprend l'anglais et désigne la page anglaise).
+    url,
+    image: absolute(rasterImage(app)),
     applicationCategory: app.category === 'game' ? 'GameApplication' : 'UtilitiesApplication',
     // Une app sans lien store n'est pas encore publiée : ne rien affirmer de
     // ses plateformes plutôt que d'en inventer.
     ...(platforms.length ? { operatingSystem: platforms.join(', ') } : {}),
+    ...(devices.length ? { availableOnDevice: devices } : {}),
+    ...(facts ? { genre: facts.genre[copyLang] ?? facts.genre.en } : {}),
+    // Faits de la fiche App Store (`npm run update:versions`).
+    ...(live?.minimumOs ? { softwareRequirements: `iOS ${live.minimumOs}+` } : {}),
+    ...(live?.contentRating ? { contentRating: live.contentRating } : {}),
+    ...(stores.length && (live?.price ?? 0) === 0 ? { isAccessibleForFree: true } : {}),
     ...(app.screenshots.length
       ? { screenshot: app.screenshots.map((shot) => absolute(shot.src)) }
       : {}),
@@ -149,6 +169,61 @@ export function softwareApplication(
   };
 }
 
+/**
+ * Un guide (règles, grilles à imprimer) : un article du studio, qui parle d'un
+ * jeu du catalogue (`about` → l'`@id` de sa fiche).
+ */
+export function guideArticle(guide: Guide, lang: GuideLang) {
+  const copy = guide.copy[lang]!;
+  const app = getApp(guide.app)!;
+  return {
+    '@type': 'Article',
+    '@id': `${absolute(guideUrl(guide, lang))}#article`,
+    headline: copy.h1,
+    description: copy.description,
+    url: absolute(guideUrl(guide, lang)),
+    inLanguage: LANG_META[lang].htmlLang,
+    datePublished: guide.updated,
+    dateModified: guide.updated,
+    author: { '@id': STUDIO_ID },
+    publisher: { '@id': STUDIO_ID },
+    image: absolute(rasterImage(app)),
+    about: {
+      '@id': `${absolute(localizedUrl(DEFAULT_LANG, appPath(app)))}#app`,
+      '@type': app.category === 'game' ? 'GameApplication' : 'MobileApplication',
+      name: app.name,
+      url: absolute(localizedUrl(lang, appPath(app))),
+    },
+    isAccessibleForFree: true,
+  };
+}
+
+/** La FAQ visible d'un guide, balisée telle quelle. */
+export function guideFaq(guide: Guide, lang: GuideLang) {
+  const copy = guide.copy[lang]!;
+  return {
+    '@type': 'FAQPage',
+    url: absolute(guideUrl(guide, lang)),
+    inLanguage: LANG_META[lang].htmlLang,
+    mainEntity: (copy.faq ?? []).map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  };
+}
+
+/**
+ * Image d'une app pour le JSON-LD. Google n'accepte pas le SVG dans les
+ * résultats enrichis : quand l'icône est vectorielle et qu'il n'y a pas
+ * d'image de partage, on prend la première capture (WebP).
+ */
+function rasterImage(app: AppData): string {
+  if (app.ogImage) return app.ogImage;
+  if (app.icon.endsWith('.svg') && app.screenshots.length) return app.screenshots[0].src;
+  return app.icon;
+}
+
 /** Une valeur seule n'a pas à être emballée dans un tableau. */
 function one<T>(values: T[]): T | T[] {
   return values.length === 1 ? values[0] : values;
@@ -164,7 +239,7 @@ export function faqPage(copy: AppCopy, lang: Lang, path: string, copyLang: Lang 
   if (!copy.faq?.length) return null;
   return {
     '@type': 'FAQPage',
-    url: absolute(localizedUrl(lang, path)),
+    url: absolute(localizedUrl(copyLang, path)),
     // Les questions sont dans la langue du texte, pas forcément dans celle de
     // l'adresse : une page /ja/ sans traduction reprend l'anglais.
     inLanguage: LANG_META[copyLang].htmlLang,

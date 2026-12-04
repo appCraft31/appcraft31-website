@@ -1,114 +1,559 @@
 {
   "binero": {
     "version": "2.4.0",
-    "updated": "2026-12-01"
+    "updated": "2026-12-01",
+    "storeName": "Binero : Sudoku Binaire",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "pt",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "capsulecollector": {
     "version": "2.0.0",
-    "updated": "2026-12-02"
+    "updated": "2026-12-02",
+    "storeName": "Capsule Collector : Figurines",
+    "price": 0,
+    "languages": [
+      "en",
+      "fr",
+      "ja",
+      "ko"
+    ],
+    "minimumOs": "15.0",
+    "ipad": false,
+    "contentRating": "4+"
   },
   "combo": {
     "version": "3.0.0",
-    "updated": "2026-11-28"
+    "updated": "2026-11-28",
+    "storeName": "Squarelink : Dominos à 4 côtés",
+    "price": 0,
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "minimumOs": "17.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "contree": {
     "version": "2.0.0",
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "storeName": "Contrée : Belote & Coinche",
+    "price": 0,
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "minimumOs": "17.0",
+    "ipad": false,
+    "contentRating": "4+"
   },
   "ding": {
     "version": "2.0.0",
-    "updated": "2026-12-02"
+    "updated": "2026-12-02",
+    "storeName": "Ding! — Jeu d’ascenseur",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it"
+    ],
+    "minimumOs": "15.0",
+    "ipad": false,
+    "contentRating": "4+"
   },
   "ecopompe": {
     "version": "2.4.0",
-    "updated": "2026-11-20"
+    "updated": "2026-11-20",
+    "storeName": "EcoPompe – Prix Essence Gazole",
+    "price": 0,
+    "languages": [
+      "fr"
+    ],
+    "minimumOs": "17.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "elastichero": {
     "version": "2.0.0",
-    "updated": "2026-12-01"
+    "updated": "2026-12-01",
+    "storeName": "Elastic Hero: Jeu de grimpe",
+    "price": 0,
+    "languages": [
+      "ar",
+      "bn",
+      "ca",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "gu",
+      "he",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "kn",
+      "ko",
+      "ml",
+      "mr",
+      "ms",
+      "nb",
+      "nl",
+      "or",
+      "pa",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sv",
+      "ta",
+      "te",
+      "th",
+      "tr",
+      "uk",
+      "ur",
+      "vi",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "9+"
   },
   "fioleetpoison": {
     "version": "1.0",
-    "updated": "2026-11-10"
+    "updated": "2026-11-10",
+    "storeName": "Fioles & Poisons – Water Sort",
+    "price": 0,
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "minimumOs": "15.0",
+    "ipad": false,
+    "contentRating": "4+"
+  },
+  "ghosthunt": {
+    "version": "1.0",
+    "updated": "2026-12-03",
+    "storeName": "Ghost Hunt : Puzzle logique",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pl",
+      "pt",
+      "ru",
+      "tr",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "glowmi": {
     "version": "3.1.0",
-    "updated": "2026-11-20"
+    "updated": "2026-11-20",
+    "storeName": "Glowmi : Animal Virtuel",
+    "price": 0,
+    "languages": [
+      "en",
+      "fr",
+      "ja",
+      "ko",
+      "zh"
+    ],
+    "minimumOs": "17.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "glyphe": {
     "version": "2.1",
-    "updated": "2026-10-15"
+    "updated": "2026-10-15",
+    "storeName": "Glyphe : Code Secret du Jour",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "pt"
+    ],
+    "minimumOs": "17.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "graviwords": {
     "version": "3.0.0",
-    "updated": "2026-11-24"
+    "updated": "2026-11-24",
+    "storeName": "GraviWords: Jeu de Mots Mêlés",
+    "price": 0,
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "minimumOs": "17.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "holdfire": {
     "version": "3.0.0",
-    "updated": "2026-11-16"
+    "updated": "2026-11-16",
+    "storeName": "Hold Fire: Jeu de Tourelle",
+    "price": 0,
+    "languages": [
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko"
+    ],
+    "minimumOs": "15.0",
+    "ipad": false,
+    "contentRating": "4+"
   },
   "keeply": {
     "version": "4.1",
-    "updated": "2026-11-04"
+    "updated": "2026-11-04",
+    "storeName": "Keeply – Tri & transfert photo",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "pt",
+      "zh"
+    ],
+    "minimumOs": "16.0",
+    "ipad": false,
+    "contentRating": "4+"
   },
   "meliz": {
     "version": "3.0.1",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "storeName": "Mêliz: Mots Mêlés & Labymel",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "pt"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "motfleche": {
     "version": "2.5.3",
-    "updated": "2026-10-12"
+    "updated": "2026-10-12",
+    "storeName": "Mots Fléchés Rétro & Croisés",
+    "price": 0,
+    "languages": [
+      "en"
+    ],
+    "minimumOs": "17.0",
+    "ipad": true,
+    "contentRating": "12+"
   },
   "orbis": {
     "version": "3.0.2",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "storeName": "Orbis: Jeu de Réflexes",
+    "price": 0,
+    "languages": [
+      "ar",
+      "ca",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "he",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "ms",
+      "nb",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sv",
+      "th",
+      "tr",
+      "uk",
+      "vi",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "perfectdemolition": {
     "version": "2.0",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "storeName": "Perfect Demolition: Casse Tout",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "pt",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "12+"
   },
   "pixelcraft": {
     "version": "1.4.2",
-    "updated": "2026-12-03"
+    "updated": "2026-12-03",
+    "storeName": "PixelCraft: Coloriage Pixel",
+    "price": 0,
+    "languages": [
+      "fr"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "randompix": {
     "version": "2.4.0",
-    "updated": "2026-11-30"
+    "updated": "2026-11-30",
+    "storeName": "randompix: Devine la photo",
+    "price": 0,
+    "languages": [
+      "en"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "12+"
   },
   "remindo": {
     "version": "2.6.0",
-    "updated": "2026-12-02"
+    "updated": "2026-12-02",
+    "storeName": "Remindo : pense-bête widget",
+    "price": 0,
+    "languages": [
+      "ar",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pl",
+      "pt",
+      "ru",
+      "tr",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": false,
+    "contentRating": "4+"
   },
   "shizuku": {
     "version": "1.4",
-    "updated": "2026-10-17"
+    "updated": "2026-10-17",
+    "storeName": "Shizuku : Minuteur Café Filtre",
+    "price": 0,
+    "languages": [
+      "en",
+      "fr",
+      "ja"
+    ],
+    "minimumOs": "17.0",
+    "ipad": false,
+    "contentRating": "4+"
   },
   "sudoku": {
     "version": "2.0.0",
-    "updated": "2026-11-20"
+    "updated": "2026-11-20",
+    "storeName": "Le Sudoku du jour : Irrégulier",
+    "price": 0,
+    "languages": [
+      "ar",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pt",
+      "ru",
+      "tr",
+      "uk",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "talon": {
     "version": "2.1.0",
-    "updated": "2026-12-01"
+    "updated": "2026-12-01",
+    "storeName": "Talon : Solitaire & Spider",
+    "price": 0,
+    "languages": [
+      "en"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "tengo": {
     "version": "4.0.1",
-    "updated": "2026-11-20"
+    "updated": "2026-11-20",
+    "storeName": "Ten Go : Jeu de Maths Addition",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pt",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "tinta": {
-    "version": "3.0.1",
-    "updated": "2026-12-01"
+    "version": "3.0.2",
+    "updated": "2026-12-03",
+    "storeName": "Tinta : Couronnes, Star Battle",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pt",
+      "zh"
+    ],
+    "minimumOs": "17.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "vroomics": {
     "version": "1.1",
-    "updated": "2026-11-05"
+    "updated": "2026-11-05",
+    "storeName": "Vroomics : Course Spatiale BD",
+    "price": 0,
+    "languages": [
+      "en"
+    ],
+    "minimumOs": "15.0",
+    "ipad": false,
+    "contentRating": "9+"
   },
   "zellige": {
     "version": "2.0.3",
-    "updated": "2026-12-01"
+    "updated": "2026-12-01",
+    "storeName": "Zellige — Tectonic & Suguru",
+    "price": 0,
+    "languages": [
+      "ar",
+      "da",
+      "de",
+      "en",
+      "es",
+      "fi",
+      "fr",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "nb",
+      "nl",
+      "pl",
+      "pt",
+      "ru",
+      "sv",
+      "tr",
+      "vi",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   },
   "zenkuro": {
     "version": "2.0.1",
-    "updated": "2026-11-17"
+    "updated": "2026-11-17",
+    "storeName": "Zenkuro: Kakuro Jeu de Logique",
+    "price": 0,
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "pt",
+      "zh"
+    ],
+    "minimumOs": "15.0",
+    "ipad": true,
+    "contentRating": "4+"
   }
 }

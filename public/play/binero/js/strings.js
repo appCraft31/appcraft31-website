@@ -3,8 +3,10 @@
  * que la grille du jour Normal (10×10), libellée comme dans l'app.
  */
 
-const STRINGS = {
+export const STRINGS = {
   fr: {
+    'seo.guide_rules': 'Règles du Takuzu et techniques de résolution',
+    'seo.guide_print': 'Takuzu à imprimer, avec les solutions',
     'seo.h1': 'Binero en ligne',
     'seo.intro': 'Le Binero — aussi appelé Takuzu ou Binairo — se joue ici gratuitement, dans le navigateur, sans téléchargement ni inscription. Remplissez la grille de 0 et de 1 par pure déduction : chaque grille a une solution unique, et jamais besoin de deviner.',
     'seo.how_title': 'Comment jouer au Binero',
@@ -79,6 +81,8 @@ const STRINGS = {
     'share.streak': 'Série : {n} jour(s)',
   },
   en: {
+    'seo.guide_rules': 'Takuzu rules and solving techniques',
+    'seo.guide_print': 'Printable Takuzu puzzles, with answers',
     'seo.h1': 'Binero online',
     'seo.intro': 'Binero — also known as Takuzu or Binairo — is free to play here, right in your browser, with nothing to download and no sign-up. Fill the grid with 0s and 1s by pure deduction: every grid has a single solution, so you never need to guess.',
     'seo.how_title': 'How to play Binero',
@@ -157,6 +161,9 @@ const STRINGS = {
 export function detectLanguage() {
   const param = new URLSearchParams(location.search).get('lang');
   if (param && STRINGS[param]) return param;
+  // Version statique d'une langue (`en.html`, écrite par scripts/build-play-locales.mjs).
+  const forced = document.documentElement.dataset.lang;
+  if (forced && STRINGS[forced]) return forced;
   const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
   return STRINGS[nav] ? nav : 'en';
 }

@@ -391,6 +391,17 @@
     }
   }
 
+  /* Jeux en ligne et guides : une rangée pleine largeur sous les colonnes. */
+  .footer-col.footer-wide {
+    grid-column: 1 / -1;
+  }
+
+  .footer-col.footer-wide ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 22px;
+  }
+
   .footer-col a {
     color: var(--text-soft);
     text-decoration: none;

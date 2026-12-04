@@ -7,6 +7,7 @@
  * mis en avant par le bloc #mobile-cta après la victoire.
  */
 
+import { localizeSiteLinks, trackPlay } from '../../../assets/play-track.js';
 import { Game, formatTime } from './game.js';
 import { currentDates, themeForSeed, isCompletedToday, DAILY_DIFFICULTY } from './daily.js';
 import * as store from './store.js';
@@ -92,6 +93,7 @@ function show(screen) {
 
 async function startDaily() {
   if (game) game.destroy();
+  trackPlay('meliz', 'start', lang);
 
   const theme = themeForSeed(dates.seed);
   game = new Game({
@@ -139,6 +141,7 @@ function showVictory() {
   el('victory-score').textContent = game.points;
 
   const streak = store.recordDailyCompletion(dates.todayKey, dates.yesterdayKey);
+  trackPlay('meliz', 'complete', lang);
   el('victory-streak').textContent = streak;
 
   placeMobileCta(refs.victory);
@@ -206,5 +209,6 @@ el('share').addEventListener('click', share);
 attachGestures(refs.grid, () => game, { onSelectionEnd: handleSelectionEnd });
 
 translateStatic();
+localizeSiteLinks('meliz', lang);
 renderDailyCard();
 show('menu');

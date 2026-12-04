@@ -10,6 +10,7 @@
  * fois par jour ; le mode histoire et les autres tailles sont dans l'app.
  */
 
+import { localizeSiteLinks, trackPlay } from '../../../assets/play-track.js';
 import {
   RegionMap, computeConflicts, generateDaily, generateLevel, localDayKey,
 } from './engine.js';
@@ -167,6 +168,7 @@ async function startDaily() {
   show('board');
 
   const puzzle = saved ? saved.puzzle : await generate({ mode: 'daily', dayKey });
+  if (!saved) trackPlay('zellige', 'start', lang);
   if (mine !== token) return; // le joueur est reparti entre-temps
 
   refs.loading.hidden = true;
@@ -475,6 +477,7 @@ function finish() {
   refs.grid.classList.add('solved');
 
   const streak = store.completeDaily(game.dayKey, game.elapsed, game.hintsUsed);
+  trackPlay('zellige', 'complete', lang);
 
   el('victory-time').textContent = formatTime(game.elapsed);
   el('victory-hints').textContent = game.hintsUsed;
@@ -496,7 +499,7 @@ async function share() {
     t('share.line', { time: formatTime(game.elapsed), hints: game.hintsUsed }),
   ];
   if (streak > 1) lines.push(t('share.streak', { n: streak }));
-  lines.push(`https://appcraft31.app/play/zellige/${lang === 'fr' ? '' : `?lang=${lang}`}`);
+  lines.push(`https://appcraft31.app/play/zellige/${lang === 'fr' ? '' : 'en.html'}`);
   const text = lines.join('\n');
 
   if (navigator.share) {
@@ -582,6 +585,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) persi
 window.addEventListener('pagehide', persist);
 
 applyI18n();
+localizeSiteLinks('zellige', lang);
 renderEmblem();
 renderMenu();
 show('menu');

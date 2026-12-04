@@ -1,8 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { VISIBLE_APPS, appPath, getApp, privacyPath } from '@/lib/apps';
+import { appLangs } from '@/lib/app-copy';
 import { alternates, localizedUrl } from '@/lib/i18n';
+import { writtenAlternates } from '@/lib/metadata';
+import { GUIDES, guideAlternates, guideUrl } from '@/lib/guides';
 import { moodUrls } from '@/lib/mood';
-import { tintaPlayUrls } from '@/lib/play';
+import { playUrls, tintaPlayUrls } from '@/lib/play';
 import { DEFAULT_LANG, type AppData } from '@/lib/types';
 
 const SITE = 'https://appcraft31.app';
@@ -34,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number,
     changeFrequency: 'monthly' | 'yearly' | 'daily',
     lastModified: Date,
+    table: Record<string, string> = alternates(path),
   ) => ({
     url: `${SITE}${localizedUrl(DEFAULT_LANG, path)}`,
     lastModified,
@@ -41,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
     alternates: {
       languages: Object.fromEntries(
-        Object.entries(alternates(path)).map(([lang, url]) => [lang, `${SITE}${url}`]),
+        Object.entries(table).map(([lang, url]) => [lang, `${SITE}${url}`]),
       ),
     },
   });
@@ -50,41 +54,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // L'accueil bouge dès qu'un produit bouge : il les liste tous.
     withAlternates('/', 1, 'monthly', latest),
 
-    // Les jeux jouables dans le navigateur : de vraies pages, pas des redirections.
-    {
-      url: `${SITE}/play/meliz/`,
-      lastModified: dateOf(getApp('meliz')!),
-      changeFrequency: 'daily' as const,
-      priority: 0.9,
-    },
-    // Binero : la grille du jour, la même que dans l'app ; langue par `?lang=`.
-    {
-      url: `${SITE}/play/binero/`,
-      lastModified: new Date('2026-10-16'),
-      changeFrequency: 'daily' as const,
-      priority: 0.9,
-      alternates: {
-        languages: {
-          fr: `${SITE}/play/binero/`,
-          en: `${SITE}/play/binero/?lang=en`,
-          'x-default': `${SITE}/play/binero/`,
-        },
-      },
-    },
-    // Zellige : la grille du jour, la même que dans l'app ; langue par `?lang=`.
-    {
-      url: `${SITE}/play/zellige/`,
-      lastModified: new Date('2026-10-16'),
-      changeFrequency: 'daily' as const,
-      priority: 0.9,
-      alternates: {
-        languages: {
-          fr: `${SITE}/play/zellige/`,
-          en: `${SITE}/play/zellige/?lang=en`,
-          'x-default': `${SITE}/play/zellige/`,
-        },
-      },
-    },
+    // Les jeux jouables dans le navigateur : la page française d'origine et
+    // sa version anglaise statique (`scripts/build-play-locales.mjs`).
+    ...(['meliz', 'binero', 'zellige'] as const).flatMap((game) => {
+      const urls = playUrls(game);
+      const lastModified = game === 'meliz' ? dateOf(getApp('meliz')!) : new Date('2026-12-04');
+      const languages = { fr: `${SITE}${urls.fr}`, en: `${SITE}${urls.en}`, 'x-default': `${SITE}${urls.en}` };
+      return [urls.fr, urls.en].map((url) => ({
+        url: `${SITE}${url}`,
+        lastModified,
+        changeFrequency: 'daily' as const,
+        priority: 0.9,
+        alternates: { languages },
+      }));
+    }),
     // La grille du jour de Tinta : un chemin traduit par langue.
     {
       url: `${SITE}${tintaPlayUrls().en}`,
@@ -118,9 +101,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
 
+    // Les guides : une entrée par guide, ses langues rédigées en `hreflang`.
+    ...GUIDES.map((guide) => {
+      const table = guideAlternates(guide);
+      return {
+        url: `${SITE}${guideUrl(guide, guide.copy.en ? 'en' : 'fr')}`,
+        lastModified: new Date(guide.updated),
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+        alternates: {
+          languages: Object.fromEntries(Object.entries(table).map(([l, u]) => [l, `${SITE}${u}`])),
+        },
+      };
+    }),
+
     // Les outils internes (`unlisted`) sont volontairement absents : leurs
     // pages existent pour Google OAuth, pas pour la recherche.
-    ...VISIBLE_APPS.map((app) => withAlternates(appPath(app), 0.8, 'monthly', dateOf(app))),
+    // Pages produit : seulement les langues rédigées (les autres adresses
+    // reprennent l'anglais et pointent vers lui en canonique).
+    ...VISIBLE_APPS.map((app) =>
+      withAlternates(appPath(app), 0.8, 'monthly', dateOf(app), writtenAlternates(appPath(app), appLangs(app))),
+    ),
     ...VISIBLE_APPS.map((app) => withAlternates(privacyPath(app), 0.3, 'yearly', dateOf(app))),
   ];
 }

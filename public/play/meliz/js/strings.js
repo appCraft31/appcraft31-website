@@ -5,7 +5,7 @@
  * anglaises).
  */
 
-const STRINGS = {
+export const STRINGS = {
   fr: {
     'menu.daily': 'Grille du jour',
     'menu.daily_sub': 'Une grille par jour, la même pour tout le monde.',
@@ -122,6 +122,9 @@ const STRINGS = {
 export function detectLanguage() {
   const param = new URLSearchParams(location.search).get('lang');
   if (param && STRINGS[param]) return param;
+  // Version statique d'une langue (`en.html`, écrite par scripts/build-play-locales.mjs).
+  const forced = document.documentElement.dataset.lang;
+  if (forced && STRINGS[forced]) return forced;
   const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
   return STRINGS[nav] ? nav : 'en';
 }

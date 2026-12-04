@@ -14,6 +14,19 @@ export interface StoreVersion {
   version: string;
   /** Date ISO (AAAA-MM-JJ) de la version en ligne. */
   updated: string;
+  /** Nom de l'app sur sa fiche App Store. */
+  storeName?: string;
+  /** Prix de téléchargement, dans la devise de la vitrine française. */
+  price?: number | null;
+  /**
+   * Langues annoncées par la fiche. Peu fiable pour les jeux Unity et Godot,
+   * qui n'en déclarent souvent qu'une : ne pas l'afficher comme un fait.
+   */
+  languages?: string[];
+  minimumOs?: string | null;
+  /** Conçue aussi pour l'iPad (`iosUniversal`), pas seulement compatible. */
+  ipad?: boolean;
+  contentRating?: string | null;
 }
 
 const VERSIONS: Record<string, StoreVersion> = versions;

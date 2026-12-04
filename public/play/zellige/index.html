@@ -5,21 +5,27 @@
   <!-- Sans la barre finale, « js/main.js » et « fonts/… » se résolvent sous /play/
        et répondent 404 : le jeu reste figé. On rejoint l'adresse canonique. -->
   <script>
-    if (!location.pathname.endsWith('/')) {
+    if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
       location.replace(location.pathname + '/' + location.search + location.hash);
+    } else if (location.pathname.endsWith('/') && new URLSearchParams(location.search).get('lang') === 'en') {
+      // Ancienne adresse anglaise (`?lang=en`) : la version anglaise a désormais sa page.
+      var params = new URLSearchParams(location.search);
+      params.delete('lang');
+      var rest = params.toString();
+      location.replace('en.html' + (rest ? '?' + rest : '') + location.hash);
     }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tectonic en ligne gratuit — Suguru et grille du jour | Zellige</title>
-  <meta name="description" content="Jouez au Tectonic (Suguru) en ligne gratuitement : chaque jour une grille 12×12 à solution unique, la même que dans l’app Zellige. Directement dans le navigateur, sans téléchargement ni inscription. Le mode histoire est dans l’app iPhone et Android." />
+  <meta name="description" content="Jouez au Tectonic (Suguru) en ligne gratuitement : chaque jour une grille 12×12 à solution unique, la même pour tout le monde. Directement dans le navigateur, sans téléchargement ni inscription. Le mode histoire est dans l’app iPhone et Android." />
   <link rel="canonical" href="https://appcraft31.app/play/zellige/" />
   <link rel="alternate" hreflang="fr" href="https://appcraft31.app/play/zellige/" />
-  <link rel="alternate" hreflang="en" href="https://appcraft31.app/play/zellige/?lang=en" />
-  <link rel="alternate" hreflang="x-default" href="https://appcraft31.app/play/zellige/" />
+  <link rel="alternate" hreflang="en" href="https://appcraft31.app/play/zellige/en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://appcraft31.app/play/zellige/en.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/zellige.svg" />
   <meta property="og:title" content="Tectonic en ligne — la grille du jour, gratuite" />
-  <meta property="og:description" content="Suguru en carreaux de faïence : des blocs, des chiffres de 1 à 5, jamais deux pareils côte à côte. La grille du jour de l’app Zellige, jouable dans le navigateur." />
+  <meta property="og:description" content="Suguru en carreaux de faïence : des blocs, des chiffres de 1 à 5, jamais deux pareils côte à côte. Une grille du jour Zellige, jouable dans le navigateur." />
   <meta property="og:image" content="https://appcraft31.app/assets/zellige-play-og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -30,7 +36,7 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tectonic en ligne — la grille du jour, gratuite" />
-  <meta name="twitter:description" content="Suguru en ligne : la grille du jour de l’app Zellige, jouable dans le navigateur." />
+  <meta name="twitter:description" content="Suguru en ligne : une grille par jour, jouable dans le navigateur." />
   <meta name="twitter:image" content="https://appcraft31.app/assets/zellige-play-og.png" />
   <meta name="theme-color" content="#F1EDE6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#131B24" media="(prefers-color-scheme: dark)" />
@@ -497,10 +503,10 @@
   .ac31-gamebar-back{margin-inline-start:auto;color:#79B6E8}
 </style>
 <nav class="ac31-gamebar" aria-label="AppCraft31">
-  <a class="ac31-gamebar-brand" href="/">AppCraft<i>31</i></a>
+  <a class="ac31-gamebar-brand" href="/fr.html">AppCraft<i>31</i></a>
   <span class="ac31-gamebar-sep" aria-hidden="true">/</span>
   <span>Zellige</span>
-  <a class="ac31-gamebar-back" href="/apps/zellige.html">À propos du jeu →</a>
+  <a class="ac31-gamebar-back" href="/fr/apps/zellige.html">À propos du jeu →</a>
 </nav>
 
 
@@ -511,7 +517,7 @@
         <img src="../../assets/icons/zellige.svg" alt="Zellige" />
         <span>Zellige</span>
       </div>
-      <a href="../../apps/zellige.html" data-i18n="back.site">Retour au site</a>
+      <a href="/fr/apps/zellige.html" data-i18n="back.site">Retour au site</a>
     </div>
 
     <!-- ------------------------------------------------------------ menu -->
@@ -534,7 +540,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/><path d="M7 14h4v4H7z" fill="currentColor" stroke="none"/></svg>
               <span data-i18n="menu.daily">Grille du jour</span>
             </h2>
-            <p class="muted" data-i18n="menu.daily_sub">Une seule grille par jour, la même que dans l’app et pour tout le monde. La suivante arrive à minuit.</p>
+            <p class="muted" data-i18n="menu.daily_sub">Une seule grille par jour, la même pour tout le monde. La suivante arrive à minuit.</p>
             <div class="daily-meta">
               <span class="tag" id="daily-date"></span>
               <span class="tag" id="daily-status"></span>
@@ -608,8 +614,8 @@
         </ul>
 
         <h2 data-i18n="seo.daily_title">La grille du jour</h2>
-        <p data-i18n="seo.daily_body">Chaque jour, une grille 12×12 de niveau Expert, la même pour tous les joueurs,
-          sur ce site comme dans l’app Zellige. Elle se joue une fois et change à minuit, à votre heure. Terminez-la
+        <p data-i18n="seo.daily_body">Chaque jour, une grille 12×12 de niveau Expert, la même pour tous les joueurs
+          du site. Elle se joue une fois et change à minuit, à votre heure. Terminez-la
           plusieurs jours d’affilée pour faire grimper votre série. Le mode histoire, dont les grilles grandissent
           du 5×5 jusqu’au 12×12, est dans l’app.</p>
 
@@ -627,7 +633,8 @@
           <dt data-i18n="seo.q4">Puis-je jouer hors connexion ?</dt>
           <dd data-i18n="seo.a4">La version web demande une connexion pour charger la page. L’app iPhone et Android se joue hors ligne et ajoute le mode histoire, dont les grilles grandissent du 5×5 jusqu’au 12×12, et les classements.</dd>
         </dl>
-        <p class="muted" style="margin-top:16px"><a href="../../apps/zellige.html" data-i18n="seo.more">En savoir plus sur l’application Zellige</a></p>
+        <p class="muted" style="margin-top:16px"><a href="/fr/apps/zellige.html" data-i18n="seo.more">En savoir plus sur l’application Zellige</a></p>
+        <p class="muted" style="margin-top:8px"><a href="/fr/guides/regles-tectonic-suguru.html" data-href-en="/guides/tectonic-suguru-rules.html" data-i18n="seo.guide_rules">Règles du Tectonic (Suguru) et techniques de résolution</a></p>
       </section>
     </main>
 
@@ -748,7 +755,7 @@
         "name": "Zellige — Tectonic en ligne",
         "alternateName": ["Zellige", "Tectonic", "Suguru"],
         "url": "https://appcraft31.app/play/zellige/",
-        "description": "Tectonic (Suguru) gratuit jouable dans le navigateur : une grille 12×12 par jour, à solution unique et identique à celle de l’app Zellige, sans téléchargement ni inscription. Le mode histoire, les classements et le jeu hors ligne sont dans l’app iPhone et Android.",
+        "description": "Tectonic (Suguru) gratuit jouable dans le navigateur : une grille 12×12 par jour, à solution unique, la même pour tous, sans téléchargement ni inscription. Le mode histoire, les classements et le jeu hors ligne sont dans l’app iPhone et Android.",
         "image": "https://appcraft31.app/assets/zellige-play-og.png",
         "inLanguage": ["fr", "en"],
         "genre": ["Puzzle", "Jeu de logique", "Tectonic"],
@@ -765,8 +772,8 @@
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "AppCraft31", "item": "https://appcraft31.app/" },
-          { "@type": "ListItem", "position": 2, "name": "Zellige", "item": "https://appcraft31.app/apps/zellige.html" },
+          { "@type": "ListItem", "position": 1, "name": "AppCraft31", "item": "https://appcraft31.app/fr.html" },
+          { "@type": "ListItem", "position": 2, "name": "Zellige", "item": "https://appcraft31.app/fr/apps/zellige.html" },
           { "@type": "ListItem", "position": 3, "name": "Jouer en ligne", "item": "https://appcraft31.app/play/zellige/" }
         ]
       },

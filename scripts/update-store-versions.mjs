@@ -1,6 +1,7 @@
 /**
- * Relève la version en ligne et la date de dernière mise à jour de chaque app
- * sur l'App Store (API publique iTunes Lookup), et les écrit dans
+ * Relève la version en ligne, la date de dernière mise à jour, le prix, les
+ * langues, l'iOS minimum, la prise en charge de l'iPad et la classification
+ * d'âge de chaque app sur l'App Store (API publique iTunes Lookup), et les écrit dans
  * `src/content/store-versions.json`.
  *
  * Le site est un export statique : ces données sont figées au moment où ce
@@ -26,8 +27,23 @@ for (const { slug, id } of entries) {
     console.warn(`· ${slug} : introuvable sur l'App Store (id ${id})`);
     continue;
   }
-  out[slug] = { version: app.version, updated: app.currentVersionReleaseDate.slice(0, 10) };
-  console.log(`✓ ${slug} ${app.version} (${out[slug].updated})`);
+  out[slug] = {
+    version: app.version,
+    updated: app.currentVersionReleaseDate.slice(0, 10),
+    // Faits de la fiche, repris tels quels par la fiche technique des pages
+    // produit et par le JSON-LD : rien n'y est déduit ni arrondi.
+    storeName: app.trackName,
+    price: app.price ?? null,
+    // Attention : un jeu Unity ou Godot sans `CFBundleLocalizations` n'annonce
+    // que sa langue de développement, quelles que soient ses traductions réelles.
+    languages: [...new Set((app.languageCodesISO2A ?? []).map((code) => code.toLowerCase()))].sort(),
+    minimumOs: app.minimumOsVersion ?? null,
+    // `supportedDevices` liste l'iPad même pour une app iPhone seule (mode
+    // compatibilité) : seule la mention `iosUniversal` dit qu'elle est conçue pour lui.
+    ipad: (app.features ?? []).includes('iosUniversal'),
+    contentRating: app.contentAdvisoryRating ?? null,
+  };
+  console.log(`✓ ${slug} ${app.version} (${out[slug].updated}) · ${out[slug].languages.length} langues`);
 }
 
 const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));

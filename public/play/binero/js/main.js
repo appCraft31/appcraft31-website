@@ -7,6 +7,7 @@
  * le moteur est dans engine.js.
  */
 
+import { localizeSiteLinks, trackPlay } from '../../../assets/play-track.js';
 import { DAILY_DIFFICULTIES, computeConflicts, currentDayKey, generateDaily } from './engine.js';
 import { createTranslator, detectLanguage } from './strings.js';
 import * as store from './store.js';
@@ -162,6 +163,7 @@ function startGame() {
   if (store.dailyResult(dayKey, DAILY_ID)) { renderMenu(); show('menu'); return; }
   const saved = store.loadGame(DAILY_SLOT, dayKey);
   const puzzle = saved ? saved.puzzle : generateDaily(dayKey, DAILY_ID);
+  if (!saved) trackPlay('binero', 'start', lang);
 
   game = {
     difficulty: DAILY_ID, dayKey, slot: DAILY_SLOT, context: dayKey, puzzle,
@@ -333,6 +335,7 @@ function finish() {
   refs.grid.classList.add('solved');
 
   const streak = store.completeDaily(game.dayKey, game.difficulty, game.elapsed, game.hintsUsed);
+  trackPlay('binero', 'complete', lang);
 
   el('victory-time').textContent = formatTime(game.elapsed);
   el('victory-hints').textContent = game.hintsUsed;
@@ -355,7 +358,7 @@ async function share() {
     t('share.line', { difficulty: t(`daily.${d.id}`), size: d.size, time: formatTime(game.elapsed), hints: game.hintsUsed }),
   ];
   if (streak > 1) lines.push(t('share.streak', { n: streak }));
-  lines.push(`https://appcraft31.app/play/binero/${lang === 'fr' ? '' : `?lang=${lang}`}`);
+  lines.push(`https://appcraft31.app/play/binero/${lang === 'fr' ? '' : 'en.html'}`);
   const text = lines.join('\n');
 
   if (navigator.share) {
@@ -438,5 +441,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) persi
 window.addEventListener('pagehide', persist);
 
 applyI18n();
+localizeSiteLinks('binero', lang);
 renderMenu();
 show('menu');

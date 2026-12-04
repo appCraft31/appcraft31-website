@@ -970,3 +970,85 @@
 [data-display='lilita'][data-backdrop='starfield'][data-category='game'] .stats dt {
   color: color-mix(in srgb, var(--u-ink) 70%, transparent);
 }
+
+/* ── Fiche technique (même grille de faits sur toutes les pages) ──────── */
+
+.facts {
+  padding-block: clamp(32px, 5vw, 56px);
+}
+
+.factsCard {
+  max-width: 52rem;
+  padding: clamp(22px, 3.4vw, 34px);
+  border: var(--u-border-w) solid color-mix(in srgb, var(--u-ink) 14%, transparent);
+  border-radius: var(--u-radius);
+  background: color-mix(in srgb, var(--u-surface) 76%, transparent);
+}
+
+.factsTitle {
+  margin: 0 0 18px;
+  font-family: var(--u-font-display);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.factsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0 28px;
+  margin: 0;
+}
+
+.factsList > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, auto) 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--u-ink) 10%, transparent);
+}
+
+.factsList dt {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--u-ink) 62%, transparent);
+}
+
+.factsList dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.factsList a {
+  color: var(--u-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guideLinks {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guideLinks li {
+  display: grid;
+  gap: 3px;
+}
+
+.guideLinks a {
+  font-weight: 700;
+  color: var(--u-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guideLinks span {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--u-ink) 70%, transparent);
+}

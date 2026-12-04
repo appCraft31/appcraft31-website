@@ -1,0 +1,384 @@
+/* Guides : règles, techniques et grilles à imprimer.
+   Habillage du site (variables de globals.css), sans univers d'app : un guide
+   doit se lire comme un document, et s'imprimer proprement. */
+
+.root {
+  padding-block: clamp(28px, 5vw, 56px) clamp(56px, 8vw, 96px);
+}
+
+.page {
+  max-width: 820px;
+}
+
+.crumbs {
+  margin-bottom: 22px;
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+.crumbs a {
+  color: var(--text-soft);
+}
+
+.hero {
+  margin-bottom: 36px;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.4vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.intro {
+  margin: 18px 0 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.meta {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: var(--text-faint);
+}
+
+.playLink {
+  margin: 18px 0 0;
+  font-weight: 700;
+}
+
+.playLink a {
+  color: var(--accent);
+}
+
+.body section {
+  margin-top: 40px;
+}
+
+.body h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.body p,
+.body li {
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.body p {
+  margin: 0 0 14px;
+}
+
+.body ul {
+  margin: 0 0 14px;
+  padding-inline-start: 1.25em;
+}
+
+.body li + li {
+  margin-top: 6px;
+}
+
+.body a {
+  color: var(--accent);
+}
+
+/* ── Exemples dessinés ─────────────────────────────────────────────────── */
+
+.example {
+  margin: 18px 0 24px;
+}
+
+.example figcaption {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.board {
+  --cell: clamp(36px, 9vw, 46px);
+  display: inline-grid;
+  border: 2px solid var(--text);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  font-family: var(--font-display);
+  font-size: calc(var(--cell) * 0.46);
+  font-weight: 700;
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.takuzu .cell:nth-last-child(-n + 1) {
+  border-right: 0;
+}
+
+.deduced {
+  background: color-mix(in srgb, var(--color-mint) 26%, transparent);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--color-mint);
+}
+
+.empty {
+  background: var(--bg-alt);
+}
+
+.tectonic .wallRight {
+  border-right: 3px solid var(--text);
+}
+
+.tectonic .wallBottom {
+  border-bottom: 3px solid var(--text);
+}
+
+/* ── FAQ, appel final, guides liés ────────────────────────────────────── */
+
+.faq dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.faq dl > div {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.faq dt {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.faq dd {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.cta {
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--bg-alt);
+}
+
+.related ul {
+  list-style: none;
+  padding: 0;
+}
+
+.related li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.related li a {
+  font-weight: 700;
+}
+
+.related li span {
+  font-size: 14.5px;
+  color: var(--text-soft);
+}
+
+/* ── Grilles à imprimer ───────────────────────────────────────────────── */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 16px;
+  margin-bottom: 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.controls label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.controls select,
+.controls button {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.controls button {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.controls button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.controls .primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 28px;
+}
+
+.printGrid {
+  margin: 0;
+}
+
+.printGrid figcaption {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.printGrid table {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 2px solid var(--text);
+  background: var(--surface);
+}
+
+.printGrid td {
+  border: 1px solid var(--line-strong);
+  text-align: center;
+  vertical-align: middle;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(12px, calc(260px / var(--n)), 26px);
+}
+
+.printGrid td.filled {
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+.small table {
+  max-width: 220px;
+}
+
+.sheetFooter {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+.solutions {
+  margin-top: 40px;
+}
+
+.solutionsTitle {
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+@media print {
+  .noPrint,
+  :global(.site-header),
+  .crumbs,
+  .hero .playLink,
+  .meta {
+    display: none !important;
+  }
+
+  :global(html),
+  :global(body),
+  .root {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .root {
+    padding: 0;
+  }
+
+  .kicker,
+  .printGrid figcaption,
+  .solutionsTitle,
+  .sheetFooter {
+    color: #000 !important;
+  }
+
+  .title {
+    font-size: 22pt;
+  }
+
+  .intro {
+    display: none;
+  }
+
+  .sheet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10mm;
+  }
+
+  .printGrid table {
+    width: 80mm;
+    height: 80mm;
+    max-width: none;
+    border-color: #000;
+    background: #fff;
+  }
+
+  .printGrid td {
+    border-color: #555;
+    color: #000;
+  }
+
+  .solutions {
+    break-before: page;
+  }
+
+  .small table {
+    width: 55mm;
+    height: 55mm;
+  }
+
+  .printGrid td.filled {
+    color: #888 !important;
+  }
+}

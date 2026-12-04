@@ -1,4 +1,6 @@
+import { AppFacts } from './AppFacts';
 import { BineroChallengeLink } from './BineroChallengeLink';
+import { GuideLinks } from './GuideLinks';
 import { getTheme } from '@/content/themes';
 import { Backdrop } from '@/components/backdrops/Backdrop';
 import { Footer } from '@/components/site/Footer';
@@ -81,7 +83,24 @@ export function AppPage({
 
         <div className={styles.content}>
           {app.slug === 'binero' && <BineroChallengeLink lang={lang} />}
-          {theme.layout.map((id) => renderSection(id))}
+          {/* La fiche technique précède l'appel final ; sans appel final, elle
+              ferme la page. Elle n'est pas dans `theme.layout` : c'est la
+              seule section commune à toutes les apps, à la même place. */}
+          {theme.layout.map((id) =>
+            id === 'cta'
+              ? [
+                  <AppFacts key="facts" app={app} lang={lang} />,
+                  <GuideLinks key="guides" app={app} lang={lang} />,
+                  renderSection(id),
+                ]
+              : renderSection(id),
+          )}
+          {!theme.layout.includes('cta') && (
+            <>
+              <AppFacts app={app} lang={lang} />
+              <GuideLinks app={app} lang={lang} />
+            </>
+          )}
         </div>
 
         {/* Rattrape le lecteur qui se décide en cours de page, une fois les

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { GUIDES, guideUrl } from '@/lib/guides';
 import { VISIBLE_APPS, appPath, privacyPath } from '@/lib/apps';
 import { translator, localizedUrl } from '@/lib/i18n';
 import { LANG_META, LANGS, type Lang } from '@/lib/types';
@@ -13,6 +14,15 @@ import { SocialLinks } from './SocialLinks';
  * doivent toutes donner la même adresse, et c'est celle-ci.
  */
 export const CONTACT_EMAIL = 'appcraft31@gmail.com';
+
+const PLAY_LABELS: Record<Lang, { title: string; play: string }> = {
+  fr: { title: 'Jouer en ligne · Guides', play: '{app} en ligne' },
+  en: { title: 'Play online · Guides', play: '{app} online' },
+  ja: { title: 'オンラインで遊ぶ · ガイド', play: '{app}（オンライン）' },
+  ko: { title: '온라인 플레이 · 가이드', play: '{app} 온라인' },
+  es: { title: 'Jugar en línea · Guías', play: '{app} en línea' },
+  de: { title: 'Online spielen · Ratgeber', play: '{app} online' },
+};
 
 export function Footer({
   lang,
@@ -62,6 +72,31 @@ export function Footer({
                   <Link href={localizedUrl(lang, privacyPath(app))}>{app.name}</Link>
                 </li>
               ))}
+            </ul>
+          </nav>
+
+          {/* Jeux jouables en ligne et guides : un lien depuis chaque page,
+              pour les pages qui répondent aux recherches « … en ligne »,
+              « règles du … », « … à imprimer ». */}
+          <nav className="footer-col footer-wide" aria-label={PLAY_LABELS[lang].title}>
+            <h2>{PLAY_LABELS[lang].title}</h2>
+            <ul>
+              {VISIBLE_APPS.filter((app) => app.store.web).map((app) => (
+                <li key={app.slug}>
+                  <a href={typeof app.store.web === 'string' ? app.store.web : app.store.web![lang]}>
+                    {PLAY_LABELS[lang].play.replace('{app}', app.name)}
+                  </a>
+                </li>
+              ))}
+              {GUIDES.map((guide) => {
+                const guideLang = lang === 'fr' ? 'fr' : 'en';
+                const copy = guide.copy[guideLang];
+                return copy ? (
+                  <li key={guide.id}>
+                    <Link href={guideUrl(guide, guideLang)}>{copy.short}</Link>
+                  </li>
+                ) : null;
+              })}
             </ul>
           </nav>
         </div>
