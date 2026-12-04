@@ -1,9 +1,12 @@
 /**
  * Câblage de la page : menu ↔ partie ↔ victoire.
  * Équivalent web de MelizApp.kt (navigation) et GameScreen.kt (assemblage).
+ *
+ * La version web ne propose que la grille du jour, jouable une fois par jour :
+ * le reste (grilles à volonté, thèmes, mode histoire) est l'argument des apps,
+ * mis en avant par le bloc #mobile-cta après la victoire.
  */
 
-import { THEMES, DIFFICULTIES, themeFromId, difficultyFromId } from './generator.js';
 import { Game, formatTime } from './game.js';
 import { currentDates, themeForSeed, isCompletedToday, DAILY_DIFFICULTY } from './daily.js';
 import * as store from './store.js';
@@ -31,6 +34,8 @@ const refs = {
   quitButton: el('quit'),
   boardTitle: el('board-title'),
   pauseOverlay: el('pause-overlay'),
+  mobileCta: el('mobile-cta'),
+  menuCtaSlot: el('menu-cta-slot'),
 };
 
 let game = null;
@@ -44,80 +49,37 @@ function translateStatic() {
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     node.textContent = t(node.dataset.i18n);
   });
+  document.querySelectorAll('[data-i18n-alt]').forEach((node) => {
+    node.alt = t(node.dataset.i18nAlt);
+  });
 }
 
 // --------------------------------------------------------------------- menu
 
-function buildMenu() {
-  const prefs = store.prefs();
+function isDailyDone() {
+  return isCompletedToday(store.dailyState().lastCompletedKey, dates.todayKey);
+}
 
-  const themeSelect = el('theme-select');
-  themeSelect.innerHTML = '';
-  THEMES.forEach((theme) => {
-    const option = document.createElement('option');
-    option.value = theme.id;
-    option.textContent = t(`theme.${theme.id}`);
-    themeSelect.appendChild(option);
-  });
-  themeSelect.value = prefs.theme;
-
-  const diffList = el('difficulty-list');
-  diffList.innerHTML = '';
-  Object.values(DIFFICULTIES).forEach((difficulty) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'diff' + (difficulty.id === prefs.difficulty ? ' active' : '');
-    button.dataset.difficulty = difficulty.id;
-    button.innerHTML =
-      `<strong>${t(`diff.${difficulty.id}`)}</strong>` +
-      `<span>${t(`diff.${difficulty.id}_sub`)}</span>`;
-    button.addEventListener('click', () => {
-      store.savePrefs({ difficulty: difficulty.id });
-      diffList.querySelectorAll('.diff').forEach((b) => b.classList.remove('active'));
-      button.classList.add('active');
-    });
-    diffList.appendChild(button);
-  });
-
-  themeSelect.addEventListener('change', () => store.savePrefs({ theme: themeSelect.value }));
-
-  renderDailyCard();
-  renderScores();
+/** Le bloc « disponible sur mobile » est un seul nœud, déplacé selon l'écran. */
+function placeMobileCta(container) {
+  container.appendChild(refs.mobileCta);
 }
 
 function renderDailyCard() {
-  const { streak, lastCompletedKey } = store.dailyState();
-  const done = isCompletedToday(lastCompletedKey, dates.todayKey);
+  dates = currentDates(); // la page a pu rester ouverte après minuit
+  const { streak } = store.dailyState();
+  const done = isDailyDone();
   const theme = themeForSeed(dates.seed);
 
   el('daily-theme').textContent = t(`theme.${theme.id}`);
   el('daily-status').textContent = done ? t('menu.daily_done') : t('menu.daily_sub');
-  el('daily-play').textContent = done ? t('menu.daily_replay') : t('menu.play');
+  el('daily-play').hidden = done;
   const streakNode = el('daily-streak');
   streakNode.textContent = t('menu.streak', { n: streak });
   streakNode.hidden = streak === 0;
-}
 
-function renderScores() {
-  const list = el('scores');
-  const entries = store.scores();
-  list.innerHTML = '';
-  if (entries.length === 0) {
-    const empty = document.createElement('p');
-    empty.className = 'muted';
-    empty.textContent = t('menu.no_scores');
-    list.appendChild(empty);
-    return;
-  }
-  entries.slice(0, 5).forEach((entry) => {
-    const row = document.createElement('div');
-    row.className = 'score-row';
-    row.innerHTML =
-      `<span>${t(`theme.${entry.theme}`)} · ${t(`diff.${entry.difficulty}`)}</span>` +
-      `<span>${formatTime(entry.elapsedSeconds)}</span>` +
-      `<strong>${entry.points}</strong>`;
-    list.appendChild(row);
-  });
+  // Grille déjà faite : on invite à continuer sur mobile, sans bouton Jouer.
+  placeMobileCta(done ? refs.menuCtaSlot : refs.victory);
 }
 
 // ------------------------------------------------------------------- partie
@@ -128,21 +90,20 @@ function show(screen) {
   refs.victory.hidden = screen !== 'victory';
 }
 
-async function startGame({ theme, difficulty, isDaily, seed }) {
+async function startDaily() {
   if (game) game.destroy();
 
+  const theme = themeForSeed(dates.seed);
   game = new Game({
     theme,
-    difficulty,
+    difficulty: DAILY_DIFFICULTY,
     languageCode: lang,
-    isDaily,
-    seed,
+    isDaily: true,
+    seed: dates.seed,
     onChange: render,
   });
 
-  refs.boardTitle.textContent = isDaily
-    ? `${t('menu.daily')} · ${t(`theme.${theme.id}`)}`
-    : `${t(`theme.${theme.id}`)} · ${t(`diff.${difficulty.id}`)}`;
+  refs.boardTitle.textContent = `${t('menu.daily')} · ${t(`theme.${theme.id}`)}`;
   cells = [];
   refs.grid.innerHTML = `<p class="muted loading">${t('game.loading')}</p>`;
   refs.words.innerHTML = '';
@@ -177,23 +138,10 @@ function showVictory() {
   el('victory-time').textContent = formatTime(game.elapsedSeconds);
   el('victory-score').textContent = game.points;
 
-  const streakRow = el('victory-streak-row');
-  if (game.isDaily) {
-    const streak = store.recordDailyCompletion(dates.todayKey, dates.yesterdayKey);
-    el('victory-streak').textContent = streak;
-    streakRow.hidden = false;
-  } else {
-    store.addScore({
-      theme: game.theme.id,
-      difficulty: game.difficulty.id,
-      elapsedSeconds: game.elapsedSeconds,
-      points: game.points,
-      date: new Date().toISOString(),
-    });
-    streakRow.hidden = true;
-  }
+  const streak = store.recordDailyCompletion(dates.todayKey, dates.yesterdayKey);
+  el('victory-streak').textContent = streak;
 
-  el('share').hidden = !game.isDaily;
+  placeMobileCta(refs.victory);
   show('victory');
 }
 
@@ -230,23 +178,10 @@ async function share() {
 // ------------------------------------------------------------------ écoutes
 
 el('daily-play').addEventListener('click', () => {
-  dates = currentDates();
-  startGame({
-    theme: themeForSeed(dates.seed),
-    difficulty: DAILY_DIFFICULTY,
-    isDaily: true,
-    seed: dates.seed,
-  });
-});
-
-el('free-play').addEventListener('click', () => {
-  const prefs = store.prefs();
-  startGame({
-    theme: themeFromId(prefs.theme),
-    difficulty: difficultyFromId(prefs.difficulty),
-    isDaily: false,
-    seed: null,
-  });
+  // Rafraîchit la date et refuse une grille déjà terminée (autre onglet…).
+  renderDailyCard();
+  if (isDailyDone()) return;
+  startDaily();
 });
 
 refs.hintButton.addEventListener('click', () => game && game.revealHint());
@@ -260,7 +195,6 @@ function backToMenu() {
   refs.pauseOverlay.hidden = true;
   refs.board.classList.remove('paused');
   renderDailyCard();
-  renderScores();
   show('menu');
 }
 
@@ -268,14 +202,9 @@ refs.quitButton.addEventListener('click', backToMenu);
 el('victory-menu').addEventListener('click', backToMenu);
 el('share').addEventListener('click', share);
 
-el('victory-replay').addEventListener('click', () => {
-  const { theme, difficulty, isDaily, seed } = game;
-  startGame({ theme, difficulty, isDaily, seed });
-});
-
 // Gestes branchés une seule fois : `() => game` fournit la partie courante.
 attachGestures(refs.grid, () => game, { onSelectionEnd: handleSelectionEnd });
 
 translateStatic();
-buildMenu();
+renderDailyCard();
 show('menu');

@@ -1,14 +1,22 @@
 # Mêliz Web
 
-Version jouable en ligne de Mêliz : défi du jour + parties libres. HTML/CSS/JS
+Version jouable en ligne de Mêliz : la grille du jour, et elle seule. HTML/CSS/JS
 statique, sans build ni dépendance — Vercel sert les fichiers tels quels.
 
 ## Périmètre
 
-Volontairement plus restreint que les apps natives : pas de mode histoire, de
-boutique, de statistiques ni de succès, qui restent l'argument de téléchargement.
-Les indices sont gratuits mais limités à 3 par partie (les apps les débloquent
-par pub récompensée ou pièces).
+Volontairement réduit à **une seule grille du jour** (12×12, 10 mots, thème en
+rotation sur les six thèmes hors bonus), jouable **une fois par jour** : une fois
+terminée, le menu n'offre plus de bouton Jouer mais « nouvelle grille demain »,
+la série, et le bloc « Mêliz est disponible sur mobile » (badges App Store et
+Google Play). Le même bloc (`#mobile-cta`, un seul nœud que `main.js` déplace)
+suit l'écran de victoire.
+
+Pas de partie libre, de choix de thème ou de difficulté, de meilleurs scores, de
+mode histoire, de boutique, de statistiques ni de succès : c'est l'argument de
+téléchargement des apps. Seule la série est conservée (`localStorage`,
+clé `meliz.web.daily`). Les indices sont gratuits mais limités à 3 par partie
+(les apps les débloquent par pub récompensée ou pièces).
 
 ## Origine du code
 
@@ -21,7 +29,7 @@ La logique est un portage du code Kotlin de l'app Android
 | `js/daily.js` | `domain/daily/{DailyDates,DailyPuzzle}.kt` |
 | `js/game.js` | `ui/game/{GameViewModel,GameUiState}.kt` |
 | `js/ui.js` | `ui/game/{GridView,WordListView,HudView}.kt` |
-| `js/store.js` | `data/daily/DailyRepository.kt`, `data/score/DataStoreScoreStore.kt` |
+| `js/store.js` | `data/daily/DailyRepository.kt` |
 
 Les noms et constantes ont été conservés pour que la parité reste vérifiable à
 la lecture.

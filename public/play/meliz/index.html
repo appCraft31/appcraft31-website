@@ -11,8 +11,8 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mots mêlés en ligne gratuits — Jouer à Mêliz sans inscription</title>
-  <meta name="description" content="Jouez aux mots mêlés en ligne gratuitement : défi du jour, 9 thèmes et 3 niveaux de difficulté. Jeu de mots cachés directement dans le navigateur, sans téléchargement ni inscription." />
-  <meta name="keywords" content="mots mêlés, mots mêlés en ligne, mots mêlés gratuit, jeu de mots mêlés, mots cachés, jeux en ligne, jeu de lettres, grille de mots mêlés, word search, défi du jour" />
+  <meta name="description" content="Jouez aux mots mêlés en ligne gratuitement : une nouvelle grille chaque jour, la même pour tous les joueurs. Jeu de mots cachés directement dans le navigateur, sans téléchargement ni inscription." />
+  <meta name="keywords" content="mots mêlés, mots mêlés en ligne, mots mêlés gratuit, jeu de mots mêlés, mots cachés, jeux en ligne, jeu de lettres, grille de mots mêlés, word search, grille du jour" />
   <link rel="canonical" href="https://appcraft31.app/play/meliz/" />
   <link rel="alternate" hreflang="fr" href="https://appcraft31.app/play/meliz/" />
   <link rel="alternate" hreflang="en" href="https://appcraft31.app/play/meliz/?lang=en" />
@@ -20,7 +20,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" type="image/png" href="../../assets/meliz-icon.png" />
   <meta property="og:title" content="Mots mêlés en ligne gratuits — Jouer à Mêliz" />
-  <meta property="og:description" content="Défi du jour, 9 thèmes, 3 niveaux : un jeu de mots mêlés gratuit qui se joue directement dans le navigateur." />
+  <meta property="og:description" content="Une grille de mots mêlés par jour, gratuite, qui se joue directement dans le navigateur." />
   <meta property="og:image" content="https://appcraft31.app/assets/meliz-icon.png" />
   <meta property="og:url" content="https://appcraft31.app/play/meliz/" />
   <meta property="og:site_name" content="AppCraft31" />
@@ -29,7 +29,7 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Mots mêlés en ligne gratuits — Jouer à Mêliz" />
-  <meta name="twitter:description" content="Défi du jour, 9 thèmes, 3 niveaux : jeu de mots mêlés gratuit, sans téléchargement." />
+  <meta name="twitter:description" content="Une grille de mots mêlés par jour, gratuite, sans téléchargement." />
   <meta name="twitter:image" content="https://appcraft31.app/assets/meliz-icon.png" />
   <meta name="theme-color" content="#FFF8F0" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#221C2B" media="(prefers-color-scheme: dark)" />
@@ -167,6 +167,7 @@
 
     .menu-grid { display: grid; gap: 16px; margin-bottom: 16px; }
     .menu-grid .card { margin-bottom: 0; }
+    #menu-cta-slot:empty { display: none; }
 
     .card.daily {
       position: relative; overflow: hidden;
@@ -220,41 +221,6 @@
       box-shadow: inset 0 0 0 2px var(--line); margin-top: 10px;
     }
     .btn.ghost:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--line); }
-
-    select {
-      width: 100%; padding: 13px 40px 13px 16px; margin-top: 8px;
-      border-radius: var(--radius-md); border: 2px solid var(--line);
-      background: var(--bg); color: var(--text); font: inherit; font-weight: 800;
-      appearance: none; -webkit-appearance: none; cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238A7C97' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 16px center;
-    }
-
-    .field { display: block; font-size: 0.78rem; font-weight: 900; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 18px; }
-
-    #difficulty-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-    .diff {
-      display: flex; flex-direction: column; gap: 2px; align-items: center;
-      padding: 12px 6px; border-radius: var(--radius-md);
-      border: 2px solid var(--line); background: var(--bg);
-      text-align: center; transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
-    }
-    .diff:hover { border-color: color-mix(in srgb, var(--primary) 60%, var(--line)); }
-    .diff:active { transform: scale(0.97); }
-    .diff strong { font-size: 1rem; font-weight: 900; }
-    .diff span { font-size: 0.74rem; color: var(--text-soft); font-weight: 700; }
-    .diff.active { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 24%, var(--card)); }
-
-    .score-row {
-      display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; font-weight: 700;
-    }
-    .score-row:last-child { border-bottom: none; }
-    .score-row span:nth-child(2) { color: var(--text-soft); font-variant-numeric: tabular-nums; }
-    .score-row strong {
-      font-weight: 900; font-variant-numeric: tabular-nums;
-      background: var(--mint); color: var(--ink); padding: 2px 12px; border-radius: 999px;
-    }
 
     /* ------------------------------------------------------------- partie */
 
@@ -436,15 +402,27 @@
     .result-grid .label { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
     .result-grid .value { font-size: 1.8rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; }
 
-    .stores { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
-    .stores a {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 22px; border-radius: 999px; font-weight: 900; font-size: 0.95rem;
-      background: var(--text); color: var(--bg);
-      transition: transform 0.12s ease;
+    /* Bloc « disponible sur mobile » : même composant (#mobile-cta) sous la
+       victoire et dans le menu une fois la grille du jour terminée. */
+    .card.mobile-cta {
+      text-align: center;
+      background:
+        radial-gradient(110% 90% at 0% 0%, color-mix(in srgb, var(--mint) 55%, transparent), transparent 60%),
+        radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--lavender) 55%, transparent), transparent 60%),
+        var(--card);
+      box-shadow: var(--shadow), inset 0 0 0 2px color-mix(in srgb, var(--lavender) 45%, transparent);
     }
+    .mobile-cta .cta-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      box-shadow: var(--shadow-sm); margin: 0 auto 12px; display: block;
+    }
+    .card.mobile-cta h2 { font-size: 1.45rem; letter-spacing: -0.01em; }
+    .mobile-cta p { max-width: 44ch; margin: 6px auto 0; }
+    /* Badges officiels, jamais recolorés : seule la hauteur est fixée. */
+    .stores { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+    .stores a { display: inline-block; border-radius: 10px; transition: transform 0.12s ease; }
     .stores a:hover { transform: translateY(-2px); }
-    .stores a.play { background: #0d9488; color: #fff; }
+    .stores img { display: block; height: 52px; width: auto; }
 
     [hidden] { display: none !important; }
 
@@ -452,7 +430,6 @@
 
     @media (min-width: 900px) {
       .wrap { max-width: 980px; padding-top: 28px; }
-      .menu-grid { grid-template-columns: 1fr 1fr; }
       .tiles span { width: 46px; height: 46px; font-size: 1.35rem; }
 
       /* La grille à gauche, les mots à droite : tout tient sans défiler. */
@@ -462,12 +439,16 @@
       }
       .board-panel { width: min(640px, calc(100dvh - 300px)); max-width: none; min-width: 360px; }
 
-      /* Le défi du jour occupe la hauteur de sa voisine : une mini-grille
-         décorative comble le vide, le bouton descend en bas. */
-      .card.daily { display: flex; flex-direction: column; }
-      .card.daily .mini { display: grid; }
-      .card.daily .btn { margin-top: auto; }
-      .card.daily .pill { align-self: flex-start; }
+      /* La grille du jour, seule carte du menu, prend toute la largeur : le
+         texte et le bouton à gauche, une mini-grille décorative à droite. */
+      .card.daily {
+        display: grid; grid-template-columns: 1fr 260px;
+        column-gap: 40px; align-content: start; padding: 32px 36px;
+      }
+      .card.daily > * { grid-column: 1; }
+      .card.daily .mini { display: grid; grid-column: 2; grid-row: 1 / span 6; align-self: center; margin: 0; }
+      .card.daily .pill { justify-self: start; }
+      .card.daily .btn { justify-self: start; width: auto; min-width: 260px; }
 
       /* La barre de jeu prend la largeur de la grille et de la liste. */
       #board { width: fit-content; margin: 0 auto; }
@@ -536,34 +517,23 @@
         <h1 data-i18n="seo.h1">Mots mêlés en ligne</h1>
         <p class="muted" data-i18n="seo.intro">Mêliz est un jeu de mots mêlés gratuit — aussi
           appelé mots cachés — qui se joue en ligne, directement dans votre navigateur : pas de
-          téléchargement, pas d’inscription. Relevez le défi du jour ou composez votre partie
-          parmi neuf thèmes et trois niveaux de difficulté.</p>
+          téléchargement, pas d’inscription. Chaque jour, une nouvelle grille vous attend, la même
+          pour tous les joueurs. Pour jouer davantage, l’application iOS et Android propose des
+          grilles à volonté.</p>
       </header>
 
       <div class="menu-grid">
       <section class="card daily">
-        <span class="pill" data-i18n="menu.daily">Défi du jour</span>
+        <span class="pill" data-i18n="menu.daily">Grille du jour</span>
         <h2 id="daily-theme">—</h2>
         <p class="muted" id="daily-status"></p>
         <p class="muted" id="daily-streak" hidden></p>
         <div class="mini" aria-hidden="true"><span class="on">C</span><span class="on">H</span><span class="on">A</span><span class="on">T</span><span>K</span><span>Z</span><span class="on2">L</span><span class="on2">O</span><span class="on2">U</span><span class="on2">P</span><span>V</span><span>A</span><span>E</span><span>Z</span><span>R</span><span>L</span><span>N</span><span>M</span><span>X</span><span>I</span><span>G</span><span>R</span><span>D</span><span>S</span></div>
-        <button class="btn" id="daily-play" type="button">Jouer</button>
+        <button class="btn" id="daily-play" type="button" data-i18n="menu.play">Jouer</button>
       </section>
-
-      <section class="card">
-        <h2 data-i18n="menu.free">Partie libre</h2>
-        <label class="field" for="theme-select" data-i18n="menu.theme">Thème</label>
-        <select id="theme-select"></select>
-        <span class="field" data-i18n="menu.difficulty">Difficulté</span>
-        <div id="difficulty-list"></div>
-        <button class="btn" id="free-play" type="button" data-i18n="menu.play">Jouer</button>
-      </section>
+      <!-- Grille du jour terminée : main.js y place le bloc #mobile-cta. -->
+      <div id="menu-cta-slot"></div>
       </div>
-
-      <section class="card">
-        <h2 data-i18n="menu.scores">Meilleurs scores</h2>
-        <div id="scores"></div>
-      </section>
 
       <!-- Contenu éditorial : décrit le jeu pour les visiteurs arrivant par
            recherche, et donne aux moteurs un texte à indexer là où le jeu
@@ -572,34 +542,38 @@
         <h2 data-i18n="seo.how_title">Comment jouer aux mots mêlés</h2>
         <p data-i18n="seo.how_body">Chaque grille cache une liste de mots à retrouver. Faites
           glisser le doigt ou la souris de la première à la dernière lettre pour valider un mot.
-          Les mots se lisent horizontalement, verticalement et en diagonale — et dans les deux
-          sens dès le niveau moyen. Le chronomètre tourne : plus vous êtes rapide, plus le score
-          est élevé.</p>
+          Les mots se lisent horizontalement, verticalement et en diagonale, parfois à l’envers.
+          Le chronomètre tourne : plus vous êtes rapide, plus le score est élevé.</p>
 
-        <h2 data-i18n="seo.themes_title">Neuf thèmes de grilles</h2>
-        <p data-i18n="seo.themes_body">Animaux, fruits, pays, sports, couleurs, métiers, espace,
-          musique et transport : chaque thème puise dans sa propre liste de mots, en français
-          comme en anglais. Le défi du jour propose à tout le monde la même grille, renouvelée
-          chaque jour à minuit.</p>
+        <h2 data-i18n="seo.themes_title">Une grille par jour</h2>
+        <p data-i18n="seo.themes_body">Chaque jour à minuit, une nouvelle grille de 12 × 12 cache
+          dix mots, sur un thème qui change d’un jour à l’autre : animaux, fruits, pays, sports,
+          couleurs ou métiers. Elle est la même pour tous les joueurs et se joue une fois par jour.
+          Une fois terminée, rendez-vous le lendemain, ou continuez sur l’application Mêliz.</p>
 
         <h2 data-i18n="seo.faq_title">Questions fréquentes</h2>
         <dl class="faq">
           <dt data-i18n="seo.q1">Le jeu est-il gratuit ?</dt>
           <dd data-i18n="seo.a1">Oui, entièrement gratuit et sans inscription. Aucune donnée n’est
-            envoyée à un serveur : vos scores restent dans votre navigateur.</dd>
+            envoyée à un serveur : votre série reste dans votre navigateur.</dd>
 
           <dt data-i18n="seo.q2">Faut-il télécharger quelque chose ?</dt>
           <dd data-i18n="seo.a2">Non. La partie se lance directement dans le navigateur, sur
             ordinateur, tablette ou téléphone.</dd>
 
-          <dt data-i18n="seo.q3">Qu’est-ce que le défi du jour ?</dt>
+          <dt data-i18n="seo.q3">Qu’est-ce que la grille du jour ?</dt>
           <dd data-i18n="seo.a3">Une grille unique, identique pour tous les joueurs, renouvelée
             chaque jour. Terminez-la plusieurs jours d’affilée pour faire grimper votre série.</dd>
 
+          <dt data-i18n="seo.q5">Puis-je jouer plusieurs grilles par jour ?</dt>
+          <dd data-i18n="seo.a5">La version web propose une seule grille par jour. Pour enchaîner
+            les parties, les applications iOS et Android offrent des grilles à volonté, au thème et
+            à la difficulté de votre choix.</dd>
+
           <dt data-i18n="seo.q4">Puis-je jouer hors connexion ?</dt>
           <dd data-i18n="seo.a4">La version web nécessite une connexion pour charger la page. Les
-            applications iOS et Android fonctionnent hors ligne et ajoutent le mode histoire, les
-            statistiques et les succès.</dd>
+            applications iOS et Android fonctionnent hors ligne et ajoutent des grilles à volonté,
+            le mode histoire, les statistiques et les succès.</dd>
         </dl>
 
         <p class="muted"><a href="../../apps/meliz.html" data-i18n="seo.more">En savoir plus sur
@@ -668,22 +642,25 @@
             <span class="label" data-i18n="victory.score">Score</span>
             <span class="value" id="victory-score">0</span>
           </div>
-          <div id="victory-streak-row" hidden>
+          <div>
             <span class="label" data-i18n="victory.streak">Série</span>
             <span class="value" id="victory-streak">0</span>
           </div>
         </div>
-        <button class="btn" id="victory-replay" type="button" data-i18n="victory.replay">Rejouer</button>
-        <button class="btn ghost" id="share" type="button" data-i18n="victory.share">Partager</button>
+        <button class="btn" id="share" type="button" data-i18n="victory.share">Partager</button>
         <button class="btn ghost" id="victory-menu" type="button" data-i18n="victory.menu">Menu</button>
       </section>
 
-      <section class="card">
-        <h2 data-i18n="cta.title">Envie d’aller plus loin ?</h2>
-        <p class="muted" data-i18n="cta.sub"></p>
+      <!-- Composant unique : main.js le déplace dans #menu-cta-slot quand la
+           grille du jour est déjà terminée. -->
+      <section class="card mobile-cta" id="mobile-cta">
+        <img class="cta-icon" src="../../assets/meliz-icon.png" alt="" width="72" height="72" />
+        <h2 data-i18n="cta.title">Mêliz est disponible sur mobile</h2>
+        <p class="muted" data-i18n="cta.sub">Des grilles à volonté, au thème et à la difficulté de
+          votre choix, le mode histoire et ses 270 niveaux, et le jeu hors ligne.</p>
         <div class="stores" data-app="meliz">
-          <a href="https://apps.apple.com/fr/app/m%C3%AAliz-mots-m%C3%AAl%C3%A9s-cach%C3%A9s/id6767558990" target="_blank" rel="noopener">App Store</a>
-          <a class="play" href="https://play.google.com/store/apps/details?id=com.appcraft31.meliz" target="_blank" rel="noopener">Google Play</a>
+          <a href="https://apps.apple.com/fr/app/m%C3%AAliz-mots-m%C3%AAl%C3%A9s-labymel/id6767558990" target="_blank" rel="noopener"><img src="/assets/app-store-badge.svg" alt="Télécharger Mêliz dans l’App Store" data-i18n-alt="cta.appstore_alt" width="156" height="52" /></a>
+          <a href="https://play.google.com/store/apps/details?id=com.appcraft31.meliz" target="_blank" rel="noopener"><img src="/assets/google-play-badge.svg" alt="Disponible sur Google Play" data-i18n-alt="cta.play_alt" width="176" height="52" /></a>
         </div>
       </section>
     </main>
@@ -702,7 +679,7 @@
         "name": "Mêliz — mots mêlés en ligne",
         "alternateName": "Mêliz",
         "url": "https://appcraft31.app/play/meliz/",
-        "description": "Jeu de mots mêlés gratuit jouable dans le navigateur : défi du jour, neuf thèmes et trois niveaux de difficulté, sans téléchargement ni inscription.",
+        "description": "Jeu de mots mêlés gratuit jouable dans le navigateur : une nouvelle grille chaque jour, la même pour tous les joueurs, sans téléchargement ni inscription.",
         "image": "https://appcraft31.app/assets/meliz-icon.png",
         "inLanguage": ["fr", "en"],
         "genre": ["Jeu de mots", "Puzzle", "Mots mêlés"],
@@ -731,7 +708,7 @@
           {
             "@type": "Question",
             "name": "Le jeu de mots mêlés est-il gratuit ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Oui, entièrement gratuit et sans inscription. Aucune donnée n'est envoyée à un serveur : vos scores restent dans votre navigateur." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui, entièrement gratuit et sans inscription. Aucune donnée n'est envoyée à un serveur : votre série reste dans votre navigateur." }
           },
           {
             "@type": "Question",
@@ -740,13 +717,18 @@
           },
           {
             "@type": "Question",
-            "name": "Qu'est-ce que le défi du jour ?",
+            "name": "Qu'est-ce que la grille du jour ?",
             "acceptedAnswer": { "@type": "Answer", "text": "Une grille unique, identique pour tous les joueurs, renouvelée chaque jour. Terminez-la plusieurs jours d'affilée pour faire grimper votre série." }
           },
           {
             "@type": "Question",
+            "name": "Peut-on jouer plusieurs grilles de mots mêlés par jour ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "La version web propose une seule grille par jour. Pour enchaîner les parties, les applications iOS et Android offrent des grilles à volonté, au thème et à la difficulté de votre choix." }
+          },
+          {
+            "@type": "Question",
             "name": "Peut-on jouer aux mots mêlés hors connexion ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "La version web nécessite une connexion pour charger la page. Les applications iOS et Android fonctionnent hors ligne et ajoutent le mode histoire, les statistiques et les succès." }
+            "acceptedAnswer": { "@type": "Answer", "text": "La version web nécessite une connexion pour charger la page. Les applications iOS et Android fonctionnent hors ligne et ajoutent des grilles à volonté, le mode histoire, les statistiques et les succès." }
           }
         ]
       }
