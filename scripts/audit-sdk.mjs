@@ -36,8 +36,8 @@ const SOURCES = {
   elastichero: join('Multistore', 'Elastic_Hero'),
   // Ding! 2.0 (Unity, dépôt `ding-unity`) ; la 1.0 Flutter est dans Archives/Ding/flutter.
   ding: join('Multistore', 'Ding'),
-  // Glowmi 3.x : le jeu Unity, embarqué sur iOS par l'app hôte d'AppStore/Glowmi.
-  glowmi: join('Multistore', 'Glowmi', 'unity'),
+  // Glowmi 3.x : le jeu Unity, embarqué sur iOS par l'app hôte (Multistore/Glowmi/Glowmi_iOS).
+  glowmi: join('Multistore', 'Glowmi', 'Glowmi_Unity', 'unity'),
   zellige: join('Multistore', 'Zellige'),
   pixelcraft: join('Multistore', 'pixel_art'),
   remindo: join('Multistore', 'Remindo'),
