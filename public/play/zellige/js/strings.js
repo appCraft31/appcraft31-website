@@ -3,8 +3,9 @@
  * Expert et les trois règles reprennent ceux de l'app (lib/l10n/app_fr.arb).
  */
 
-const STRINGS = {
+export const STRINGS = {
   fr: {
+    'seo.guide_rules': 'Règles du Tectonic (Suguru) et techniques de résolution',
     'seo.h1': 'Tectonic en ligne',
     'seo.intro': 'Le Tectonic — aussi appelé Suguru — se joue ici gratuitement, dans le navigateur, sans téléchargement ni inscription : une grille 12×12 par jour, la même pour tous. Des blocs, des chiffres de 1 à 5 à poser par pure déduction : chaque grille a une solution unique, jamais besoin de deviner.',
     'seo.how_title': 'Comment jouer au Tectonic',
@@ -17,7 +18,7 @@ const STRINGS = {
     'seo.tip3_t': 'Les notes :',
     'seo.tip3': 'dans un bloc de deux cases, notez « 1 2 » partout ; dès qu’une des deux touche un 1, elle porte le 2.',
     'seo.daily_title': 'La grille du jour',
-    'seo.daily_body': 'Chaque jour, une grille 12×12 de niveau Expert, la même pour tous les joueurs, sur ce site comme dans l’app Zellige. Elle se joue une fois et change à minuit, à votre heure. Terminez-la plusieurs jours d’affilée pour faire grimper votre série. Le mode histoire, dont les grilles grandissent du 5×5 jusqu’au 12×12, est dans l’app.',
+    'seo.daily_body': 'Chaque jour, une grille 12×12 de niveau Expert, la même pour tous les joueurs du site. Elle se joue une fois et change à minuit, à votre heure. Terminez-la plusieurs jours d’affilée pour faire grimper votre série. Le mode histoire, dont les grilles grandissent du 5×5 jusqu’au 12×12, est dans l’app.',
     'seo.faq_title': 'Questions fréquentes',
     'seo.q1': 'Tectonic, Suguru : quelle différence ?',
     'seo.a1': 'Aucune : Suguru est le nom japonais d’origine du jeu, Tectonic celui sous lequel on le trouve dans les magazines de jeux en France et en Belgique.',
@@ -30,7 +31,7 @@ const STRINGS = {
     'seo.more': 'En savoir plus sur l’application Zellige',
     'back.site': 'Retour au site',
     'menu.daily': 'Grille du jour',
-    'menu.daily_sub': 'Une seule grille par jour, la même que dans l’app et pour tout le monde. La suivante arrive à minuit.',
+    'menu.daily_sub': 'Une seule grille par jour, la même pour tout le monde. La suivante arrive à minuit.',
     'menu.daily_done': 'Grille du jour terminée en {time} — nouvelle grille demain',
     'menu.daily_todo': 'À faire',
     'menu.daily_resume': 'En cours',
@@ -77,6 +78,7 @@ const STRINGS = {
     'mobile.play_alt': 'Disponible sur Google Play',
   },
   en: {
+    'seo.guide_rules': 'Tectonic (Suguru) rules and solving techniques',
     'seo.h1': 'Tectonic online',
     'seo.intro': 'Tectonic — also known as Suguru — is free to play here, right in your browser, with nothing to download and no sign-up: one 12×12 grid a day, the same for everyone. Blocks, digits from 1 to 5 to place by pure deduction: every grid has a single solution, so you never need to guess.',
     'seo.how_title': 'How to play Tectonic',
@@ -89,7 +91,7 @@ const STRINGS = {
     'seo.tip3_t': 'Notes:',
     'seo.tip3': 'in a two-cell block, note “1 2” in both; as soon as one of them touches a 1, it holds the 2.',
     'seo.daily_title': 'The daily grid',
-    'seo.daily_body': 'Every day brings one 12×12 Expert grid, the same for every player, on this site and in the Zellige app. You play it once, and it changes at midnight, your time. Solve it several days in a row to build your streak. Story mode, whose grids grow from 5×5 up to 12×12, is in the app.',
+    'seo.daily_body': 'Every day brings one 12×12 Expert grid, the same for every player on this site. You play it once, and it changes at midnight, your time. Solve it several days in a row to build your streak. Story mode, whose grids grow from 5×5 up to 12×12, is in the app.',
     'seo.faq_title': 'Frequently asked questions',
     'seo.q1': 'Tectonic, Suguru: what is the difference?',
     'seo.a1': 'None: Suguru is the game’s original Japanese name, Tectonic the one it goes by in puzzle magazines in France and Belgium.',
@@ -102,7 +104,7 @@ const STRINGS = {
     'seo.more': 'Learn more about the Zellige app',
     'back.site': 'Back to site',
     'menu.daily': 'Daily grid',
-    'menu.daily_sub': 'A single grid a day, the same as in the app and for everyone. The next one arrives at midnight.',
+    'menu.daily_sub': 'A single grid a day, the same for everyone. The next one arrives at midnight.',
     'menu.daily_done': 'Daily grid solved in {time} — new grid tomorrow',
     'menu.daily_todo': 'To do',
     'menu.daily_resume': 'In progress',
@@ -153,6 +155,9 @@ const STRINGS = {
 export function detectLanguage() {
   const param = new URLSearchParams(location.search).get('lang');
   if (param && STRINGS[param]) return param;
+  // Version statique d'une langue (`en.html`, écrite par scripts/build-play-locales.mjs).
+  const forced = document.documentElement.dataset.lang;
+  if (forced && STRINGS[forced]) return forced;
   const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
   return STRINGS[nav] ? nav : 'en';
 }

@@ -1,3 +1,13 @@
+# appcraft31.app — tout le site public est ouvert à l'exploration.
+#
+# Recherche par IA : OAI-SearchBot (ChatGPT Search) est autorisé explicitement.
+# Entraînement : GPTBot et les autres robots suivent la règle générale (*),
+# inchangée depuis l'origine du site ; ce fichier ne la modifie pas.
+# Les pages internes non listées portent un `noindex` dans leur HTML.
+
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: *
 Allow: /
 

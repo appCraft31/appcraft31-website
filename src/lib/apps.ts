@@ -5,7 +5,7 @@
  */
 
 import type { AppData } from './types';
-import { tintaPlayUrls } from './play';
+import { playUrls, tintaPlayUrls } from './play';
 
 export const APPS: AppData[] = [
   /* Ghost Hunt — sur Google Play (com.appcraft31.ghosthunt, Unity 6) et, depuis
@@ -199,7 +199,7 @@ export const APPS: AppData[] = [
     store: {
       ios: 'https://apps.apple.com/fr/app/zellige-tectonic-suguru/id6806969470',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.zellige',
-      web: '/play/zellige/',
+      web: playUrls('zellige'),
     },
     icon: '/assets/icons/zellige.svg',
     // Captures de la version Unity (`Zellige.Editor.Captures.StoreShots`, fr, iPhone 1320×2868).
@@ -334,7 +334,7 @@ export const APPS: AppData[] = [
     store: {
       ios: 'https://apps.apple.com/fr/app/binero-sudoku-binaire/id6782013644',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.binero',
-      web: '/play/binero/',
+      web: playUrls('binero'),
     },
     icon: '/assets/icons/binero.svg',
     // Captures de la version Unity 2.2 (pilote `ScreenshotDriver`, simulateur iPhone, fr).
@@ -509,7 +509,7 @@ export const APPS: AppData[] = [
     store: {
       ios: 'https://apps.apple.com/fr/app/m%C3%AAliz-mots-m%C3%AAl%C3%A9s-labymel/id6767558990',
       android: 'https://play.google.com/store/apps/details?id=com.appcraft31.meliz',
-      web: '/play/meliz/',
+      web: playUrls('meliz'),
     },
     icon: '/assets/meliz-icon.webp',
     // Captures de la 3.0 Unity (`Tools/unity.sh Meliz.Editor.Captures.Store`, fr, iPhone), 29/11/2026.

@@ -13,14 +13,17 @@
     "update:versions": "node scripts/update-store-versions.mjs",
     "check:content": "node scripts/check-content.mjs",
     "audit:sdk": "node scripts/audit-sdk.mjs",
-    "verify": "npm run build && npm run check:urls && npm run check:content && npm run check:claims && npm run check:seo && npm run check:lang && npm run check:binero && npm run check:zellige",
+    "verify": "npm run check:play && npm run build && npm run check:urls && npm run check:content && npm run check:claims && npm run check:seo && npm run check:lang && npm run check:binero && npm run check:zellige && npm run check:guides",
     "check:live": "node scripts/check-live.mjs",
     "check:claims": "node scripts/check-claims.mjs",
     "check:clickable": "node scripts/check-clickable.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:lang": "node scripts/check-lang.mjs",
     "check:binero": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-binero-daily.mjs",
-    "check:zellige": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-zellige-daily.mjs"
+    "check:zellige": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-zellige-daily.mjs",
+    "check:guides": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-guides.mjs",
+    "build:play": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-play-locales.mjs",
+    "check:play": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-play-locales.mjs --check"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

@@ -24,3 +24,13 @@ export const TINTA_APP_STORE = 'https://apps.apple.com/app/id6787122341';
 
 /** Fiche Google Play de Tinta (en ligne, vérifié le 4 décembre 2026). */
 export const TINTA_GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.appcraft31.tinta';
+
+/**
+ * Adresses d'un jeu web statique (`public/play/<jeu>/`) : la page française
+ * d'origine, et la version anglaise écrite par `scripts/build-play-locales.mjs`
+ * — servie aussi aux langues que le jeu ne parle pas.
+ */
+export function playUrls(game: 'binero' | 'zellige' | 'meliz'): Record<Lang, string> {
+  const en = `/play/${game}/en.html`;
+  return { fr: `/play/${game}/`, en, ja: en, ko: en, es: en, de: en };
+}

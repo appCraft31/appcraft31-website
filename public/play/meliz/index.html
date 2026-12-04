@@ -5,8 +5,14 @@
   <!-- Sans la barre finale, « js/main.js » et « data/… » se résolvent sous /play/
        et répondent 404 : le jeu reste figé. On rejoint l'adresse canonique. -->
   <script>
-    if (!location.pathname.endsWith('/')) {
+    if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
       location.replace(location.pathname + '/' + location.search + location.hash);
+    } else if (location.pathname.endsWith('/') && new URLSearchParams(location.search).get('lang') === 'en') {
+      // Ancienne adresse anglaise (`?lang=en`) : la version anglaise a désormais sa page.
+      var params = new URLSearchParams(location.search);
+      params.delete('lang');
+      var rest = params.toString();
+      location.replace('en.html' + (rest ? '?' + rest : '') + location.hash);
     }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -15,8 +21,8 @@
   <meta name="keywords" content="mots mêlés, mots mêlés en ligne, mots mêlés gratuit, jeu de mots mêlés, mots cachés, jeux en ligne, jeu de lettres, grille de mots mêlés, word search, grille du jour" />
   <link rel="canonical" href="https://appcraft31.app/play/meliz/" />
   <link rel="alternate" hreflang="fr" href="https://appcraft31.app/play/meliz/" />
-  <link rel="alternate" hreflang="en" href="https://appcraft31.app/play/meliz/?lang=en" />
-  <link rel="alternate" hreflang="x-default" href="https://appcraft31.app/play/meliz/" />
+  <link rel="alternate" hreflang="en" href="https://appcraft31.app/play/meliz/en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://appcraft31.app/play/meliz/en.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" type="image/png" href="../../assets/meliz-icon.png" />
   <meta property="og:title" content="Mots mêlés en ligne gratuits — Jouer à Mêliz" />
@@ -494,10 +500,10 @@
   .ac31-gamebar-back{margin-inline-start:auto;color:#FFB5C5}
 </style>
 <nav class="ac31-gamebar" aria-label="AppCraft31">
-  <a class="ac31-gamebar-brand" href="/">AppCraft<i>31</i></a>
+  <a class="ac31-gamebar-brand" href="/fr.html">AppCraft<i>31</i></a>
   <span class="ac31-gamebar-sep" aria-hidden="true">/</span>
   <span>Mêliz</span>
-  <a class="ac31-gamebar-back" href="/apps/meliz.html">À propos du jeu →</a>
+  <a class="ac31-gamebar-back" href="/fr/apps/meliz.html">À propos du jeu →</a>
 </nav>
 
   <div class="wrap">
@@ -507,7 +513,7 @@
         <img src="../../assets/meliz-icon.png" alt="Mêliz" />
         <span>Mêliz</span>
       </div>
-      <a href="../../apps/meliz.html" data-i18n="back.site">Retour au site</a>
+      <a href="/fr/apps/meliz.html" data-i18n="back.site">Retour au site</a>
     </div>
 
     <!-- ------------------------------------------------------------ menu -->
@@ -576,7 +582,7 @@
             le mode histoire, les statistiques et les succès.</dd>
         </dl>
 
-        <p class="muted"><a href="../../apps/meliz.html" data-i18n="seo.more">En savoir plus sur
+        <p class="muted"><a href="/fr/apps/meliz.html" data-i18n="seo.more">En savoir plus sur
           l’application Mêliz</a></p>
       </section>
     </main>
@@ -697,8 +703,8 @@
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "AppCraft31", "item": "https://appcraft31.app/" },
-          { "@type": "ListItem", "position": 2, "name": "Mêliz", "item": "https://appcraft31.app/apps/meliz.html" },
+          { "@type": "ListItem", "position": 1, "name": "AppCraft31", "item": "https://appcraft31.app/fr.html" },
+          { "@type": "ListItem", "position": 2, "name": "Mêliz", "item": "https://appcraft31.app/fr/apps/meliz.html" },
           { "@type": "ListItem", "position": 3, "name": "Jouer en ligne", "item": "https://appcraft31.app/play/meliz/" }
         ]
       },

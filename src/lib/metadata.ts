@@ -12,10 +12,11 @@
  */
 
 import type { Metadata } from 'next';
-import { appCopy } from './app-copy';
-import { appPath, privacyPath } from './apps';
+import { appCopy, appCopyLang, appLangs } from './app-copy';
+import { appPath, getApp, privacyPath } from './apps';
+import { guideAlternates, guideUrl, type Guide, type GuideLang } from './guides';
 import { alternates, localizedUrl, translator } from './i18n';
-import { LANG_META, type AppData, type Lang } from './types';
+import { DEFAULT_LANG, LANG_META, type AppData, type Lang } from './types';
 
 const SITE_NAME = 'AppCraft31';
 
@@ -72,13 +73,34 @@ export function homeMetadata(lang: Lang): Metadata {
   };
 }
 
-/** Une page produit. */
+/**
+ * Une page produit.
+ *
+ * Seules les langues réellement rédigées entrent dans la table `hreflang`. Une
+ * adresse de repli (texte anglais sous `/ja/…`) désigne comme canonique la
+ * page dont elle reprend le texte : c'est elle qui doit être indexée.
+ */
 export function appMetadata(app: AppData, lang: Lang): Metadata {
   const copy = appCopy(app, lang);
+  const path = appPath(app);
+  const meta = base(lang, path, copy.meta.title, copy.meta.description, app.ogImage);
   return {
-    ...base(lang, appPath(app), copy.meta.title, copy.meta.description, app.ogImage),
+    ...meta,
+    alternates: {
+      canonical: localizedUrl(appCopyLang(app, lang), path),
+      languages: writtenAlternates(path, appLangs(app)),
+    },
     robots: robots(app.unlisted),
   };
+}
+
+/** Table `hreflang` restreinte aux langues rédigées ; `x-default` suit l'anglais s'il existe. */
+export function writtenAlternates(path: string, langs: Lang[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const lang of langs) out[lang] = localizedUrl(lang, path);
+  const fallback = langs.includes(DEFAULT_LANG) ? DEFAULT_LANG : langs[0];
+  if (fallback) out['x-default'] = localizedUrl(fallback, path);
+  return out;
 }
 
 /** Une politique de confidentialité. */
@@ -165,6 +187,28 @@ export function moodMetadata(
       title: copy.metaTitle,
       description: copy.metaDescription,
       images: [DEFAULT_OG_IMAGE.url],
+    },
+    robots: robots(false),
+  };
+}
+
+/** Un guide : chemin traduit, `hreflang` limité aux langues rédigées. */
+export function guideMetadata(guide: Guide, lang: GuideLang): Metadata {
+  const copy = guide.copy[lang]!;
+  const app = getApp(guide.app);
+  const url = guideUrl(guide, lang);
+  return {
+    title: copy.title,
+    description: copy.description,
+    alternates: { canonical: url, languages: guideAlternates(guide) },
+    openGraph: {
+      title: copy.title,
+      description: copy.description,
+      url,
+      siteName: SITE_NAME,
+      locale: LANG_META[lang].ogLocale,
+      type: 'article',
+      images: [app?.ogImage ? { url: app.ogImage } : DEFAULT_OG_IMAGE],
     },
     robots: robots(false),
   };

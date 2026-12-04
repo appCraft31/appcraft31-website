@@ -8,12 +8,13 @@
  *     (`referrer`, lu par la Play Console) ;
  *  2. la conserver quand le visiteur passe d'une page du site à l'autre, en
  *     la recopiant dans l'adresse du lien (rien n'est mémorisé) ;
- *  3. compter dans Vercel Web Analytics les arrivées de campagne (page
- *     virtuelle `/from/<source>/<page>`) et les clics vers les boutiques
+ *  3. compter dans Vercel Web Analytics les arrivées de campagne, de moteur
+ *     de recherche ou d'assistant IA (page virtuelle `/from/<source>/<page>`)
+ *     et les clics vers les boutiques
  *     (événement `store_click` et page virtuelle `/go/<boutique>/<app>/<source>`).
  *
- * Sans campagne dans l'adresse, les liens sont marqués `site` : cela mesure ce
- * que le site apporte de lui-même.
+ * Sans campagne ni référent reconnu, les liens sont marqués `site` : cela mesure
+ * ce que le site apporte de lui-même.
  */
 (function () {
   'use strict';
@@ -30,7 +31,57 @@
     if (value) campaign[key] = value;
   });
   var hasCampaign = !!campaign.utm_source;
-  var source = campaign.utm_source || 'site';
+
+  /*
+   * Sans campagne, la provenance se lit dans le référent : moteurs de recherche
+   * et assistants IA. ChatGPT ajoute lui-même `utm_source=chatgpt.com` aux liens
+   * qu'il cite (capté ci-dessus) ; Perplexity, Copilot, Gemini ou Claude ne
+   * laissent que leur domaine en référent. Rien n'est stocké : la provenance
+   * n'est connue que sur la page d'arrivée, et suit le visiteur par l'adresse
+   * uniquement quand elle vient d'une campagne.
+   */
+  var REFERRERS = [
+    [/(^|\.)chatgpt\.com$|(^|\.)openai\.com$/, 'chatgpt.com'],
+    [/(^|\.)perplexity\.ai$/, 'perplexity.ai'],
+    [/(^|\.)copilot\.microsoft\.com$/, 'copilot'],
+    [/(^|\.)gemini\.google\.com$/, 'gemini'],
+    [/(^|\.)claude\.ai$/, 'claude.ai'],
+    [/(^|\.)you\.com$|(^|\.)phind\.com$|(^|\.)kagi\.com$|(^|\.)mistral\.ai$/, 'ai-other'],
+    [/(^|\.)google\.[a-z.]+$/, 'google'],
+    [/(^|\.)bing\.com$/, 'bing'],
+    [/(^|\.)duckduckgo\.com$/, 'duckduckgo'],
+    [/(^|\.)ecosia\.org$|(^|\.)qwant\.com$|(^|\.)yahoo\.[a-z.]+$|(^|\.)yandex\.[a-z.]+$|(^|\.)brave\.com$/, 'search-other'],
+  ];
+  function referrerSource() {
+    var host = '';
+    try {
+      host = document.referrer ? new URL(document.referrer).hostname : '';
+    } catch (error) {
+      return '';
+    }
+    if (!host || host === location.hostname) return '';
+    for (var i = 0; i < REFERRERS.length; i++) {
+      if (REFERRERS[i][0].test(host)) return REFERRERS[i][1];
+    }
+    return 'referral';
+  }
+  var referred = hasCampaign ? '' : referrerSource();
+  var source = campaign.utm_source || referred || 'site';
+  // Lu par les jeux web pour attribuer parties commencées et terminées.
+  window.ac31Source = source;
+
+  // Famille de la provenance, pour les boutiques : les campagnes du studio sont
+  // des liens de bio (réseaux sociaux) ; ChatGPT pose aussi un `utm_source`,
+  // qui ne doit pas être compté comme un réseau social.
+  var AI = ['chatgpt.com', 'perplexity.ai', 'copilot', 'gemini', 'claude.ai', 'ai-other'];
+  var SEARCH = ['google', 'bing', 'duckduckgo', 'search-other'];
+  var family = AI.indexOf(source) >= 0 ? 'ai' : SEARCH.indexOf(source) >= 0 ? 'organic'
+    : source === 'referral' ? 'referral' : hasCampaign ? 'social' : 'website';
+  // Libellé de campagne App Store (`ct`) : `bio_<source>` pour les réseaux,
+  // `ai_<source>` / `seo_<source>` pour les assistants et les moteurs.
+  var storeCampaign = campaign.utm_campaign ||
+    (family === 'social' ? 'bio_' + source : family === 'ai' ? 'ai_' + source
+      : family === 'organic' ? 'seo_' + source : 'site');
 
   // File d'attente de Vercel Web Analytics, si son script n'est pas encore chargé.
   window.va =
@@ -41,7 +92,7 @@
 
   // Arrivée depuis une campagne : une page virtuelle `/from/<source>/<page>`,
   // lisible dans l'onglet « Pages » (le panneau UTM de Vercel est payant).
-  if (hasCampaign) {
+  if (hasCampaign || (referred && referred !== 'referral')) {
     try {
       window.va('pageview', {
         route: '/from/[source]',
@@ -91,7 +142,7 @@
       link.href =
         'https://apps.apple.com/app/apple-store/' + id +
         '?pt=' + PROVIDER_TOKEN +
-        '&ct=' + encodeURIComponent(campaign.utm_campaign || (hasCampaign ? 'bio_' + source : 'site')) +
+        '&ct=' + encodeURIComponent(storeCampaign) +
         '&mt=8';
       count('ios', appOf(link, id));
       return;
@@ -101,8 +152,8 @@
       var pkg = url.searchParams.get('id') || '';
       if (!url.searchParams.has('referrer')) {
         var referrer = new URLSearchParams();
-        referrer.set('utm_source', hasCampaign ? source : 'appcraft31.app');
-        referrer.set('utm_medium', campaign.utm_medium || (hasCampaign ? 'social' : 'website'));
+        referrer.set('utm_source', source === 'site' ? 'appcraft31.app' : source);
+        referrer.set('utm_medium', campaign.utm_medium || family);
         if (campaign.utm_campaign) referrer.set('utm_campaign', campaign.utm_campaign);
         if (campaign.utm_content) referrer.set('utm_content', campaign.utm_content);
         url.searchParams.set('referrer', referrer.toString());

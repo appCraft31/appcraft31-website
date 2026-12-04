@@ -103,10 +103,13 @@ export function StoreLinks({
       {/* Une adresse unique n'est jamais préfixée : le jeu gère lui-même sa
           langue, et `/en/play/meliz/` serait un lien mort. */}
       {web && (
-        <Link href={web} className={styles.web}>
+        // Un `<a>` et non `<Link>` : le jeu est une page statique hors de
+        // Next, et `<Link>` retirait la barre finale (`/play/binero`), ce qui
+        // imposait au jeu une redirection en JavaScript avant de charger.
+        <a href={web} className={styles.web}>
           {fr ? 'Jouer dans le navigateur' : 'Play in your browser'}
           <span aria-hidden="true">→</span>
-        </Link>
+        </a>
       )}
 
       {app.soonAlso && !(app.soonAlso === 'android' ? android : ios) && (

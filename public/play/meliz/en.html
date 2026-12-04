@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<!-- Écrit par scripts/build-play-locales.mjs depuis index.html : ne pas modifier à la main. -->
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Sans la barre finale, « js/main.js » et « data/… » se résolvent sous /play/
+       et répondent 404 : le jeu reste figé. On rejoint l'adresse canonique. -->
+  <script>
+    if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    } else if (location.pathname.endsWith('/') && new URLSearchParams(location.search).get('lang') === 'en') {
+      // Ancienne adresse anglaise (`?lang=en`) : la version anglaise a désormais sa page.
+      var params = new URLSearchParams(location.search);
+      params.delete('lang');
+      var rest = params.toString();
+      location.replace('en.html' + (rest ? '?' + rest : '') + location.hash);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Word search online for free — Mêliz daily grid, no sign-up</title>
+  <meta name="description" content="Play word search online for free: a new grid every day, the same for every player. A hidden-words game right in your browser, nothing to download, no sign-up." />
+  <link rel="canonical" href="https://appcraft31.app/play/meliz/en.html" />
+  <link rel="alternate" hreflang="fr" href="https://appcraft31.app/play/meliz/" />
+  <link rel="alternate" hreflang="en" href="https://appcraft31.app/play/meliz/en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://appcraft31.app/play/meliz/en.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" type="image/png" href="../../assets/meliz-icon.png" />
+  <meta property="og:title" content="Free online word search — play Mêliz" />
+  <meta property="og:description" content="One free word search grid a day, playable right in your browser." />
+  <meta property="og:image" content="https://appcraft31.app/assets/meliz-icon.png" />
+  <meta property="og:url" content="https://appcraft31.app/play/meliz/en.html" />
+  <meta property="og:site_name" content="AppCraft31" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free online word search — play Mêliz" />
+  <meta name="twitter:description" content="One free word search grid a day, playable right in your browser." />
+  <meta name="twitter:image" content="https://appcraft31.app/assets/meliz-icon.png" />
+  <meta name="theme-color" content="#FFF8F0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#221C2B" media="(prefers-color-scheme: dark)" />
+  <style>
+    /* Nunito, la police de l'app (res/font/nunito_variable.ttf), servie depuis
+       le site : aucune requête vers un tiers, comme le promet la FAQ. */
+    @font-face {
+      font-family: "Nunito";
+      src: url("fonts/nunito.ttf") format("truetype");
+      font-weight: 200 1000;
+      font-display: swap;
+    }
+
+    /* Palette reprise de ui/theme/Color.kt (PastelTheme). */
+    :root {
+      --bg:        #FFF8F0;
+      --card:      #FFFFFF;
+      --panel:     #FFF3E8;
+      --tile:      #FFFFFF;
+      --tile-edge: rgba(90, 74, 106, 0.10);
+      --primary:   #FFB5C5;
+      --primary-deep: #F590A8;
+      --mint:      #B8E6D3;
+      --lavender:  #C8B6E2;
+      --peach:     #FFD4B8;
+      --lemon:     #FFF1A8;
+      --ink:       #4A3C58;
+      --text:      #5A4A6A;
+      --text-soft: #8A7C97;
+      --line:      rgba(90, 74, 106, 0.10);
+      --shadow:    0 18px 40px -18px rgba(90, 74, 106, 0.28);
+      --shadow-sm: 0 6px 16px -8px rgba(90, 74, 106, 0.30);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:        #2A2438;
+        --card:      #3A3450;
+        --panel:     #332D47;
+        --tile:      #443D5D;
+        --tile-edge: rgba(0, 0, 0, 0.22);
+        --mint:      #7DC9A8;
+        --lavender:  #A88FD1;
+        --peach:     #E8A87C;
+        --lemon:     #E8D86A;
+        --text:      #F5EFFA;
+        --text-soft: #B8ACC6;
+        --line:      rgba(255, 255, 255, 0.10);
+        --shadow:    0 18px 40px -18px rgba(0, 0, 0, 0.60);
+        --shadow-sm: 0 6px 16px -8px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nunito", -apple-system, "SF Pro Rounded", BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      padding: 0 0 48px;
+      overflow-x: hidden;
+    }
+
+    /* Trois halos pastel, fixes, derrière tout. */
+    body::before, body::after, .wrap::before {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    body::before { width: 520px; height: 520px; background: var(--primary);  opacity: 0.40; top: -220px; left: -200px; }
+    body::after  { width: 520px; height: 520px; background: var(--lavender); opacity: 0.40; bottom: -240px; right: -200px; }
+    .wrap::before { width: 380px; height: 380px; background: var(--mint); opacity: 0.25; top: 40%; right: -160px; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+    button:disabled { opacity: 0.4; cursor: default; }
+    :focus-visible { outline: 3px solid var(--lavender); outline-offset: 3px; border-radius: 999px; }
+
+    .sr {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    .wrap { max-width: 640px; margin: 0 auto; padding: 18px 16px 0; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.2rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; box-shadow: var(--shadow-sm); }
+    .topbar a { color: var(--text-soft); font-weight: 700; font-size: 0.9rem; }
+    .topbar a:hover { color: var(--text); }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
+    .muted { color: var(--text-soft); font-size: 0.95rem; }
+
+    /* ----------------------------------------------------------------- menu */
+
+    .intro { margin-bottom: 22px; }
+    .intro h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+    .intro p { margin-top: 10px; max-width: 56ch; }
+
+    /* « MÊLIZ » en tuiles, comme une ligne de grille dont le mot est trouvé. */
+    .tiles { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tiles span {
+      width: 40px; height: 40px; border-radius: 11px;
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 1.2rem; color: var(--ink);
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.08), var(--shadow-sm);
+      animation: tile-in 0.5s cubic-bezier(.3,1.6,.5,1) backwards;
+    }
+    .tiles span:nth-child(1) { background: var(--primary);  animation-delay: 0.00s; }
+    .tiles span:nth-child(2) { background: var(--peach);    animation-delay: 0.06s; }
+    .tiles span:nth-child(3) { background: var(--lemon);    animation-delay: 0.12s; }
+    .tiles span:nth-child(4) { background: var(--mint);     animation-delay: 0.18s; }
+    .tiles span:nth-child(5) { background: var(--lavender); animation-delay: 0.24s; }
+    @keyframes tile-in { from { transform: translateY(10px) scale(0.6); opacity: 0; } }
+
+    .menu-grid { display: grid; gap: 16px; margin-bottom: 16px; }
+    .menu-grid .card { margin-bottom: 0; }
+    #menu-cta-slot:empty { display: none; }
+
+    .card.daily {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--primary) 45%, transparent), transparent 60%),
+        radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--peach) 40%, transparent), transparent 60%),
+        var(--card);
+    }
+    .card.daily h2 { font-size: 1.7rem; letter-spacing: -0.01em; }
+    .mini {
+      display: none; grid-template-columns: repeat(6, 1fr); gap: 5px;
+      width: min(100%, 300px); margin: 18px 0 22px;
+    }
+    .mini span {
+      aspect-ratio: 1; border-radius: 9px; display: grid; place-items: center;
+      background: var(--tile); color: var(--text); font-weight: 800; font-size: 1rem;
+      box-shadow: inset 0 0 0 1px var(--line), inset 0 -2px 0 var(--tile-edge);
+    }
+    .mini span.on { background: var(--mint); color: var(--ink); }
+    .mini span.on2 { background: var(--primary); color: var(--ink); }
+    #daily-streak { font-weight: 800; color: var(--text); }
+
+    .seo { color: var(--text-soft); font-size: 0.95rem; }
+    .seo h2 { color: var(--text); margin-top: 20px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p { margin-top: 6px; }
+    .seo dt { font-weight: 800; color: var(--text); margin-top: 14px; }
+    .seo dd { margin-top: 4px; }
+    .seo a { text-decoration: underline; text-underline-offset: 3px; }
+
+    .pill {
+      display: inline-block; padding: 5px 13px; border-radius: 999px;
+      background: var(--lemon); color: var(--ink);
+      font-size: 0.78rem; font-weight: 900; margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Bouton « en relief » : l'ombre pleine sous le bouton s'écrase au clic. */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 22px; border-radius: 999px; font-weight: 900; font-size: 1.05rem;
+      background: var(--primary); color: var(--ink);
+      box-shadow: 0 5px 0 var(--primary-deep), 0 14px 24px -12px var(--primary-deep);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      width: 100%; margin-top: 18px;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--primary-deep); }
+    .btn.ghost {
+      background: transparent; color: var(--text); font-size: 1rem;
+      box-shadow: inset 0 0 0 2px var(--line); margin-top: 10px;
+    }
+    .btn.ghost:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--line); }
+
+    /* ------------------------------------------------------------- partie */
+
+    .hud { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .hud .spacer { flex: 1; }
+    .chip, .round {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 48px; border-radius: 999px; color: var(--ink);
+      font-weight: 900; font-size: 1.05rem; font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sm);
+    }
+    .chip { padding: 0 18px; }
+    .chip svg, .round svg { width: 20px; height: 20px; flex: none; }
+    .chip.timer { background: var(--peach); }
+    .chip.progress { background: var(--mint); }
+    .round { width: 48px; position: relative; transition: transform 0.12s ease, filter 0.12s ease; }
+    .round:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
+    .round:active:not(:disabled) { transform: scale(0.93); }
+    .round.quit  { background: var(--card); color: var(--text); }
+    .round.hint  { background: var(--lemon); }
+    .round.pause { background: var(--lavender); }
+    .round.pause .icon-play { display: none; }
+    .round.pause.is-paused .icon-pause { display: none; }
+    .round.pause.is-paused .icon-play { display: block; }
+    #hint-count {
+      position: absolute; top: -4px; right: -4px;
+      min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+      display: grid; place-items: center;
+      background: var(--primary); color: var(--ink);
+      font-size: 0.72rem; font-weight: 900; box-shadow: 0 0 0 2px var(--bg);
+    }
+    .round.hint:disabled #hint-count { display: none; }
+
+    #board-title {
+      text-align: center; font-size: 1.5rem; font-weight: 900;
+      color: var(--text); margin-bottom: 16px; letter-spacing: -0.01em;
+    }
+
+    .board-layout { display: grid; gap: 18px; justify-items: center; }
+
+    .board-panel {
+      width: 100%; max-width: max(300px, calc(100dvh - 250px));
+      padding: 8px; border-radius: 24px;
+      background: color-mix(in srgb, var(--panel) 85%, transparent);
+      box-shadow: var(--shadow);
+    }
+
+    .grid-wrap { position: relative; aspect-ratio: 1; touch-action: none; container-type: inline-size; }
+
+    /* Pas de padding : le pas d'une cellule vaut exactement largeur/size, ce
+       dont dépend la conversion pointeur → cellule (cf. ui.js). La marge
+       visuelle vient des bordures transparentes des cellules. */
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-size, 12), 1fr);
+      width: 100%; height: 100%;
+      touch-action: none;
+      user-select: none; -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    /* Pas de `gap` : la conversion pointeur → cellule suppose un pas régulier
+       de largeur/size. L'espacement passe par une bordure transparente ; l'ombre
+       intérieure (tracée dans la zone de fond) dessine la tuile. */
+    .cell {
+      display: flex; align-items: center; justify-content: center;
+      border: 3px solid transparent;
+      background-clip: padding-box;
+      background-color: var(--tile);
+      box-shadow: inset 0 0 0 1px var(--line), inset 0 -3px 0 var(--tile-edge);
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: calc(100cqw / var(--grid-size, 12) * 0.46);
+      color: var(--text);
+      transition: background-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+    }
+    #grid.dense .cell { border-width: 2px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line), inset 0 -2px 0 var(--tile-edge); }
+    #grid .loading { grid-column: 1 / -1; align-self: center; text-align: center; }
+
+    @media (hover: hover) {
+      .cell:hover { background-color: color-mix(in srgb, var(--lavender) 28%, var(--tile)); }
+    }
+    .cell.selected {
+      background-color: var(--lavender); color: var(--ink);
+      transform: scale(1.06);
+    }
+    .cell.hinted {
+      background-color: var(--lemon); color: var(--ink);
+      animation: hint-glow 1.2s ease-in-out infinite;
+    }
+    .cell.found {
+      color: var(--ink);
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.10);
+      animation: found-pop 0.42s cubic-bezier(.3,1.6,.5,1);
+    }
+    .cell.accent-primary  { background-color: var(--primary); }
+    .cell.accent-mint     { background-color: var(--mint); }
+    .cell.accent-lavender { background-color: var(--lavender); }
+    .cell.accent-peach    { background-color: var(--peach); }
+    .cell.accent-lemon    { background-color: var(--lemon); }
+
+    @keyframes found-pop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    @keyframes hint-glow {
+      50% { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--peach) 80%, transparent); }
+    }
+
+    #selection-line {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    #selection-line line { stroke: color-mix(in srgb, var(--lavender) 45%, transparent); }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    #grid.shake { animation: shake 0.3s ease; }
+
+    .words-panel { width: 100%; max-width: 640px; }
+    .words-panel h3 {
+      font-size: 0.78rem; font-weight: 900; color: var(--text-soft);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      text-align: center; margin-bottom: 10px;
+    }
+    #words { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .word {
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--card); box-shadow: var(--shadow-sm);
+      font-weight: 800; font-size: 0.92rem; letter-spacing: 0.06em;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .word.found {
+      text-decoration: line-through; text-decoration-thickness: 2px;
+      color: var(--ink); opacity: 0.75; box-shadow: none;
+    }
+    .word.accent-primary  { background: var(--primary); }
+    .word.accent-mint     { background: var(--mint); }
+    .word.accent-lavender { background: var(--lavender); }
+    .word.accent-peach    { background: var(--peach); }
+    .word.accent-lemon    { background: var(--lemon); }
+
+    #board.paused #grid { filter: blur(8px); }
+    #pause-overlay {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--bg) 60%, transparent);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      cursor: pointer;
+    }
+    #pause-overlay span {
+      background: var(--card); box-shadow: var(--shadow);
+      padding: 18px 30px; border-radius: 999px;
+      font-weight: 900; font-size: 1.25rem;
+    }
+
+    /* ----------------------------------------------------------- victoire */
+
+    #victory { text-align: center; }
+    #victory .card:first-child { animation: card-in 0.5s cubic-bezier(.3,1.4,.5,1); }
+    #victory .card:first-child h2 { font-size: 2.3rem; letter-spacing: -0.02em; }
+    @keyframes card-in { from { transform: translateY(16px) scale(0.96); opacity: 0; } }
+    .result-grid {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+      margin: 20px 0 6px;
+    }
+    .result-grid > div {
+      display: flex; flex-direction: column; min-width: 104px;
+      padding: 12px 18px; border-radius: var(--radius-md); color: var(--ink);
+    }
+    .result-grid > div:nth-child(1) { background: var(--peach); }
+    .result-grid > div:nth-child(2) { background: var(--mint); }
+    .result-grid > div:nth-child(3) { background: var(--lemon); }
+    .result-grid .label { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+    .result-grid .value { font-size: 1.8rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; }
+
+    /* Bloc « disponible sur mobile » : même composant (#mobile-cta) sous la
+       victoire et dans le menu une fois la grille du jour terminée. */
+    .card.mobile-cta {
+      text-align: center;
+      background:
+        radial-gradient(110% 90% at 0% 0%, color-mix(in srgb, var(--mint) 55%, transparent), transparent 60%),
+        radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--lavender) 55%, transparent), transparent 60%),
+        var(--card);
+      box-shadow: var(--shadow), inset 0 0 0 2px color-mix(in srgb, var(--lavender) 45%, transparent);
+    }
+    .mobile-cta .cta-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      box-shadow: var(--shadow-sm); margin: 0 auto 12px; display: block;
+    }
+    .card.mobile-cta h2 { font-size: 1.45rem; letter-spacing: -0.01em; }
+    .mobile-cta p { max-width: 44ch; margin: 6px auto 0; }
+    /* Badges officiels, jamais recolorés : seule la hauteur est fixée. */
+    .stores { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+    .stores a { display: inline-block; border-radius: 10px; transition: transform 0.12s ease; }
+    .stores a:hover { transform: translateY(-2px); }
+    .stores img { display: block; height: 52px; width: auto; }
+
+    [hidden] { display: none !important; }
+
+    /* --------------------------------------------------------- grand écran */
+
+    @media (min-width: 900px) {
+      .wrap { max-width: 980px; padding-top: 28px; }
+      .tiles span { width: 46px; height: 46px; font-size: 1.35rem; }
+
+      /* La grille à gauche, les mots à droite : tout tient sans défiler. */
+      .board-layout {
+        grid-template-columns: auto 260px; justify-content: center;
+        align-items: start; justify-items: stretch;
+      }
+      .board-panel { width: min(640px, calc(100dvh - 300px)); max-width: none; min-width: 360px; }
+
+      /* La grille du jour, seule carte du menu, prend toute la largeur : le
+         texte et le bouton à gauche, une mini-grille décorative à droite. */
+      .card.daily {
+        display: grid; grid-template-columns: 1fr 260px;
+        column-gap: 40px; align-content: start; padding: 32px 36px;
+      }
+      .card.daily > * { grid-column: 1; }
+      .card.daily .mini { display: grid; grid-column: 2; grid-row: 1 / span 6; align-self: center; margin: 0; }
+      .card.daily .pill { justify-self: start; }
+      .card.daily .btn { justify-self: start; width: auto; min-width: 260px; }
+
+      /* La barre de jeu prend la largeur de la grille et de la liste. */
+      #board { width: fit-content; margin: 0 auto; }
+      .words-panel {
+        background: var(--card); border-radius: var(--radius-lg);
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .words-panel h3 { text-align: left; }
+      #words { justify-content: flex-start; }
+      #victory { max-width: 640px; margin: 0 auto; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 14px 12px 0; }
+      .card { padding: 20px; border-radius: 24px; }
+      .hud { gap: 6px; }
+      .chip, .round { height: 42px; font-size: 0.95rem; }
+      .round { width: 42px; }
+      .chip { padding: 0 13px; gap: 6px; }
+      .chip svg, .round svg { width: 17px; height: 17px; }
+      .board-panel { padding: 5px; border-radius: 18px; }
+      .cell { border-width: 2px; border-radius: 9px; }
+      #grid.dense .cell { border-width: 1.5px; border-radius: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<!-- Bandeau AppCraft31 (ac31-gamebar) — ajouté par scripts/wrap-games.mjs -->
+<style>
+  .ac31-gamebar{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:14px;
+    padding:8px clamp(14px,4vw,28px);background:#0c0a10;color:#f6f1ea;
+    font:500 14px/1.4 Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    border-bottom:1px solid rgba(246,241,234,.14)}
+  .ac31-gamebar a{color:inherit;text-decoration:none}
+  .ac31-gamebar a:hover{color:#FFB5C5}
+  .ac31-gamebar-brand{font-weight:800;letter-spacing:-.03em}
+  .ac31-gamebar-brand i{font-style:normal;color:#ff7a4d}
+  .ac31-gamebar-sep{opacity:.35}
+  .ac31-gamebar-back{margin-inline-start:auto;color:#FFB5C5}
+</style>
+<nav class="ac31-gamebar" aria-label="AppCraft31">
+  <a class="ac31-gamebar-brand" href="/">AppCraft<i>31</i></a>
+  <span class="ac31-gamebar-sep" aria-hidden="true">/</span>
+  <span>Mêliz</span>
+  <a class="ac31-gamebar-back" href="/apps/meliz.html">About the game →</a>
+</nav>
+
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="brand">
+        <img src="../../assets/meliz-icon.png" alt="Mêliz" />
+        <span>Mêliz</span>
+      </div>
+      <a href="/apps/meliz.html" data-i18n="back.site">Back to the site</a>
+    </div>
+
+    <!-- ------------------------------------------------------------ menu -->
+    <main id="menu">
+      <header class="intro">
+        <div class="tiles" aria-hidden="true"><span>M</span><span>Ê</span><span>L</span><span>I</span><span>Z</span></div>
+        <h1 data-i18n="seo.h1">Online word search</h1>
+        <p class="muted" data-i18n="seo.intro">Mêliz is a free word search game — also known as hidden words — played online, right in your browser: no download, no sign-up. Every day, a new grid awaits, the same for every player. To play more, the iOS and Android app offers unlimited grids.</p>
+      </header>
+
+      <div class="menu-grid">
+      <section class="card daily">
+        <span class="pill" data-i18n="menu.daily">Daily grid</span>
+        <h2 id="daily-theme">—</h2>
+        <p class="muted" id="daily-status"></p>
+        <p class="muted" id="daily-streak" hidden></p>
+        <div class="mini" aria-hidden="true"><span class="on">C</span><span class="on">H</span><span class="on">A</span><span class="on">T</span><span>K</span><span>Z</span><span class="on2">L</span><span class="on2">O</span><span class="on2">U</span><span class="on2">P</span><span>V</span><span>A</span><span>E</span><span>Z</span><span>R</span><span>L</span><span>N</span><span>M</span><span>X</span><span>I</span><span>G</span><span>R</span><span>D</span><span>S</span></div>
+        <button class="btn" id="daily-play" type="button" data-i18n="menu.play">Play</button>
+      </section>
+      <!-- Grille du jour terminée : main.js y place le bloc #mobile-cta. -->
+      <div id="menu-cta-slot"></div>
+      </div>
+
+      <!-- Contenu éditorial : décrit le jeu pour les visiteurs arrivant par
+           recherche, et donne aux moteurs un texte à indexer là où le jeu
+           lui-même est entièrement construit en JavaScript. -->
+      <section class="card seo">
+        <h2 data-i18n="seo.how_title">How to play word search</h2>
+        <p data-i18n="seo.how_body">Every grid hides a list of words. Drag your finger or mouse from the first to the last letter to confirm a word. Words read horizontally, vertically and diagonally, sometimes backwards. The clock is running: the faster you are, the higher your score.</p>
+
+        <h2 data-i18n="seo.themes_title">One grid a day</h2>
+        <p data-i18n="seo.themes_body">Every day at midnight, a new 12 × 12 grid hides ten words, on a theme that changes from one day to the next: animals, fruits, countries, sports, colors or jobs. It is the same for every player and can be played once a day. Once it is done, come back tomorrow, or keep going in the Mêliz app.</p>
+
+        <h2 data-i18n="seo.faq_title">Frequently asked questions</h2>
+        <dl class="faq">
+          <dt data-i18n="seo.q1">Is the game free?</dt>
+          <dd data-i18n="seo.a1">Yes, completely free and sign-up free. Nothing is sent to a server: your streak stays in your browser.</dd>
+
+          <dt data-i18n="seo.q2">Do I need to download anything?</dt>
+          <dd data-i18n="seo.a2">No. The game starts straight in your browser, on desktop, tablet or phone.</dd>
+
+          <dt data-i18n="seo.q3">What is the daily grid?</dt>
+          <dd data-i18n="seo.a3">A single grid, the same for every player, renewed each day. Finish it several days in a row to build your streak.</dd>
+
+          <dt data-i18n="seo.q5">Can I play more than one grid a day?</dt>
+          <dd data-i18n="seo.a5">The web version offers a single grid a day. To play game after game, the iOS and Android apps offer unlimited grids, with the theme and difficulty of your choice.</dd>
+
+          <dt data-i18n="seo.q4">Can I play offline?</dt>
+          <dd data-i18n="seo.a4">The web version needs a connection to load the page. The iOS and Android apps work offline and add unlimited grids, story mode, statistics and achievements.</dd>
+        </dl>
+
+        <p class="muted"><a href="/apps/meliz.html" data-i18n="seo.more">Learn more about the Mêliz app</a></p>
+      </section>
+    </main>
+
+    <!-- ---------------------------------------------------------- partie -->
+    <main id="board" hidden>
+      <!-- Même barre que l'app : quitter, chrono, progression, indice, pause.
+           Les libellés restent dans des spans .sr, traduits par data-i18n. -->
+      <div class="hud">
+        <button class="round quit" id="quit" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          <span class="sr" data-i18n="game.quit">Menu</span>
+        </button>
+        <span class="chip timer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v4.6l3.2 3.2-1.4 1.4L11 12.4V7h2Z"/></svg>
+          <span id="timer">00:00</span>
+        </span>
+        <span class="chip progress">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 1.5 2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1L12 1.5Zm-1.2 13.3L7.6 11.6l-1.4 1.4 4.6 4.6 7-7-1.4-1.4-5.6 5.6Z"/></svg>
+          <span id="progress">0/0</span>
+        </span>
+        <span class="spacer"></span>
+        <button class="round hint" id="hint" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2ZM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1Z"/></svg>
+          <span class="sr" data-i18n="game.hint">Hint</span>
+          <span id="hint-count"></span>
+        </button>
+        <button class="round pause" id="pause" type="button">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg>
+          <span class="sr" id="pause-label">Pause</span>
+        </button>
+      </div>
+
+      <h2 id="board-title"></h2>
+
+      <div class="board-layout">
+        <div class="board-panel">
+          <div class="grid-wrap">
+            <div id="grid"></div>
+            <svg id="selection-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <aside class="words-panel">
+          <h3 data-i18n="game.words">Words to find</h3>
+          <div id="words"></div>
+        </aside>
+      </div>
+    </main>
+
+    <div id="pause-overlay" hidden><span data-i18n="game.paused">Game paused</span></div>
+
+    <!-- -------------------------------------------------------- victoire -->
+    <main id="victory" hidden>
+      <section class="card">
+        <h2 data-i18n="victory.title">Well done!</h2>
+        <div class="result-grid">
+          <div>
+            <span class="label" data-i18n="victory.time">Time</span>
+            <span class="value" id="victory-time">00:00</span>
+          </div>
+          <div>
+            <span class="label" data-i18n="victory.score">Score</span>
+            <span class="value" id="victory-score">0</span>
+          </div>
+          <div>
+            <span class="label" data-i18n="victory.streak">Streak</span>
+            <span class="value" id="victory-streak">0</span>
+          </div>
+        </div>
+        <button class="btn" id="share" type="button" data-i18n="victory.share">Share</button>
+        <button class="btn ghost" id="victory-menu" type="button" data-i18n="victory.menu">Menu</button>
+      </section>
+
+      <!-- Composant unique : main.js le déplace dans #menu-cta-slot quand la
+           grille du jour est déjà terminée. -->
+      <section class="card mobile-cta" id="mobile-cta">
+        <img class="cta-icon" src="../../assets/meliz-icon.png" alt="" width="72" height="72" />
+        <h2 data-i18n="cta.title">Mêliz is available on mobile</h2>
+        <p class="muted" data-i18n="cta.sub">Unlimited grids with the theme and difficulty of your choice, story mode with its 270 levels, and offline play.</p>
+        <div class="stores" data-app="meliz">
+          <a href="https://apps.apple.com/fr/app/m%C3%AAliz-mots-m%C3%AAl%C3%A9s-labymel/id6767558990" target="_blank" rel="noopener"><img src="/assets/app-store-badge.svg" alt="Download Mêliz on the App Store" data-i18n-alt="cta.appstore_alt" width="156" height="52" /></a>
+          <a href="https://play.google.com/store/apps/details?id=com.appcraft31.meliz" target="_blank" rel="noopener"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play" data-i18n-alt="cta.play_alt" width="176" height="52" /></a>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Données structurées : le jeu lui-même, le fil d'Ariane et la FAQ
+       affichée plus haut (les réponses doivent rester visibles sur la page). -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "VideoGame",
+        "WebApplication"
+      ],
+      "@id": "https://appcraft31.app/play/meliz/en.html#game",
+      "name": "Mêliz — mots mêlés en ligne",
+      "alternateName": "Mêliz",
+      "url": "https://appcraft31.app/play/meliz/en.html",
+      "description": "Free word search playable in the browser: one grid a day, the same for every player, with nothing to download and no sign-up.",
+      "image": "https://appcraft31.app/assets/meliz-icon.png",
+      "inLanguage": "en",
+      "genre": [
+        "Jeu de mots",
+        "Puzzle",
+        "Mots mêlés"
+      ],
+      "keywords": "mots mêlés, mots cachés, jeu de lettres, jeux en ligne, word search",
+      "playMode": "SinglePlayer",
+      "gamePlatform": [
+        "Navigateur web",
+        "iOS",
+        "Android"
+      ],
+      "applicationCategory": "GameApplication",
+      "browserRequirements": "Navigateur moderne avec JavaScript activé",
+      "operatingSystem": "Tout système avec un navigateur web",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "AppCraft31",
+        "url": "https://appcraft31.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AppCraft31",
+        "url": "https://appcraft31.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AppCraft31",
+          "item": "https://appcraft31.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mêliz",
+          "item": "https://appcraft31.app/apps/meliz.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Play online",
+          "item": "https://appcraft31.app/play/meliz/en.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the game free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, completely free and sign-up free. Nothing is sent to a server: your streak stays in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to download anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The game starts straight in your browser, on desktop, tablet or phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the daily grid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A single grid, the same for every player, renewed each day. Finish it several days in a row to build your streak."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The web version needs a connection to load the page. The iOS and Android apps work offline and add unlimited grids, story mode, statistics and achievements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play more than one grid a day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The web version offers a single grid a day. To play game after game, the iOS and Android apps offer unlimited grids, with the theme and difficulty of your choice."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Mesure d'audience sans cookie (Vercel Web Analytics) et suivi des campagnes. -->
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/campaign.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

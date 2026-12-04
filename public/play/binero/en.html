@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<!-- Écrit par scripts/build-play-locales.mjs depuis index.html : ne pas modifier à la main. -->
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Sans la barre finale, « js/main.js » et « fonts/… » se résolvent sous /play/
+       et répondent 404 : le jeu reste figé. On rejoint l'adresse canonique. -->
+  <script>
+    if (!location.pathname.endsWith('/') && !location.pathname.endsWith('.html')) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    } else if (location.pathname.endsWith('/') && new URLSearchParams(location.search).get('lang') === 'en') {
+      // Ancienne adresse anglaise (`?lang=en`) : la version anglaise a désormais sa page.
+      var params = new URLSearchParams(location.search);
+      params.delete('lang');
+      var rest = params.toString();
+      location.replace('en.html' + (rest ? '?' + rest : '') + location.hash);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Takuzu online for free — Binero daily grid, no sign-up</title>
+  <meta name="description" content="Play Binero (Takuzu, Binairo) online for free: a new 10×10 grid every day with a single solution, the same as in the app. Right in your browser, nothing to download, no sign-up." />
+  <link rel="canonical" href="https://appcraft31.app/play/binero/en.html" />
+  <link rel="alternate" hreflang="fr" href="https://appcraft31.app/play/binero/" />
+  <link rel="alternate" hreflang="en" href="https://appcraft31.app/play/binero/en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://appcraft31.app/play/binero/en.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/binero.svg" />
+  <meta property="og:title" content="Binero online — the free daily grid" />
+  <meta property="og:description" content="Takuzu online: as many 0s as 1s, never three alike in a row. A new 10×10 grid every day, the same as in the app, playable in your browser." />
+  <meta property="og:image" content="https://appcraft31.app/assets/binero-play-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://appcraft31.app/play/binero/en.html" />
+  <meta property="og:site_name" content="AppCraft31" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Binero online — the free daily grid" />
+  <meta name="twitter:description" content="Takuzu online: as many 0s as 1s, never three alike in a row. A new 10×10 grid every day, the same as in the app, playable in your browser." />
+  <meta name="twitter:image" content="https://appcraft31.app/assets/binero-play-og.png" />
+  <meta name="theme-color" content="#FBFCF9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1C2422" media="(prefers-color-scheme: dark)" />
+  <style>
+    /* Nunito, la police de l'app (GoogleFonts.nunito côté Flutter), servie depuis
+       le site : aucune requête vers un tiers. */
+    @font-face {
+      font-family: "Nunito";
+      src: url("fonts/nunito.ttf") format("truetype");
+      font-weight: 200 1000;
+      font-display: swap;
+    }
+
+    /* Palette de DesignSystem/Theme.swift. */
+    :root {
+      --bg:         #FBFCF9;
+      --surface:    #FFFFFF;
+      --ink:        #2B3A36;
+      --ink-soft:   #6B7B76;
+      --mint:       #A8DCC0;
+      --mint-deep:  #6FC59B;
+      --mint-soft:  #E3F3EA;
+      --peach:      #F7C9A6;
+      --peach-soft: #FCE9D8;
+      --lavender:   #C9B8E8;
+      --sunny:      #F4D06F;
+      --danger:     #E8908F;
+      --danger-soft:#FBE2E1;
+      --tile-ink:   #2B3A36;
+      --empty:      #FFFFFF;
+      --empty-line: #DCEFE4;
+      --black:      #2B3A36;
+      --line:       rgba(43, 58, 54, 0.10);
+      --shadow:     0 18px 40px -20px rgba(43, 58, 54, 0.30);
+      --shadow-sm:  0 6px 14px -8px rgba(43, 58, 54, 0.30);
+      --radius-lg:  26px;
+      --radius-md:  16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:         #1C2422;
+        --surface:    #26302D;
+        --ink:        #ECF3EF;
+        --ink-soft:   #A3B3AD;
+        --mint:       #8FCFAE;
+        --mint-deep:  #6FC59B;
+        --mint-soft:  #233A30;
+        --peach:      #E9B48D;
+        --peach-soft: #3A2E25;
+        --lavender:   #B3A0DA;
+        --sunny:      #E6C25F;
+        --danger:     #E8908F;
+        --danger-soft:#4A2B2C;
+        --empty:      #2E3A36;
+        --empty-line: #3A4A45;
+        --black:      #0F1513;
+        --line:       rgba(255, 255, 255, 0.10);
+        --shadow:     0 18px 40px -20px rgba(0, 0, 0, 0.65);
+        --shadow-sm:  0 6px 14px -8px rgba(0, 0, 0, 0.6);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nunito", -apple-system, "SF Pro Rounded", BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      padding-bottom: 48px;
+      overflow-x: hidden;
+    }
+
+    /* Fond : un damier de 0 et de 1 très pâle, qui s'efface vers le bas. */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(60% 50% at 0% 0%, color-mix(in srgb, var(--mint) 45%, transparent), transparent 70%),
+        radial-gradient(50% 45% at 100% 100%, color-mix(in srgb, var(--peach) 40%, transparent), transparent 70%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+    button:disabled { opacity: 0.4; cursor: default; }
+    :focus-visible { outline: 3px solid var(--mint-deep); outline-offset: 3px; border-radius: 12px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    [hidden] { display: none !important; }
+
+    .wrap { max-width: 640px; margin: 0 auto; padding: 18px 16px 0; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.2rem; letter-spacing: 0.04em; }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; box-shadow: var(--shadow-sm); }
+    .topbar a { color: var(--ink-soft); font-weight: 700; font-size: 0.9rem; }
+    .topbar a:hover { color: var(--ink); }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
+    .muted { color: var(--ink-soft); font-size: 0.95rem; }
+
+    /* ------------------------------------------------------------------ menu */
+
+    .intro { margin-bottom: 22px; }
+    .intro h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+    .intro p { margin-top: 10px; max-width: 58ch; }
+
+    /* Le logo de l'accueil de l'app : une 4×4 de tuiles menthe et pêche. */
+    .logo-grid {
+      display: grid; grid-template-columns: repeat(6, 34px); gap: 5px; margin-bottom: 16px;
+    }
+    .logo-grid i {
+      display: grid; place-items: center; height: 34px; border-radius: 9px;
+      font-style: normal; font-weight: 900; color: var(--tile-ink);
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.07);
+      animation: tile-in 0.45s cubic-bezier(.3,1.6,.5,1) backwards;
+    }
+    .logo-grid i.v0 { background: var(--peach); }
+    .logo-grid i.v1 { background: var(--mint); }
+    .logo-grid i:nth-child(2) { animation-delay: 0.05s; } .logo-grid i:nth-child(3) { animation-delay: 0.10s; }
+    .logo-grid i:nth-child(4) { animation-delay: 0.15s; } .logo-grid i:nth-child(5) { animation-delay: 0.20s; }
+    .logo-grid i:nth-child(6) { animation-delay: 0.25s; }
+    @keyframes tile-in { from { transform: translateY(10px) scale(0.6); opacity: 0; } }
+
+    .menu-grid { display: grid; gap: 16px; margin-bottom: 16px; }
+    .menu-grid .card { margin-bottom: 0; }
+
+    /* La grille du jour, en ardoise comme sur l'accueil de l'app. */
+    .card.daily { background: var(--ink); color: var(--bg); position: relative; overflow: hidden; }
+    @media (prefers-color-scheme: dark) { .card.daily { background: #0F1513; color: var(--ink); } }
+    .card.daily::after {
+      content: "0 1 1 0 1 0\A 1 0 0 1 0 1\A 0 1 0 1 1 0";
+      white-space: pre; position: absolute; right: -6px; top: 10px;
+      font-weight: 900; font-size: 1.5rem; line-height: 1.5; letter-spacing: 0.2em;
+      color: currentColor; opacity: 0.07; pointer-events: none;
+    }
+    .card.daily .muted { color: color-mix(in srgb, currentColor 70%, transparent); }
+    .card.daily h2 { font-size: 1.6rem; display: flex; align-items: center; gap: 10px; }
+    .card.daily h2 svg { width: 26px; height: 26px; color: var(--sunny); flex: none; }
+    .daily-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .tag {
+      display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800; background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+    .tag.streak { background: var(--sunny); color: var(--tile-ink); }
+    .card.daily .tag.size { background: color-mix(in srgb, var(--mint) 30%, transparent); }
+
+    .field {
+      display: block; font-size: 0.78rem; font-weight: 900; color: var(--ink-soft);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-top: 18px;
+    }
+
+    .seg-list { display: grid; gap: 8px; margin-top: 10px; }
+    #look-list { grid-template-columns: repeat(3, 1fr); }
+    .seg {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 11px 6px; border-radius: var(--radius-md);
+      border: 2px solid var(--line); background: var(--bg); text-align: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+    .seg:hover { border-color: color-mix(in srgb, var(--mint-deep) 55%, var(--line)); }
+    .seg:active { transform: scale(0.97); }
+    .seg strong { font-size: 0.98rem; font-weight: 900; }
+    .seg span { font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); display: flex; gap: 4px; align-items: center; }
+    .seg.active { border-color: var(--mint-deep); background: color-mix(in srgb, var(--mint) 30%, var(--surface)); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; margin-top: 18px; padding: 15px 22px; border-radius: 999px;
+      background: var(--mint-deep); color: #fff; font-weight: 900; font-size: 1.05rem;
+      box-shadow: 0 5px 0 #4FA67C, 0 14px 24px -12px #4FA67C;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #4FA67C; }
+    .btn.ghost {
+      background: transparent; color: var(--ink); font-size: 1rem; margin-top: 10px;
+      box-shadow: inset 0 0 0 2px var(--line);
+    }
+    .btn.ghost:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 0 0 2px var(--line); }
+
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; }
+    .switch-row strong { display: block; font-weight: 800; }
+    .switch { position: relative; flex: none; width: 52px; height: 30px; }
+    .switch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+    .switch span {
+      position: absolute; inset: 0; border-radius: 999px; background: var(--line);
+      transition: background-color 0.2s ease; pointer-events: none;
+    }
+    .switch span::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); transition: transform 0.2s ease;
+    }
+    .switch input:checked + span { background: var(--mint-deep); }
+    .switch input:checked + span::after { transform: translateX(22px); }
+    .switch input:focus-visible + span { outline: 3px solid var(--mint-deep); outline-offset: 3px; }
+
+    /* Petites tuiles d'exemple : options d'apparence, règles, légende. */
+    .sample {
+      display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px;
+      font-style: normal; font-weight: 900; font-size: 0.72rem; color: var(--tile-ink);
+    }
+    .sample.v0 { background: var(--peach); }
+    .sample.v1 { background: var(--mint); }
+    .sample.look-bw.v0 { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
+    .sample.look-bw.v1 { background: var(--black); }
+
+
+    .rules { display: grid; gap: 14px; margin-top: 12px; }
+    .rule { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+    .rule-demo { display: flex; gap: 3px; padding: 6px; border-radius: 12px; background: var(--bg); }
+    .rule-demo.stack { flex-direction: column; }
+    .rule-demo .row { display: flex; gap: 3px; }
+    .rule-demo .sample.x { background: var(--danger-soft); color: var(--danger); box-shadow: inset 0 0 0 1.5px var(--danger); }
+    .rule p { font-weight: 700; }
+
+    .seo { color: var(--ink-soft); font-size: 0.95rem; }
+    .seo h2 { color: var(--ink); margin-top: 22px; }
+    .seo h2:first-child { margin-top: 0; }
+    .seo p, .seo ul { margin-top: 6px; }
+    .seo ul { padding-left: 20px; }
+    .seo li { margin-top: 4px; }
+    .seo strong { color: var(--ink); }
+    .seo dt { font-weight: 800; color: var(--ink); margin-top: 14px; }
+    .seo dd { margin-top: 4px; }
+    .seo a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------------------------------------------------------------- partie */
+
+    .hud { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .hud .spacer { flex: 1; }
+    .chip, .round {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 48px; border-radius: 999px; color: var(--tile-ink);
+      font-weight: 900; font-size: 1.05rem; font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sm); white-space: nowrap; flex: none;
+    }
+    .chip { padding: 0 18px; }
+    .chip svg, .round svg { width: 20px; height: 20px; flex: none; }
+    .chip.timer { background: var(--peach-soft); color: var(--ink); }
+    .chip.progress { background: var(--mint-soft); color: var(--ink); }
+    .round { width: 48px; position: relative; transition: transform 0.12s ease, filter 0.12s ease; }
+    .round:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); }
+    .round:active:not(:disabled) { transform: scale(0.93); }
+    .round.quit, .round.undo { background: var(--surface); color: var(--ink); }
+    .round.hint  { background: var(--sunny); }
+    .round.pause { background: var(--lavender); }
+    .round.pause .icon-play { display: none; }
+    .round.pause.is-paused .icon-pause { display: none; }
+    .round.pause.is-paused .icon-play { display: block; }
+    #hint-count {
+      position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+      display: grid; place-items: center; border-radius: 999px;
+      background: var(--ink); color: var(--bg); font-size: 0.72rem; font-weight: 900;
+      box-shadow: 0 0 0 2px var(--bg);
+    }
+    .round.hint:disabled #hint-count { display: none; }
+
+    .board-head { text-align: center; margin-bottom: 16px; }
+    #board-title { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; }
+    #board-subtitle { color: var(--ink-soft); font-weight: 700; }
+
+    .board-layout { display: grid; gap: 18px; justify-items: center; }
+    .board-panel {
+      width: 100%; max-width: max(300px, calc(100dvh - 260px));
+      padding: 10px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow);
+      container-type: inline-size;
+    }
+
+    #grid {
+      --gap: clamp(3px, 1.1cqw, 7px);
+      display: grid; grid-template-columns: repeat(var(--n, 6), 1fr); gap: var(--gap);
+      aspect-ratio: 1; user-select: none; -webkit-user-select: none;
+      touch-action: manipulation; border-radius: 14px;
+    }
+    #grid:focus { outline: none; }
+    #grid:focus-visible { outline: 3px solid var(--mint-deep); outline-offset: 6px; }
+
+    .cell {
+      display: grid; place-items: center; cursor: pointer;
+      border-radius: clamp(5px, calc(100cqw / var(--n) * 0.2), 12px);
+      background: var(--empty); box-shadow: inset 0 0 0 1.5px var(--empty-line);
+      font-weight: 700; font-size: calc((100cqw - 20px) / var(--n) * 0.44);
+      color: color-mix(in srgb, var(--tile-ink) 60%, transparent);
+      transition: background-color 0.12s ease, box-shadow 0.12s ease, transform 0.1s ease;
+    }
+    .cell.given { cursor: default; font-weight: 900; color: var(--tile-ink); }
+    @media (hover: hover) {
+      .cell:not(.given):hover { box-shadow: inset 0 0 0 2px var(--mint-deep); }
+    }
+    .cell:not(.given):active { transform: scale(0.92); }
+    .cell.v0 { background: var(--peach); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.07); }
+    .cell.v1 { background: var(--mint);  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.07); }
+    .cell.v0:not(.given), .cell.v1:not(.given) { animation: place 0.18s ease-out; }
+    @keyframes place { from { transform: scale(0.82); } }
+
+    /* Apparence « couleurs » : pas de chiffre. Les indices de départ gardent un point. */
+    #grid[data-look="colors"] .cell { font-size: 0; }
+    #grid[data-look="colors"] .cell.given::after,
+    #grid[data-look="bw"] .cell.given::after {
+      content: ""; width: 18%; aspect-ratio: 1; border-radius: 50%;
+      background: currentColor; opacity: 0.35;
+    }
+    #grid[data-look="bw"] .cell { font-size: 0; }
+    #grid[data-look="bw"] .cell.v0 { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink-soft); color: var(--tile-ink); }
+    #grid[data-look="bw"] .cell.v1 { background: var(--black); color: #fff; }
+
+    .cell.cursor { box-shadow: inset 0 0 0 3px var(--mint-deep); }
+    .cell.bad {
+      background: var(--danger-soft) !important; color: var(--danger) !important;
+      box-shadow: inset 0 0 0 2px var(--danger) !important;
+      animation: wobble 0.3s ease;
+    }
+    .cell.hinted { animation: hinted 1.4s ease; }
+    @keyframes wobble { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+    @keyframes hinted {
+      0%, 60% { box-shadow: inset 0 0 0 3px var(--sunny), 0 0 0 4px color-mix(in srgb, var(--sunny) 50%, transparent); transform: scale(1.08); }
+    }
+
+    /* Grille résolue : une vague de rebonds en diagonale. */
+    #grid.solved .cell { animation: wave 0.6s ease calc((var(--d, 0)) * 1ms); }
+    @keyframes wave { 40% { transform: scale(1.12); filter: brightness(1.08); } }
+
+    #board.paused #grid { filter: blur(9px); }
+    #pause-overlay {
+      position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--bg) 55%, transparent);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer;
+    }
+    #pause-overlay span {
+      background: var(--surface); box-shadow: var(--shadow);
+      padding: 18px 30px; border-radius: 999px; font-weight: 900; font-size: 1.25rem;
+    }
+
+    .side { width: 100%; max-width: 640px; display: grid; gap: 12px; }
+    .legend {
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      color: var(--ink-soft); font-weight: 700; font-size: 0.92rem; text-align: center;
+    }
+    .legend .sample { width: 30px; height: 30px; border-radius: 9px; font-size: 0.95rem; }
+    .legend[data-look="colors"] .sample, .legend[data-look="bw"] .sample { font-size: 0; }
+    .legend[data-look="bw"] .sample.v0 { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
+    .legend[data-look="bw"] .sample.v1 { background: var(--black); }
+    .keys { display: none; color: var(--ink-soft); font-size: 0.82rem; text-align: center; }
+    .side-actions { display: flex; justify-content: center; }
+    .side-actions .btn { width: auto; margin-top: 0; padding: 11px 22px; }
+
+    /* -------------------------------------------------------------- victoire */
+
+    #victory { text-align: center; }
+    #victory .card:first-child { animation: card-in 0.5s cubic-bezier(.3,1.4,.5,1); }
+    #victory .card:first-child h2 { font-size: 2.2rem; letter-spacing: -0.02em; }
+    @keyframes card-in { from { transform: translateY(16px) scale(0.96); opacity: 0; } }
+    .victory-tiles { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+    .victory-tiles i {
+      width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+      font-style: normal; font-weight: 900; color: var(--tile-ink);
+      animation: tile-in 0.45s cubic-bezier(.3,1.6,.5,1) backwards;
+    }
+    .victory-tiles i:nth-child(odd) { background: var(--mint); }
+    .victory-tiles i:nth-child(even) { background: var(--peach); }
+    .victory-tiles i:nth-child(2) { animation-delay: 0.06s; } .victory-tiles i:nth-child(3) { animation-delay: 0.12s; }
+    .victory-tiles i:nth-child(4) { animation-delay: 0.18s; }
+    .result-grid { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 20px 0 6px; }
+    .result-grid > div { display: flex; flex-direction: column; min-width: 100px; padding: 12px 18px; border-radius: var(--radius-md); color: var(--tile-ink); }
+    .result-grid .r-time { background: var(--peach); }
+    .result-grid .r-hints { background: var(--sunny); }
+    .result-grid .r-streak { background: var(--mint); }
+    .result-grid .label { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+    .result-grid .value { font-size: 1.8rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; }
+
+    /* « Binero est disponible sur mobile » : badges officiels, jamais recolorés. */
+    .mobile { text-align: center; }
+    .mobile h2 { font-size: 1.35rem; }
+    .mobile p { max-width: 46ch; margin: 6px auto 0; }
+    .badges { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+    .badges a { display: block; border-radius: 9px; transition: transform 0.12s ease; }
+    .badges a:hover { transform: translateY(-2px); }
+    .badges img { display: block; height: 52px; width: auto; }
+    .card.mobile {
+      background: color-mix(in srgb, var(--mint) 38%, var(--surface));
+      box-shadow: var(--shadow), inset 0 0 0 2px var(--mint-deep);
+    }
+    #victory .card.mobile { animation: card-in 0.5s 0.15s cubic-bezier(.3,1.4,.5,1) backwards; }
+    .card.daily .mobile {
+      margin-top: 20px; padding: 18px 16px; border-radius: var(--radius-md);
+      background: color-mix(in srgb, currentColor 9%, transparent);
+    }
+    .card.daily .mobile h2 { font-size: 1.15rem; display: block; }
+
+    /* ----------------------------------------------------------- grand écran */
+
+    @media (min-width: 900px) {
+      .wrap { max-width: 1000px; padding-top: 28px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .menu-grid .card.daily { display: flex; flex-direction: column; }
+      .menu-grid .card.daily .btn { margin-top: auto; }
+      .options-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: start; }
+      .options-cols .field { margin-top: 14px; }
+
+      #board { width: fit-content; margin: 0 auto; }
+      .board-layout { grid-template-columns: auto 260px; align-items: start; justify-items: stretch; }
+      .board-panel { width: min(640px, calc(100dvh - 290px)); max-width: none; min-width: 380px; }
+      .side {
+        background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow);
+        padding: 20px; gap: 16px;
+      }
+      .side .legend { justify-content: flex-start; text-align: left; }
+      .keys { display: block; text-align: left; }
+      .side-actions { justify-content: flex-start; }
+      #victory { max-width: 640px; margin: 0 auto; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 14px 12px 0; }
+      .card { padding: 20px; border-radius: 22px; }
+      .hud { gap: 6px; }
+      .chip, .round { height: 42px; font-size: 0.95rem; }
+      .round { width: 42px; }
+      .chip { padding: 0 12px; gap: 6px; }
+      .chip svg, .round svg { width: 17px; height: 17px; }
+      .board-panel { padding: 6px; border-radius: 18px; }
+      .badges img { height: 46px; }
+      .result-grid > div { min-width: 84px; padding: 12px; }
+      .result-grid .value { font-size: 1.6rem; }
+    }
+    @media (max-width: 400px) {
+      .chip svg { display: none; }
+      .chip { padding: 0 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<!-- Bandeau AppCraft31 (ac31-gamebar) — ajouté par scripts/wrap-games.mjs -->
+<style>
+  .ac31-gamebar{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:14px;
+    padding:8px clamp(14px,4vw,28px);background:#0c0a10;color:#f6f1ea;
+    font:500 14px/1.4 Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    border-bottom:1px solid rgba(246,241,234,.14)}
+  .ac31-gamebar a{color:inherit;text-decoration:none}
+  .ac31-gamebar a:hover{color:#A8DCC0}
+  .ac31-gamebar-brand{font-weight:800;letter-spacing:-.03em}
+  .ac31-gamebar-brand i{font-style:normal;color:#ff7a4d}
+  .ac31-gamebar-sep{opacity:.35}
+  .ac31-gamebar-back{margin-inline-start:auto;color:#A8DCC0}
+</style>
+<nav class="ac31-gamebar" aria-label="AppCraft31">
+  <a class="ac31-gamebar-brand" href="/">AppCraft<i>31</i></a>
+  <span class="ac31-gamebar-sep" aria-hidden="true">/</span>
+  <span>Binero</span>
+  <a class="ac31-gamebar-back" href="/apps/binero.html">About the game →</a>
+</nav>
+
+
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="brand">
+        <img src="../../assets/icons/binero.svg" alt="Binero" />
+        <span>BINERO</span>
+      </div>
+      <a href="/apps/binero.html" data-i18n="back.site">Back to site</a>
+    </div>
+
+    <!-- ------------------------------------------------------------ menu -->
+    <main id="menu">
+      <header class="intro">
+        <div class="logo-grid" aria-hidden="true"><i class="v1">1</i><i class="v0">0</i><i class="v0">0</i><i class="v1">1</i><i class="v1">1</i><i class="v0">0</i></div>
+        <h1 data-i18n="seo.h1">Binero online</h1>
+        <p class="muted" data-i18n="seo.intro">Binero — also known as Takuzu or Binairo — is free to play here, right in your browser, with nothing to download and no sign-up. Fill the grid with 0s and 1s by pure deduction: every grid has a single solution, so you never need to guess.</p>
+      </header>
+
+      <div class="menu-grid">
+        <section class="card daily">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a.5.5 0 0 0-.6-.6A10 10 0 1 0 21.6 15.1a.5.5 0 0 0-.6-.6Z"/></svg>
+            <span data-i18n="menu.daily">Daily grid</span>
+          </h2>
+          <p class="muted" id="daily-sub"></p>
+          <div class="daily-meta">
+            <span class="tag" id="daily-date"></span>
+            <span class="tag size" id="daily-size">Normal · 10×10</span>
+            <span class="tag" id="daily-status"></span>
+            <span class="tag streak" id="daily-streak" hidden></span>
+          </div>
+          <div class="mobile" id="menu-mobile" hidden></div>
+          <button class="btn" id="daily-play" type="button" data-i18n="menu.play">Play</button>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="rules.title">The three rules</h2>
+          <div class="rules">
+            <div class="rule">
+              <div class="rule-demo" aria-hidden="true"><i class="sample v1">1</i><i class="sample v0">0</i><i class="sample v1">1</i><i class="sample v0">0</i><i class="sample v0">0</i><i class="sample v1">1</i></div>
+              <p data-i18n="rules.1">As many 0s as 1s in every row and every column.</p>
+            </div>
+            <div class="rule">
+              <div class="rule-demo" aria-hidden="true"><i class="sample v1">1</i><i class="sample x">0</i><i class="sample x">0</i><i class="sample x">0</i><i class="sample v1">1</i><i class="sample v1">1</i></div>
+              <p data-i18n="rules.2">Never more than two identical digits side by side.</p>
+            </div>
+            <div class="rule">
+              <div class="rule-demo stack" aria-hidden="true">
+                <div class="row"><i class="sample x">1</i><i class="sample x">0</i><i class="sample x">0</i><i class="sample x">1</i><i class="sample x">1</i><i class="sample x">0</i></div>
+                <div class="row"><i class="sample x">1</i><i class="sample x">0</i><i class="sample x">0</i><i class="sample x">1</i><i class="sample x">1</i><i class="sample x">0</i></div>
+              </div>
+              <p data-i18n="rules.3">No two rows, and no two columns, are the same.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2 data-i18n="menu.options">Options</h2>
+        <div class="options-cols">
+          <div class="switch-row">
+            <div>
+              <strong id="opt-help-label" data-i18n="menu.help">Show mistakes</strong>
+              <span class="muted" data-i18n="menu.help_sub">Cells breaking a rule turn red.</span>
+            </div>
+            <label class="switch"><input type="checkbox" id="opt-help" aria-labelledby="opt-help-label" /><span></span></label>
+          </div>
+          <div>
+            <span class="field" data-i18n="menu.look">Cell style</span>
+            <div class="seg-list" id="look-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contenu éditorial : décrit le jeu à qui arrive par une recherche, et
+           donne aux moteurs un texte à indexer, le jeu étant construit en JS. -->
+      <section class="card seo">
+        <h2 data-i18n="seo.how_title">How to play Binero</h2>
+        <p data-i18n="seo.how_body">Tap an empty cell to place a 0, tap again for a 1, a third time to clear it. Starting cells, in bold, never change. The grid is solved once it is full and follows the three rules: as many 0s as 1s in every row and column, never three identical digits in a row, and no duplicate rows or columns.</p>
+
+        <h2 data-i18n="seo.tips_title">Three techniques to keep going</h2>
+        <ul>
+          <li><strong data-i18n="seo.tip1_t">Pairs:</strong> <span data-i18n="seo.tip1">two 0s side by side are always flanked by 1s (and vice versa).</span></li>
+          <li><strong data-i18n="seo.tip2_t">The gap:</strong> <span data-i18n="seo.tip2">between two identical digits one cell apart, the middle cell takes the other digit.</span></li>
+          <li><strong data-i18n="seo.tip3_t">Counting:</strong> <span data-i18n="seo.tip3">once a row has half of its 0s, every empty cell in it is a 1.</span></li>
+        </ul>
+
+        <h2 data-i18n="seo.daily_title">The daily grid</h2>
+        <p data-i18n="seo.daily_body">Every day brings a new 10×10 grid (Normal level), the same for every player, on this site and in the Binero app. It can be played once a day: solve it several days in a row to build your streak. The app adds the Easy 6×6 and Expert 14×14 daily grids, unlimited grids and story mode.</p>
+
+        <h2 data-i18n="seo.faq_title">Frequently asked questions</h2>
+        <dl>
+          <dt data-i18n="seo.q1">Binero, Takuzu, Binairo: what is the difference?</dt>
+          <dd data-i18n="seo.a1">None: they are three names for the same binary logic puzzle, sometimes also called Tic-Tac-Logic or 0h h1.</dd>
+          <dt data-i18n="seo.q2">Is the game free?</dt>
+          <dd data-i18n="seo.a2">Yes, completely free, no sign-up and no ads on this page. Your times and streak stay in your browser: nothing is sent to a server.</dd>
+          <dt data-i18n="seo.q3">Do I ever need to guess?</dt>
+          <dd data-i18n="seo.a3">Never. Every grid is generated then checked by a solver so that it has exactly one solution: there is always a cell you can deduce.</dd>
+          <dt data-i18n="seo.q4">Can I play offline?</dt>
+          <dd data-i18n="seo.a4">The web version needs a connection to load the page. The iPhone and Android app plays offline and adds story mode, up to 14×14 grids, and the global leaderboard.</dd>
+        </dl>
+        <p class="muted" style="margin-top:16px"><a href="/apps/binero.html" data-i18n="seo.more">Learn more about the Binero app</a></p>
+        <p class="muted" style="margin-top:8px"><a href="/guides/takuzu-rules.html" data-href-en="/guides/takuzu-rules.html" data-i18n="seo.guide_rules">Takuzu rules and solving techniques</a> · <a href="/guides/printable-takuzu.html" data-href-en="/guides/printable-takuzu.html" data-i18n="seo.guide_print">Printable Takuzu puzzles, with answers</a></p>
+      </section>
+    </main>
+
+    <!-- ---------------------------------------------------------- partie -->
+    <main id="board" hidden>
+      <div class="hud">
+        <button class="round quit" id="quit" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          <span class="sr" data-i18n="game.quit">Menu</span>
+        </button>
+        <span class="chip timer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v4.6l3.2 3.2-1.4 1.4L11 12.4V7h2Z"/></svg>
+          <span id="timer">00:00</span>
+        </span>
+        <span class="chip progress">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5" opacity=".45"/><rect x="3" y="13" width="8" height="8" rx="2.5" opacity=".45"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>
+          <span id="progress">0 %</span>
+        </span>
+        <span class="spacer"></span>
+        <button class="round undo" id="undo" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+          <span class="sr" data-i18n="game.undo">Undo</span>
+        </button>
+        <button class="round hint" id="hint" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2ZM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1Z"/></svg>
+          <span class="sr" data-i18n="game.hint">Hint</span>
+          <span id="hint-count"></span>
+        </button>
+        <button class="round pause" id="pause" type="button">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg>
+          <span class="sr">Pause</span>
+        </button>
+      </div>
+
+      <div class="board-head">
+        <h2 id="board-title"></h2>
+        <p id="board-subtitle"></p>
+      </div>
+
+      <div class="board-layout">
+        <div class="board-panel">
+          <div id="grid" role="grid" tabindex="0" aria-label="Binero"></div>
+        </div>
+        <aside class="side">
+          <div class="legend">
+            <i class="sample v0">0</i><i class="sample v1">1</i>
+            <span data-i18n="game.legend">Tap a cell to change it</span>
+          </div>
+          <p class="keys" data-i18n="game.legend_keys">Click: 0 → 1 → empty · right-click: backwards · keyboard: arrows, 0, 1, Delete</p>
+          <div class="side-actions">
+            <button class="btn ghost" id="restart" type="button" data-i18n="game.restart">Restart</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div id="pause-overlay" hidden><span data-i18n="game.paused">Game paused</span></div>
+
+    <!-- -------------------------------------------------------- victoire -->
+    <main id="victory" hidden>
+      <section class="card">
+        <div class="victory-tiles" aria-hidden="true"><i>1</i><i>0</i><i>1</i><i>0</i></div>
+        <h2 data-i18n="victory.title">Grid solved!</h2>
+        <div class="result-grid">
+          <div class="r-time"><span class="label" data-i18n="victory.time">Time</span><span class="value" id="victory-time">00:00</span></div>
+          <div class="r-hints"><span class="label" data-i18n="victory.hints">Hints</span><span class="value" id="victory-hints">0</span></div>
+          <div class="r-streak"><span class="label" data-i18n="victory.streak">Streak</span><span class="value" id="victory-streak">0</span></div>
+        </div>
+        <button class="btn" id="share" type="button" data-i18n="victory.share">Share</button>
+        <button class="btn ghost" id="victory-menu" type="button" data-i18n="victory.menu">Menu</button>
+      </section>
+
+      <!-- Rempli par renderMobile() (main.js), comme le bloc du menu une fois la grille faite. -->
+      <section class="card mobile" id="victory-mobile"></section>
+    </main>
+
+  </div>
+
+  <!-- Données structurées : le jeu, le fil d'Ariane et la FAQ affichée plus
+       haut (les réponses doivent rester visibles sur la page). -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "VideoGame",
+        "WebApplication"
+      ],
+      "@id": "https://appcraft31.app/play/binero/en.html#game",
+      "name": "Binero — Takuzu en ligne",
+      "alternateName": [
+        "Binero",
+        "Takuzu",
+        "Binairo"
+      ],
+      "url": "https://appcraft31.app/play/binero/en.html",
+      "description": "Free Takuzu (Binairo) playable in the browser: a 10×10 daily grid with a single solution, the same as in the Binero app, with nothing to download and no sign-up.",
+      "image": "https://appcraft31.app/assets/binero-play-og.png",
+      "inLanguage": "en",
+      "genre": [
+        "Puzzle",
+        "Jeu de logique",
+        "Takuzu"
+      ],
+      "playMode": "SinglePlayer",
+      "gamePlatform": [
+        "Navigateur web",
+        "iOS",
+        "Android"
+      ],
+      "applicationCategory": "GameApplication",
+      "browserRequirements": "Navigateur moderne avec JavaScript activé",
+      "operatingSystem": "Tout système avec un navigateur web",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "AppCraft31",
+        "url": "https://appcraft31.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AppCraft31",
+        "url": "https://appcraft31.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AppCraft31",
+          "item": "https://appcraft31.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Binero",
+          "item": "https://appcraft31.app/apps/binero.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Play online",
+          "item": "https://appcraft31.app/play/binero/en.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Binero, Takuzu, Binairo: what is the difference?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "None: they are three names for the same binary logic puzzle, sometimes also called Tic-Tac-Logic or 0h h1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the game free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, completely free, no sign-up and no ads on this page. Your times and streak stay in your browser: nothing is sent to a server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I ever need to guess?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Every grid is generated then checked by a solver so that it has exactly one solution: there is always a cell you can deduce."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The web version needs a connection to load the page. The iPhone and Android app plays offline and adds story mode, up to 14×14 grids, and the global leaderboard."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Mesure d'audience sans cookie (Vercel Web Analytics) et suivi des campagnes. -->
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/campaign.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

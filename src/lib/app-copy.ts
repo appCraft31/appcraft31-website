@@ -39,7 +39,7 @@ import { pageCopy as tengo } from '@/content/apps/tengo/page-copy';
 import { pageCopy as tinta } from '@/content/apps/tinta/page-copy';
 import { pageCopy as zenkuro } from '@/content/apps/zenkuro/page-copy';
 import { shortCopy } from './copy';
-import { SOURCE_LANG, type AppCopy, type AppData, type Lang } from './types';
+import { LANGS, SOURCE_LANG, type AppCopy, type AppData, type Lang } from './types';
 import { pageCopy as vroomics } from '@/content/apps/vroomics/page-copy';
 import { pageCopy as zellige } from '@/content/apps/zellige/page-copy';
 
@@ -99,6 +99,18 @@ export function appCopyLang(app: AppData, lang: Lang): Lang {
   if (perLang[lang]) return lang;
   if (perLang.en) return 'en';
   return perLang[SOURCE_LANG] ? SOURCE_LANG : lang;
+}
+
+/**
+ * Langues dans lesquelles la page d'une app est réellement rédigée.
+ *
+ * Les autres adresses (`/ja/apps/binero.html` quand Binero n'a pas de texte
+ * japonais) existent et restent servies, mais reprennent l'anglais : elles ne
+ * doivent ni se déclarer dans un `hreflang`, ni se donner pour canonique —
+ * sans quoi Google voit cinq pages identiques sous cinq langues annoncées.
+ */
+export function appLangs(app: AppData): Lang[] {
+  return LANGS.filter((lang) => appCopyLang(app, lang) === lang);
 }
 
 export function appCopy(app: AppData, lang: Lang): AppCopy {

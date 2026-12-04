@@ -112,7 +112,9 @@ for (const file of pages()) {
   // elles se traduisent dans le navigateur selon la langue du visiteur.
   const rel = relative(OUT, file);
   const FR_PATHS = /^(humeur\.html|jouer\/|terms\/|privacy\/index\.html|privacy\/[a-z]+-suppression\.html|play\/|[a-z]+\/event\/)/;
-  const expected = rel.match(/^(fr|en|ja|ko|es|de)[/.]/)?.[1] ?? (FR_PATHS.test(rel) ? 'fr' : 'en');
+  // Exception : `play/<jeu>/en.html`, version anglaise statique d'un jeu web.
+  const expected = rel.match(/^(fr|en|ja|ko|es|de)[/.]/)?.[1] ??
+    (/^play\/[a-z]+\/en\.html$/.test(rel) ? 'en' : FR_PATHS.test(rel) ? 'fr' : 'en');
   if (lang !== expected) fail(file, `html lang="${lang}" dans un chemin ${expected}`);
 }
 

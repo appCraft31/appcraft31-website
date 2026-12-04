@@ -132,6 +132,26 @@ en redirection. Il est explicitement à `false` dans `vercel.json`, et
 `serve.json` fait de même pour l'aperçu local (sans quoi `serve` redirige et
 donne une fausse alerte).
 
+## SEO et GEO (plan : `SEO_GEO_PLAN.md`)
+
+- **Pages de repli** : une page produit sous `/ja/`, `/ko/`, `/es/` ou `/de/` sans
+  texte dans cette langue reprend l'anglais ; elle pointe en canonique vers la
+  page rédigée et sort du hreflang et du sitemap (`appLangs`, `writtenAlternates`).
+- **Fiche technique** (`AppFacts`) sur chaque page produit : registre, relevé App
+  Store (`npm run update:versions`) et `src/content/app-facts.ts`, qu'on ne
+  complète qu'après vérification dans le code de l'app (chemin noté).
+- **Guides** (`src/lib/guides.ts`, `src/content/guides/`) : fr et en seulement,
+  chemins traduits (`/guides/takuzu-rules.html`, `/fr/guides/regles-du-takuzu.html`).
+  Leurs exemples de grilles sont contrôlés par `npm run check:guides`.
+- **`/llms.txt` et `/llms-full.txt`** sont générés depuis le registre
+  (`src/lib/llms.ts`) : ne pas recréer de `public/llms.txt`.
+- **Jeux web** : `public/play/<jeu>/en.html` est écrit par
+  `npm run build:play` depuis `index.html` et `strings.js` ; à relancer après
+  toute retouche, `check:play` (dans `verify`) échoue sinon.
+- **Mesure** : `campaign.js` classe la provenance (campagne, moteur, assistant
+  IA) ; `play-track.js` compte les parties web commencées et terminées.
+  Vercel Web Analytics seulement : pas de cookie, donc pas de bandeau.
+
 ## Scripts de migration, à ne relancer qu'en connaissance de cause
 
 `migrate-i18n.mjs`, `extract-icons.mjs` et `convert-webp.mjs` ont fait leur
