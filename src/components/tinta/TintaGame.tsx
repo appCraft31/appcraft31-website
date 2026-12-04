@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
-import { TINTA_APP_STORE, tintaPlayPath } from '@/lib/play';
+import { TINTA_APP_STORE, TINTA_GOOGLE_PLAY, tintaPlayPath } from '@/lib/play';
 import { TINTA_COPY } from './copy';
 import {
   type Cells,
@@ -688,11 +688,17 @@ export function TintaGame({ lang }: { lang: Lang }) {
             <div className={styles.winCta}>
               <p className={styles.winCtaTitle}>{t.ctaTitle}</p>
               <p className={styles.winCtaBody}>{t.ctaBody}</p>
-              <a href={TINTA_APP_STORE} target="_blank" rel="noopener" className={styles.badge}>
-                {/* Badge officiel Apple, jamais recoloré. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/app-store-badge.svg" alt={t.ctaBadgeAlt} width={162} height={54} />
-              </a>
+              <div className={styles.badges}>
+                <a href={TINTA_APP_STORE} target="_blank" rel="noopener" className={styles.badge}>
+                  {/* Badges officiels Apple et Google, jamais recolorés. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/assets/app-store-badge.svg" alt={t.ctaBadgeAlt} width={162} height={54} />
+                </a>
+                <a href={TINTA_GOOGLE_PLAY} target="_blank" rel="noopener" className={styles.badge}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/assets/google-play-badge.svg" alt={t.ctaPlayAlt} width={182} height={54} />
+                </a>
+              </div>
             </div>
           </div>
         </div>

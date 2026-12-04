@@ -3,10 +3,9 @@ import type { Lang } from '@/lib/types';
 /**
  * Textes du jeu web Tinta (grille du jour), dans les six langues du site.
  *
- * Tout ce qui est dit de l'app se vérifie dans son code (dépôt Tinta) :
- * 360 niveaux (`GridCipher/puzzles.json`), crayon (`PlayerBoard.marks`),
- * indices expliqués (`PuzzleEngine/Hints.swift`), une grille du jour identique
- * pour tous (`DailyPuzzle.swift`).
+ * Ce qui est dit de l'app suit la 3.0 Unity (voir `content/apps/tinta/page-copy.ts`) :
+ * trois jeux, 800 niveaux, indices expliqués ; sur l'App Store et Google Play
+ * (vérifié le 4 décembre 2026). La 2.x Swift comptait 360 niveaux et un crayon.
  */
 
 export interface TintaCopy {
@@ -35,6 +34,7 @@ export interface TintaCopy {
   ctaTitle: string;
   ctaBody: string;
   ctaBadgeAlt: string;
+  ctaPlayAlt: string;
   tutoTitle: string;
   tuto: [string, string, string];
   tutoGo: string;
@@ -70,8 +70,9 @@ const fr: TintaCopy = {
   streak: (n) => (n <= 1 ? `Série : ${n} jour` : `Série : ${n} jours`),
   nextIn: (t) => `Prochaine grille dans ${t}`,
   ctaTitle: 'Encore une ?',
-  ctaBody: '360 niveaux, le crayon et des indices expliqués pas à pas : tout est dans l’app Tinta, sur iPhone et iPad.',
+  ctaBody: '800 niveaux, trois jeux et des indices expliqués pas à pas : tout est dans l’app Tinta, sur iPhone, iPad et Android.',
   ctaBadgeAlt: 'Télécharger dans l’App Store',
+  ctaPlayAlt: 'Disponible sur Google Play',
   tutoTitle: 'Comment jouer',
   tuto: [
     'Coloriez chaque case : choisissez une couleur, puis touchez la case.',
@@ -118,8 +119,9 @@ const en: TintaCopy = {
   streak: (n) => (n === 1 ? 'Streak: 1 day' : `Streak: ${n} days`),
   nextIn: (t) => `Next grid in ${t}`,
   ctaTitle: 'One more?',
-  ctaBody: '360 levels, the pencil and step-by-step hints: it’s all in the Tinta app, on iPhone and iPad.',
+  ctaBody: '800 levels, three games and step-by-step hints: it’s all in the Tinta app, on iPhone, iPad and Android.',
   ctaBadgeAlt: 'Download on the App Store',
+  ctaPlayAlt: 'Get it on Google Play',
   tutoTitle: 'How to play',
   tuto: [
     'Colour every cell: pick a colour, then tap the cell.',
@@ -166,8 +168,9 @@ const es: TintaCopy = {
   streak: (n) => (n === 1 ? 'Racha: 1 día' : `Racha: ${n} días`),
   nextIn: (t) => `Próxima cuadrícula en ${t}`,
   ctaTitle: '¿Otra más?',
-  ctaBody: '360 niveles, el lápiz y pistas explicadas paso a paso: todo está en la app Tinta, para iPhone y iPad.',
+  ctaBody: '800 niveles, tres juegos y pistas explicadas paso a paso: todo está en la app Tinta, para iPhone, iPad y Android.',
   ctaBadgeAlt: 'Descargar en el App Store',
+  ctaPlayAlt: 'Disponible en Google Play',
   tutoTitle: 'Cómo jugar',
   tuto: [
     'Colorea cada casilla: elige un color y toca la casilla.',
@@ -214,8 +217,9 @@ const de: TintaCopy = {
   streak: (n) => (n === 1 ? 'Serie: 1 Tag' : `Serie: ${n} Tage`),
   nextIn: (t) => `Nächstes Rätsel in ${t}`,
   ctaTitle: 'Noch eins?',
-  ctaBody: '360 Level, der Bleistift und Schritt für Schritt erklärte Tipps: alles in der Tinta-App, für iPhone und iPad.',
+  ctaBody: '800 Level, drei Spiele und Schritt für Schritt erklärte Tipps: alles in der Tinta-App, für iPhone, iPad und Android.',
   ctaBadgeAlt: 'Laden im App Store',
+  ctaPlayAlt: 'Jetzt bei Google Play',
   tutoTitle: 'Spielregeln',
   tuto: [
     'Färbe jedes Feld: Wähle eine Farbe und tippe dann auf das Feld.',
@@ -262,8 +266,9 @@ const ja: TintaCopy = {
   streak: (n) => `連続 ${n} 日`,
   nextIn: (t) => `次のグリッドまで ${t}`,
   ctaTitle: 'もう1問いかが？',
-  ctaBody: '360 のレベル、鉛筆メモ、手順を説明するヒント。すべて iPhone・iPad 用アプリ Tinta に入っています。',
+  ctaBody: '800 のレベル、3 つのゲーム、手順を説明するヒント。すべて iPhone・iPad・Android 用アプリ Tinta に入っています。',
   ctaBadgeAlt: 'App Store からダウンロード',
+  ctaPlayAlt: 'Google Play で手に入れよう',
   tutoTitle: '遊び方',
   tuto: [
     'すべてのマスを塗ります。色を選んで、マスをタップしてください。',
@@ -310,8 +315,9 @@ const ko: TintaCopy = {
   streak: (n) => `연속 ${n}일`,
   nextIn: (t) => `다음 그리드까지 ${t}`,
   ctaTitle: '한 판 더?',
-  ctaBody: '360개의 레벨, 연필 메모, 단계별로 설명하는 힌트까지. 모두 iPhone·iPad용 Tinta 앱에 있습니다.',
+  ctaBody: '800개의 레벨, 세 가지 게임, 단계별로 설명하는 힌트까지. 모두 iPhone·iPad·Android용 Tinta 앱에 있습니다.',
   ctaBadgeAlt: 'App Store에서 다운로드',
+  ctaPlayAlt: 'Google Play에서 다운로드',
   tutoTitle: '플레이 방법',
   tuto: [
     '모든 칸을 칠하세요. 색을 고른 뒤 칸을 탭합니다.',
