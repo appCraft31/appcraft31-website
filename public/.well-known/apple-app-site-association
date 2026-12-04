@@ -51,13 +51,8 @@
         ],
         "components": [
           {
-            "/": "/apps/binero.html",
-            "?": {
-              "challenge": "????-??-??",
-              "difficulty": "*",
-              "v": "2"
-            },
-            "comment": "Binero daily challenge links"
+            "/": "/apps/binero.html*",
+            "comment": "Binero \u2014 liens d'application : d\u00e9fis partag\u00e9s et \u00e9v\u00e9nement de la 2.5"
           }
         ]
       }
