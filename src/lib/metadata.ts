@@ -116,7 +116,7 @@ export function tintaPlayMetadata(
     description: copy.metaDescription,
     alternates: {
       canonical: url,
-      languages: { ...urls, 'x-default': urls.fr },
+      languages: { ...urls, 'x-default': urls.en },
     },
     openGraph: {
       title: copy.metaTitle,
@@ -149,7 +149,7 @@ export function moodMetadata(
     description: copy.metaDescription,
     alternates: {
       canonical: url,
-      languages: { ...urls, 'x-default': urls.fr },
+      languages: { ...urls, 'x-default': urls.en },
     },
     openGraph: {
       title: copy.metaTitle,

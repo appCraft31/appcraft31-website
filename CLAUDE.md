@@ -31,8 +31,10 @@ la route `/apps/tengo` produit exactement `out/apps/tengo.html`.
 ## Architecture
 
 ```
-src/app/(fr)/…          URLs sans préfixe : celles du site historique
-src/app/(intl)/[lang]/… en · ja · ko · es · de, même arbre
+src/app/(en)/…          URLs sans préfixe (celles du site historique), en anglais
+src/app/(fr)/…          pages françaises à chemin propre : humeur, jouer/tinta,
+                        privacy/index (EcoPompe), suppressions, conditions
+src/app/(intl)/[lang]/… fr · ja · ko · es · de (+ en pour mood et play/tinta)
 src/content/apps/<slug>/page-copy.ts   textes de la page, par langue
 src/content/apps/<slug>/legacy-copy.json  textes courts migrés de l'ancien i18n
 src/content/themes.ts   l'univers graphique des 20 produits
@@ -43,8 +45,16 @@ src/lib/apps.ts         registre : source unique des params et du sitemap
 _legacy/                l'ancien site, gardé comme source de contenu
 ```
 
-Deux layouts racines (route groups `(fr)` et `(intl)`) : c'est ce qui permet à
-chaque langue d'avoir son propre `<html lang>` en export statique.
+Trois layouts racines (route groups `(en)`, `(fr)` et `(intl)`) : c'est ce qui
+permet à chaque langue d'avoir son propre `<html lang>` en export statique.
+
+**L'anglais est la langue par défaut depuis le 04/12/2026** (`DEFAULT_LANG`) :
+`/`, `/apps/<slug>.html` et `/privacy/<slug>.html` sont en anglais, le français
+est sous `/fr.html`, `/fr/apps/…`, `/fr/privacy/…`. Les URLs des fiches store
+n'ont pas changé, seule leur langue. Les anciennes adresses `/en/apps/…`,
+`/en/privacy/…` et `/en.html` redirigent en 301 (`vercel.json`). Le contenu,
+lui, reste rédigé d'abord en français : `SOURCE_LANG` sert de repli quand une
+traduction manque — ne pas confondre les deux constantes.
 
 ## Le système d'univers
 

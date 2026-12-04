@@ -210,7 +210,7 @@ export default function Page() {
               <h2>7. Personal data</h2>
               <p>
                 How your data is processed is described in the{' '}
-                <Link href="/en/privacy/tinta">Tinta privacy policy</Link>.
+                <Link href="/privacy/tinta.html">Tinta privacy policy</Link>.
               </p>
             </section>
 

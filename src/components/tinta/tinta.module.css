@@ -757,6 +757,13 @@
   color: var(--ink-2);
 }
 
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
 .badge {
   display: inline-block;
   line-height: 0;

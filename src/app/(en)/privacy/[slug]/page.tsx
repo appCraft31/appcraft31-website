@@ -19,12 +19,12 @@ export async function generateMetadata({
   // Ces pages n'ont pas vocation à être trouvées par une recherche : elles
   // sont là pour être lues depuis la fiche store et depuis l'app. Celles des
   // outils non listés vont plus loin et sortent carrément des index.
-  return privacyMetadata(app, 'fr');
+  return privacyMetadata(app, 'en');
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const app = getAppByPrivacySlug(slug);
   if (!app) notFound();
-  return <PrivacyPage app={app} lang="fr" />;
+  return <PrivacyPage app={app} lang="en" />;
 }

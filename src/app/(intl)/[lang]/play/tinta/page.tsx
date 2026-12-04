@@ -5,11 +5,11 @@ import { TintaPlayPage } from '@/components/tinta/TintaPlayPage';
 import { isLang } from '@/lib/i18n';
 import { tintaPlayMetadata } from '@/lib/metadata';
 import { tintaPlayUrls } from '@/lib/play';
-import { DEFAULT_LANG, LANGS } from '@/lib/types';
+import { LANGS } from '@/lib/types';
 
-/** `/<lang>/play/tinta.html` — la grille du jour de Tinta, dans les cinq autres langues. */
+/** `/<lang>/play/tinta.html` — la grille du jour de Tinta, hors français (`/humeur.html`, `/jouer/tinta.html`). */
 export function generateStaticParams() {
-  return LANGS.filter((l) => l !== DEFAULT_LANG).map((lang) => ({ lang }));
+  return LANGS.filter((l) => l !== 'fr').map((lang) => ({ lang }));
 }
 
 export async function generateMetadata({
@@ -24,6 +24,6 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  if (!isLang(lang) || lang === DEFAULT_LANG) notFound();
+  if (!isLang(lang) || lang === 'fr') notFound();
   return <TintaPlayPage lang={lang} />;
 }

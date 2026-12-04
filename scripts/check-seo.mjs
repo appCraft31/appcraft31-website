@@ -106,7 +106,13 @@ for (const file of pages()) {
 
   // La langue déclarée doit correspondre au répertoire qui sert la page.
   const lang = attr(html, /<html lang="([^"]*)"/);
-  const expected = relative(OUT, file).match(/^(en|ja|ko|es|de)[/.]/)?.[1] ?? 'fr';
+  // Sans préfixe : l'anglais (langue par défaut depuis le 04/12/2026), sauf les
+  // pages françaises à chemin propre, restées dans le groupe `(fr)`, et les
+  // pages statiques de `public/` (jeux web, événements) : écrites en français,
+  // elles se traduisent dans le navigateur selon la langue du visiteur.
+  const rel = relative(OUT, file);
+  const FR_PATHS = /^(humeur\.html|jouer\/|terms\/|privacy\/index\.html|privacy\/[a-z]+-suppression\.html|play\/|[a-z]+\/event\/)/;
+  const expected = rel.match(/^(fr|en|ja|ko|es|de)[/.]/)?.[1] ?? (FR_PATHS.test(rel) ? 'fr' : 'en');
   if (lang !== expected) fail(file, `html lang="${lang}" dans un chemin ${expected}`);
 }
 

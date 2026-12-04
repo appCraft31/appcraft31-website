@@ -12,7 +12,8 @@ import type { AppCopy, Lang } from '@/lib/types';
  * du jour (`HintWallet`). Le jeu a des cœurs : ne pas écrire « sans vies ».
  * Le temps est mesuré, sans limite.
  *
- * 29 novembre 2026 : en ligne sur Google Play, pas encore sur l'App Store.
+ * 29 novembre 2026 : en ligne sur Google Play ; 3 décembre 2026 : sur l'App Store
+ * (id 6837963323, iPhone et iPad, iOS 15 ou plus récent).
  * 3 décembre 2026 : interstitiel après la 3e grille réussie puis toutes les
  * 2 grilles (`Core/Rewards.cs`, `InterstitialPolicy`, commit 32f9576 du
  * 23/11, présent dans le build 7 publié) : ne plus écrire « ni interstitiel ».
@@ -83,7 +84,7 @@ const fr: AppCopy = {
     {
       question: 'Qu’est-ce que Ghost Hunt ?',
       answer:
-        'Ghost Hunt est un jeu de logique gratuit, disponible sur Google Play pour Android ; la version iPhone et iPad arrive bientôt sur l’App Store. De petits fantômes se cachent dans un jardin découpé en cases : chaque flèche en voit exactement un, deux fantômes ne se touchent jamais, et à partir du niveau 5, chaque parterre en cache un seul. Le jeu compte 30 niveaux en quatre difficultés, de Facile à Super dur, et chaque grille a une solution unique, toujours trouvable par le raisonnement. S’y ajoutent une grille du jour et des indices qui montrent le raisonnement pas à pas. Le temps n’est pas limité, mais chaque niveau donne trois cœurs. Ghost Hunt se joue hors connexion, sans compte, en 14 langues, et s’adresse aux amateurs de casse-tête calmes. Il n’a aucun achat intégré : une vidéo facultative rapporte un indice, et une publicité plein écran passe après certaines grilles réussies. Il est édité par AppCraft31, studio indépendant de Toulouse.',
+        'Ghost Hunt est un jeu de logique gratuit, disponible sur l’App Store pour iPhone et iPad et sur Google Play pour Android. De petits fantômes se cachent dans un jardin découpé en cases : chaque flèche en voit exactement un, deux fantômes ne se touchent jamais, et à partir du niveau 5, chaque parterre en cache un seul. Le jeu compte 30 niveaux en quatre difficultés, de Facile à Super dur, et chaque grille a une solution unique, toujours trouvable par le raisonnement. S’y ajoutent une grille du jour et des indices qui montrent le raisonnement pas à pas. Le temps n’est pas limité, mais chaque niveau donne trois cœurs. Ghost Hunt se joue hors connexion, sans compte, en 14 langues, et s’adresse aux amateurs de casse-tête calmes. Il n’a aucun achat intégré : une vidéo facultative rapporte un indice, et une publicité plein écran passe après certaines grilles réussies. Il est édité par AppCraft31, studio indépendant de Toulouse.',
     },
     {
       question: 'Comment contacter l’assistance de Ghost Hunt ?',
@@ -108,14 +109,14 @@ const fr: AppCopy = {
   ],
 
   cta: {
-    title: 'Le jardin est ouvert sur Google Play',
-    body: 'Ghost Hunt se télécharge gratuitement sur Google Play. La version iPhone et iPad arrive bientôt sur l’App Store.',
+    title: 'Le jardin est ouvert, sur iPhone et Android',
+    body: 'Ghost Hunt se télécharge gratuitement sur l’App Store, pour iPhone et iPad, et sur Google Play pour Android.',
   },
 
   meta: {
     title: 'Ghost Hunt — puzzle de logique et assistance',
     description:
-      'Un puzzle de logique tout doux : suivez les flèches et retrouvez les fantômes cachés du jardin. 30 niveaux, un défi chaque jour, des indices expliqués. Gratuit sur Google Play.',
+      'Un puzzle de logique tout doux : suivez les flèches et retrouvez les fantômes cachés du jardin. 30 niveaux, un défi chaque jour, des indices expliqués. Gratuit sur iPhone, iPad et Android.',
   },
 
   chips: [],
@@ -191,7 +192,7 @@ const en: AppCopy = {
     {
       question: 'What is Ghost Hunt?',
       answer:
-        'Ghost Hunt is a free logic game, available on Google Play for Android; the iPhone and iPad version is coming soon to the App Store. Little ghosts are hiding in a garden divided into squares: each arrow sees exactly one, two ghosts never touch, and from level 5, each flower bed hides only one. You observe, deduce, then place each ghost. The game has 30 levels across four difficulty levels, from Easy to Super hard, and every board has a single solution that can always be reached by reasoning. There is also a daily board, and hints that show the reasoning step by step. There is no time limit, but each level gives you three hearts. Ghost Hunt plays offline, without an account, in 14 languages, and is made for fans of calm brain teasers. It has no in-app purchases: an optional video earns a hint, and a full-screen ad plays after some completed boards. It is published by AppCraft31, an independent studio based in Toulouse, France.',
+        'Ghost Hunt is a free logic game, available on the App Store for iPhone and iPad and on Google Play for Android. Little ghosts are hiding in a garden divided into squares: each arrow sees exactly one, two ghosts never touch, and from level 5, each flower bed hides only one. You observe, deduce, then place each ghost. The game has 30 levels across four difficulty levels, from Easy to Super hard, and every board has a single solution that can always be reached by reasoning. There is also a daily board, and hints that show the reasoning step by step. There is no time limit, but each level gives you three hearts. Ghost Hunt plays offline, without an account, in 14 languages, and is made for fans of calm brain teasers. It has no in-app purchases: an optional video earns a hint, and a full-screen ad plays after some completed boards. It is published by AppCraft31, an independent studio based in Toulouse, France.',
     },
     {
       question: 'How do I contact Ghost Hunt support?',
@@ -216,14 +217,14 @@ const en: AppCopy = {
   ],
 
   cta: {
-    title: 'The garden is open on Google Play',
-    body: 'Ghost Hunt is a free download on Google Play. The iPhone and iPad version is coming soon to the App Store.',
+    title: 'The garden is open, on iPhone and Android',
+    body: 'Ghost Hunt is a free download on the App Store for iPhone and iPad, and on Google Play for Android.',
   },
 
   meta: {
     title: 'Ghost Hunt — logic puzzle and support',
     description:
-      'A cozy logic puzzle: follow the arrows and find the ghosts hidden in the garden. 30 levels, a daily challenge and hints that explain. Free on Google Play.',
+      'A cozy logic puzzle: follow the arrows and find the ghosts hidden in the garden. 30 levels, a daily challenge and hints that explain. Free on iPhone, iPad and Android.',
   },
 
   chips: [],

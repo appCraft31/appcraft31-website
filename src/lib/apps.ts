@@ -8,10 +8,9 @@ import type { AppData } from './types';
 import { tintaPlayUrls } from './play';
 
 export const APPS: AppData[] = [
-  /* Ghost Hunt — sur Google Play (com.appcraft31.ghosthunt, Unity 6). La
-     fiche App Store (id 6837963323, iPhone et iPad) n'est pas encore en ligne
-     (vérifié le 29 novembre 2026) : remplacer `soonAlso` par le lien `ios` le
-     jour de la sortie. Captures de la
+  /* Ghost Hunt — sur Google Play (com.appcraft31.ghosthunt, Unity 6) et, depuis
+     le 3 décembre 2026, sur l'App Store (id 6837963323, iPhone et iPad, iOS 15 ;
+     vérifié le 4 décembre 2026). Captures de la
      scène du jeu (`GhostHunt.Editor.Captures.Game`, 1080×1920, fr) ; icône
      provisoire, recadrée sur le fantôme de l'accueil du jeu. */
   {
@@ -19,8 +18,10 @@ export const APPS: AppData[] = [
     name: 'Ghost Hunt',
     category: 'game',
     status: 'available',
-    store: { android: 'https://play.google.com/store/apps/details?id=com.appcraft31.ghosthunt' },
-    soonAlso: 'ios',
+    store: {
+      ios: 'https://apps.apple.com/fr/app/ghost-hunt-puzzle-logique/id6837963323',
+      android: 'https://play.google.com/store/apps/details?id=com.appcraft31.ghosthunt',
+    },
     icon: '/assets/icons/ghosthunt.webp',
     screenshots: [
       { src: '/assets/ghosthunt-screen-partie.webp', alt: 'Le niveau 9 en cours : trois fantômes posés et des croix sur un jardin découpé en parterres pastel, parmi les flèches, avec trois cœurs en haut' },
@@ -315,6 +316,8 @@ export const APPS: AppData[] = [
     status: 'available',
     store: {
       ios: 'https://apps.apple.com/fr/app/tinta-couronnes-star-battle/id6787122341',
+      // Sur Google Play aussi (vérifié le 4 décembre 2026, Android 8.0+).
+      android: 'https://play.google.com/store/apps/details?id=com.appcraft31.tinta',
       // La grille du jour, jouable dans le navigateur (`/jouer/tinta.html`).
       web: tintaPlayUrls(),
     },

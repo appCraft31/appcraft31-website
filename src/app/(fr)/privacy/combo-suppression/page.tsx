@@ -169,7 +169,7 @@ export default function Page() {
                 </li>
               </ul>
               <p>
-                Details: <Link href="/en/privacy/combo">SquareLink privacy policy</Link>.
+                Details: <Link href="/privacy/combo.html">SquareLink privacy policy</Link>.
               </p>
             </section>
           </div>

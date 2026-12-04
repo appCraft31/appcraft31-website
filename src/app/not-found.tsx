@@ -14,22 +14,22 @@ import './globals.css';
  * `lang` — illisible pour un lecteur d'écran, et muet sur la langue du site.
  */
 export const metadata = {
-  title: 'Page introuvable · AppCraft31',
+  title: 'Page not found · AppCraft31',
   robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
   return (
-    <html lang="fr">
+    <html lang="en">
       <body>
         <main className="container" style={{ padding: '120px 0', textAlign: 'center' }}>
           <p style={{ fontSize: 72, margin: 0, opacity: 0.2, fontWeight: 700 }}>404</p>
-          <h1 style={{ margin: '8px 0 6px', fontSize: 28 }}>Cette page n’existe pas</h1>
-          <p style={{ margin: '0 0 32px', color: 'var(--text-soft)' }} lang="en">
-            This page does not exist.
+          <h1 style={{ margin: '8px 0 6px', fontSize: 28 }}>This page does not exist</h1>
+          <p style={{ margin: '0 0 32px', color: 'var(--text-soft)' }} lang="fr">
+            Cette page n’existe pas.
           </p>
           <Link href="/" className="btn btn-primary">
-            Accueil · Home
+            Home · Accueil
           </Link>
         </main>
       </body>

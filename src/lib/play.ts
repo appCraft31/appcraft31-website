@@ -21,3 +21,6 @@ export function tintaPlayUrls(): Record<Lang, string> {
 
 /** Fiche App Store de Tinta (lien court, sans storefront imposé). */
 export const TINTA_APP_STORE = 'https://apps.apple.com/app/id6787122341';
+
+/** Fiche Google Play de Tinta (en ligne, vérifié le 4 décembre 2026). */
+export const TINTA_GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.appcraft31.tinta';

@@ -11,8 +11,17 @@ export type Lang = 'fr' | 'en' | 'ja' | 'ko' | 'es' | 'de';
 
 export const LANGS: readonly Lang[] = ['fr', 'en', 'ja', 'ko', 'es', 'de'] as const;
 
-/** Le français est la langue par défaut : ses URLs n'ont pas de préfixe. */
-export const DEFAULT_LANG: Lang = 'fr';
+/**
+ * Langue des adresses sans préfixe (`/`, `/apps/<slug>.html`…) : l'anglais
+ * depuis le 04/12/2026. Le français est servi sous `/fr/…`.
+ */
+export const DEFAULT_LANG: Lang = 'en';
+
+/**
+ * Langue de référence du contenu : le français est rédigé en premier et sert
+ * de repli quand une traduction manque. À ne pas confondre avec DEFAULT_LANG.
+ */
+export const SOURCE_LANG: Lang = 'fr';
 
 export const LANG_META: Record<
   Lang,

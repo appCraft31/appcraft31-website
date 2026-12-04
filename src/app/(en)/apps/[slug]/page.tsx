@@ -17,12 +17,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const app = getApp(slug);
   if (!app) return {};
-  return appMetadata(app, 'fr');
+  return appMetadata(app, 'en');
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const app = getApp(slug);
   if (!app) notFound();
-  return <AppPage app={app} copy={appCopy(app, 'fr')} lang="fr" />;
+  return <AppPage app={app} copy={appCopy(app, 'en')} lang="en" />;
 }

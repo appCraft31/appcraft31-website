@@ -16,7 +16,7 @@ import type { AppCopy, Lang } from '@/lib/types';
  * 300 niveaux, 3 mondes et l'iPhone seul : c'était la 2.x.
  */
 const fr: AppCopy = {
-  tagline: 'Couronnes · Duo · Tinta · iPhone et iPad',
+  tagline: 'Couronnes · Duo · Tinta · iPhone, iPad et Android',
 
   headline: {
     lead: 'Déduction pure,',
@@ -75,7 +75,7 @@ const fr: AppCopy = {
     {
       question: 'Qu’est-ce que Tinta ?',
       answer:
-        'Tinta est une app de jeux de logique pour iPhone et iPad, éditée par AppCraft31, studio indépendant de Toulouse. Elle réunit trois casse-tête à solution unique : Couronnes, une variante du Star Battle où l’on place une couronne par ligne, par colonne et par région colorée ; Duo, de la famille du takuzu, en deux couleurs ; et Tinta, une grille à colorier guidée par des pastilles de comptage et des signes = et ≠. En tout, 800 niveaux, du 4×4 au 12×12 selon le jeu, tous vérifiés par un moteur logique : tout se déduit, rien ne se devine. Chaque jour, un défi commun à tous les joueurs alimente un classement mondial. Il n’y a ni vies ni chrono en dehors de ce défi, et les niveaux se jouent hors ligne. Tinta est gratuite au téléchargement et financée par la publicité, affichée entre deux grilles et jamais pendant ; l’achat unique « Sans publicité » la retire. L’app est traduite en dix langues.',
+        'Tinta est une app de jeux de logique pour iPhone, iPad et Android, éditée par AppCraft31, studio indépendant de Toulouse. Elle réunit trois casse-tête à solution unique : Couronnes, une variante du Star Battle où l’on place une couronne par ligne, par colonne et par région colorée ; Duo, de la famille du takuzu, en deux couleurs ; et Tinta, une grille à colorier guidée par des pastilles de comptage et des signes = et ≠. En tout, 800 niveaux, du 4×4 au 12×12 selon le jeu, tous vérifiés par un moteur logique : tout se déduit, rien ne se devine. Chaque jour, un défi commun à tous les joueurs alimente un classement mondial. Il n’y a ni vies ni chrono en dehors de ce défi, et les niveaux se jouent hors ligne. Tinta est gratuite au téléchargement et financée par la publicité, affichée entre deux grilles et jamais pendant ; l’achat unique « Sans publicité » la retire. L’app est traduite en dix langues.',
     },
     {
       question: 'Tinta est-elle gratuite ?',
@@ -100,26 +100,26 @@ const fr: AppCopy = {
     {
       question: 'Sur quels appareils peut-on jouer à Tinta ?',
       answer:
-        'Tinta est disponible sur iPhone et iPad, sous iOS 17 ou plus récent, sur l’App Store. Une grille du jour se joue aussi dans le navigateur, sur appcraft31.app, sans téléchargement ni inscription.',
+        'Tinta est disponible sur l’App Store pour iPhone et iPad, sous iOS 17 ou plus récent, et sur Google Play pour Android 8.0 ou plus récent. Une grille du jour se joue aussi dans le navigateur, sur appcraft31.app, sans téléchargement ni inscription.',
     },
   ],
 
   cta: {
     title: 'Une grille, un café',
-    body: 'Tinta est disponible gratuitement sur l’App Store, pour iPhone et iPad sous iOS 17 ou plus récent.',
+    body: 'Tinta est disponible gratuitement sur l’App Store, pour iPhone et iPad sous iOS 17 ou plus récent, et sur Google Play pour Android.',
   },
 
   meta: {
     title: 'Tinta — Couronnes, Duo et Tinta, trois jeux de logique sans hasard',
     description:
-      'Trois jeux de logique à solution unique — Couronnes (Star Battle), Duo (takuzu en couleurs) et Tinta — 800 niveaux vérifiés par un moteur logique et un Défi du jour avec classement mondial, sur iPhone et iPad.',
+      'Trois jeux de logique à solution unique — Couronnes (Star Battle), Duo (takuzu en couleurs) et Tinta — 800 niveaux vérifiés par un moteur logique et un Défi du jour avec classement mondial, sur iPhone, iPad et Android.',
   },
 
   chips: [],
 };
 
 const en: AppCopy = {
-  tagline: 'Crowns · Duo · Tinta · iPhone and iPad',
+  tagline: 'Crowns · Duo · Tinta · iPhone, iPad and Android',
 
   headline: {
     lead: 'Pure deduction,',
@@ -178,7 +178,7 @@ const en: AppCopy = {
     {
       question: 'What is Tinta?',
       answer:
-        'Tinta is a logic puzzle app for iPhone and iPad, published by AppCraft31, an independent studio based in Toulouse, France. It brings together three puzzles with a single solution: Crowns, a take on Star Battle where you place one crown per row, per column and per colored region; Duo, from the takuzu family, in two colors; and Tinta, a grid you color in, guided by count chips and = and ≠ signs. That makes 800 levels, from 4×4 to 12×12 depending on the game, all verified by a logic engine: everything can be deduced, nothing has to be guessed. Every day, a challenge shared by all players feeds a global leaderboard. There are no lives and no timer outside that challenge, and levels play offline. Tinta is free to download and funded by ads, shown between two grids and never during one; the one-time “Remove ads” purchase takes them away. The app is available in ten languages.',
+        'Tinta is a logic puzzle app for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It brings together three puzzles with a single solution: Crowns, a take on Star Battle where you place one crown per row, per column and per colored region; Duo, from the takuzu family, in two colors; and Tinta, a grid you color in, guided by count chips and = and ≠ signs. That makes 800 levels, from 4×4 to 12×12 depending on the game, all verified by a logic engine: everything can be deduced, nothing has to be guessed. Every day, a challenge shared by all players feeds a global leaderboard. There are no lives and no timer outside that challenge, and levels play offline. Tinta is free to download and funded by ads, shown between two grids and never during one; the one-time “Remove ads” purchase takes them away. The app is available in ten languages.',
     },
     {
       question: 'Is Tinta free?',
@@ -203,19 +203,19 @@ const en: AppCopy = {
     {
       question: 'Which devices can I play Tinta on?',
       answer:
-        'Tinta is available on iPhone and iPad running iOS 17 or later, on the App Store. A daily grid can also be played right in your browser, on appcraft31.app, with no download or sign-up.',
+        'Tinta is available on the App Store for iPhone and iPad running iOS 17 or later, and on Google Play for Android 8.0 or later. A daily grid can also be played right in your browser, on appcraft31.app, with no download or sign-up.',
     },
   ],
 
   cta: {
     title: 'One grid, one coffee',
-    body: 'Tinta is available free on the App Store, for iPhone and iPad running iOS 17 or later.',
+    body: 'Tinta is available free on the App Store, for iPhone and iPad running iOS 17 or later, and on Google Play for Android.',
   },
 
   meta: {
     title: 'Tinta — Crowns, Duo and Tinta, three logic games with no guessing',
     description:
-      'Three logic games with a single solution — Crowns (Star Battle), Duo (takuzu in color) and Tinta — 800 levels verified by a logic engine and a Daily challenge with a global leaderboard, on iPhone and iPad.',
+      'Three logic games with a single solution — Crowns (Star Battle), Duo (takuzu in color) and Tinta — 800 levels verified by a logic engine and a Daily challenge with a global leaderboard, on iPhone, iPad and Android.',
   },
 
   chips: [],
