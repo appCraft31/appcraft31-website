@@ -22,20 +22,20 @@ const PROJECTS = join(homedir(), 'StudioProjects');
  * quand le projet vit ailleurs (Elastic Hero est sur le disque Appcraft).
  */
 const SOURCES = {
-  // Ghost Hunt (Unity 6), encore dans le dossier des projets en cours.
-  ghosthunt: join('En_developpement', 'GhostHunt'),
+  // Ghost Hunt (Unity 6).
+  ghosthunt: join('Multistore', 'GhostHunt'),
   // Rangement de ~/StudioProjects par distribution (novembre 2026) :
   // `AppStore/` (iOS seul), `Multistore/` (iOS et Android), `PlayStore/`,
   // `En_developpement/`. tenGO, Binero et Zellige y sont des projets Unity.
   // Fioles & Poisons (jeu Godot 4.7), en vente sur l'App Store depuis novembre 2026.
   fioleetpoison: join('Multistore', 'FioleEtPoisons'),
-  // La 1.1 en ligne est la version Godot ; la 2.0 Unity d'AppStore/vroomics n'est pas publiée.
+  // La 1.1 en ligne est la version Godot ; la 2.0 Unity de Multistore/vroomics n'est pas publiée.
   vroomics: join('Archives', 'Vroomics', 'godot'),
-  perfectdemolition: join('AppStore', 'PerfectDemolition'),
+  perfectdemolition: join('Multistore', 'PerfectDemolition'),
   capsulecollector: join('Multistore', 'Capsule_collector'),
-  elastichero: join('AppStore', 'Elastic_Hero'),
+  elastichero: join('Multistore', 'Elastic_Hero'),
   // Ding! 2.0 (Unity, dépôt `ding-unity`) ; la 1.0 Flutter est dans Archives/Ding/flutter.
-  ding: join('Multistore', 'ding_Unity'),
+  ding: join('Multistore', 'Ding'),
   // Glowmi 3.x : le jeu Unity, embarqué sur iOS par l'app hôte d'AppStore/Glowmi.
   glowmi: join('Multistore', 'Glowmi', 'unity'),
   zellige: join('Multistore', 'Zellige'),
@@ -45,18 +45,18 @@ const SOURCES = {
   sudoku: join('Multistore', 'sudoku'),
   // Talon 2.0 est le portage Unity ; le dépôt Flutter (`solitaire`) est la 1.3.3, remplacée.
   talon: join('Multistore', 'Talon'),
-  tinta: join('AppStore', 'Tinta'),
+  tinta: join('Multistore', 'Tinta'),
   binero: join('Multistore', 'binero'),
   glyphe: join('AppStore', 'glyphe'),
   // Zenkuro 2.0 (Unity, à la racine du dépôt) ; l'app Swift est dans Archives/Zenkuro.
   zenkuro: join('Multistore', 'zenkuro'),
-  contree: join('AppStore', 'Contree'),
+  contree: join('Multistore', 'Contree'),
   keeply: join('AppStore', 'Keeply'),
-  combo: join('AppStore', 'squareLink'),
+  combo: join('Multistore', 'squareLink'),
   randompix: join('Multistore', 'randompix'),
-  graviwords: join('AppStore', 'GraviWord'),
-  // Orbis 3.0 (Unity) remplace l'app Swift d'AppStore/Orbis.
-  orbis: join('En_developpement', 'Orbis_Unity'),
+  graviwords: join('Multistore', 'GraviWord'),
+  // Orbis 3.0 (Unity) remplace l'app Swift (Archives/Orbis/swift).
+  orbis: join('Multistore', 'Orbis'),
   tengo: join('Multistore', 'tenGO'),
   meliz: join('Multistore', 'meliz'),
   motfleche: join('AppStore', 'mot_fleche'),

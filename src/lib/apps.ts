@@ -77,7 +77,7 @@ export const APPS: AppData[] = [
   },
   /* Perfect Demolition — sur l'App Store depuis octobre 2026
      (com.appcraft31.perfectdemolition, iPhone et iPad). Depuis la 2.0
-     (23 novembre 2026), c'est le portage Unity d'`AppStore/PerfectDemolition/unity`.
+     (23 novembre 2026), c'est le portage Unity d'`Multistore/PerfectDemolition/unity`.
      Fiche Google Play créée le 2 décembre 2026, pas encore publique. */
   {
     slug: 'perfectdemolition',
