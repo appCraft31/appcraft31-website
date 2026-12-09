@@ -496,6 +496,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // demande d'avis. Aucun achat intégré, aucun compte. App iPhone (et non
   // iPad) et Android.
   // 9 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
+  // puis, le même jour, Unity Ads (Unity Technologies), décrit dans la même note.
   // à l'app. Décrite dans `ads.notes`, comme pour Binero ou Zellige, et non dans
   // `mediation` : le relais du consentement n'a pas été vérifié dans le code.
   capsulecollector: {
@@ -590,12 +591,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       familyContent: false,
       notes: [
         {
-          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
-          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
-          ja: "AdMobメディエーションを通じて、Liftoff Monetize（Vungle）のSDKも組み込まれています。このSDKはオークションと配信する広告のために、IPアドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。同社のポリシー（権利の行使もこちらから可能です）：https://liftoff.ai/privacy-policy/",
-          ko: "AdMob 미디에이션을 통해 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이 SDK는 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 해당 회사의 정책(권리 행사도 가능): https://liftoff.ai/privacy-policy/",
-          es: "Mediante la mediación de AdMob, el juego también integra el SDK de Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirve, puede tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Su política, donde también puedes ejercer tus derechos: https://liftoff.ai/privacy-policy/",
-          de: "Über die AdMob-Mediation enthält das Spiel außerdem das SDK von Liftoff Monetize (Vungle). Für Auktionen und die von ihm ausgelieferte Werbung kann es die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Seine Datenschutzerklärung, in der du auch deine Rechte ausüben kannst: https://liftoff.ai/privacy-policy/",
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+          ja: "AdMobメディエーションを通じて、Unity Ads（Unity Technologies）とLiftoff Monetize（Vungle）のSDKも組み込まれています。これらはオークションと配信する広告のために、IPアドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。各社のポリシー（権利の行使もこちらから可能です）：https://unity.com/legal/game-player-and-app-user-privacy-policy および https://liftoff.ai/privacy-policy/",
+          ko: "AdMob 미디에이션을 통해 Unity Ads(Unity Technologies)와 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이들은 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 각 사의 정책(권리 행사도 가능): https://unity.com/legal/game-player-and-app-user-privacy-policy 및 https://liftoff.ai/privacy-policy/",
+          es: "Mediante la mediación de AdMob, el juego también integra los SDK de Unity Ads (Unity Technologies) y Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirven, pueden tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Sus políticas, donde también puedes ejercer tus derechos: https://unity.com/legal/game-player-and-app-user-privacy-policy y https://liftoff.ai/privacy-policy/",
+          de: "Über die AdMob-Mediation enthält das Spiel außerdem die SDKs von Unity Ads (Unity Technologies) und Liftoff Monetize (Vungle). Für Auktionen und die von ihnen ausgelieferte Werbung können sie die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Ihre Datenschutzerklärungen, in denen du auch deine Rechte ausüben kannst: https://unity.com/legal/game-player-and-app-user-privacy-policy und https://liftoff.ai/privacy-policy/",
         },
       ],
     },
@@ -617,12 +618,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "charger les publicités (Google AdMob et, par la médiation, Liftoff Monetize) et leur formulaire de consentement, et envoyer les statistiques d'usage (Firebase Analytics) et les rapports de plantage (Firebase Crashlytics). Le jeu lui-même se joue hors ligne",
-        en: 'load ads (Google AdMob and, through mediation, Liftoff Monetize) and their consent form, and send usage statistics (Firebase Analytics) and crash reports (Firebase Crashlytics). The game itself can be played offline',
-        ja: '広告（Google AdMob、およびメディエーション経由のLiftoff Monetize）とその同意画面を読み込み、利用統計（Firebase Analytics）とクラッシュレポート（Firebase Crashlytics）を送信するため。ゲーム自体はオフラインで遊べます',
-        ko: '광고(Google AdMob 및 미디에이션을 통한 Liftoff Monetize)와 그 동의 화면을 불러오고, 사용 통계(Firebase Analytics)와 충돌 보고서(Firebase Crashlytics)를 보내기 위해. 게임 자체는 오프라인으로 즐길 수 있습니다',
-        es: 'cargar los anuncios (Google AdMob y, mediante la mediación, Liftoff Monetize) y su formulario de consentimiento, y enviar las estadísticas de uso (Firebase Analytics) y los informes de errores (Firebase Crashlytics). El juego en sí se juega sin conexión',
-        de: 'die Werbung (Google AdMob und, über die Mediation, Liftoff Monetize) und ihr Einwilligungsformular zu laden und Nutzungsstatistiken (Firebase Analytics) sowie Absturzberichte (Firebase Crashlytics) zu senden. Das Spiel selbst lässt sich offline spielen',
+        fr: "charger les publicités (Google AdMob et, par la médiation, Unity Ads et Liftoff Monetize) et leur formulaire de consentement, et envoyer les statistiques d'usage (Firebase Analytics) et les rapports de plantage (Firebase Crashlytics). Le jeu lui-même se joue hors ligne",
+        en: 'load ads (Google AdMob and, through mediation, Unity Ads and Liftoff Monetize) and their consent form, and send usage statistics (Firebase Analytics) and crash reports (Firebase Crashlytics). The game itself can be played offline',
+        ja: '広告（Google AdMob、およびメディエーション経由のUnity AdsとLiftoff Monetize）とその同意画面を読み込み、利用統計（Firebase Analytics）とクラッシュレポート（Firebase Crashlytics）を送信するため。ゲーム自体はオフラインで遊べます',
+        ko: '광고(Google AdMob 및 미디에이션을 통한 Unity Ads와 Liftoff Monetize)와 그 동의 화면을 불러오고, 사용 통계(Firebase Analytics)와 충돌 보고서(Firebase Crashlytics)를 보내기 위해. 게임 자체는 오프라인으로 즐길 수 있습니다',
+        es: 'cargar los anuncios (Google AdMob y, mediante la mediación, Unity Ads y Liftoff Monetize) y su formulario de consentimiento, y enviar las estadísticas de uso (Firebase Analytics) y los informes de errores (Firebase Crashlytics). El juego en sí se juega sin conexión',
+        de: 'die Werbung (Google AdMob und, über die Mediation, Unity Ads und Liftoff Monetize) und ihr Einwilligungsformular zu laden und Nutzungsstatistiken (Firebase Analytics) sowie Absturzberichte (Firebase Crashlytics) zu senden. Das Spiel selbst lässt sich offline spielen',
       },
     },
     accounts: null,
@@ -871,6 +872,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // au même consentement TCF 1 et 8 ; un retrait appelle `StopDataCollection` puis
   // `RequestDataDeletion`. Identifiant d'installation aléatoire, pas d'IDFA/AD_ID.
   // 9 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
+  // puis, le même jour, Unity Ads (Unity Technologies), décrit dans la même note.
   // à l'app. Décrite dans `ads.notes`, comme pour Binero ou Zellige, et non dans
   // `mediation` : le relais du consentement n'a pas été vérifié dans le code.
   ding: {
@@ -914,10 +916,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       att: true,
       notes: [
         {
-          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
-          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
-          es: "Mediante la mediación de AdMob, el juego también integra el SDK de Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirve, puede tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Su política, donde también puedes ejercer tus derechos: https://liftoff.ai/privacy-policy/",
-          de: "Über die AdMob-Mediation enthält das Spiel außerdem das SDK von Liftoff Monetize (Vungle). Für Auktionen und die von ihm ausgelieferte Werbung kann es die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Seine Datenschutzerklärung, in der du auch deine Rechte ausüben kannst: https://liftoff.ai/privacy-policy/",
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+          es: "Mediante la mediación de AdMob, el juego también integra los SDK de Unity Ads (Unity Technologies) y Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirven, pueden tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Sus políticas, donde también puedes ejercer tus derechos: https://unity.com/legal/game-player-and-app-user-privacy-policy y https://liftoff.ai/privacy-policy/",
+          de: "Über die AdMob-Mediation enthält das Spiel außerdem die SDKs von Unity Ads (Unity Technologies) und Liftoff Monetize (Vungle). Für Auktionen und die von ihnen ausgelieferte Werbung können sie die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Ihre Datenschutzerklärungen, in denen du auch deine Rechte ausüben kannst: https://unity.com/legal/game-player-and-app-user-privacy-policy und https://liftoff.ai/privacy-policy/",
         },
       ],
     },
@@ -1307,8 +1309,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       // `ads_consent.dart` expose `showPrivacyOptions()`, et les réglages
       // ouvrent le formulaire dès que la zone du joueur l'exige
       // (`privacyOptionsRequired`) : la clause de retrait est exacte.
+      // 9 décembre 2026 : Unity Ads (Unity Technologies) ajouté à la médiation.
       mediation: [
         { name: 'Liftoff Monetize (VungleAdsSDK)', privacyUrl: 'https://liftoff.ai/privacy-policy/' },
+        { name: 'Unity Ads', privacyUrl: 'https://unity.com/legal/game-player-and-app-user-privacy-policy' },
       ],
     },
     purchases: [],
@@ -1331,7 +1335,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     accounts: null,
     forChildren: false,
-    updated: '2026-11-29',
+    updated: '2026-12-09',
     notes: [
       {
         fr: "PixelCraft est gratuit grâce à la publicité, et le reste : aucun achat intégré ne la retire. L'interstitiel n'apparaît qu'à la fin d'un dessin — jamais pendant un coloriage —, au plus tous les deux dessins terminés et jamais moins de quatre minutes après le précédent. Les vidéos récompensées ne se lancent que si vous appuyez vous-même sur le bouton qui les propose (recharge d'indices, pièces doublées, booster supplémentaire, cadeau du jour doublé, déblocage d'un dessin réservé).",
@@ -1488,6 +1492,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // `daily_state`, Remote Config. Rappels : notifications locales. Widget iOS :
   // calcul du défi sur l'appareil, sans échange.
   // 9 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
+  // puis, le même jour, Unity Ads (Unity Technologies), décrit dans la même note.
   // à l'app. Décrite dans `ads.notes`, comme pour Binero ou Zellige, et non dans
   // `mediation` : le relais du consentement n'a pas été vérifié dans le code.
   sudoku: {
@@ -1536,12 +1541,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
           ko: 'iPhone에서는 Apple의 추적 요청이 먼저 표시됩니다. 이를 거부하면 광고 동의 화면은 표시되지 않고, 광고는 개인 맞춤 없이 요청됩니다. 보상형 동영상은 힌트를 얻기 위해 직접 선택할 때만 재생됩니다. 게임의 설정에서 «광고 설정»을 누르면 동의 화면이 다시 열립니다. 이 항목은 동의가 필요한 국가(유럽 경제 지역, 영국, 스위스)에서만 표시됩니다.',
         },
         {
-          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
-          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
-          es: "Mediante la mediación de AdMob, el juego también integra el SDK de Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirve, puede tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Su política, donde también puedes ejercer tus derechos: https://liftoff.ai/privacy-policy/",
-          de: "Über die AdMob-Mediation enthält das Spiel außerdem das SDK von Liftoff Monetize (Vungle). Für Auktionen und die von ihm ausgelieferte Werbung kann es die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Seine Datenschutzerklärung, in der du auch deine Rechte ausüben kannst: https://liftoff.ai/privacy-policy/",
-          ja: "AdMobメディエーションを通じて、Liftoff Monetize（Vungle）のSDKも組み込まれています。このSDKはオークションと配信する広告のために、IPアドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。同社のポリシー（権利の行使もこちらから可能です）：https://liftoff.ai/privacy-policy/",
-          ko: "AdMob 미디에이션을 통해 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이 SDK는 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 해당 회사의 정책(권리 행사도 가능): https://liftoff.ai/privacy-policy/",
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+          es: "Mediante la mediación de AdMob, el juego también integra los SDK de Unity Ads (Unity Technologies) y Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirven, pueden tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Sus políticas, donde también puedes ejercer tus derechos: https://unity.com/legal/game-player-and-app-user-privacy-policy y https://liftoff.ai/privacy-policy/",
+          de: "Über die AdMob-Mediation enthält das Spiel außerdem die SDKs von Unity Ads (Unity Technologies) und Liftoff Monetize (Vungle). Für Auktionen und die von ihnen ausgelieferte Werbung können sie die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Ihre Datenschutzerklärungen, in denen du auch deine Rechte ausüben kannst: https://unity.com/legal/game-player-and-app-user-privacy-policy und https://liftoff.ai/privacy-policy/",
+          ja: "AdMobメディエーションを通じて、Unity Ads（Unity Technologies）とLiftoff Monetize（Vungle）のSDKも組み込まれています。これらはオークションと配信する広告のために、IPアドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。各社のポリシー（権利の行使もこちらから可能です）：https://unity.com/legal/game-player-and-app-user-privacy-policy および https://liftoff.ai/privacy-policy/",
+          ko: "AdMob 미디에이션을 통해 Unity Ads(Unity Technologies)와 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이들은 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 각 사의 정책(권리 행사도 가능): https://unity.com/legal/game-player-and-app-user-privacy-policy 및 https://liftoff.ai/privacy-policy/",
         },
       ],
     },
@@ -1756,6 +1761,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // iPhone et iPad (`TARGETED_DEVICE_FAMILY = "1,2"`). L'ancienne phrase
   // « synchronisation à votre demande » était fausse : l'envoi est automatique.
   // 9 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
+  // puis, le même jour, Unity Ads (Unity Technologies), décrit dans la même note.
   // à l'app. Décrite dans `ads.notes`, comme pour Binero ou Zellige, et non dans
   // `mediation` : le relais du consentement n'a pas été vérifié dans le code.
   glyphe: {
@@ -1779,8 +1785,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
           en: 'The interstitial appears when you close the result screen of a Code game, never while you are solving. The rewarded video only starts if you ask for an extra hint yourself.',
         },
         {
-          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
-          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
         },
       ],
     },
@@ -1798,8 +1804,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "l'envoi de vos résultats du jour au classement en ligne (Firebase), le chargement des publicités (Google AdMob et, par la médiation, Liftoff Monetize) et de l'écran de consentement, l'envoi des statistiques (Firebase Analytics), les achats (App Store) et les classements Game Center. L'énigme du jour se joue hors ligne : un résultat qui n'a pas pu partir est renvoyé à la prochaine connexion",
-        en: 'sending your daily results to the online leaderboard (Firebase), loading ads (Google AdMob and, through mediation, Liftoff Monetize) and the consent form, sending statistics (Firebase Analytics), purchases (App Store) and Game Center leaderboards. The daily puzzle can be played offline: a result that could not be sent is resent at the next connection',
+        fr: "l'envoi de vos résultats du jour au classement en ligne (Firebase), le chargement des publicités (Google AdMob et, par la médiation, Unity Ads et Liftoff Monetize) et de l'écran de consentement, l'envoi des statistiques (Firebase Analytics), les achats (App Store) et les classements Game Center. L'énigme du jour se joue hors ligne : un résultat qui n'a pas pu partir est renvoyé à la prochaine connexion",
+        en: 'sending your daily results to the online leaderboard (Firebase), loading ads (Google AdMob and, through mediation, Unity Ads and Liftoff Monetize) and the consent form, sending statistics (Firebase Analytics), purchases (App Store) and Game Center leaderboards. The daily puzzle can be played offline: a result that could not be sent is resent at the next connection',
       },
     },
     accounts: {
@@ -1976,6 +1982,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // `ShowPrivacyOptionsForm`, Crashlytics et Analytics seulement en production
   // (`NativeAnalytics.cs`). Rien à changer.
   // 9 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
+  // puis, le même jour, Unity Ads (Unity Technologies), décrit dans la même note.
   // à l'app. Décrite dans `ads.notes`, comme pour Binero ou Zellige, et non dans
   // `mediation` : le relais du consentement n'a pas été vérifié dans le code.
   zenkuro: {
@@ -2000,8 +2007,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       familyContent: false,
       notes: [
         {
-          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
-          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
         },
       ],
     },
@@ -2939,6 +2946,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   },
 
   // 9 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
+  // puis, le même jour, Unity Ads (Unity Technologies), décrit dans la même note.
   // à l'app. Décrite dans `ads.notes`, comme pour Binero ou Zellige, et non dans
   // `mediation` : le relais du consentement n'a pas été vérifié dans le code.
   talon: {
@@ -2968,8 +2976,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       removedBy: 'Sans publicité',
       notes: [
         {
-          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
-          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
         },
       ],
     },
