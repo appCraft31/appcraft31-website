@@ -49,6 +49,9 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // techniques quel que soit ce choix, d'où la note de la rubrique locale.
   // Sauvegarde : `progress.json` dans persistentDataPath, que la sauvegarde
   // iCloud ou Google de l'appareil peut copier (d'où `cloudSync`).
+  // 10 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
+  // à l'app, pour la mise à jour à venir : la note Unity Ads de `ads.notes` devient
+  // la note commune Unity Ads + Liftoff Monetize (formulation de Capsule Collector).
   ghosthunt: {
     platforms: ['iOS', 'Android'],
     cloudSync: true,
@@ -105,8 +108,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
           en: 'Where the GDPR applies, the game passes the choice you made for Unity Ads in the consent form on to that network, before it starts and after every change.',
         },
         {
-          fr: "Le jeu intègre aussi le SDK Unity Ads (Unity Technologies), qui participe aux enchères de la médiation AdMob. Unity peut traiter, pour ces enchères et pour les annonces qu'il diffuse, l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Politique d'Unity, auprès de qui vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy",
-          en: 'The game also includes the Unity Ads SDK (Unity Technologies), which bids through AdMob mediation. For these auctions and for the ads it serves, Unity may process IP address, device information, advertising or app-related identifiers and interactions with ads. Unity’s policy, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: "Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/",
         },
       ],
     },
@@ -122,13 +125,13 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "charger les vidéos publicitaires et l'écran de consentement (Google, Unity Ads), envoyer les statistiques de jeu si vous les acceptez (Unity Analytics) et transmettre les éventuelles informations techniques du moteur Unity. Le jeu lui-même se joue hors ligne, et le studio n'exploite aucun serveur pour lui",
-        en: 'loading video ads and the consent form (Google, Unity Ads), sending gameplay statistics if you accept them (Unity Analytics) and sending any technical information from the Unity engine. The game itself plays offline, and the studio runs no server for it',
+        fr: "charger les vidéos publicitaires et l'écran de consentement (Google, Unity Ads, Liftoff Monetize), envoyer les statistiques de jeu si vous les acceptez (Unity Analytics) et transmettre les éventuelles informations techniques du moteur Unity. Le jeu lui-même se joue hors ligne, et le studio n'exploite aucun serveur pour lui",
+        en: 'loading video ads and the consent form (Google, Unity Ads, Liftoff Monetize), sending gameplay statistics if you accept them (Unity Analytics) and sending any technical information from the Unity engine. The game itself plays offline, and the studio runs no server for it',
       },
     },
     accounts: null,
     forChildren: false,
-    updated: '2026-11-22',
+    updated: '2026-12-10',
   },
   // Vroomics — lu dans ~/essaies_dev/kart (Godot 4.7) le 18 octobre 2026.
   // `scripts/ads.gd` : greffon godot-admob v7 (`addons/AdmobPlugin`),
@@ -167,6 +170,9 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // native de l'App Store (scripts/review.gd, rien n'est envoyé au studio).
   // Plateformes : iOS seulement — l'export Android n'a pas d'app AdMob et
   // aucune fiche Google Play n'est publiée.
+  // 10 décembre 2026 : médiation AdMob → Liftoff Monetize ajoutée pour la mise à jour
+  // à venir. Décrite dans `ads.notes` et non dans `mediation` : `mediationNoConsent`
+  // n'a été vérifié que pour Unity Ads.
   vroomics: {
     platforms: ['iOS'],
     localData: [
@@ -218,6 +224,16 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       // `_after_consent()` de scripts/ads.gd : là où le RGPD s'applique,
       // Unity reçoit `set_has_gdpr_consent(false)`, quel que soit le choix.
       mediationNoConsent: true,
+      notes: [
+        {
+          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
+          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
+          ja: "AdMobメディエーションを通じて、Liftoff Monetize（Vungle）のSDKも組み込まれています。このSDKはオークションと配信する広告のために、IPアドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。同社のポリシー（権利の行使もこちらから可能です）：https://liftoff.ai/privacy-policy/",
+          ko: "AdMob 미디에이션을 통해 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이 SDK는 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 해당 회사의 정책(권리 행사도 가능): https://liftoff.ai/privacy-policy/",
+          es: "Mediante la mediación de AdMob, el juego también integra el SDK de Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirve, puede tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Su política, donde también puedes ejercer tus derechos: https://liftoff.ai/privacy-policy/",
+          de: "Über die AdMob-Mediation enthält das Spiel außerdem das SDK von Liftoff Monetize (Vungle). Für Auktionen und die von ihm ausgelieferte Werbung kann es die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Seine Datenschutzerklärung, in der du auch deine Rechte ausüben kannst: https://liftoff.ai/privacy-policy/",
+        },
+      ],
     },
     purchases: [],
     // La phrase type ajoute « Vroomics remonte Unity Analytics, pour … » : la
@@ -237,12 +253,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "le chargement des publicités (Google et, par la médiation, Unity Ads) et de leur écran de consentement, l'envoi des statistiques d'usage anonymes (Unity Analytics), ainsi que les classements mondiaux, les fantômes partagés et les courses en ligne (Unity Gaming Services). Aucun autre serveur n'est contacté. Les courses en solo se jouent hors ligne : sans connexion, seuls les classements, les fantômes des autres joueurs et le multijoueur sont indisponibles",
-        en: 'loading ads (Google and, through mediation, Unity Ads) and their consent form, sending anonymous usage statistics (Unity Analytics), and for the global leaderboards, shared ghosts and online races (Unity Gaming Services). No other server is contacted. Solo races can be played offline: without a connection, only the leaderboards, other players’ ghosts and multiplayer are unavailable',
-        ja: '広告（Google、およびメディエーション経由のUnity Ads）とその同意画面の読み込み、匿名の利用統計の送信（Unity Analytics）、そして世界ランキング、共有ゴースト、オンラインレース（Unity Gaming Services）。それ以外のサーバーには接続しません。ソロのレースはオフラインでも遊べ、接続がないときに使えないのはランキング、ほかのプレイヤーのゴースト、マルチプレイだけです',
-        ko: '광고(Google 및 미디에이션을 통한 Unity Ads)와 동의 화면 불러오기, 익명 사용 통계 전송(Unity Analytics), 그리고 세계 순위표, 공유 고스트, 온라인 레이스(Unity Gaming Services). 그 밖의 서버에는 접속하지 않습니다. 솔로 레이스는 오프라인으로도 할 수 있으며, 연결이 없으면 순위표, 다른 플레이어의 고스트, 멀티플레이만 이용할 수 없습니다',
-        es: 'cargar los anuncios (Google y, mediante la mediación, Unity Ads) y su pantalla de consentimiento, enviar las estadísticas de uso anónimas (Unity Analytics), así como las clasificaciones mundiales, los fantasmas compartidos y las carreras online (Unity Gaming Services). No se contacta con ningún otro servidor. Las carreras en solitario se juegan sin conexión: sin red solo dejan de estar disponibles las clasificaciones, los fantasmas de otros jugadores y el multijugador',
-        de: 'das Laden der Werbung (Google und, über die Mediation, Unity Ads) und ihres Einwilligungsformulars, das Senden anonymer Nutzungsstatistiken (Unity Analytics) sowie für die weltweiten Bestenlisten, geteilten Geister und Online-Rennen (Unity Gaming Services). Kein anderer Server wird kontaktiert. Solo-Rennen laufen offline: Ohne Verbindung sind nur die Bestenlisten, die Geister anderer Spieler und der Mehrspielermodus nicht verfügbar',
+        fr: "le chargement des publicités (Google et, par la médiation, Unity Ads et Liftoff Monetize) et de leur écran de consentement, l'envoi des statistiques d'usage anonymes (Unity Analytics), ainsi que les classements mondiaux, les fantômes partagés et les courses en ligne (Unity Gaming Services). Aucun autre serveur n'est contacté. Les courses en solo se jouent hors ligne : sans connexion, seuls les classements, les fantômes des autres joueurs et le multijoueur sont indisponibles",
+        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff Monetize) and their consent form, sending anonymous usage statistics (Unity Analytics), and for the global leaderboards, shared ghosts and online races (Unity Gaming Services). No other server is contacted. Solo races can be played offline: without a connection, only the leaderboards, other players’ ghosts and multiplayer are unavailable',
+        ja: '広告（Google、およびメディエーション経由のUnity AdsとLiftoff Monetize）とその同意画面の読み込み、匿名の利用統計の送信（Unity Analytics）、そして世界ランキング、共有ゴースト、オンラインレース（Unity Gaming Services）。それ以外のサーバーには接続しません。ソロのレースはオフラインでも遊べ、接続がないときに使えないのはランキング、ほかのプレイヤーのゴースト、マルチプレイだけです',
+        ko: '광고(Google 및 미디에이션을 통한 Unity Ads와 Liftoff Monetize)와 동의 화면 불러오기, 익명 사용 통계 전송(Unity Analytics), 그리고 세계 순위표, 공유 고스트, 온라인 레이스(Unity Gaming Services). 그 밖의 서버에는 접속하지 않습니다. 솔로 레이스는 오프라인으로도 할 수 있으며, 연결이 없으면 순위표, 다른 플레이어의 고스트, 멀티플레이만 이용할 수 없습니다',
+        es: 'cargar los anuncios (Google y, mediante la mediación, Unity Ads y Liftoff Monetize) y su pantalla de consentimiento, enviar las estadísticas de uso anónimas (Unity Analytics), así como las clasificaciones mundiales, los fantasmas compartidos y las carreras online (Unity Gaming Services). No se contacta con ningún otro servidor. Las carreras en solitario se juegan sin conexión: sin red solo dejan de estar disponibles las clasificaciones, los fantasmas de otros jugadores y el multijugador',
+        de: 'das Laden der Werbung (Google und, über die Mediation, Unity Ads und Liftoff Monetize) und ihres Einwilligungsformulars, das Senden anonymer Nutzungsstatistiken (Unity Analytics) sowie für die weltweiten Bestenlisten, geteilten Geister und Online-Rennen (Unity Gaming Services). Kein anderer Server wird kontaktiert. Solo-Rennen laufen offline: Ohne Verbindung sind nur die Bestenlisten, die Geister anderer Spieler und der Mehrspielermodus nicht verfügbar',
       },
     },
     accounts: {
@@ -285,7 +301,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       ],
     },
     forChildren: false,
-    updated: '2026-11-29',
+    updated: '2026-12-10',
     notes: [
       {
         fr: "Pour les services en ligne, l'appareil garde aussi le jeton de session, l'identifiant de joueur anonyme et votre nom de pilote : ceux-là, comme les meilleurs temps du contre-la-montre et le fantôme de votre meilleur tour, sont envoyés à Unity Gaming Services, comme décrit à la rubrique « Comptes et services de jeu ». Vroomics n'a accès ni à vos contacts, ni à vos photos, ni au micro, ni à la caméra, ni à votre position précise, et nous ne vendons pas vos données.",
@@ -671,6 +687,11 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // côté serveur, score + hauteur + durée pour valider), `shared_preferences`
   // pour tout le reste, `in_app_review` pour la demande de note. Aucun achat
   // intégré. iPhone, iPad et Android.
+  // 10 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
+  // à l'app, pour la mise à jour à venir. Décrite dans `ads.notes`, comme pour
+  // Capsule Collector ou Ding, et non dans `mediation` : le relais du
+  // consentement n'a pas été vérifié dans le code.
+  // Unity Ads (médiation de la 2.0 Unity) n'est toujours pas décrit ici.
   elastichero: {
     platforms: ['iOS', 'iPadOS'],
     localData: [
@@ -737,6 +758,16 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       ump: true,
       att: true,
       familyContent: false,
+      notes: [
+        {
+          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
+          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
+          ja: "AdMobメディエーションを通じて、Liftoff Monetize（Vungle）のSDKも組み込まれています。このSDKはオークションと配信する広告のために、IPアドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。同社のポリシー（権利の行使もこちらから可能です）：https://liftoff.ai/privacy-policy/",
+          ko: "AdMob 미디에이션을 통해 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이 SDK는 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 해당 회사의 정책(권리 행사도 가능): https://liftoff.ai/privacy-policy/",
+          es: "Mediante la mediación de AdMob, el juego también integra el SDK de Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirve, puede tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Su política, donde también puedes ejercer tus derechos: https://liftoff.ai/privacy-policy/",
+          de: "Über die AdMob-Mediation enthält das Spiel außerdem das SDK von Liftoff Monetize (Vungle). Für Auktionen und die von ihm ausgelieferte Werbung kann es die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Seine Datenschutzerklärung, in der du auch deine Rechte ausüben kannst: https://liftoff.ai/privacy-policy/",
+        },
+      ],
     },
     purchases: [],
     analytics: {
@@ -755,12 +786,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "le chargement des publicités et de leur écran de consentement (Google), l'envoi des statistiques d'usage à Firebase (Google) et les classements en ligne (Unity Gaming Services). Aucun autre serveur n'est contacté. Les parties se jouent hors ligne : sans connexion, seul le classement est indisponible, et le meilleur score non envoyé est gardé pour plus tard",
-        en: 'loading ads and their consent form (Google), sending usage statistics to Firebase (Google) and the online leaderboards (Unity Gaming Services). No other server is contacted. Runs can be played offline: without a connection only the leaderboard is unavailable, and the best unsent score is kept for later',
-        ja: '広告とその同意画面の読み込み（Google）、Firebase（Google）への利用統計の送信、オンラインランキング（Unity Gaming Services）。それ以外のサーバーには接続しません。プレイはオフラインでもでき、接続がないときはランキングだけが使えず、送信できなかったベストスコアは後で送るために保存されます',
-        ko: '광고와 동의 화면 불러오기(Google), Firebase(Google)로 사용 통계 전송, 온라인 순위표(Unity Gaming Services). 그 밖의 서버에는 접속하지 않습니다. 게임은 오프라인으로도 할 수 있으며, 연결이 없으면 순위표만 이용할 수 없고 보내지 못한 최고 점수는 나중을 위해 보관됩니다',
-        es: 'cargar los anuncios y su pantalla de consentimiento (Google), enviar las estadísticas de uso a Firebase (Google) y las clasificaciones en línea (Unity Gaming Services). No se contacta con ningún otro servidor. Las partidas se juegan sin conexión: sin red solo deja de estar disponible la clasificación, y la mejor puntuación no enviada se guarda para más tarde',
-        de: 'das Laden der Werbung und ihres Einwilligungsformulars (Google), das Senden von Nutzungsstatistiken an Firebase (Google) und die Online-Bestenlisten (Unity Gaming Services). Kein anderer Server wird kontaktiert. Gespielt wird offline: Ohne Verbindung ist nur die Bestenliste nicht verfügbar, und die beste noch nicht gesendete Punktzahl wird für später aufbewahrt',
+        fr: "le chargement des publicités (Google et, par la médiation, Liftoff Monetize) et de leur écran de consentement, l'envoi des statistiques d'usage à Firebase (Google) et les classements en ligne (Unity Gaming Services). Aucun autre serveur n'est contacté. Les parties se jouent hors ligne : sans connexion, seul le classement est indisponible, et le meilleur score non envoyé est gardé pour plus tard",
+        en: 'loading ads (Google and, through mediation, Liftoff Monetize) and their consent form, sending usage statistics to Firebase (Google) and the online leaderboards (Unity Gaming Services). No other server is contacted. Runs can be played offline: without a connection only the leaderboard is unavailable, and the best unsent score is kept for later',
+        ja: '広告（Google、およびメディエーション経由のLiftoff Monetize）とその同意画面の読み込み、Firebase（Google）への利用統計の送信、オンラインランキング（Unity Gaming Services）。それ以外のサーバーには接続しません。プレイはオフラインでもでき、接続がないときはランキングだけが使えず、送信できなかったベストスコアは後で送るために保存されます',
+        ko: '광고(Google 및 미디에이션을 통한 Liftoff Monetize)와 동의 화면 불러오기, Firebase(Google)로 사용 통계 전송, 온라인 순위표(Unity Gaming Services). 그 밖의 서버에는 접속하지 않습니다. 게임은 오프라인으로도 할 수 있으며, 연결이 없으면 순위표만 이용할 수 없고 보내지 못한 최고 점수는 나중을 위해 보관됩니다',
+        es: 'cargar los anuncios (Google y, mediante la mediación, Liftoff Monetize) y su pantalla de consentimiento, enviar las estadísticas de uso a Firebase (Google) y las clasificaciones en línea (Unity Gaming Services). No se contacta con ningún otro servidor. Las partidas se juegan sin conexión: sin red solo deja de estar disponible la clasificación, y la mejor puntuación no enviada se guarda para más tarde',
+        de: 'das Laden der Werbung (Google und, über die Mediation, Liftoff Monetize) und ihres Einwilligungsformulars, das Senden von Nutzungsstatistiken an Firebase (Google) und die Online-Bestenlisten (Unity Gaming Services). Kein anderer Server wird kontaktiert. Gespielt wird offline: Ohne Verbindung ist nur die Bestenliste nicht verfügbar, und die beste noch nicht gesendete Punktzahl wird für später aufbewahrt',
       },
     },
     accounts: {
@@ -795,7 +826,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       ],
     },
     forChildren: false,
-    updated: '2026-11-29',
+    updated: '2026-12-10',
     notes: [
       {
         fr: "Pour le classement en ligne, l'appareil garde aussi le jeton de session, l'identifiant de joueur anonyme et, faute de connexion, le meilleur score pas encore envoyé : ceux-là sont destinés à Unity Gaming Services, comme décrit à la rubrique « Comptes et services de jeu ».",
@@ -2051,6 +2082,9 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // remis à zéro chaque jour à 00:00 UTC avec archive. Pas de suppression dans
   // le jeu : demande par e-mail. Firebase Crashlytics n'est pas configuré et
   // Firebase Analytics n'est pas utilisé (`FirebaseAnalyticsSink` non branché).
+  // 10 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
+  // à l'app, pour la mise à jour à venir : la note Unity Ads de `ads.notes` devient
+  // la note commune Unity Ads + Liftoff Monetize (formulation de Capsule Collector).
   tinta: {
     platforms: ['iOS', 'Android'],
     localData: [
@@ -2087,8 +2121,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
           en: 'The ad SDK only starts once you have answered the consent form (where the GDPR applies) and, on iOS, the tracking request.',
         },
         {
-          fr: "Le jeu intègre aussi le SDK Unity Ads (Unity Technologies), qui participe aux enchères de la médiation AdMob. Pour ces enchères et pour les annonces qu'il diffuse, Unity peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Politique d'Unity, auprès de qui vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy",
-          en: 'The game also includes the Unity Ads SDK (Unity Technologies), which bids through AdMob mediation. For these auctions and for the ads it serves, Unity may process IP address, device information, advertising or app-related identifiers and interactions with ads. Unity’s policy, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: "Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/",
         },
         {
           fr: "Sur Android, l'identifiant publicitaire se réinitialise ou se supprime dans les réglages du système ; sur iOS, l'autorisation de suivi se modifie dans Réglages > Confidentialité et sécurité > Suivi.",
@@ -2114,8 +2148,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "charger les annonces et l'écran de consentement (Google, Unity Ads), envoyer les statistiques d'usage (Unity Analytics), publier et afficher le classement du défi du jour (Unity Gaming Services) et traiter les achats (Apple, Google). Les 800 niveaux se jouent hors ligne ; sans réseau, seul le classement est indisponible",
-        en: 'loading ads and the consent form (Google, Unity Ads), sending usage statistics (Unity Analytics), posting and showing the daily challenge leaderboard (Unity Gaming Services) and processing purchases (Apple, Google). The 800 levels play offline; without a network, only the leaderboard is unavailable',
+        fr: "charger les annonces et l'écran de consentement (Google, Unity Ads, Liftoff Monetize), envoyer les statistiques d'usage (Unity Analytics), publier et afficher le classement du défi du jour (Unity Gaming Services) et traiter les achats (Apple, Google). Les 800 niveaux se jouent hors ligne ; sans réseau, seul le classement est indisponible",
+        en: 'loading ads and the consent form (Google, Unity Ads, Liftoff Monetize), sending usage statistics (Unity Analytics), posting and showing the daily challenge leaderboard (Unity Gaming Services) and processing purchases (Apple, Google). The 800 levels play offline; without a network, only the leaderboard is unavailable',
       },
     },
     accounts: {
@@ -2146,7 +2180,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       ],
     },
     forChildren: false,
-    updated: '2026-11-26',
+    updated: '2026-12-10',
   },
 
   // Contrée 1.4.0 (14) — relu dans ~/StudioProjects/AppStore/Contree (`main`,
@@ -2376,6 +2410,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // interstitiel toutes les 2 parties (`GameState.InterstitialDue`), Unity Ads 4.21 par la médiation AdMob
   // (adaptateur 3.22.0, enchères). Décrit en note et non dans `mediation` : la phrase type affirme que le choix
   // de l'écran de consentement est relayé, or iOS n'a pas d'UMP et le relais n'est pas vérifié sur Android.
+  // 10 décembre 2026 : médiation AdMob → Liftoff Monetize (adaptateur 5.7.10, après la 3.0.0)
+  // décrite dans une note `ads.notes` distincte, la note Unity Ads restant datée de la 3.0.
   graviwords: {
     platforms: ['iOS', 'Android'],
     cloudSync: true,
@@ -2411,6 +2447,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
           en: 'From version 3.0, the game also includes the Unity Ads SDK (Unity Technologies), which bids through AdMob mediation. For these auctions and for the ads it serves, Unity may process IP address, device information, advertising or app-related identifiers and interactions with ads. Unity’s policy, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy',
         },
         {
+          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
+          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
+        },
+        {
           fr: "Sur Android, un formulaire Google recueille vos choix lorsque la loi l'exige ; ils se modifient alors dans Réglages > Choix publicitaires. L'identifiant publicitaire se réinitialise ou se supprime dans les réglages Android.",
           en: 'On Android, a Google form collects your choices where the law requires it; you can then change them in Settings > Ad privacy choices. The advertising ID can be reset or deleted in Android settings.',
         },
@@ -2434,8 +2474,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "charger les annonces (Google, et Unity Ads à partir de la version 3.0), envoyer la mesure d'audience (iOS), les scores et les succès, publier les classements en ligne à partir de la version 3.0, et traiter les achats. Les parties elles-mêmes se jouent hors ligne",
-        en: 'loading ads (Google, and Unity Ads from version 3.0), sending analytics (iOS), scores and achievements, posting the online leaderboards from version 3.0, and processing purchases. The games themselves play offline',
+        fr: "charger les annonces (Google, Unity Ads à partir de la version 3.0, et Liftoff Monetize), envoyer la mesure d'audience (iOS), les scores et les succès, publier les classements en ligne à partir de la version 3.0, et traiter les achats. Les parties elles-mêmes se jouent hors ligne",
+        en: 'loading ads (Google, Unity Ads from version 3.0, and Liftoff Monetize), sending analytics (iOS), scores and achievements, posting the online leaderboards from version 3.0, and processing purchases. The games themselves play offline',
       },
     },
     accounts: {
@@ -2474,7 +2514,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       ],
     },
     forChildren: false,
-    updated: '2026-11-23',
+    updated: '2026-12-10',
   },
 
   // Orbis 3.0.2 — lu dans ~/StudioProjects/En_developpement/Orbis_Unity le
