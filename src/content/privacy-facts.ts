@@ -691,7 +691,16 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // à l'app, pour la mise à jour à venir. Décrite dans `ads.notes`, comme pour
   // Capsule Collector ou Ding, et non dans `mediation` : le relais du
   // consentement n'a pas été vérifié dans le code.
-  // Unity Ads (médiation de la 2.0 Unity) n'est toujours pas décrit ici.
+  // 10 décembre 2026 : la 2.0.0 (réécriture Unity, `unity/` de la branche `main`)
+  // est en ligne. Relue dans le code : AdMob (`com.google.ads.mobile`) avec
+  // l'adaptateur de médiation Unity Ads (`com.google.ads.mobile.mediation.unity`),
+  // UMP puis ATT, interstitiel + vidéo récompensée (`AdService.cs`, mêmes règles
+  // d'espacement dans `AdConfig.cs`), Firebase Analytics seul (`GameAnalytics.cs`,
+  // consentements publicitaires refusés, pas d'IDFA ni d'AAID), Unity Gaming
+  // Services en REST (`UgsClient.cs`, `LeaderboardConfig.cs`), rappels locaux
+  // (`com.unity.mobile.notifications`), aucun achat intégré ni Crashlytics.
+  // Seul manque corrigé : Unity Ads, ajouté à la note Liftoff (formulation de la
+  // PR n° 37) et à la phrase « réseau ».
   elastichero: {
     platforms: ['iOS', 'iPadOS'],
     localData: [
@@ -760,12 +769,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       familyContent: false,
       notes: [
         {
-          fr: "Le jeu intègre aussi, par la médiation AdMob, le SDK Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'il diffuse, il peut traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Sa politique, où vous pouvez aussi exercer vos droits : https://liftoff.ai/privacy-policy/",
-          en: "Through AdMob mediation, the game also includes the Liftoff Monetize (Vungle) SDK. For auctions and the ads it serves, it may process IP address, device information, advertising or app-related identifiers and interactions with ads. Its policy, under which you can also exercise your rights: https://liftoff.ai/privacy-policy/",
-          ja: "AdMobメディエーションを通じて、Liftoff Monetize（Vungle）のSDKも組み込まれています。このSDKはオークションと配信する広告のために、IPアドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。同社のポリシー（権利の行使もこちらから可能です）：https://liftoff.ai/privacy-policy/",
-          ko: "AdMob 미디에이션을 통해 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이 SDK는 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 해당 회사의 정책(권리 행사도 가능): https://liftoff.ai/privacy-policy/",
-          es: "Mediante la mediación de AdMob, el juego también integra el SDK de Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirve, puede tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Su política, donde también puedes ejercer tus derechos: https://liftoff.ai/privacy-policy/",
-          de: "Über die AdMob-Mediation enthält das Spiel außerdem das SDK von Liftoff Monetize (Vungle). Für Auktionen und die von ihm ausgelieferte Werbung kann es die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Seine Datenschutzerklärung, in der du auch deine Rechte ausüben kannst: https://liftoff.ai/privacy-policy/",
+          fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
+          en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+          ja: "AdMobメディエーションを通じて、Unity Ads（Unity Technologies）とLiftoff Monetize（Vungle）のSDKも組み込まれています。これらはオークションと配信する広告のために、IPアドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。各社のポリシー（権利の行使もこちらから可能です）：https://unity.com/legal/game-player-and-app-user-privacy-policy および https://liftoff.ai/privacy-policy/",
+          ko: "AdMob 미디에이션을 통해 Unity Ads(Unity Technologies)와 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이들은 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 각 사의 정책(권리 행사도 가능): https://unity.com/legal/game-player-and-app-user-privacy-policy 및 https://liftoff.ai/privacy-policy/",
+          es: "Mediante la mediación de AdMob, el juego también integra los SDK de Unity Ads (Unity Technologies) y Liftoff Monetize (Vungle). Para las subastas y los anuncios que sirven, pueden tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Sus políticas, donde también puedes ejercer tus derechos: https://unity.com/legal/game-player-and-app-user-privacy-policy y https://liftoff.ai/privacy-policy/",
+          de: "Über die AdMob-Mediation enthält das Spiel außerdem die SDKs von Unity Ads (Unity Technologies) und Liftoff Monetize (Vungle). Für Auktionen und die von ihnen ausgelieferte Werbung können sie die IP-Adresse, Geräteinformationen, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Ihre Datenschutzerklärungen, in denen du auch deine Rechte ausüben kannst: https://unity.com/legal/game-player-and-app-user-privacy-policy und https://liftoff.ai/privacy-policy/",
         },
       ],
     },
@@ -786,12 +795,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "le chargement des publicités (Google et, par la médiation, Liftoff Monetize) et de leur écran de consentement, l'envoi des statistiques d'usage à Firebase (Google) et les classements en ligne (Unity Gaming Services). Aucun autre serveur n'est contacté. Les parties se jouent hors ligne : sans connexion, seul le classement est indisponible, et le meilleur score non envoyé est gardé pour plus tard",
-        en: 'loading ads (Google and, through mediation, Liftoff Monetize) and their consent form, sending usage statistics to Firebase (Google) and the online leaderboards (Unity Gaming Services). No other server is contacted. Runs can be played offline: without a connection only the leaderboard is unavailable, and the best unsent score is kept for later',
-        ja: '広告（Google、およびメディエーション経由のLiftoff Monetize）とその同意画面の読み込み、Firebase（Google）への利用統計の送信、オンラインランキング（Unity Gaming Services）。それ以外のサーバーには接続しません。プレイはオフラインでもでき、接続がないときはランキングだけが使えず、送信できなかったベストスコアは後で送るために保存されます',
-        ko: '광고(Google 및 미디에이션을 통한 Liftoff Monetize)와 동의 화면 불러오기, Firebase(Google)로 사용 통계 전송, 온라인 순위표(Unity Gaming Services). 그 밖의 서버에는 접속하지 않습니다. 게임은 오프라인으로도 할 수 있으며, 연결이 없으면 순위표만 이용할 수 없고 보내지 못한 최고 점수는 나중을 위해 보관됩니다',
-        es: 'cargar los anuncios (Google y, mediante la mediación, Liftoff Monetize) y su pantalla de consentimiento, enviar las estadísticas de uso a Firebase (Google) y las clasificaciones en línea (Unity Gaming Services). No se contacta con ningún otro servidor. Las partidas se juegan sin conexión: sin red solo deja de estar disponible la clasificación, y la mejor puntuación no enviada se guarda para más tarde',
-        de: 'das Laden der Werbung (Google und, über die Mediation, Liftoff Monetize) und ihres Einwilligungsformulars, das Senden von Nutzungsstatistiken an Firebase (Google) und die Online-Bestenlisten (Unity Gaming Services). Kein anderer Server wird kontaktiert. Gespielt wird offline: Ohne Verbindung ist nur die Bestenliste nicht verfügbar, und die beste noch nicht gesendete Punktzahl wird für später aufbewahrt',
+        fr: "le chargement des publicités (Google et, par la médiation, Unity Ads et Liftoff Monetize) et de leur écran de consentement, l'envoi des statistiques d'usage à Firebase (Google) et les classements en ligne (Unity Gaming Services). Aucun autre serveur n'est contacté. Les parties se jouent hors ligne : sans connexion, seul le classement est indisponible, et le meilleur score non envoyé est gardé pour plus tard",
+        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff Monetize) and their consent form, sending usage statistics to Firebase (Google) and the online leaderboards (Unity Gaming Services). No other server is contacted. Runs can be played offline: without a connection only the leaderboard is unavailable, and the best unsent score is kept for later',
+        ja: '広告（Google、およびメディエーション経由のUnity AdsとLiftoff Monetize）とその同意画面の読み込み、Firebase（Google）への利用統計の送信、オンラインランキング（Unity Gaming Services）。それ以外のサーバーには接続しません。プレイはオフラインでもでき、接続がないときはランキングだけが使えず、送信できなかったベストスコアは後で送るために保存されます',
+        ko: '광고(Google 및 미디에이션을 통한 Unity Ads와 Liftoff Monetize)와 동의 화면 불러오기, Firebase(Google)로 사용 통계 전송, 온라인 순위표(Unity Gaming Services). 그 밖의 서버에는 접속하지 않습니다. 게임은 오프라인으로도 할 수 있으며, 연결이 없으면 순위표만 이용할 수 없고 보내지 못한 최고 점수는 나중을 위해 보관됩니다',
+        es: 'cargar los anuncios (Google y, mediante la mediación, Unity Ads y Liftoff Monetize) y su pantalla de consentimiento, enviar las estadísticas de uso a Firebase (Google) y las clasificaciones en línea (Unity Gaming Services). No se contacta con ningún otro servidor. Las partidas se juegan sin conexión: sin red solo deja de estar disponible la clasificación, y la mejor puntuación no enviada se guarda para más tarde',
+        de: 'das Laden der Werbung (Google und, über die Mediation, Unity Ads und Liftoff Monetize) und ihres Einwilligungsformulars, das Senden von Nutzungsstatistiken an Firebase (Google) und die Online-Bestenlisten (Unity Gaming Services). Kein anderer Server wird kontaktiert. Gespielt wird offline: Ohne Verbindung ist nur die Bestenliste nicht verfügbar, und die beste noch nicht gesendete Punktzahl wird für später aufbewahrt',
       },
     },
     accounts: {
