@@ -147,7 +147,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Binero — also known as Takuzu or Binairo — is the calm of sudoku, in binary: crystal-clear rules and grids that keep the mind busy for hours. Fill the grid with 0s and 1s by pure deduction, never by guessing.',
+    'Binero, also known as Takuzu or Binairo, is a relaxing puzzle in the spirit of sudoku, played with binary digits. The rules take a minute to learn, and a grid can keep you thinking for a long while. You fill it with 0s and 1s by deduction alone, without ever having to guess.',
 
   stats: [
     { value: '∞', label: 'levels' },
@@ -160,18 +160,18 @@ const en: AppCopy = {
     {
       id: 'rules',
       kicker: 'In 30 seconds',
-      title: 'Four rules, a thousand combinations',
+      title: 'Four rules to learn',
       items: [
         { title: '1 · Tap a cell', body: 'Cycle through empty → 0 → 1.' },
         { title: '2 · Never three alike', body: 'No more than two identical digits side by side.' },
         { title: '3 · As many 0s as 1s', body: 'On every row and on every column.' },
-        { title: '4 · Unique lines', body: 'Every row — and every column — differs from the others.' },
+        { title: '4 · Unique lines', body: 'No two rows are the same, and no two columns either.' },
       ],
     },
     {
       id: 'features',
       kicker: 'What is inside',
-      title: 'Everything to sharpen your logic',
+      title: 'What the game includes',
       items: [
         { title: 'Story mode', body: 'Endless levels of gently rising difficulty, from 6×6 to 14×14.' },
         {
@@ -180,7 +180,7 @@ const en: AppCopy = {
         },
         {
           title: 'Adaptive difficulty',
-          body: 'The game adjusts to your level to stay right at your limit.',
+          body: 'The game adjusts the grids to your level so they stay just within your reach.',
         },
         { title: 'Global leaderboard', body: 'The daily leaderboard on iOS and Android alike, and your level reached through Game Center on iPhone and iPad.' },
         { title: 'Offline', body: 'Play anywhere, with no sign-up: only the daily leaderboard needs a connection.' },
@@ -204,7 +204,7 @@ const en: AppCopy = {
     {
       question: 'What is Binero?',
       answer:
-        'Binero is a logic game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It is a Takuzu, also known as Binairo or binary sudoku: you fill a grid with 0s and 1s by pure deduction, never needing to guess. Three constraints are enough: never more than two identical digits side by side, as many 0s as 1s on every row and every column, and every row — like every column — different from the others. Story mode offers endless levels, from 6×6 to 14×14, with a difficulty that adjusts to the player. Every day, three challenges shared by everyone — Easy 6×6, Normal 10×10, Expert 14×14 — have their own leaderboard. The game is aimed at sudoku fans and lovers of calm puzzles; it plays offline with no sign-up, and in the browser too. Binero is free and funded by advertising; the “free mode” in-app purchase lets you choose the difficulty and removes the ads between grids.',
+        'Binero is a logic game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It is a Takuzu, also known as Binairo or binary sudoku: you fill a grid with 0s and 1s by pure deduction, never needing to guess. Three constraints are enough: never more than two identical digits side by side, as many 0s as 1s on every row and every column, and no two rows or two columns alike. Story mode has endless levels, from 6×6 to 14×14, with a difficulty that adjusts to the player. Every day, three challenges shared by all players (Easy 6×6, Normal 10×10, Expert 14×14) have their own leaderboard. The game is aimed at sudoku players and anyone who likes quiet puzzles; it plays offline with no sign-up, and in the browser too. Binero is free and funded by advertising; the “free mode” in-app purchase lets you choose the difficulty and removes the ads between grids.',
     },
     {
       question: 'Is Binero free?',
@@ -219,7 +219,7 @@ const en: AppCopy = {
     {
       question: 'What are the rules of Binero?',
       answer:
-        'In Binero, you fill every cell with a 0 or a 1 under three constraints: never more than two 0s or two 1s side by side, as many 0s as 1s on every row and every column, and every row — like every column — different from the others. Every grid is solved by pure deduction, never by guessing.',
+        'In Binero, you fill every cell with a 0 or a 1 under three constraints: never more than two 0s or two 1s side by side, as many 0s as 1s on every row and every column, and no two rows or two columns alike. Every grid can be solved by deduction alone, without guessing.',
     },
     {
       question: 'Can I play Binero offline?',
@@ -240,7 +240,7 @@ const en: AppCopy = {
 
   cta: {
     title: 'Ready for today’s grid?',
-    body: 'Download Binero and train your brain, one grid at a time.',
+    body: 'Download Binero and start with a 6×6 grid.',
   },
 
   meta: {

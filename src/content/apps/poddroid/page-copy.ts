@@ -145,7 +145,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Search, subscribe and listen. PodDroid assembles your listening day, follows you on the road and respects your privacy.',
+    'Find a show, subscribe and press play. PodDroid builds a queue that fits the time you have, works with Android Auto in the car and asks for no account.',
 
   stats: [
     { value: '0', label: 'accounts' },
@@ -157,7 +157,7 @@ const en: AppCopy = {
       id: 'features',
       kicker: 'Features',
       title: 'Everything for better listening',
-      body: 'Built for regular listeners and curious newcomers alike, with no clutter and no distraction.',
+      body: 'For regular listeners and people just trying podcasts out, with an uncluttered interface.',
       items: [
         {
           title: 'My day',
@@ -165,19 +165,19 @@ const en: AppCopy = {
         },
         {
           title: 'Immersive feed',
-          body: 'A vertical stream of episodes to discover with a single upward swipe.',
+          body: 'A vertical stream of episodes: swipe up to discover the next one.',
         },
         {
           title: 'Queue',
-          body: 'Chain episodes effortlessly: “Play next”, reordering, continuous playback.',
+          body: 'Add an episode with “Play next”, reorder the queue and let playback run on from one episode to the next.',
         },
         {
           title: 'Sleep timer',
-          body: 'Schedule the automatic stop: 15, 30, 45 min, 1 h or at the end of the episode.',
+          body: 'Stop playback automatically after 15, 30 or 45 min, after 1 h, or at the end of the episode.',
         },
         {
           title: 'Skip silences',
-          body: 'Save time by removing the gaps, without distorting the voice.',
+          body: 'Cuts the silent gaps to save time, without distorting the voice.',
         },
         {
           title: 'Offline listening',
@@ -197,7 +197,7 @@ const en: AppCopy = {
         },
         {
           title: 'Material You',
-          body: 'A modern interface that adapts to your device’s colours and theme.',
+          body: 'The interface takes on your device’s colours and theme.',
         },
       ],
     },
@@ -205,7 +205,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Your privacy first',
-      body: 'No account to create, no analytics. Your subscriptions and progress stay on your device (and in your phone’s Google backup, if you turned it on). The app is funded by a Google AdMob advertising banner, and the consent form can be reopened from the Settings; the details are in the privacy policy.',
+      body: 'You don’t create an account, and the app has no analytics. Your subscriptions and progress stay on your device (and in your phone’s Google backup, if you turned it on). The app is funded by a Google AdMob advertising banner, and you can reopen the consent form from Settings; the details are in the privacy policy.',
     },
     {
       id: 'faq',
@@ -218,7 +218,7 @@ const en: AppCopy = {
     {
       question: 'What is PodDroid?',
       answer:
-        'PodDroid is a podcast player for Android, published by AppCraft31, an independent studio based in Toulouse, France. You search for a show in Apple’s podcast directory, subscribe, then listen by streaming or after downloading, with no connection. Its signature feature, “My day”, builds a listening queue cut to the time you have: 15 minutes, 30 minutes or one hour. A vertical feed of episodes lets you discover new shows with a swipe, and the player offers a sleep timer, silence skipping and a playback speed set per podcast. PodDroid works with Android Auto and Chromecast, has a home-screen widget, and imports or exports your subscriptions as OPML. It is aimed at listeners who want a simple app with no account: subscriptions and playback positions stay on the phone. The app is free, has no in-app purchases, and is funded by a Google AdMob advertising banner.',
+        'PodDroid is a podcast player for Android, published by AppCraft31, an independent studio based in Toulouse, France. You search for a show in Apple’s podcast directory, subscribe, then stream episodes or download them to listen offline. Its main feature, “My day”, builds a listening queue cut to the time you have: 15 minutes, 30 minutes or one hour. A vertical feed of episodes lets you discover new shows with a swipe, and the player offers a sleep timer, silence skipping and a playback speed set per podcast. PodDroid works with Android Auto and Chromecast, has a home-screen widget, and imports or exports your subscriptions as OPML. It is aimed at listeners who want a simple app with no account: subscriptions and playback positions stay on the phone. The app is free, has no in-app purchases, and is funded by a Google AdMob advertising banner.',
     },
     {
       question: 'Is PodDroid free?',

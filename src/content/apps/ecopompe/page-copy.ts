@@ -145,7 +145,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'EcoPompe compares the live prices of France’s ~10,000 petrol stations, from official open data. You drive, the app searches.',
+    'EcoPompe compares the live prices of France’s ~10,000 petrol stations, from official open data, and shows you the cheapest one nearby.',
 
   stats: [
     { value: '~10,000', label: 'stations covered' },
@@ -174,7 +174,7 @@ const en: AppCopy = {
         },
         {
           title: 'Price history',
-          body: 'The curve of the last seven days — ninety with EcoPompe Pro — to know whether now is a good time.',
+          body: 'A chart of the last seven days (ninety with EcoPompe Pro) shows whether now is a good time to fill up.',
         },
         {
           title: 'Home screen widget',
@@ -182,7 +182,7 @@ const en: AppCopy = {
         },
         {
           title: 'Smart search',
-          body: 'By town, by fuel, by brand — or simply around you.',
+          body: 'Search by town, fuel or brand, or just look around you.',
         },
         {
           title: 'Alerts and budget',
@@ -257,7 +257,7 @@ const en: AppCopy = {
   meta: {
     title: 'EcoPompe — live fuel prices across France',
     description:
-      'Compare the prices of France’s ~10,000 petrol stations from official data: the cheapest near you, your favourites, price history. No ads, no trackers.',
+      'Compare the prices of France’s ~10,000 petrol stations from official data: find the cheapest one near you, follow your favourites and check price history. No ads or trackers.',
   },
 
   chips: [],

@@ -123,7 +123,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'AdMob Companion queries the AdMob API and keeps the figures on the device. The dashboard, reports and breakdowns stay readable with no network, a widget shows today’s earnings, and alerts warn you when an app drops off. The app never changes anything: it reads.',
+    'AdMob Companion queries the AdMob API and keeps the figures on the device. The dashboard, reports and breakdowns stay readable with no network, a widget shows today’s earnings, and alerts warn you when an app’s earnings drop. The app only reads data and never changes anything in the account.',
 
   stats: [
     { value: '8', label: 'preset periods' },
@@ -136,12 +136,12 @@ const en: AppCopy = {
     {
       id: 'features',
       kicker: 'What the app shows',
-      title: 'Seven screens, a single source',
-      body: 'Everything is read from the local database, so the display never waits on a request in flight. Syncing happens in the background.',
+      title: 'Seven screens, all read from the device',
+      body: 'Everything is read from the local database, so a screen never waits on a network request. Syncing runs in the background.',
       items: [
         {
           title: 'Dashboard',
-          body: 'Today, yesterday, 7 and 30 days, current month, and an end-of-month projection — each compared with the preceding period of the same length.',
+          body: 'Today, yesterday, 7 and 30 days, current month, and an end-of-month projection, each compared with the preceding period of the same length.',
         },
         {
           title: 'Apps',
@@ -168,12 +168,12 @@ const en: AppCopy = {
     {
       id: 'how-it-plays',
       kicker: 'What the API imposes',
-      title: 'The limits are shown, not hidden',
-      body: 'A dashboard that smooths over the awkward parts ends up lying. This one names what the AdMob API does not allow.',
+      title: 'The app states the API’s limits',
+      body: 'Some things the AdMob API does not allow, and the app names them instead of working around them silently.',
       items: [
         {
           title: 'An “AdMob day” is not your day',
-          body: 'Every report is expressed in the America/Los_Angeles time zone, as the API requires. The app says so plainly rather than pretending it is a local day.',
+          body: 'Every report is expressed in the America/Los_Angeles time zone, as the API requires. The app labels it as such, so it is not mistaken for your local day.',
         },
         {
           title: 'Recent figures get revised',
@@ -185,7 +185,7 @@ const en: AppCopy = {
         },
         {
           title: 'What the API does not expose',
-          body: 'Payments and balance, the policy centre, advertiser blocking and app-ads.txt are absent from the AdMob API — and therefore from the app.',
+          body: 'Payments and balance, the policy centre, advertiser blocking and app-ads.txt are not in the AdMob API, so they are not in the app either.',
         },
         {
           title: 'Readable with no network',
@@ -197,7 +197,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Your figures only ever travel to Google',
-      body: 'The app signs in to your Google account through OAuth 2.0 with PKCE, in a browser tab — never a WebView, and the app never sees your password. Tokens are encrypted with AES/GCM by a key that never leaves the Android Keystore. The data read stays on the device: no AppCraft31 server receives it. No advertising, no in-app purchases, no analytics.',
+      body: 'The app signs in to your Google account through OAuth 2.0 with PKCE, in a browser tab rather than a WebView, so the app never sees your password. Tokens are encrypted with AES/GCM by a key that never leaves the Android Keystore. The data read stays on the device: no AppCraft31 server receives it. No advertising, no in-app purchases, no analytics.',
     },
   ],
 

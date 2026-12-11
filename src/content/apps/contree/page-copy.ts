@@ -171,7 +171,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Belote contrée, also known as coinche: bidding up to capot, contre, surcontre, belote and rebelote, ten of last. Nothing has been simplified: this is the belote people actually play around a table. New to it? An interactive tutorial teaches you to play, step by step.',
+    'Belote contrée, also known as coinche: bidding up to capot, contre, surcontre, belote and rebelote, ten of last. The rules are not simplified: they are the ones people play around a real table. If you are new to the game, an interactive tutorial teaches it step by step.',
 
   stats: [
     { value: '162', label: 'points per deal' },
@@ -185,11 +185,11 @@ const en: AppCopy = {
       id: 'how-it-plays',
       kicker: 'The bidding',
       title: 'Bid, double, redouble',
-      body: 'The real spice of contrée. Climb from 80 to 160, go for capot, and if your opponents believe in it too hard — double them.',
+      body: 'Most of a contrée game is decided in the bidding. Climb from 80 to 160 or go for capot, and if you think your opponents have bid too high, double them.',
       items: [
         {
           title: 'A tutorial to learn',
-          body: 'Ten short lessons with real cards: trumps, bidding, following suit, trumping, overtrumping, helping your partner. Every answer is explained, then a first game on Easy awaits.',
+          body: 'Ten short lessons with real cards: trumps, bidding, following suit, trumping, overtrumping, helping your partner. Every answer is explained, and the tutorial ends with a first game on Easy.',
         },
         {
           title: 'The bids',
@@ -197,11 +197,11 @@ const en: AppCopy = {
         },
         {
           title: 'Contre and surcontre',
-          body: 'Contre (×2) by the defence, surcontre (×4) by the taker. The contract holds, or it falls.',
+          body: 'Contre (×2) by the defence, surcontre (×4) by the taker. Then the takers either make their contract or go down.',
         },
         {
           title: 'Follow, trump, overtrump',
-          body: 'The obligations are enforced to the letter. Cards you are not allowed to play are dimmed: you cannot slip, and you cannot cheat.',
+          body: 'The obligations are enforced to the letter. Cards you are not allowed to play are dimmed, so you can neither make a mistake nor cheat.',
         },
         {
           title: 'Belote and rebelote',
@@ -245,22 +245,22 @@ const en: AppCopy = {
     {
       question: 'Can I play coinche against the computer?',
       answer:
-        'Yes. Playing solo, you team up with a partner against two opponents, all three played by the AI: a real four-player game of belote contrée (coinche), in two teams.',
+        'Yes. Playing Contrée solo, you team up with a partner against two opponents, all three played by the AI: a real four-player game of belote contrée (coinche), in two teams.',
     },
     {
-      question: 'What difficulty levels are there?',
+      question: 'What difficulty levels does Contrée have?',
       answer:
-        'Three: Easy, Normal and Hard. On Hard, the AI remembers the cards that have already been played.',
+        'Contrée has three difficulty levels: Easy, Normal and Hard. On Hard, the AI remembers the cards that have already been played.',
     },
     {
-      question: 'Can I play offline?',
+      question: 'Can I play Contrée offline?',
       answer:
-        'Yes. Solo games against the AI need no connection, and they are saved automatically. Only online multiplayer requires the internet.',
+        'Yes. In Contrée, solo games against the AI need no connection, and they are saved automatically. Only online multiplayer requires the internet.',
     },
     {
-      question: 'Do I need to create an account?',
+      question: 'Do I need to create an account to play Contrée?',
       answer:
-        'No, there is no account to create. Online multiplayer goes through Game Center, Apple’s gaming service already built into the iPhone.',
+        'No, Contrée has no account to create. Online multiplayer goes through Game Center, Apple’s gaming service already built into the iPhone.',
     },
     {
       question: 'Is Contrée free?',
@@ -268,14 +268,14 @@ const en: AppCopy = {
         'Yes. Contrée: Belote & Coinche is free on the App Store, for iPhone (there is no Android version). It is funded by a full-screen ad between some rounds, never during play, and has no banner ads. An optional “Ad-free” in-app purchase removes it for good; coin packs are also offered for the card back shop.',
     },
     {
-      question: 'Can I play with friends online?',
+      question: 'Can I play Contrée with friends online?',
       answer:
-        'Yes, through Game Center: start a quick match with players from around the world, or create a private game and share its code with your friends. Empty seats are played by the computer, which also takes over from a player who leaves. There is no chat between players: you just play.',
+        'Yes, Contrée has online multiplayer through Game Center: start a quick match with players from around the world, or create a private game and share its code with your friends. Empty seats are played by the computer, which also takes over from a player who leaves. There is no chat between players.',
     },
     {
       question: 'Which belote contrée rules are used?',
       answer:
-        'The classic contrée rules: bids from 80 to 160, then capot at 250, contre (×2) and surcontre (×4), the obligation to follow suit, to trump and to overtrump, belote-rebelote (+20) and ten of last. Games are played to 500, 1000 or 1500 points, and a rules screen in the app sums them up.',
+        'Contrée uses the classic rules: bids from 80 to 160, then capot at 250, contre (×2) and surcontre (×4), the obligation to follow suit, to trump and to overtrump, belote-rebelote (+20) and ten of last. Games are played to 500, 1000 or 1500 points, and a rules screen in the app sums them up.',
     },
     {
       question: 'Can I play Contrée with VoiceOver?',

@@ -143,7 +143,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'A minimal, soothing puzzle. Drag your finger to trace a path that adds up to exactly 10 — the bubbles pop, the grid collapses, the combos chain.',
+    'A calm, minimal puzzle. Drag your finger along a path of bubbles that adds up to exactly 10: they pop, the grid collapses, and one combo leads into the next.',
 
   stats: [
     { value: '10', label: 'the sum to reach' },
@@ -160,15 +160,15 @@ const en: AppCopy = {
       items: [
         {
           title: '1 · Connect',
-          body: 'Drag your finger from bubble to bubble through adjacent cells — diagonals included.',
+          body: 'Drag your finger from bubble to bubble through adjacent cells, diagonals included.',
         },
         {
           title: '2 · Add up',
-          body: 'The digits along the path add up. Your target: exactly 10. No more, no less.',
+          body: 'The digits along the path add up, and the total has to be exactly 10.',
         },
         {
           title: '3 · Clear',
-          body: 'The bubbles pop, the grid collapses under gravity, new combinations appear. Keep going.',
+          body: 'The bubbles pop and the grid falls under gravity, which opens up new combinations.',
         },
         {
           title: 'Long chains pay',
@@ -176,11 +176,11 @@ const en: AppCopy = {
         },
         {
           title: 'Perfect Clear',
-          body: 'Emptying the grid completely earns a +1000 point bonus — in Rush, for every grid you clear. The seasoned player’s grail.',
+          body: 'Emptying the grid completely earns a 1,000-point bonus, and in Rush you get it for every grid you clear. Seasoned players chase it.',
         },
         {
           title: 'Instant resume',
-          body: 'Your game is saved automatically. Close the app, come back later exactly where you left off.',
+          body: 'Your game is saved automatically. Close the app and you pick up later exactly where you left off.',
         },
         {
           title: 'Four ways to play',
@@ -204,7 +204,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account to create',
-      body: 'Your progress stays on the device. Leaderboards go through Game Center or Google Play Games, and duels through an anonymous Firebase session with no email: only your nickname and your scores appear there. The game is free and ad-funded (Google AdMob, with Unity Ads and Liftoff through mediation), with optional in-app purchases — ad removal and coin packs; Firebase Analytics measures how the game is used. The details are in the privacy policy.',
+      body: 'Your progress stays on the device. Leaderboards go through Game Center or Google Play Games, and duels through an anonymous Firebase session with no email: only your nickname and your scores appear there. The game is free and ad-funded (Google AdMob, with Unity Ads and Liftoff through mediation), with optional in-app purchases (ad removal and coin packs). Firebase Analytics measures how the game is used. The details are in the privacy policy.',
     },
     {
       id: 'faq',
@@ -217,7 +217,7 @@ const en: AppCopy = {
     {
       question: 'What is tenGO?',
       answer:
-        'tenGO is a number puzzle game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. On a grid of numbered bubbles, you trace a path with your finger between neighbouring cells, diagonals included, whose sum is exactly 10: the bubbles pop, the grid falls with gravity and new combinations appear. The longer the chain, the more it scores, and clearing the whole grid is worth a 1,000-point bonus. The game offers four ways to play — the classic game, 60-second Rush, one-on-one Duel on the same grid, and 20 puzzles — plus a daily challenge that is the same for everyone, with its own leaderboard. Calm and quick to pick up, it suits anyone who enjoys mental arithmetic and short brain teasers. tenGO is free, funded by ads, with optional in-app purchases; it plays without an account, in ten languages.',
+        'tenGO is a number puzzle game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. On a grid of numbered bubbles, you trace a path with your finger between neighbouring cells, diagonals included, whose sum is exactly 10: the bubbles pop, the grid falls with gravity and new combinations appear. The longer the chain, the more it scores, and clearing the whole grid is worth a 1,000-point bonus. The game offers four ways to play (the classic game, 60-second Rush, one-on-one Duel on the same grid, and 20 puzzles), plus a daily challenge that is the same for everyone, with its own leaderboard. Calm and quick to pick up, it suits anyone who enjoys mental arithmetic and short brain teasers. tenGO is free, funded by ads, with optional in-app purchases; it plays without an account, in ten languages.',
     },
     {
       question: 'Is tenGO free?',
@@ -254,7 +254,7 @@ const en: AppCopy = {
   meta: {
     title: 'tenGO — bubble puzzle, link to make 10',
     description:
-      'Trace a path that adds up to exactly 10: the bubbles pop, the grid collapses, the combos chain. Rush, Duel, puzzles and a daily challenge. Free on iPhone and Android, in ten languages.',
+      'Trace a path that adds up to exactly 10 and the bubbles pop, the grid collapses and combos chain together. Rush, Duel, puzzles and a daily challenge. Free on iPhone and Android, in ten languages.',
   },
 
   chips: [],

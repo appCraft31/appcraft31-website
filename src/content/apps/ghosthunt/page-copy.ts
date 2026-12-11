@@ -135,7 +135,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Ghost Hunt is a cozy logic game. Arrows tell you where to look and flower beds divide up the garden: look closely, work it out, then place each ghost. Every board has a single solution, always reachable by reasoning.',
+    'Ghost Hunt is a cozy logic game. Arrows tell you where to look and flower beds divide up the garden; from there you work out where each ghost goes. Every board has a single solution, and you can always reach it by reasoning.',
 
   stats: [
     { value: '30', label: 'levels' },
@@ -196,23 +196,23 @@ const en: AppCopy = {
     },
     {
       question: 'How do I contact Ghost Hunt support?',
-      answer: 'Email appcraft31@gmail.com with your device and, if relevant, the level number.',
+      answer: 'Email Ghost Hunt support at appcraft31@gmail.com with your device and, if relevant, the level number.',
     },
     {
       question: 'How do I get more hints?',
-      answer: 'Solve the daily challenge (two hints, once a day) or, when you have run out, watch an optional video (one hint).',
+      answer: 'In Ghost Hunt, solve the daily challenge (two hints, once a day) or, when you have run out, watch an optional video (one hint).',
     },
     {
       question: 'The video will not play: what can I do?',
-      answer: 'Check your connection and try again a little later: sometimes no video is available. An interrupted video gives no hint.',
+      answer: 'Check your connection and try again a little later: sometimes Ghost Hunt has no video available. An interrupted video gives no hint.',
     },
     {
       question: 'What happens when I run out of hearts?',
-      answer: 'The level’s board is cleared and you start again with three hearts. Completed levels and your stars are kept.',
+      answer: 'In Ghost Hunt, the level’s board is cleared and you start again with three hearts. Completed levels and your stars are kept.',
     },
     {
       question: 'How do I change the language?',
-      answer: 'Open Settings from the home screen, then tap Language.',
+      answer: 'In Ghost Hunt, open Settings from the home screen, then tap Language.',
     },
   ],
 

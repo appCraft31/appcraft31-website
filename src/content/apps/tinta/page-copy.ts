@@ -127,7 +127,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Three logic games in a single app: Crowns, Duo and Tinta. Every grid has one single solution, always reachable without guessing — one coffee, one grid, and let logic do the talking. 800 levels verified by a logic engine, and every day a challenge shared by everyone, with its global leaderboard.',
+    'Three logic games in a single app: Crowns, Duo and Tinta. Every grid has exactly one solution, and you can always reach it by deduction, without guessing: a grid fits nicely into a coffee break. A logic engine checked all 800 levels, and every day brings a challenge shared by all players, with a global leaderboard.',
 
   stats: [
     { value: '3', label: 'logic games' },
@@ -141,11 +141,11 @@ const en: AppCopy = {
       id: 'rules',
       kicker: 'The rules',
       title: 'Three games, one single solution',
-      body: 'Rules that fit in one sentence, and grids that close in with every deduction.',
+      body: 'Each rule fits in one sentence, and every deduction narrows the grid down.',
       items: [
         {
           title: 'Crowns',
-          body: 'One crown per row, one per column, one per colored region — and no two crowns ever touch, not even diagonally. Star Battle in color, from 5×5 to 11×11.',
+          body: 'One crown per row, one per column, one per colored region, and no two crowns ever touch, not even diagonally. Star Battle in color, from 5×5 to 11×11.',
         },
         {
           title: 'Duo',
@@ -178,7 +178,7 @@ const en: AppCopy = {
     {
       question: 'What is Tinta?',
       answer:
-        'Tinta is a logic puzzle app for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It brings together three puzzles with a single solution: Crowns, a take on Star Battle where you place one crown per row, per column and per colored region; Duo, from the takuzu family, in two colors; and Tinta, a grid you color in, guided by count chips and = and ≠ signs. That makes 800 levels, from 4×4 to 12×12 depending on the game, all verified by a logic engine: everything can be deduced, nothing has to be guessed. Every day, a challenge shared by all players feeds a global leaderboard. There are no lives and no timer outside that challenge, and levels play offline. Tinta is free to download and funded by ads, shown between two grids and never during one; the one-time “Remove ads” purchase takes them away. The app is available in ten languages.',
+        'Tinta is a logic puzzle app for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It brings together three puzzles with a single solution: Crowns, a take on Star Battle where you place one crown per row, per column and per colored region; Duo, from the takuzu family, in two colors; and Tinta, a grid you color in, guided by count chips and = and ≠ signs. That makes 800 levels, from 4×4 to 12×12 depending on the game, all verified by a logic engine, so every cell can be deduced without guessing. Every day, a challenge shared by all players feeds a global leaderboard. There are no lives and no timer outside that challenge, and levels play offline. Tinta is free to download and funded by ads, shown between two grids and never during one; the one-time “Remove ads” purchase takes them away. The app is available in ten languages.',
     },
     {
       question: 'Is Tinta free?',
@@ -215,7 +215,7 @@ const en: AppCopy = {
   meta: {
     title: 'Tinta — Crowns, Duo and Tinta, three logic games with no guessing',
     description:
-      'Three logic games with a single solution — Crowns (Star Battle), Duo (takuzu in color) and Tinta — 800 levels verified by a logic engine and a Daily challenge with a global leaderboard, on iPhone, iPad and Android.',
+      'Three logic games with a single solution: Crowns (Star Battle), Duo (takuzu in color) and Tinta. 800 levels verified by a logic engine and a Daily challenge with a global leaderboard, on iPhone, iPad and Android.',
   },
 
   chips: [],

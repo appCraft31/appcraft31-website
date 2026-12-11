@@ -183,7 +183,7 @@ const en: AppCopy = {
     },
     {
       id: 'features',
-      kicker: 'What awaits you',
+      kicker: 'In the game',
       title: 'A career, a daily challenge, a workshop',
       items: [
         {
@@ -192,7 +192,7 @@ const en: AppCopy = {
         },
         {
           title: 'The Daily Challenge',
-          body: 'A new short challenge every day. Bronze, silver or gold: up to three stamps to build three prototypes — Luggage Rack, Flywheel and Destination Selector.',
+          body: 'A new challenge runs every day. A bronze, silver or gold result earns up to three stamps, which you spend on three prototypes: the Luggage Rack, the Flywheel and the Destination Selector.',
         },
         {
           title: 'The Workshop',
@@ -200,7 +200,7 @@ const en: AppCopy = {
         },
         {
           title: 'Free Practice',
-          body: 'Three minutes, one score, no pressure: enough to beat your best between two missions.',
+          body: 'A three-minute round with a score and no consequences, for chasing your best between missions.',
         },
         {
           title: 'The sound of real elevators',
@@ -216,7 +216,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Your progress stays on your phone',
-      body: 'No account, no game server: your career, Workshop and challenges are saved on the device. Only advertising, analytics and crash reports communicate. In Europe, the consent form lets you choose from the first launch, and the Settings reopen it at any time.',
+      body: 'No account, no game server: your career, Workshop and challenges are saved on the device. Only advertising, analytics and crash reporting go online. In Europe, a consent form asks for your choice on first launch, and you can reopen it from Settings at any time.',
     },
     {
       id: 'faq',
@@ -261,7 +261,7 @@ const en: AppCopy = {
   meta: {
     title: 'Ding! — the elevator management game',
     description:
-      'A free elevator management game for iPhone and Android: 30 missions across three buildings, a new challenge every day and a workshop to upgrade your car. Group destinations, watch patience, avoid detours.',
+      'A free elevator management game for iPhone and Android: 30 missions across three buildings, a new challenge every day and a workshop to upgrade your car. Group destinations, keep an eye on patience and avoid detours.',
   },
 
   chips: [],

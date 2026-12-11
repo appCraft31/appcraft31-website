@@ -10,8 +10,8 @@
     "c6": "🌙 Mode sombre"
   },
   "en": {
-    "tagline": "Place, fit, chain",
-    "desc": "A four-sided tile puzzle inspired by triominoes. Place each tile so its numbers match its neighbours: the more sides you connect in one move, the higher the combo and the longer the multiplier runs.",
+    "tagline": "Match the numbers, chain the combos",
+    "desc": "A four-sided tile puzzle inspired by triominoes. Place each tile so its numbers match its neighbours: the more sides you connect in one move, the bigger the combo, and a multiplier carries over to your next move.",
     "c1": "🎨 Pastel design",
     "c2": "✨ Chained combos",
     "c3": "💡 Smart hints",

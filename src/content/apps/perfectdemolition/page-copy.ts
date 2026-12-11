@@ -199,12 +199,12 @@ const en: AppCopy = {
     },
     {
       id: 'features',
-      kicker: 'What awaits you',
+      kicker: 'Features',
       title: 'A demolition site in your pocket',
       items: [
         {
           title: 'Arcade mode',
-          body: 'Tap a piece of debris in mid-air to send it back at the structure. Chain destructions to fill the Overdrive meter, all the way to the seismic Finishing Blow. Five tool synergies — Lightning Rod, Giant Ricochet, Thermal Shock, Fireworks, Meteors — and armoured blocks to raise the stakes.',
+          body: 'Tap a piece of debris in mid-air to send it back at the structure. Chain destructions to fill the Overdrive meter, all the way to the seismic Finishing Blow. Five tool synergies (Lightning Rod, Giant Ricochet, Thermal Shock, Fireworks, Meteors) and armoured blocks make it harder.',
         },
         {
           title: '12 tools',
@@ -235,7 +235,7 @@ const en: AppCopy = {
           body: 'Every day, a randomly drawn structure and three loaned tools. The bonus grows by 10% for each day of your streak, up to double.',
         },
         {
-          title: 'Trophies that matter',
+          title: 'Trophies that upgrade your tools',
           body: 'One trophy per level cleared with three stars. Every ten trophies, each tool gains a charge; a complete family turns its tool gold and makes it stronger.',
         },
       ],
@@ -257,7 +257,7 @@ const en: AppCopy = {
     {
       question: 'What is Perfect Demolition?',
       answer:
-        'Perfect Demolition is a 3D demolition game for iPhone and iPad, published by AppCraft31, an independent studio based in Toulouse, France. Every level sets a structure on a platform — a brick tower, a house of cards, a wedding cake, a giant robot — and the player has a limited number of strikes to bring it down: pick a tool, aim for the weak spot, and the physics simulation does the rest. At 75% destroyed the level is cleared; at 98% it is a perfect demolition. The game has 315 levels across 14 zones, 12 upgradable tools, from the hammer to the cat cannon, and 14 materials that each react their own way, plus an Arcade mode and a daily challenge. It plays in short rounds, for anyone who enjoys physics puzzles and the satisfaction of knocking everything down. Perfect Demolition is free, funded by ads, with no in-app purchases; it plays offline, without an account, in 15 languages.',
+        'Perfect Demolition is a 3D demolition game for iPhone and iPad, published by AppCraft31, an independent studio based in Toulouse, France. Every level sets a structure on a platform (a brick tower, a house of cards, a wedding cake, a giant robot) and the player has a limited number of strikes to bring it down: pick a tool, aim for the weak spot, and the physics simulation does the rest. At 75% destroyed the level is cleared; at 98% it is a perfect demolition. The game has 315 levels across 14 zones, 12 upgradable tools, from the hammer to the cat cannon, and 14 materials that each react their own way, plus an Arcade mode and a daily challenge. It plays in short rounds, for anyone who enjoys physics puzzles and the satisfaction of knocking everything down. Perfect Demolition is free, funded by ads, with no in-app purchases; it plays offline, without an account, in 15 languages.',
     },
     {
       question: 'Is Perfect Demolition free?',

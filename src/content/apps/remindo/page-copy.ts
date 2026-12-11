@@ -130,7 +130,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Remindo is a memo app that asks for nothing: no account, no setup. Open it, write, done. Cortex — the little pink brain living inside — keeps what you hand it and brings it back at the right moment.',
+    'Remindo is a memo app with no account and nothing to set up: you open it and write. Cortex, the little pink brain that lives inside, keeps what you hand it and brings it back at the right moment.',
 
   stats: [
     { value: '15', label: 'languages' },
@@ -143,7 +143,7 @@ const en: AppCopy = {
     {
       id: 'features',
       kicker: 'The idea',
-      title: 'A note, a reminder, a routine, a goal — always the same gesture',
+      title: 'Notes, reminders, routines and goals all work the same way',
       items: [
         {
           title: 'Notes that stay readable',
@@ -151,11 +151,11 @@ const en: AppCopy = {
         },
         {
           title: 'Reminders at the right moment',
-          body: 'A day, a time, and Cortex nudges you. “Exact time” mode is offered but optional: by default, nothing wakes the device for nothing.',
+          body: 'A day, a time, and Cortex nudges you. “Exact time” mode is offered but optional: by default, the app never wakes the device without a reason.',
         },
         {
           title: 'Routines on autopilot',
-          body: 'Daily or weekly. They come back on their own, you just tick them off — and the box resets itself the next day.',
+          body: 'Daily or weekly. They come back on their own, you tick them off, and the box clears itself the next day.',
         },
         {
           title: 'Goals that move',
@@ -167,7 +167,7 @@ const en: AppCopy = {
         },
         {
           title: 'Widget and quick note',
-          body: 'Your day on the home screen, and a button in quick settings to jot an idea in two seconds. And on your wrist, on Apple Watch or Wear OS.',
+          body: 'Your day on the home screen, plus a quick-settings button to jot down an idea in two seconds. Remindo also runs on Apple Watch and Wear OS.',
         },
       ],
     },
@@ -179,7 +179,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Your notes never leave your phone',
-      body: 'Remindo has no account, no cloud and no advertising. Your notes live in a local database and are sent to no server. No usage statistics, no crash reports, no middleman for the Remindo Plus purchase, made directly with the App Store or Google Play: the app’s only connection is used to download its fonts.',
+      body: 'Remindo has no account, no cloud and no advertising. Your notes live in a local database and are sent to no server. The app collects no usage statistics or crash reports, and the Remindo Plus purchase goes directly through the App Store or Google Play, with no middleman. Its only network connection downloads its fonts.',
     },
     {
       id: 'faq',
@@ -192,7 +192,7 @@ const en: AppCopy = {
     {
       question: 'What is Remindo?',
       answer:
-        'Remindo is a memo app for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. It brings together four ways to forget nothing: formatted notes, reminders set for a date and time, routines that come back on their own to be ticked off each day, and numeric goals whose progress you track through the day. Cortex, a small mascot shaped like a pink brain, sends quiet nudges at the times you choose and goes silent once everything is done. Remindo is for people whose heads are full and who want to jot everything down with no setup: no account, no cloud, no ads, and notes stay in a local database. The app offers a home-screen widget, runs on Apple Watch and Wear OS, and speaks fifteen languages. It is free for up to fifteen active memos; the one-time Remindo Plus purchase lifts the limits.',
+        'Remindo is a memo app for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. It combines four kinds of memo: formatted notes, reminders set for a date and time, routines that come back on their own to be ticked off each day, and numeric goals whose progress you track through the day. Cortex, a small mascot shaped like a pink brain, sends quiet nudges at the times you choose and goes silent once everything is done. Remindo is for people whose heads are full and who want to jot everything down with no setup. There is no account, no cloud and no advertising, and notes stay in a local database. The app offers a home-screen widget, runs on Apple Watch and Wear OS, and speaks fifteen languages. It is free for up to fifteen active memos; the one-time Remindo Plus purchase lifts the limits.',
     },
     {
       question: 'Is Remindo free?',

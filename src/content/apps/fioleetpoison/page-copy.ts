@@ -165,7 +165,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'In an apprentice witch’s laboratory, the potions have got mixed up. Pour them from one flask to another until each holds a single color: four identical doses, and the potion is sealed. A color missing? The cauldron brews it. Poison? The cauldron purifies it.',
+    'In an apprentice witch’s laboratory, the potions have got mixed up. Pour them from one flask to another until each holds a single color: four identical doses, and the potion is sealed. If a color is missing, the cauldron brews it, and it purifies poison too.',
 
   stats: [
     { value: '∞', label: 'levels, in chapters of 10' },
@@ -194,8 +194,8 @@ const en: AppCopy = {
     },
     {
       id: 'features',
-      kicker: 'What awaits you',
-      title: 'A laboratory full of surprises',
+      kicker: 'In the game',
+      title: 'Chapters, odd flasks and night curses',
       items: [
         {
           title: 'Endless levels',
@@ -219,7 +219,7 @@ const en: AppCopy = {
         },
         {
           title: 'The antidote',
-          body: 'One antidote per level frees a blocked flask: chains, frost, wax or web. Out of antidotes? An optional video gives you one.',
+          body: 'One antidote per level frees a blocked flask: chains, frost, wax or web. When you run out, an optional video gives you another.',
         },
         {
           title: 'A hand-drawn laboratory',
@@ -235,7 +235,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account',
-      body: 'Your progress stays on your iPhone. The game plays offline: the connection is only used for ads (Google AdMob) and, if you are signed in, Game Center. No in-app purchases, no analytics.',
+      body: 'Your progress stays on your iPhone. The game plays offline: the connection is only used for ads (Google AdMob) and, if you are signed in, Game Center. There are no in-app purchases and no analytics.',
     },
     {
       id: 'faq',

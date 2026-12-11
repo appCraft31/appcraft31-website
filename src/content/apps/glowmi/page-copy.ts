@@ -158,7 +158,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Hatch your egg, name the little creature inside and look after it day after day. Glowmi lives at its own pace, even when the app is closed: it gets hungry, sleepy, playful — and it grows according to the care you give it.',
+    'Hatch your egg, name the little creature inside and look after it day after day. Glowmi lives at its own pace, even when the app is closed: it gets hungry, sleepy or restless, and how it grows depends on the care you give it.',
 
   stats: [
     { value: '24', label: 'species to hatch' },
@@ -175,7 +175,7 @@ const en: AppCopy = {
       items: [
         { title: 'A surprise species', body: 'The egg gives nothing away: the species is revealed when it hatches, out of twenty-four.' },
         { title: 'Five needs to watch', body: 'Hunger, joy, energy, cleanliness and health drop over time. Feed it, wash it, put it to bed, and nurse it when it falls ill.' },
-        { title: 'It really grows up', body: 'Baby, child, teen, adult, elder: every stage changes how it looks. In adulthood, the quality of your care sets its form — radiant, balanced or grumpy.' },
+        { title: 'It really grows up', body: 'Baby, child, teen, adult, elder: every stage changes how it looks. When it reaches adulthood, the quality of your care decides its form: radiant, balanced or grumpy.' },
         { title: 'A character of its own', body: 'Greedy, playful, sleepy, fussy or balanced: its personality is drawn at birth and changes what it needs.' },
         { title: 'Day and night', body: 'The sky over its home follows the time of day, from dawn to night, and your companion needs its sleep.' },
         { title: 'It responds to touch', body: 'Pet it, tease it: it reacts, and your bond grows, from “Curious” all the way to “Soulmates”.' },
@@ -192,7 +192,7 @@ const en: AppCopy = {
       items: [
         {
           title: 'Eight mini-games',
-          body: 'Sequence, Pair Match, Treat Catch, Tempo, Funny Faces, Red Light, Glowmi!, Goldfish Scooping and Dango Tower — plus Gift Express at Christmas: keep it happy and earn coins, with a Game Center or Google Play Games leaderboard for each.',
+          body: 'Sequence, Pair Match, Treat Catch, Tempo, Funny Faces, Red Light, Glowmi!, Goldfish Scooping and Dango Tower, plus Gift Express at Christmas. They keep your companion happy and earn coins, and each one has a Game Center or Google Play Games leaderboard.',
         },
         {
           title: 'The wardrobe',
@@ -204,7 +204,7 @@ const en: AppCopy = {
         },
         {
           title: 'The seasons',
-          body: 'Hanami, summer, Halloween, Christmas, Valentine’s Day, White Day and Tsukimi come to visit through the year.',
+          body: 'Hanami, summer, Halloween, Christmas, Valentine’s Day, White Day and Tsukimi each take over the house at their time of year.',
         },
         {
           title: 'Album and collection',
@@ -253,10 +253,10 @@ const en: AppCopy = {
     {
       question: 'How many species can you hatch in Glowmi?',
       answer:
-        'Glowmi has twenty-four species, and the egg gives nothing away: the species is revealed when it hatches. Every species you discover joins the collection, and in adulthood, the quality of your care sets its form — radiant, balanced or grumpy.',
+        'Glowmi has twenty-four species, and the egg gives nothing away: the species is revealed when it hatches. Every species you discover joins the collection, and when a Glowmi reaches adulthood, the quality of your care decides its form: radiant, balanced or grumpy.',
     },
     {
-      question: 'Do I need an account or an internet connection?',
+      question: 'Do I need an account or an internet connection to play Glowmi?',
       answer:
         'No, Glowmi works without an account and offline: your companion is saved on your device. Mini-game leaderboards go through Game Center or Google Play Games, and on iPhone and iPad, your coins and belongings can follow you through your private iCloud storage.',
     },

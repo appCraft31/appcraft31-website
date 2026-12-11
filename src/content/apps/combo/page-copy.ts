@@ -128,12 +128,12 @@ const en: AppCopy = {
   tagline: 'Tiles & combos · triomino-inspired · iPhone and iPad',
 
   headline: {
-    lead: 'Place, fit,',
-    highlight: 'chain.',
+    lead: 'Match the numbers,',
+    highlight: 'chain the combos.',
   },
 
   intro:
-    'SQUARELINK is a four-sided tile puzzle. Place each tile so its numbers match its neighbours’. The more sides you connect in a single move, the higher the combo — and the longer the multiplier runs.',
+    'SQUARELINK is a four-sided tile puzzle. Place each tile so its numbers match its neighbours’. The more sides you connect in a single move, the bigger the combo, and a multiplier carries over to your next move.',
 
   stats: [
     { value: '100', label: 'levels in Travel mode' },
@@ -146,8 +146,8 @@ const en: AppCopy = {
     {
       id: 'how-it-plays',
       kicker: 'Features',
-      title: 'A simple mechanic, a gentle world',
-      body: 'Triomino gameplay transposed to four sides, animated with pastel effects, and calibrated for three-minute sessions as much as whole evenings.',
+      title: 'Simple rules, soft pastel visuals',
+      body: 'Triomino gameplay adapted to four-sided tiles, with pastel effects. A session can last three minutes or a whole evening.',
       items: [
         {
           title: 'Combos and multipliers',
@@ -158,12 +158,12 @@ const en: AppCopy = {
           body: 'A soft palette (peach, mint, lavender, blush, butter), springy animations, and a dark mode suited to evening sessions.',
         },
         {
-          title: 'Smart hints',
-          body: 'Three hints per game in endless mode, and one more by watching a bonus video.',
+          title: 'Hints',
+          body: 'Three hints per game in Infinite mode, plus one more if you watch a bonus video.',
         },
         {
           title: 'Fine haptics',
-          body: 'Every placement, every combo and every perfect fit comes with a discreet buzz — and pastel confetti.',
+          body: 'Each placement, combo and perfect fit triggers a light vibration and a burst of pastel confetti.',
         },
         {
           title: 'Global leaderboard',
@@ -171,7 +171,7 @@ const en: AppCopy = {
         },
         {
           title: 'Dark mode',
-          body: 'The same palette, at night, to play without burning your eyes.',
+          body: 'The same palette in a night version, easier on the eyes when you play late.',
         },
       ],
     },

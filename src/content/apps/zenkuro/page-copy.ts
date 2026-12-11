@@ -133,7 +133,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Grow Momo’s garden across 60 levels, or play endless grids in free play — always with a single solution. Breathe, think, solve.',
+    'Grow Momo’s garden across 60 levels, or play endless grids in free play. Every grid has a single solution, and you can take your time over it.',
 
   stats: [
     { value: '60', label: 'garden levels' },
@@ -145,7 +145,7 @@ const en: AppCopy = {
     {
       id: 'rules',
       kicker: 'Why you will like it',
-      title: 'Built for calm, cut for the mind',
+      title: 'A calm game with real puzzles',
       items: [
         {
           title: 'Momo’s garden',
@@ -153,11 +153,11 @@ const en: AppCopy = {
         },
         {
           title: 'Endless grids',
-          body: 'In free play, grids are generated on demand, each with a guaranteed unique solution. Never the same one twice.',
+          body: 'In free play, grids are generated on demand, each with a guaranteed unique solution, so you never get the same one twice.',
         },
         {
           title: 'A zen design',
-          body: 'Pastel palette, soft animations, haptic feedback: a genuine moment of calm.',
+          body: 'A pastel palette, soft animations and haptic feedback make each grid a quiet break.',
         },
         {
           title: 'Hints, pencil & undo',
@@ -165,15 +165,15 @@ const en: AppCopy = {
         },
         {
           title: 'Momo keeps you company',
-          body: 'A little mascot that lives alongside you: it thinks, it celebrates your wins.',
+          body: 'A little mascot keeps you company: it thinks along with you and celebrates your wins.',
         },
         {
           title: 'Timer & records',
-          body: 'Your best time is kept for each difficulty. Compete against yourself.',
+          body: 'Your best time is kept for each difficulty, so you can try to beat it.',
         },
         {
           title: '9 languages, offline',
-          body: 'English, French, German, Spanish, Italian, Portuguese, Japanese, Korean and Chinese. Playable offline, from the gentlest to a real challenge.',
+          body: 'English, French, German, Spanish, Italian, Portuguese, Japanese, Korean and Chinese. Playable offline, with grids that range from very gentle to genuinely hard.',
         },
       ],
     },
@@ -194,7 +194,7 @@ const en: AppCopy = {
     {
       question: 'What is Zenkuro?',
       answer:
-        'Zenkuro is a kakuro game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. Kakuro is a crossword made of numbers: you fill each run of cells with digits from 1 to 9 to reach the sum shown, without repeating a digit within the same run. Zenkuro offers two ways to play: Momo’s garden, 60 levels across 5 chapters where every solved grid makes a zen garden grow and earns up to three stars, and free play, endless generated grids in three difficulties — Easy, Medium and Hard — always with a single solution. Pencil mode for candidate notes, undo, hints and a timer with your best time come with every grid, in a pastel setting brought to life by Momo, the mascot. Zenkuro plays offline and comes in 9 languages. It is free and funded by advertising; the one-time “No ads” purchase takes the ads away and makes hints unlimited.',
+        'Zenkuro is a kakuro game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. Kakuro is a crossword made of numbers: you fill each run of cells with digits from 1 to 9 to reach the sum shown, without repeating a digit within the same run. Zenkuro offers two ways to play: Momo’s garden, 60 levels across 5 chapters where every solved grid makes a zen garden grow and earns up to three stars, and free play, endless generated grids in three difficulties (Easy, Medium and Hard), always with a single solution. Pencil mode for candidate notes, undo, hints and a timer with your best time come with every grid, in a pastel setting brought to life by Momo, the mascot. Zenkuro plays offline and comes in 9 languages. It is free and funded by advertising; the one-time “No ads” purchase takes the ads away and makes hints unlimited.',
     },
     {
       question: 'Is Zenkuro free?',
@@ -231,7 +231,7 @@ const en: AppCopy = {
   meta: {
     title: 'Zenkuro — kakuro, gently',
     description:
-      'Kakuro, gently: Momo’s garden and its 60 levels, endless grids with a unique solution, pencil mode, hints and records — playable offline, in 9 languages.',
+      'Kakuro, gently: Momo’s garden and its 60 levels, endless grids with a unique solution, pencil mode, hints and records. Playable offline, in 9 languages.',
   },
 
   chips: [],

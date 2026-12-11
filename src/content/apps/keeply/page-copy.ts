@@ -136,7 +136,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Swipe, keep, free up space. Keeply turns thousands of photos into short, reassuring missions — duplicates, similar shots, screenshots, heavy videos — with the reclaimable space visible before every decision. What you keep is sorted into folders, then sent to your computer over WiFi, with no cable and no account.',
+    'Keeply turns thousands of photos into short, reassuring missions (duplicates, similar shots, screenshots, heavy videos) that you clear by swiping, and shows how much space you will free before every decision. What you keep is sorted into folders, then sent to your computer over WiFi, with no cable and no account.',
 
   stats: [
     { value: '30', label: 'photos transferred free' },
@@ -149,20 +149,20 @@ const en: AppCopy = {
     {
       id: 'how-it-plays',
       kicker: 'Why it works',
-      title: 'Missions, not a mountain',
-      body: 'Nobody sorts eight thousand photos in one sitting. Keeply cuts the problem into short sessions, each with its payoff announced up front.',
+      title: 'One short mission at a time',
+      body: 'Nobody sorts eight thousand photos in one sitting. Keeply cuts the problem into short sessions, each telling you up front how much space it will free.',
       items: [
         {
           title: '01 · Keep / delete swipes',
-          body: 'One photo at a time, fullscreen if you like, pinch to zoom before deciding. One gesture, one decision — and “Undo” if you change your mind.',
+          body: 'One photo at a time, fullscreen if you like, pinch to zoom before deciding. Each swipe is one decision, and “Undo” brings the photo back if you change your mind.',
         },
         {
           title: '02 · Smart missions',
-          body: 'Exact duplicates, similar shots (we keep the sharpest, from iOS 17), screenshots, bursts, heavy videos. The reclaimable space is shown before you start.',
+          body: 'Exact duplicates, similar shots (Keeply keeps the sharpest; iOS 17 or later), screenshots, bursts, heavy videos. The reclaimable space is shown before you start.',
         },
         {
           title: '03 · Safety trash',
-          body: 'Nothing is gone for good on a single gesture. Discarded photos wait in a trash bin until you confirm.',
+          body: 'A single swipe never deletes anything for good: discarded photos wait in a trash bin until you confirm.',
         },
         {
           title: 'Transfer to your computer',
