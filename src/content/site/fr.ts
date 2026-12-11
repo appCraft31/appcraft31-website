@@ -24,7 +24,8 @@ export const dict = {
   "hero.cta_games": "Nos jeux",
   "featured.kicker": "Studio indépendant · Toulouse",
   "featured.title": "Les apps AppCraft31 les plus téléchargées",
-  "featured.note": "Classement d'après les téléchargements sur l'App Store, 28 derniers jours.",
+  "featured.intro": "AppCraft31 est un studio indépendant de jeux et d’applications mobiles, créé en 2026 à Toulouse. Il publie {games} jeux et {apps} applications pour iPhone et Android, tous conçus et développés par une seule personne.",
+  "featured.note": "Classement d’après les téléchargements sur l’App Store pendant les 28 jours précédant le {date}.",
   "featured.rank": "N°{n} au studio",
   "featured.discover": "Découvrir",
   "featured.all": "Voir les {count} créations",
@@ -56,6 +57,8 @@ export const dict = {
   "about.stat_games_label": "Jeux",
   "footer.privacy": "Confidentialité",
   "footer.support": "Support",
+  "footer.about": "À propos du studio",
+  "about.more": "Qui fait AppCraft31 ?",
   "ui.theme_label": "Changer de thème",
   "ui.lang_label": "Changer de langue",
 } as const;

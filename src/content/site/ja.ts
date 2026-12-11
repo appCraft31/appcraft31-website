@@ -25,7 +25,8 @@ export const dict: SiteDict = {
   "hero.cta_games": "ゲームを見る",
   "featured.kicker": "独立系スタジオ · トゥールーズ",
   "featured.title": "AppCraft31でダウンロード数の多いアプリ",
-  "featured.note": "App Store の直近28日間のダウンロード数による順位です。",
+  "featured.intro": "AppCraft31 は、2026年にフランスのトゥールーズで生まれた、モバイルゲームとアプリの独立系スタジオです。iPhone と Android 向けに {games} 本のゲームと {apps} 本のアプリを公開しており、すべてひとりで企画・開発しています。",
+  "featured.note": "{date}までの28日間の App Store ダウンロード数による順位です。",
   "featured.rank": "スタジオ内 第{n}位",
   "featured.discover": "詳しく見る",
   "featured.all": "全{count}作品を見る",
@@ -57,6 +58,8 @@ export const dict: SiteDict = {
   "about.stat_games_label": "ゲーム",
   "footer.privacy": "プライバシー",
   "footer.support": "サポート",
+  "footer.about": "スタジオについて",
+  "about.more": "AppCraft31 をつくっているのは？",
   "ui.theme_label": "テーマを切り替え",
   "ui.lang_label": "言語を切り替え",
 };
