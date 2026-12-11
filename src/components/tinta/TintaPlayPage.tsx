@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { Footer } from '@/components/site/Footer';
 import { Header } from '@/components/site/Header';
+import { JsonLd } from '@/components/site/JsonLd';
+import { getApp } from '@/lib/apps';
+import { absolute, breadcrumbList, organization, webGame } from '@/lib/jsonld';
 import { localizedUrl } from '@/lib/i18n';
 import { fontClassesFor } from '@/lib/fonts-universe';
 import { TINTA_APP_STORE, tintaPlayPath, tintaPlayUrls } from '@/lib/play';
@@ -20,9 +23,28 @@ const FONT = 'var(--font-nunito)';
 export function TintaPlayPage({ lang }: { lang: Lang }) {
   const t = TINTA_COPY[lang];
   const urls = tintaPlayUrls();
+  const app = getApp('tinta')!;
 
   return (
     <>
+      <JsonLd
+        nodes={[
+          organization(),
+          webGame({
+            app,
+            lang,
+            name: `${app.name} — ${t.title}`,
+            description: t.metaDescription,
+            path: tintaPlayPath(lang),
+            idPath: tintaPlayPath('en'),
+            image: '/assets/tinta-play-og.png',
+          }),
+          breadcrumbList(lang, [
+            { name: app.name, path: '/apps/tinta.html' },
+            { name: t.title, path: absolute(tintaPlayPath(lang)) },
+          ]),
+        ]}
+      />
       <Header lang={lang} path={tintaPlayPath(lang)} langUrls={urls} />
       <main className={`${styles.root} ${fontClassesFor({ display: FONT, body: FONT })}`}>
         <div className={styles.page}>

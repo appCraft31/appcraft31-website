@@ -44,7 +44,7 @@ const STORE_PROFILES = [
 /** L'élément Wikidata du studio (créé le 11/12/2026), qui renvoie au site et aux stores. */
 const WIKIDATA = 'https://www.wikidata.org/wiki/Q142464335';
 
-function absolute(path: string): string {
+export function absolute(path: string): string {
   return path.startsWith('http') ? path : `${SITE}${path}`;
 }
 
@@ -179,6 +179,85 @@ export function softwareApplication(
   };
 }
 
+/** Référence courte à la fiche d'une app : son `@id`, son type, son nom et sa page. */
+function appRef(app: AppData, lang: Lang) {
+  return {
+    '@id': `${absolute(localizedUrl(DEFAULT_LANG, appPath(app)))}#app`,
+    '@type': appType(app),
+    name: app.name,
+    url: absolute(localizedUrl(lang, appPath(app))),
+  };
+}
+
+/**
+ * Un jeu jouable dans le navigateur (la grille du jour de Tinta).
+ *
+ * Une seule entité pour toutes les langues (`@id` de l'adresse anglaise), qui
+ * renvoie à l'app dont elle reprend les grilles (`isBasedOn`) et au studio.
+ */
+export function webGame(options: {
+  app: AppData;
+  lang: Lang;
+  name: string;
+  description: string;
+  /** Adresse de la page, dans la langue affichée. */
+  path: string;
+  /** Adresse anglaise : elle fonde l'`@id`, commun aux six langues. */
+  idPath: string;
+  image: string;
+}) {
+  return {
+    '@type': ['VideoGame', 'WebApplication'],
+    '@id': `${absolute(options.idPath)}#game`,
+    name: options.name,
+    description: options.description,
+    url: absolute(options.path),
+    image: absolute(options.image),
+    inLanguage: LANG_META[options.lang].htmlLang,
+    applicationCategory: 'GameApplication',
+    browserRequirements: 'Requires JavaScript',
+    operatingSystem: 'Any (web browser)',
+    playMode: 'SinglePlayer',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+    isBasedOn: appRef(options.app, options.lang),
+    author: { '@id': STUDIO_ID },
+    publisher: { '@id': STUDIO_ID },
+  };
+}
+
+/**
+ * Une page qui rassemble des jeux du catalogue (la page « humeur ») : une
+ * `CollectionPage` dont l'entité principale est la liste de ces jeux.
+ */
+export function collectionPage(options: {
+  lang: Lang;
+  name: string;
+  description: string;
+  path: string;
+  apps: AppData[];
+}) {
+  return {
+    '@type': 'CollectionPage',
+    '@id': `${absolute(options.path)}#page`,
+    name: options.name,
+    description: options.description,
+    url: absolute(options.path),
+    inLanguage: LANG_META[options.lang].htmlLang,
+    isPartOf: { '@id': `${SITE}/#website` },
+    publisher: { '@id': STUDIO_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: options.apps.length,
+      itemListElement: options.apps.map((app, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: appRef(app, options.lang),
+      })),
+    },
+  };
+}
+
 /**
  * Un guide (règles, grilles à imprimer) : un article du studio, qui parle d'un
  * jeu du catalogue (`about` → l'`@id` de sa fiche).
@@ -198,12 +277,7 @@ export function guideArticle(guide: Guide, lang: GuideLang) {
     author: { '@id': STUDIO_ID },
     publisher: { '@id': STUDIO_ID },
     image: absolute(rasterImage(app)),
-    about: {
-      '@id': `${absolute(localizedUrl(DEFAULT_LANG, appPath(app)))}#app`,
-      '@type': appType(app),
-      name: app.name,
-      url: absolute(localizedUrl(lang, appPath(app))),
-    },
+    about: appRef(app, lang),
     isAccessibleForFree: true,
   };
 }
@@ -275,7 +349,8 @@ export function breadcrumbList(
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: absolute(localizedUrl(lang, item.path)),
+      // Un chemin déjà traduit (`/jouer/tinta.html`) se passe en adresse complète.
+      item: item.path.startsWith('http') ? item.path : absolute(localizedUrl(lang, item.path)),
     })),
   };
 }
