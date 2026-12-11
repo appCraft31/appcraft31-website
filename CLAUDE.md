@@ -99,6 +99,7 @@ npm run check:claims   # une affirmation du site contredit-elle le code d'une ap
 npm run check:clickable # les liens visibles sont-ils vraiment cliquables ? (site servi requis)
 npm run check:live     # une fois déployé : ces URLs répondent-elles 200 ?
 npm run audit:sdk      # que contient réellement le code des apps ?
+npm run indexnow       # après un déploiement : signale les pages à Bing (IndexNow)
 ```
 
 `check:clickable` pilote Chrome et demande, pour chaque lien visible, quel
