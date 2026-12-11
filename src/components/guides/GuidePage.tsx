@@ -32,6 +32,7 @@ const UI: Record<
     about: string;
     related: string;
     updated: string;
+    sources: string;
     printable: PrintableLabels;
   }
 > = {
@@ -42,6 +43,7 @@ const UI: Record<
     about: 'Découvrir l’app {app}',
     related: 'À lire aussi',
     updated: 'Mis à jour le {date}',
+    sources: 'Sources :',
     printable: {
       size: 'Taille',
       count: 'Grilles',
@@ -61,6 +63,7 @@ const UI: Record<
     about: 'Discover the {app} app',
     related: 'Read next',
     updated: 'Updated {date}',
+    sources: 'Sources:',
     printable: {
       size: 'Size',
       count: 'Grids',
@@ -145,7 +148,7 @@ export function GuidePage({ guide, lang }: { guide: Guide; lang: GuideLang }) {
             {copy.sections.map((section) => (
               <section key={section.title}>
                 <h2>{section.title}</h2>
-                {section.blocks.map((block, i) => renderBlock(block, i))}
+                {section.blocks.map((block, i) => renderBlock(block, i, ui.sources))}
               </section>
             ))}
 
@@ -201,10 +204,30 @@ export function GuidePage({ guide, lang }: { guide: Guide; lang: GuideLang }) {
   );
 }
 
-function renderBlock(block: GuideBlock, key: number) {
+function renderBlock(block: GuideBlock, key: number, sourcesLabel: string) {
   switch (block.kind) {
     case 'p':
-      return <p key={key}>{block.text}</p>;
+      return (
+        <p key={key}>
+          {block.text}
+          {block.sources?.length ? (
+            <>
+              {' '}
+              <span className={styles.sources}>
+                {sourcesLabel}{' '}
+                {block.sources.map((source, i) => (
+                  <span key={source.url}>
+                    {i > 0 && ' · '}
+                    <a href={source.url} rel="noopener" target="_blank">
+                      {source.label}
+                    </a>
+                  </span>
+                ))}
+              </span>
+            </>
+          ) : null}
+        </p>
+      );
     case 'list':
       return (
         <ul key={key}>

@@ -22,8 +22,19 @@ export const GUIDE_LANGS: GuideLang[] = ['fr', 'en'];
  * Exemples dessinés dans le texte : de vraies positions, rendues en HTML
  * (lisibles sans JavaScript) et contrôlées par `scripts/check-guides.mjs`.
  */
+/** Une source citée : un lien vers une référence extérieure, vérifiée. */
+export interface GuideSource {
+  label: string;
+  url: string;
+}
+
 export type GuideBlock =
-  | { kind: 'p'; text: string }
+  | {
+      kind: 'p';
+      text: string;
+      /** Références qui étayent le paragraphe, affichées à sa suite. */
+      sources?: GuideSource[];
+    }
   | { kind: 'list'; items: string[] }
   | {
       kind: 'takuzu';
