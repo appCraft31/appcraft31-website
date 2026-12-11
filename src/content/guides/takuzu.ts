@@ -154,7 +154,7 @@ export const TAKUZU_RULES: Guide = {
       short: 'Takuzu rules',
       h1: 'Takuzu rules and solving techniques',
       intro:
-        'Takuzu is played on a square grid with an even size, filled with 0s and 1s. It goes by several names — Binairo, Binero, binary sudoku, Tic-Tac-Logic, 0h h1 — but the rules never change, and a good grid has a single solution: you never guess, you deduce.',
+        'Takuzu is played on a square grid with an even size, filled with 0s and 1s. It goes by several names (Binairo, Binero, binary sudoku, Tic-Tac-Logic, 0h h1), but the rules are always the same, and a good grid has a single solution that you can reach by deduction alone, without guessing.',
       sections: [
         {
           title: 'The three rules',
@@ -169,7 +169,7 @@ export const TAKUZU_RULES: Guide = {
             },
             {
               kind: 'p',
-              text: 'That is all. The five techniques below follow directly from these three rules; each one is shown on a row of a 6×6 grid, with the deduced cell highlighted.',
+              text: 'The five techniques below follow directly from these three rules. Each one is shown on a row of a 6×6 grid, with the deduced cell highlighted.',
             },
           ],
         },
@@ -178,7 +178,7 @@ export const TAKUZU_RULES: Guide = {
           blocks: [
             {
               kind: 'p',
-              text: 'Two identical digits side by side must be flanked by the other digit, or they would make a triple. Spot every 00 and 11 in the grid first: it is the most rewarding technique.',
+              text: 'Two identical digits side by side must be flanked by the other digit, or they would make a triple. Look for every 00 and 11 in the grid first, because this technique pays off more often than any other.',
             },
             { kind: 'takuzu', rows: ['.1001.'], deduced: [1, 4], caption: 'The 00 pair forces a 1 on each side.' },
           ],
@@ -198,7 +198,7 @@ export const TAKUZU_RULES: Guide = {
           blocks: [
             {
               kind: 'p',
-              text: 'As soon as a row or column holds half of its 0s, every empty cell in it is a 1 — and the other way round. In a 6×6, three 0s are enough.',
+              text: 'As soon as a row or column holds half of its 0s, every empty cell in it is a 1, and the other way round. In a 6×6, three 0s are enough.',
             },
             { kind: 'takuzu', rows: ['011010'], deduced: [1, 4], caption: 'Three 0s are already placed: the two remaining cells are 1s.' },
           ],
@@ -223,7 +223,7 @@ export const TAKUZU_RULES: Guide = {
           blocks: [
             {
               kind: 'p',
-              text: 'When a row has only two empty cells left, one 0 and one 1 to place, and a completed row matches it everywhere else, the arrangement that would copy it is ruled out. Only the other one remains. The same goes for columns; it is the technique of hard grids.',
+              text: 'When a row has only two empty cells left, one 0 and one 1 to place, and a completed row matches it everywhere else, the arrangement that would copy it is ruled out. Only the other one remains. The same goes for columns. Hard grids usually need this technique.',
             },
             {
               kind: 'takuzu',
@@ -335,7 +335,7 @@ export const TAKUZU_PRINTABLE: Guide = {
       short: 'Printable Takuzu',
       h1: 'Printable Takuzu puzzles, with answers',
       intro:
-        'Here are Takuzu grids ready to print, made by the same engine as the Binero app: each one has a single solution, checked by a solver. Pick the size and the number of grids, generate a new set if you like, then print — the answers come out on a separate page.',
+        'Here are Takuzu grids ready to print, made by the same engine as the Binero app: each one has a single solution, checked by a solver. Pick the size and the number of grids, generate a new set if you like, then print. The answers come out on a separate page.',
       sections: [
         {
           title: 'The rules in brief',

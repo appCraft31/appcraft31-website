@@ -133,12 +133,12 @@ const en: AppCopy = {
   tagline: 'Censored edition · iPhone and iPad',
 
   headline: {
-    lead: 'Arrow words like they used to be,',
-    highlight: 'only better.',
+    lead: 'Arrow words the old way,',
+    highlight: 'with hints and themes.',
   },
 
   intro:
-    'Decipher the forbidden words. Classic grids in a vintage style, unusual themes to unlock and hints so you are never truly stuck. One cell, one letter. One word, one clue. Free play in three difficulty levels, the daily grid, time attack or marathon. No account to create, no connection required.',
+    'Decipher the forbidden words in classic grids with a vintage look. Unusual themes unlock as you go, and hints get you moving again when you are stuck. Each cell takes one letter and each word has one clue. You can play freely at three difficulty levels, take on the daily grid, or try time attack and marathon. You do not need an account or a connection.',
 
   stats: [
     { value: '100%', label: 'of the grid to fill' },
@@ -170,14 +170,14 @@ const en: AppCopy = {
     {
       id: 'features',
       kicker: 'Themes',
-      title: 'Many worlds, over 7,000 words',
+      title: 'Themes to unlock, over 7,000 words',
       body: 'Start with Classic, then use your stars to unlock seventeen themes: Nature, Animals, Cooking, Space, but also Sport, Film & TV, the 1950s, Trades…',
       items: [
         { title: 'Classic', body: 'General dictionary, varied vocabulary and timeless clues.' },
-        { title: 'Nature', body: 'Forests, mountains, oceans — the natural world in clues.' },
-        { title: 'Animals', body: 'From pets to the wild, the whole fauna at your fingertips.' },
-        { title: 'Cooking', body: 'Flavours and recipes from all over the world to decipher.' },
-        { title: 'Space', body: 'Stars and galaxies — the infinite, condensed into grids.' },
+        { title: 'Nature', body: 'Clues about forests, mountains, oceans and the rest of the natural world.' },
+        { title: 'Animals', body: 'Clues about animals, from pets to wildlife.' },
+        { title: 'Cooking', body: 'Flavours and recipes from around the world, to work out from the clues.' },
+        { title: 'Space', body: 'Grids about stars and galaxies.' },
       ],
     },
     {
@@ -201,7 +201,7 @@ const en: AppCopy = {
     {
       question: 'What is Mots Fléchés?',
       answer:
-        'Mots Fléchés, listed on the App Store as Mots Fléchés Rétro, is a French arrow-word puzzle game for iPhone and iPad, published by AppCraft31, an independent studio based in Toulouse, France. Each starting cell holds a clue and an arrow; you fill the grid letter by letter, and the crossing words confirm or contradict your answers. The grids, styled as a 1952 “censored edition”, draw on more than 7,000 words. There are four ways to play: free play in three difficulty levels, the daily grid, time attack and marathon. The stars you earn by finishing grids unlock seventeen themes on top of Classic — Nature, Animals, Cooking, Space, Film & TV… The game is aimed at arrow-word fans who want to play at their own pace, with no account and no connection. Mots Fléchés is free and funded by advertising; in-app purchases remove the ads between grids or add stars.',
+        'Mots Fléchés, listed on the App Store as Mots Fléchés Rétro, is a French arrow-word puzzle game for iPhone and iPad, published by AppCraft31, an independent studio based in Toulouse, France. Each starting cell holds a clue and an arrow; you fill the grid letter by letter, and the crossing words confirm or contradict your answers. The grids, styled as a 1952 “censored edition”, draw on more than 7,000 words. There are four ways to play: free play in three difficulty levels, the daily grid, time attack and marathon. The stars you earn by finishing grids unlock seventeen themes on top of Classic, among them Nature, Animals, Cooking, Space and Film & TV. The game is aimed at arrow-word fans who want to play at their own pace, with no account and no connection. Mots Fléchés is free and funded by advertising; in-app purchases remove the ads between grids or add stars.',
     },
     {
       question: 'Is Mots Fléchés free?',

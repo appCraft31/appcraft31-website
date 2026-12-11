@@ -157,7 +157,7 @@ const en: AppCopy = {
   },
 
   intro:
-    "Put your thumb down and a cell fills in. Then another. A few minutes later a picture has appeared, and the day weighs a little less. No timer, no penalty, no right way to do it: PixelCraft is a colouring game that never puts you under pressure, and never needs a network.",
+    "Put your thumb down and a cell fills in. Then another. A few minutes later a picture has appeared, and the day weighs a little less. There is no timer, no penalty and no right way to do it. PixelCraft is a colouring game that never puts you under pressure, and it never needs a network.",
 
   stats: [
     { value: '188', label: 'pictures' },
@@ -178,7 +178,7 @@ const en: AppCopy = {
         },
         {
           title: 'Mistakes do not count',
-          body: 'A colour only lands where it belongs. Touch a cell with the wrong shade and it simply glints back at you — no points lost, no lives, no time.',
+          body: 'A colour only lands where it belongs. Touch a cell with the wrong shade and it glints back at you, without costing you any points, lives or time.',
         },
         {
           title: 'No clock',
@@ -196,8 +196,8 @@ const en: AppCopy = {
     },
     {
       id: 'features',
-      kicker: 'What stays',
-      title: 'A finished picture is not the end',
+      kicker: 'After the picture',
+      title: 'What you can do with a finished picture',
       items: [
         {
           title: 'The timelapse',
@@ -205,7 +205,7 @@ const en: AppCopy = {
         },
         {
           title: 'Free mode',
-          body: 'A finished picture reopens without numbers: the colours are yours, wherever you want them. Five palette moods — original, pastel, neon, sepia, night — make the same subject a different drawing.',
+          body: 'A finished picture reopens without numbers: the colours are yours, wherever you want them. Five palette moods (original, pastel, neon, sepia, night) turn the same subject into a different drawing.',
         },
         {
           title: 'A picture of the day',
@@ -213,14 +213,14 @@ const en: AppCopy = {
         },
         {
           title: 'Collections',
-          body: 'Nine themes to complete, five cross-theme sets — winter, night, Halloween, autumn, Christmas —, fourteen trophies and your colouring statistics. Everything is earned by playing; nothing is for sale.',
+          body: 'Nine themes to complete, five cross-theme sets (winter, night, Halloween, autumn, Christmas), fourteen trophies and your colouring statistics. Everything is earned by playing; nothing is for sale.',
         },
       ],
     },
     {
       id: 'privacy',
       kicker: 'Privacy',
-      title: 'The game asks for nothing, and leaves you the last word',
+      title: 'No account, and statistics only if you agree',
       body: 'No account, no game server: your pictures, coins and settings stay on the device, and PixelCraft plays offline from start to finish. If you agree, usage statistics and crash reports go to Firebase so that what breaks can be fixed; one setting turns them off.',
     },
     {

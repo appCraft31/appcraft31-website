@@ -147,7 +147,7 @@ export const TECTONIC_RULES: Guide = {
       short: 'Tectonic rules',
       h1: 'Tectonic (Suguru) rules and solving techniques',
       intro:
-        'Tectonic — also known as Suguru — is a number puzzle on a grid split into blocks of one to five cells. Like sudoku, it is solved by pure deduction: a well-made grid has exactly one solution. But its rules fit in two sentences.',
+        'Tectonic, also known as Suguru, is a number puzzle on a grid split into blocks of one to five cells. Like sudoku, it is solved by deduction alone, and a well-made grid has exactly one solution. Its rules, though, fit in two sentences.',
       sections: [
         {
           title: 'The two rules',
@@ -156,7 +156,7 @@ export const TECTONIC_RULES: Guide = {
               kind: 'list',
               items: [
                 'A block of N cells holds each digit from 1 to N exactly once: a three-cell block gets 1, 2 and 3.',
-                'Two neighbouring cells never hold the same digit, diagonals included — even when they belong to different blocks.',
+                'Two neighbouring cells never hold the same digit, diagonals included, even when they belong to different blocks.',
               ],
             },
             {
@@ -215,7 +215,7 @@ export const TECTONIC_RULES: Guide = {
             },
             {
               kind: 'p',
-              text: 'When two cells of the same block compete for the same two digits, those digits are taken: the other cells of the block can no longer hold them. That is the reasoning of large grids.',
+              text: 'When two cells of the same block compete for the same two digits, those digits are reserved: the other cells of the block can no longer hold them. Large grids often need this kind of reasoning.',
             },
           ],
         },
@@ -238,7 +238,7 @@ export const TECTONIC_RULES: Guide = {
         {
           question: 'Are Tectonic and Suguru the same game?',
           answer:
-            'Yes: they are two names for the same puzzle, with the same rules. The Zellige app and its online daily grid are a version in glazed tiles.',
+            'Yes: they are two names for the same puzzle, with the same rules. The Zellige app and its online daily grid present it as glazed tiles.',
         },
         {
           question: 'Do diagonals count?',
@@ -252,7 +252,7 @@ export const TECTONIC_RULES: Guide = {
         {
           question: 'Where can I play Tectonic for free?',
           answer:
-            'In your browser, with the Zellige daily grid, with no sign-up and nothing to download, or on iPhone, iPad and Android with the Zellige app, which is free and funded by ads, and whose story mode goes from 5×5 to 12×12.',
+            'In your browser, with the Zellige daily grid (no sign-up, nothing to download), or on iPhone, iPad and Android with the Zellige app. The app is free, funded by ads, and its story mode goes from 5×5 to 12×12.',
         },
       ],
       ctaTitle: 'Your turn',

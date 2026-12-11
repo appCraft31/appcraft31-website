@@ -130,7 +130,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Mêliz is a word search game with a soft, gentle design. Thirty colourful themes, three difficulty levels, and an experience built so every round is a small moment for yourself.',
+    'Mêliz is a word search game with a soft pastel design, thirty colourful themes and three difficulty levels. Each round is meant as a short break you take for yourself.',
 
   stats: [
     { value: '30', label: 'themes' },
@@ -143,8 +143,8 @@ const en: AppCopy = {
     {
       id: 'how-it-plays',
       kicker: 'Features',
-      title: 'Built for calm, polished for pleasure',
-      body: 'A simple mechanic, refined by the details that change everything: haptics, soft transitions, and a record of your progress.',
+      title: 'A relaxing game, finished with care',
+      body: 'The rules are simple. Haptics, soft transitions and a record of your progress make each round more pleasant to play.',
       items: [
         {
           title: 'Pastel design',
@@ -160,15 +160,15 @@ const en: AppCopy = {
         },
         {
           title: 'Fine haptics',
-          body: 'Every selection, every word found, every win comes with a discreet little buzz.',
+          body: 'A discreet vibration marks each selection, each word you find and each win.',
         },
         {
           title: 'In six languages',
-          body: 'Play in French, English, German, Spanish, Italian or Portuguese. The word banks are built for each language, not merely translated.',
+          body: 'Play in French, English, German, Spanish, Italian or Portuguese. Each language has its own word bank, adapted to it rather than translated word for word.',
         },
         {
           title: 'Thirty themes',
-          body: 'Animals, fruit, colours, sports, jobs, space, countries, transport, music — each theme draws on its own word bank.',
+          body: 'Each theme draws on its own word bank: animals, fruit, colours, sports, jobs, space, countries, transport, music and more.',
         },
       ],
     },
@@ -229,7 +229,7 @@ const en: AppCopy = {
 
   cta: {
     title: 'One grid, right now',
-    body: 'Mêliz runs on iPhone, on Android, and straight in the browser — with nothing to install.',
+    body: 'Mêliz runs on iPhone and Android, and straight in the browser with nothing to install.',
   },
 
   meta: {

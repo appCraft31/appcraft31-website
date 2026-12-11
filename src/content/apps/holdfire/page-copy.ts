@@ -182,7 +182,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'A tower defense you do not just watch. Hold your finger down: the cannon aims, heats up and fires. Between waves a build window opens and you place your turrets. Then the next wave comes down the lanes, and you have to cover what the turrets cannot see — the jammer they ignore, the runner too fast for them, the flyer no mortar will ever catch.',
+    'A tower defense where you also do the shooting. Hold your finger down and the cannon aims, heats up and fires. Between waves a build window opens and you place your turrets. Then the next wave comes down the lanes, and you have to deal yourself with what the turrets cannot see: the jammer they ignore, the runner too fast for them, the flyer no mortar will ever catch.',
 
   stats: [
     { value: '100', label: 'waves' },
@@ -197,32 +197,32 @@ const en: AppCopy = {
     {
       id: 'how-it-plays',
       kicker: 'How it plays',
-      title: 'Firing is a decision, not a reflex',
-      body: 'Every wave asks a question your turrets cannot answer on their own.',
+      title: 'You decide when to fire',
+      body: 'Each wave brings something your turrets cannot handle on their own.',
       items: [
         {
           title: 'Cores',
-          body: 'At the heart of every magenta enemy sits a white dot: that is what you aim for. It takes three times the damage. One placed shot is worth ten loose ones.',
+          body: 'Every magenta enemy has a white dot at its heart, and that is what you aim for: it takes three times the damage, so a few well-placed shots do more than a long burst.',
         },
         {
           title: 'Overheating',
-          body: 'The cannon heats up as long as you fire. Knowing when to stop is part of shooting.',
+          body: 'The cannon heats up as long as you fire, so you have to pace your shots and know when to stop.',
         },
         {
           title: 'Ten bosses',
-          body: 'A brand new enemy type every ten levels, then a boss that pushes to the extreme what it just taught you. At the end: the Leviathan.',
+          body: 'Every ten levels bring a new enemy type, followed by a boss that takes what it just taught you to the extreme. The last one is the Leviathan.',
         },
         {
           title: 'Five turrets',
-          body: 'Gatling, mortar, anti-air, tesla, missiles. None of them covers everything: either the whole line holds, or nobody does. Every level gained changes their silhouette.',
+          body: 'Gatling, mortar, anti-air, tesla and missiles. None of them covers everything, so the line only holds if they work together. Every level gained changes their silhouette.',
         },
         {
           title: 'A pact after every boss',
-          body: 'Three bargains on offer, one signed, and it stays with you until the end of the run. More damage for less range, gold for hit points. Nothing comes free.',
+          body: 'You are offered three bargains and sign one, which stays with you until the end of the run: more damage for less range, for example, or gold in exchange for hit points.',
         },
         {
           title: 'Every run counts',
-          body: 'Waves reached earn fragments, fragments buy permanent modules. The next run starts higher.',
+          body: 'The waves you reach earn fragments, which buy permanent modules, so the next run starts higher.',
         },
       ],
     },
@@ -238,11 +238,11 @@ const en: AppCopy = {
       items: [
         {
           title: 'Your base',
-          body: 'What has to stay standing. An enemy that reaches it costs you hit points.',
+          body: 'It has to stay standing: every enemy that reaches it costs you hit points.',
         },
         {
           title: 'Your cannon',
-          body: 'Hold your finger down: it aims, heats up and fires. The only weapon you control.',
+          body: 'Hold your finger down and it aims, heats up and fires. It is the only weapon you control.',
         },
         {
           title: 'Your turrets',
@@ -250,7 +250,7 @@ const en: AppCopy = {
         },
         {
           title: 'The core',
-          body: 'The white dot at the heart of the enemy takes three times the damage. One placed shot is worth ten loose ones.',
+          body: 'The white dot at the heart of the enemy takes three times the damage, which makes aimed shots far more effective than loose fire.',
         },
         {
           title: 'The entrance',
@@ -262,7 +262,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account to create, nothing to configure',
-      body: 'The game runs offline and your progress — best score, fragments, modules, settings — stays on your device. Hold Fire is free and funded by advertising: from the fourth run on, an ad may appear every five waves held, between two waves, with the game paused — never in the middle of a wave — and another when you return to the home screen, at most once every two runs. The two rewarded videos are always your choice: resume the wave you fell on, or double your fragments at the end of a run. Watching an ad never makes your cannon stronger. Run statistics and crash reports are sent to Firebase (Google) to balance the game and fix errors.',
+      body: 'The game runs offline and your progress (best score, fragments, modules, settings) stays on your device. Hold Fire is free and funded by advertising. From the fourth run on, an ad may appear every five waves held, between two waves with the game paused, never in the middle of a wave. Another may appear when you return to the home screen, at most once every two runs. The two rewarded videos are always your choice: resume the wave you fell on, or double your fragments at the end of a run. Watching an ad never makes your cannon stronger. Run statistics and crash reports are sent to Firebase (Google) to balance the game and fix errors.',
     },
     {
       id: 'faq',
@@ -275,7 +275,7 @@ const en: AppCopy = {
     {
       question: 'What is Hold Fire?',
       answer:
-        'Hold Fire is a tower defense game for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. What sets it apart: on top of the turrets, you control a cannon. Hold your finger on the screen and it aims, heats up and fires; hitting an enemy’s white core deals three times the damage, and overheating forces you to pace your shots. Between waves, a build phase lets you place five types of turret — gatling, mortar, anti-air, tesla, missiles — along the lanes. The campaign spans a hundred waves across ten sectors, with twenty-two enemies including ten bosses, up to the Leviathan. After each boss, a pact changes the rules of the run, and the fragments you earn buy seventeen permanent modules. The game is aimed at strategy fans who also want a test of skill. It plays offline, with no account, in five languages. Hold Fire is free and funded by advertising, with no in-app purchases.',
+        'Hold Fire is a tower defense game for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. Besides placing turrets, you control a cannon yourself. Hold your finger on the screen and it aims, heats up and fires; hitting an enemy’s white core deals three times the damage, and overheating forces you to pace your shots. Between waves, a build phase lets you place five types of turret (gatling, mortar, anti-air, tesla, missiles) along the lanes. The campaign spans a hundred waves across ten sectors, with twenty-two enemies including ten bosses, up to the Leviathan. After each boss, a pact changes the rules of the run, and the fragments you earn buy seventeen permanent modules. The game is aimed at strategy fans who also want a test of skill. It plays offline, with no account, in five languages. Hold Fire is free and funded by advertising, with no in-app purchases.',
     },
     {
       question: 'Is Hold Fire free?',
@@ -306,7 +306,7 @@ const en: AppCopy = {
 
   cta: {
     title: 'The first wave is waiting',
-    body: 'Version 3.0 rebuilds Hold Fire on a new engine, with its neon identity, a soundtrack that follows the run — build, wave, boss —, cards to pick between waves, grades and a crate every day. Hold Fire is available on the App Store and Google Play, in French, English, Spanish, Japanese and Korean.',
+    body: 'Version 3.0 rebuilds Hold Fire on a new engine, with its neon identity, a soundtrack that changes with each phase of the run (build, wave, boss), cards to pick between waves, grades and a crate every day. Hold Fire is available on the App Store and Google Play, in French, English, Spanish, Japanese and Korean.',
   },
 
   meta: {

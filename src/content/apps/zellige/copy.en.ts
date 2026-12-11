@@ -9,7 +9,7 @@ export const copy: AppCopy = {
   },
 
   intro:
-    "Known as Tectonic in France and Suguru elsewhere: a grid cut into irregular blocks, digits to place, and pure reasoning to get there. Zellige dresses it in glazed tiles — Delft blue, terracotta, sage, ochre — separated by grout that tells you everything about the layout. Every grid is generated on your phone and then verified: its solution is unique, and its difficulty is measured on the reasoning it actually demands, not on the number of empty cells.",
+    "The puzzle is called Tectonic in France and Suguru elsewhere: a grid cut into irregular blocks, digits to place, and nothing but reasoning to place them. Zellige draws it as glazed tiles (Delft blue, terracotta, sage, ochre) separated by grout lines that show exactly where each block ends. Every grid is generated on your phone and then verified to have a unique solution. Its difficulty is rated by the reasoning it requires rather than by the number of empty cells.",
 
   stats: [
     { value: '5×5 → 12×12', label: 'grid sizes' },
@@ -26,15 +26,15 @@ export const copy: AppCopy = {
       items: [
         {
           title: 'A block of N cells holds 1 to N',
-          body: 'A three-cell block holds 1, 2 and 3, once each. A single-cell block is always a 1 — and that alone is a foothold for your reasoning.',
+          body: 'A three-cell block holds 1, 2 and 3, once each. A single-cell block is always a 1, which already gives you a place to start.',
         },
         {
           title: 'Neighbours never share a digit',
-          body: 'Diagonals included: every cell has up to eight neighbours, and none may repeat its digit. This is the rule that exists in neither Sudoku nor Binero, and the one that gives the game its bite.',
+          body: 'Diagonals included: every cell has up to eight neighbours, and none may repeat its digit. Neither Sudoku nor Binero has this rule, and it is what makes the game interesting.',
         },
         {
           title: 'The solution is unique',
-          body: 'Every grid goes through the solver before it reaches you. There is never anything to guess: if you are stuck, a deduction is waiting somewhere.',
+          body: 'Every grid goes through the solver before it reaches you, so you never have to guess. If you are stuck, there is a deduction you have not found yet.',
         },
       ],
     },
@@ -57,11 +57,11 @@ export const copy: AppCopy = {
         },
         {
           title: 'Notes, undo, hints',
-          body: 'Pencil in your hypotheses, undo a move without losing them, have conflicts pointed out — or switch that safety net off in the settings. A hint reveals one cell, paid with coins earned by playing or by watching a video.',
+          body: 'Pencil in your hypotheses, undo a move without losing them, and have conflicts pointed out, or turn that help off in the settings. A hint reveals one cell, paid with coins earned by playing or by watching a video.',
         },
         {
-          title: 'Drawn, not generated',
-          body: 'Every icon is hand-traced, every cell a tile set in its grout. The dark theme is not a negative of the light one: there, the grout becomes the shadow between the tiles. The whole grid reads with VoiceOver or TalkBack, and a mistake is never signalled by colour alone.',
+          title: 'Drawn by hand',
+          body: 'Every icon is traced by hand, and every cell is a tile set in its grout. The dark theme is drawn separately: in it, the grout becomes the shadow between the tiles. The whole grid reads with VoiceOver or TalkBack, and a mistake is never signalled by colour alone.',
         },
       ],
     },
@@ -69,7 +69,7 @@ export const copy: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account, grids made on the spot',
-      body: 'Zellige asks for no account and no sign-up: progress, coins, streak and settings stay on the device, and grids are generated locally. The game is free thanks to advertising (Google AdMob — an interstitial every two grids and videos you choose to watch), it sends usage statistics to Firebase Analytics, and Game Center or Google Play Games are used only for leaderboards and achievements. Everything is spelled out in the privacy policy.',
+      body: 'Zellige asks for no account and no sign-up: progress, coins, streak and settings stay on the device, and grids are generated locally. The game is free thanks to advertising (Google AdMob: an interstitial every two grids, plus videos you choose to watch), it sends usage statistics to Firebase Analytics, and Game Center or Google Play Games are used only for leaderboards and achievements. Everything is spelled out in the privacy policy.',
     },
   ],
 

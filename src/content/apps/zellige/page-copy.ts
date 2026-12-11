@@ -83,7 +83,7 @@ const en: AppCopy = {
     {
       question: 'What is Zellige?',
       answer:
-        'Zellige is a Tectonic puzzle game, also known as Suguru, for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. The grid is split into irregular blocks: a block of N cells holds the digits 1 to N, and two neighbouring cells, diagonals included, never carry the same digit. Every grid is generated on the device and then checked by a solver: its solution is unique and can be found without ever guessing. The progression starts with five 5×5 warm-up grids and leads, from level 60, to endless 12×12 grids; a 9×9 daily grid, the same for everyone, keeps a streak going and feeds a leaderboard on Game Center or Google Play Games. The game is dressed in glazed tiles, offers a dark theme and can be read entirely with VoiceOver or TalkBack. Zellige is free, funded by advertising, needs no account and comes in 21 languages.',
+        'Zellige is a Tectonic puzzle game, also known as Suguru, for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. The grid is split into irregular blocks: a block of N cells holds the digits 1 to N, and two neighbouring cells, diagonals included, never carry the same digit. Every grid is generated on the device and then checked by a solver: its solution is unique and can be found without ever guessing. The progression starts with five 5×5 warm-up grids and leads, from level 60, to endless 12×12 grids; a 9×9 daily grid, the same for everyone, keeps a streak going and feeds a leaderboard on Game Center or Google Play Games. The grid is drawn as glazed tiles, there is a dark theme, and the whole game works with VoiceOver or TalkBack. Zellige is free, funded by advertising, needs no account and comes in 21 languages.',
     },
     {
       question: 'Is Zellige free?',
@@ -93,12 +93,12 @@ const en: AppCopy = {
     {
       question: 'What is the difference between Tectonic and Suguru?',
       answer:
-        'None: Tectonic is the usual name in France, Suguru the one used elsewhere, for the same puzzle of blocks and digits. That is the game Zellige offers, with the same rules.',
+        'None: Tectonic is the usual name in France, Suguru the one used elsewhere, for the same puzzle of blocks and digits. Zellige is that puzzle, with the same rules.',
     },
     {
       question: 'Can I play Zellige offline?',
       answer:
-        'Yes. Zellige generates its grids on the device, the daily grid included, and plays with no connection. Only leaderboards and achievements go through Game Center or Google Play Games.',
+        'Yes. Zellige generates its grids on the device, the daily grid included, and works without a connection. Only leaderboards and achievements go through Game Center or Google Play Games.',
     },
     {
       question: 'Do I need an account to play Zellige?',

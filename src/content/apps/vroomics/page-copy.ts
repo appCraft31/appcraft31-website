@@ -158,7 +158,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Vroomics is a fast, colorful anti-gravity ship racing game where every turn, every shot and every explosion leaps straight out of a comic panel. Race through the cups, beat your sworn rival, take on your own ghost in time trial or real players online, and build the racer that suits you.',
+    'Vroomics is a fast, colorful anti-gravity ship racing game drawn like a comic book: turns, shots and explosions all look as if they came out of a comic panel. Race through the cups, beat your sworn rival, take on your own ghost in time trial or real players online, and build the racer that suits you.',
 
   stats: [
     { value: '11', label: 'spectacular tracks' },
@@ -177,8 +177,8 @@ const en: AppCopy = {
         { title: 'A sworn rival', body: 'Every race has its rival. Beat them head-to-head: they will challenge you again next time, until they hand over their emblem.' },
         { title: 'Online races', body: 'Jump into an open race with a single tap, with bots filling the grid if drivers are missing. Or open a private lobby and invite your friends with a code.' },
         { title: 'Time trial', body: 'Alone on the track against your own ghost: earn medals, climb the global leaderboard and take on the ghosts of the best pilots.' },
-        { title: 'Touch controls', body: 'Left, right, BOOST and FIRE: simple controls, pure arcade thrills.' },
-        { title: '×2 credits', body: 'At the finish, an optional video doubles your winnings. Watching it is always your call.' },
+        { title: 'Touch controls', body: 'Left, right, BOOST and FIRE: four buttons, quick to learn, for straight arcade racing.' },
+        { title: '×2 credits', body: 'At the finish, you can choose to watch a video to double your winnings.' },
       ],
     },
     {
@@ -203,7 +203,7 @@ const en: AppCopy = {
           body: 'Power-ups adapt to the standings: defend when you lead, fight back when you trail.',
         },
         {
-          title: 'Your racer, your rules',
+          title: 'Build your racer',
           body: 'Hull, engine, wings, weapon: six models of each, to mix and match and upgrade with the credits you earn racing.',
         },
         {
@@ -212,7 +212,7 @@ const en: AppCopy = {
         },
         {
           title: 'True comic book style',
-          body: 'Halftone skies, sound effects, inked outlines: POW! BOOM! CRASH! Every race reads like a comic page.',
+          body: 'Halftone skies, inked outlines and sound effects across the screen: POW! BOOM! CRASH!',
         },
       ],
     },
@@ -220,7 +220,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account, just a pilot name',
-      body: 'No account, no email: your progress stays on the device. For leaderboards, ghosts and online races, the game creates an anonymous player with Unity Gaming Services; your pilot name, ship and best times are visible to other players there. The game is free thanks to advertising (Google AdMob), with no in-app purchases at all; the consent form can be reopened from SETTINGS.',
+      body: 'You need no account and no email, and your progress stays on the device. For leaderboards, ghosts and online races, the game creates an anonymous player with Unity Gaming Services; your pilot name, ship and best times are visible to other players there. The game is free thanks to advertising (Google AdMob), with no in-app purchases at all; the consent form can be reopened from SETTINGS.',
     },
     {
       id: 'faq',
@@ -233,12 +233,12 @@ const en: AppCopy = {
     {
       question: 'What is Vroomics?',
       answer:
-        'Vroomics is an anti-gravity ship racing game for iPhone, published by AppCraft31, an independent studio based in Toulouse, France. Everything is drawn like a comic book: halftone skies, inked outlines, sound effects bursting out of every explosion. Each race lines up twelve pilots on one of the game’s 11 tracks — dune desert, ice world, volcanic planet, neon megacity… — and Competition mode strings together four cups, from the Bronze Cup to the Grand Tour, with a sworn rival to beat head-to-head. Six power-ups, including homing rockets and a meteor that strikes the leader, adapt to your position to shake up the race. On top of that come a time trial against your own ghost, with a global leaderboard, and online races for up to eight players. In the garage, hull, engine, wings and weapon can be mixed and upgraded with the credits you earn. Vroomics is played by touch, in landscape, in 15 languages; it is free, funded by advertising, with no in-app purchases at all.',
+        'Vroomics is an anti-gravity ship racing game for iPhone, published by AppCraft31, an independent studio based in Toulouse, France. Everything is drawn like a comic book: halftone skies, inked outlines, sound effects bursting out of every explosion. Each race lines up twelve pilots on one of the game’s 11 tracks (dune desert, ice world, volcanic planet, neon megacity…), and Competition mode strings together four cups, from the Bronze Cup to the Grand Tour, with a sworn rival to beat head-to-head. Six power-ups, including homing rockets and a meteor that strikes the leader, adapt to your position to shake up the race. There is also a time trial against your own ghost, with a global leaderboard, and online races for up to eight players. In the garage, hull, engine, wings and weapon can be mixed and upgraded with the credits you earn. Vroomics is played by touch, in landscape, in 15 languages; it is free, funded by advertising, with no in-app purchases at all.',
     },
     {
       question: 'Is Vroomics free?',
       answer:
-        'Yes. Vroomics is free and has no in-app purchases at all: it is funded by advertising. A full-screen ad may appear between two races — at most one every three races, never in the middle of a cup — and an optional video doubles your credits at the finish.',
+        'Yes. Vroomics is free and has no in-app purchases at all: it is funded by advertising. A full-screen ad may appear between two races (at most one every three races, never in the middle of a cup), and an optional video doubles your credits at the finish.',
     },
     {
       question: 'Do I need an account to play Vroomics?',

@@ -164,7 +164,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'Most solitaire apps interrupt every game with thirty seconds of advertising. This one never interrupts a game: one ad between two, never during, never on the daily deal, and no banner on the table. The game is free and complete, and every Klondike and 1- or 2-suit Spider deal has been solved before you get it.',
+    'Most solitaire apps interrupt every game with thirty seconds of advertising. Talon shows one ad between two games, never during one and never on the daily deal, and there is no banner on the table. The game is free and complete, and every Klondike and 1- or 2-suit Spider deal was solved before it reaches you.',
 
   stats: [
     { value: '0', label: 'banners' },
@@ -181,7 +181,7 @@ const en: AppCopy = {
       items: [
         {
           title: 'Free, and complete',
-          body: 'Both games, all five levels, the daily deal and the four themes from the first launch. No lives to wait for, no levels to unlock, no currency to collect.',
+          body: 'Both games, all five levels, the daily deal and the four themes from the first launch. There are no lives to wait for, levels to unlock or currency to collect.',
         },
         {
           title: 'Advertising that behaves',
@@ -189,11 +189,11 @@ const en: AppCopy = {
         },
         {
           title: 'The game stays offline',
-          body: 'On the underground, on a plane, in the countryside. Deals, the daily deal and challenge codes are computed on the device: only advertising needs a network, and its absence never stops you playing.',
+          body: 'Play on the underground, on a plane or in the countryside. Deals, the daily deal and challenge codes are computed on the device. Only the ads need a network, and you can always play without one.',
         },
         {
           title: 'Winnable deals',
-          body: 'Every Klondike and 1- or 2-suit Spider deal has been solved in advance: no more half hours lost on a deal with no solution. 4-suit Spider deals at random, as tradition demands.',
+          body: 'Every Klondike and 1- or 2-suit Spider deal has been solved in advance, so you never lose half an hour on a deal with no solution. 4-suit Spider is dealt at random, as tradition has it.',
         },
         {
           title: 'New: 2-suit Spider',
@@ -201,7 +201,7 @@ const en: AppCopy = {
         },
         {
           title: 'The daily deal',
-          body: 'One deal a day, strictly identical for every player, wherever they are. No account and no server.',
+          body: 'One deal a day, exactly the same for every player, wherever they are. It works without an account or a server.',
         },
         {
           title: 'Challenges by code',
@@ -213,7 +213,7 @@ const en: AppCopy = {
         },
         {
           title: 'Share your win',
-          body: 'A polished image of your winning game — moves, distance to par, time and challenge code — to send to anyone.',
+          body: 'An image of your winning game with its moves, distance to par, time and challenge code, ready to send to anyone.',
         },
         {
           title: 'A living table',
@@ -229,7 +229,7 @@ const en: AppCopy = {
       id: 'rules',
       kicker: 'The core idea',
       title: 'Play against the best solution, not against chance',
-      body: 'A solver cracked every deal in the catalogue before you did. The move count of its solution is shown during play: that is the par, as in golf. Finishing under it is possible — the solver finds a very good solution, not necessarily the best one.',
+      body: 'A solver cracked every deal in the catalogue before you did. The move count of its solution is shown during play: that is the par, as in golf. You can finish under it, because the solver finds a very good solution that is not always the best one.',
       items: [
         { title: 'The par', body: 'The move count of the solution found by the solver.' },
         { title: 'Your moves', body: 'Counted live, shown next to the par.' },
@@ -244,7 +244,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'The game asks for nothing, the ad network declares itself',
-      body: 'No account, no game server: your games and statistics stay on the device. Only advertising and anonymous analytics communicate: you decide about the former on first launch — the “Remove ads” purchase ends it for good — and the latter can be turned off in the settings. Reminders, if you accept them, are scheduled by the device, with no server.',
+      body: 'No account, no game server: your games and statistics stay on the device. Only advertising and anonymous analytics communicate: you decide about the ads on first launch (the “Remove ads” purchase ends them for good), and you can turn analytics off in the settings. Reminders, if you accept them, are scheduled by the device, with no server.',
     },
     {
       id: 'faq',
@@ -257,7 +257,7 @@ const en: AppCopy = {
     {
       question: 'What is Talon?',
       answer:
-        'Talon is a solitaire game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It brings together the two best-known patience variants: Klondike, with one-card or three-card draw, and Spider, with one, two or four suits. What sets it apart: every Klondike deal and every one- or two-suit Spider deal has been solved in advance by a solver, so it can be won, and the number of moves in its solution is shown during play, like par in golf. On top of that come a daily deal that is the same for every player, challenges by short code, detailed statistics, four themes, a four-colour deck and a one-handed mode. Talon suits patience regulars as well as players who want to beat the solver. It is free, funded by ads, with no banners and no interruptions mid-game, and a one-time purchase removes the ads. It plays offline, without an account, in 13 languages.',
+        'Talon is a solitaire game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It brings together the two best-known patience variants: Klondike, with one-card or three-card draw, and Spider, with one, two or four suits. Every Klondike deal and every one- or two-suit Spider deal has been solved in advance by a solver, so it can be won, and the number of moves in its solution is shown during play, like par in golf. It also has a daily deal that is the same for every player, challenges by short code, detailed statistics, four themes, a four-colour deck and a one-handed mode. Talon suits patience regulars as well as players who want to beat the solver. It is free, funded by ads, with no banners and no interruptions mid-game, and a one-time purchase removes the ads. It plays offline, without an account, in 13 languages.',
     },
     {
       question: 'Is Talon free?',

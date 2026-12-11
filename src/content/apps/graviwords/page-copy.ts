@@ -135,7 +135,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'The retro arcade word puzzle. Letters fall and stack up: trace words to blow them apart… before the pile overflows. A nervy word game mixing thought, physics and arcade adrenaline.',
+    'A retro arcade word puzzle. Letters fall and stack up, and you trace words to blow them apart before the pile overflows, so you have to think of words while the blocks keep coming down.',
 
   stats: [
     { value: '7', label: 'powers' },
@@ -168,7 +168,7 @@ const en: AppCopy = {
         },
         {
           title: 'Seven powers',
-          body: 'Hammer, bomb, freeze, shuffle, joker, sweep, move — triggered by an energy gauge.',
+          body: 'Hammer, bomb, freeze, shuffle, joker, sweep and move. An energy gauge sets them off.',
         },
         {
           title: 'Online leaderboards',
@@ -197,7 +197,7 @@ const en: AppCopy = {
     {
       question: 'What is GraviWords?',
       answer:
-        'GraviWords is a retro arcade-style word puzzle for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. Letter blocks fall and stack up; you trace a word of at least three letters by sliding your finger between neighbouring letters, in eight directions, and its blocks explode, making the pile collapse. The game ends when the pile stays above the red line for more than three seconds. Seven powers — hammer, bomb, freeze, shuffle, joker, sweep, move — are triggered by an energy gauge, and the coins you earn while playing are spent in a shop. There is also a daily challenge, the same for everyone, and online leaderboards with no account to create. The game, in French and English, is aimed at word lovers who also enjoy speed. GraviWords is free and funded by advertising, with coin packs as in-app purchases.',
+        'GraviWords is a retro arcade-style word puzzle for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. Letter blocks fall and stack up; you trace a word of at least three letters by sliding your finger between neighbouring letters, in eight directions, and its blocks explode, making the pile collapse. The game ends when the pile stays above the red line for more than three seconds. Seven powers (hammer, bomb, freeze, shuffle, joker, sweep, move) are triggered by an energy gauge, and the coins you earn while playing are spent in a shop. There is also a daily challenge, the same for everyone, and online leaderboards with no account to create. The game, in French and English, is aimed at word lovers who also enjoy speed. GraviWords is free and funded by advertising, with coin packs as in-app purchases.',
     },
     {
       question: 'Is GraviWords free?',

@@ -178,12 +178,12 @@ const en: AppCopy = {
   tagline: 'Sorting puzzle and capsules to collect · on iPhone and Android',
 
   headline: {
-    lead: 'Sort. Spin. Collect.',
-    highlight: 'One capsule, one surprise.',
+    lead: 'Sort the tubes, spin the machine,',
+    highlight: 'find a kawaii figure.',
   },
 
   intro:
-    'In Capsule Collector, you move colorful capsules from tube to tube until each tube holds a single color: it then whooshes into the mini machine of its color. Every level you clear earns a coin; with two coins, you turn the handle of a Japanese-style capsule machine, and a kawaii figure is waiting inside.',
+    'In Capsule Collector, you move colorful capsules from tube to tube until each tube holds a single color, at which point it whooshes into the mini machine of that color. Every level you clear earns a coin; with two coins, you turn the handle of a Japanese-style capsule machine, and a kawaii figure is waiting inside.',
 
   stats: [
     { value: '200', label: 'levels, then endless variations' },
@@ -212,12 +212,12 @@ const en: AppCopy = {
     },
     {
       id: 'features',
-      kicker: 'What awaits you',
+      kicker: 'What’s in the game',
       title: 'A gachapon shop in your pocket',
       items: [
         {
           title: '200 verified levels',
-          body: '3 to 9 colors, tubes of 3 to 5 capsules, and each level checked solvable by a solver. After level 200, variations with shuffled colors and tubes let you play forever.',
+          body: '3 to 9 colors, tubes of 3 to 5 capsules, and a solver has checked that every level can be solved. After level 200, variations with shuffled colors and tubes keep the game going indefinitely.',
         },
         {
           title: 'Four series',
@@ -249,11 +249,11 @@ const en: AppCopy = {
         },
         {
           title: 'Your room',
-          body: 'Display your figures, or let the “Fill” button do it. Tap one: it hops with hearts. Each completed series unlocks a decor: Neko House, Sushi Bar, Aquarium, Seoul Café.',
+          body: 'Display your figures, or let the “Fill” button do it. Tap one and it hops, with hearts. Each completed series unlocks a decor: Neko House, Sushi Bar, Aquarium, Seoul Café.',
         },
         {
           title: 'Kawaii all the way',
-          body: 'A red and white striped awning, ribbons, sakura petals, music-box music, sound effects and vibrations — each can be turned off in Settings. In English, French, Japanese and Korean.',
+          body: 'A red and white striped awning, ribbons, sakura petals, music-box music, sound effects and vibrations, each of which can be turned off in Settings. In English, French, Japanese and Korean.',
         },
       ],
     },

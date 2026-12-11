@@ -126,7 +126,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'The party game that digs into YOUR memories. Everyone adds a few random photos from their gallery, and the group guesses whose they are. Laughter guaranteed.',
+    'A party game built on your own photos. Everyone adds a few pictures picked at random from their gallery, and the group guesses whose they are.',
 
   stats: [
     { value: '2 → 10', label: 'players' },
@@ -140,7 +140,7 @@ const en: AppCopy = {
       id: 'how-it-plays',
       kicker: 'How it works',
       title: 'A game built for evenings',
-      body: 'Around a table or far apart, all it takes is one iPhone each. Create a room, share the six-digit code, and off you go.',
+      body: 'Play around a table or from different places, with one phone each. Create a room, share the six-digit code and start.',
       items: [
         {
           title: '1 · Create a room',
@@ -152,7 +152,7 @@ const en: AppCopy = {
         },
         {
           title: '3 · Guess and score',
-          body: '5, 10 or 15 rounds. One photo, four names: the faster you answer, the more you score.',
+          body: 'A game lasts 5, 10 or 15 rounds. Each round shows one photo and four names, and the faster you answer, the more you score.',
         },
         {
           title: 'Combos ×2',
@@ -172,7 +172,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'Photos that do not stay',
-      body: 'No account, no sign-up. Your photos are encrypted for the duration of a game, then deleted automatically — they only serve the round being played.',
+      body: 'There is no account and no sign-up. Your photos are encrypted for the length of a game, used only for the round in play, then deleted automatically.',
     },
     {
       id: 'faq',
@@ -185,7 +185,7 @@ const en: AppCopy = {
     {
       question: 'What is randompix?',
       answer:
-        'randompix is a party game for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. The idea: each player approves a few photos drawn at random from their own gallery, then, every round, the group has to guess who owns the photo on screen, from four names and within fifteen seconds. The faster the answer, the more points it earns, and chains of correct answers trigger combos. A game brings together 2 to 10 players, each on their own phone, around a table or far apart: the host creates a room and shares a six-digit code, with iPhone and Android mixed. Other modes keep things fresh, such as Blitz, Zoom out or Who of us. No account is needed, and uploaded photos are deleted from the server when the game ends. randompix is free, with ads and 3 games a day; optional one-time purchases, including “Unlimited”, lift the limit and remove the ads.',
+        'randompix is a party game for iPhone and Android, published by AppCraft31, an independent studio based in Toulouse, France. Each player approves a few photos drawn at random from their own gallery, then, every round, the group has to guess who owns the photo on screen, from four names and within fifteen seconds. The faster the answer, the more points it earns, and chains of correct answers trigger combos. A game takes 2 to 10 players, each on their own phone, around a table or in different places: the host creates a room and shares a six-digit code, with iPhone and Android mixed. Other modes include Blitz, Zoom out and Who of us. No account is needed, and uploaded photos are deleted from the server when the game ends. randompix is free, with ads and 3 games a day; optional one-time purchases, including “Unlimited”, lift the limit and remove the ads.',
     },
     {
       question: 'How do you play randompix?',
@@ -195,7 +195,7 @@ const en: AppCopy = {
     {
       question: 'How many players can play randompix?',
       answer:
-        'A game of randompix brings together 2 to 10 players, each on their own phone, around a table or far apart. The Caption battle and Who of us modes need at least 3 players.',
+        'A game of randompix is for 2 to 10 players, each on their own phone, around a table or in different places. The Caption battle and Who of us modes need at least 3 players.',
     },
     {
       question: 'Is randompix free?',

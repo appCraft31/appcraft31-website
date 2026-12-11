@@ -128,7 +128,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'The hands-free timer for a better pour over. Follow each pour at the intended pace, control it by voice or from your Apple Watch, and rescale your recipes with the ratio calculator — without ever touching a wet screen.',
+    'A hands-free timer for pour over coffee. Shizuku paces each pour, takes commands by voice or from your Apple Watch, and rescales your recipes with its ratio calculator, so you never have to touch the screen with wet hands.',
 
   stats: [
     { value: '0', label: 'gestures needed' },
@@ -148,11 +148,11 @@ const en: AppCopy = {
         },
         {
           title: 'Hands-free',
-          body: 'Steps advance automatically — no need to touch a wet screen.',
+          body: 'Steps advance on their own, so you never touch the screen with wet hands.',
         },
         {
           title: 'Apple Watch',
-          body: 'Brews sync between iPhone and Watch so you can control from your wrist.',
+          body: 'Brews sync between iPhone and Watch so you can run the brew from your wrist.',
         },
         {
           title: 'Ratio calculator',
@@ -185,7 +185,7 @@ const en: AppCopy = {
     {
       question: 'What is Shizuku?',
       answer:
-        'Shizuku is a pour over coffee timer for iPhone and Apple Watch, published by AppCraft31, an independent studio based in Toulouse, France. It guides every step of a manual brew — bloom, successive pours, drawdown — announcing the duration and water volume of each pour, then moving on to the next step by itself, so your hands stay on the kettle. Its library covers the main methods, from V60 to Chemex, by way of Kalita Wave, Origami, Kono, AeroPress, French press and siphon, with recipes such as Tetsu Kasuya’s 4:6 method. The ratio calculator rescales the volumes when you change the coffee dose, and you can build your own recipes. Shizuku is aimed at specialty coffee lovers, beginners and experienced brewers alike. The app is free to download, with no ads and no account, and includes free recipes; the one-time Shizuku Pro purchase unlocks the full library, custom recipes, voice control and the Apple Watch.',
+        'Shizuku is a pour over coffee timer for iPhone and Apple Watch, published by AppCraft31, an independent studio based in Toulouse, France. It guides every step of a manual brew (bloom, successive pours, drawdown), announcing the duration and water volume of each pour, then moving on to the next step by itself, so your hands stay on the kettle. Its library covers the main methods, from V60 to Chemex, by way of Kalita Wave, Origami, Kono, AeroPress, French press and siphon, with recipes such as Tetsu Kasuya’s 4:6 method. The ratio calculator rescales the volumes when you change the coffee dose, and you can build your own recipes. Shizuku is meant for specialty coffee drinkers, from beginners to experienced brewers. The app is free to download, with no ads and no account, and includes free recipes; the one-time Shizuku Pro purchase unlocks the full library, custom recipes, voice control and the Apple Watch.',
     },
     {
       question: 'Is Shizuku free?',

@@ -149,7 +149,7 @@ const en: AppCopy = {
   },
 
   intro:
-    'A daily challenge numbered like a newspaper edition — the same grid for every player, everywhere, on the same day. Five variants take turns across editions, and difficulty follows the rhythm of the week: gentle on Monday, sharp at the weekend. A clear rule card appears before each variant, so the exotic ones stay open to everyone.',
+    'A daily challenge numbered like a newspaper edition, with the same grid for every player, everywhere, on a given day. Five variants take turns across editions, and difficulty follows the week: gentle on Monday, harder at the weekend. A rule card appears before each variant, so players who have never met the less common rules can still follow them.',
 
   stats: [
     { value: '5', label: 'variants' },
@@ -163,7 +163,7 @@ const en: AppCopy = {
       id: 'rules',
       kicker: 'The rotation',
       title: 'Five ways to fill a grid',
-      body: 'A rule card appears before each variant: nothing is assumed known.',
+      body: 'A rule card appears before each variant, so you don’t need to know the rules beforehand.',
       items: [
         { title: 'Edition 1 · Classic', body: 'The sudoku you already know.' },
         { title: 'Edition 2 · Sudoku X', body: 'The diagonals count too.' },
@@ -175,7 +175,7 @@ const en: AppCopy = {
     {
       id: 'features',
       kicker: 'What brings you back',
-      title: 'An appointment, not a pile of grids',
+      title: 'A grid to come back to every day',
       items: [
         {
           title: 'Levels',
@@ -183,7 +183,7 @@ const en: AppCopy = {
         },
         {
           title: 'Ranks',
-          body: 'From Apprentice to Editor-in-chief — they never go back down, not even the day the streak breaks.',
+          body: 'Ranks run from Apprentice to Editor-in-chief and never go back down, even on the day your streak breaks.',
         },
         {
           title: 'Leaderboards',
@@ -191,15 +191,15 @@ const en: AppCopy = {
         },
         {
           title: 'Emoji sharing',
-          body: 'A one-tap summary of your run, to share wherever you like — without spoiling anything.',
+          body: 'Copy a summary of your game in one tap and share it wherever you like, without giving the grid away.',
         },
         {
           title: 'Three hearts, some hints',
-          body: 'Each mistake costs one of the grid’s three hearts. Pencil notes, eraser and undo; three hints to start with, more for watching a video or placing on the daily leaderboard.',
+          body: 'Each mistake costs one of the grid’s three hearts. You get pencil notes, an eraser and undo, three hints to start with, and more for watching a video or placing on the daily leaderboard.',
         },
         {
           title: 'Comfort',
-          body: 'Autosave, dark mode, hardware keyboard support, careful VoiceOver cell by cell.',
+          body: 'Autosave, dark mode, hardware keyboard support, and VoiceOver support refined cell by cell.',
         },
       ],
     },
@@ -211,7 +211,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account to create, nothing to configure',
-      body: 'The grids are on your device and a game can be played with no connection at all. Leaderboards go through an anonymous Unity session, with a randomly generated player name you can change. The connection is also used for ads (Google AdMob) and usage statistics (Firebase Analytics).',
+      body: 'The grids are on your device and you can play with no connection. Leaderboards go through an anonymous Unity session, with a randomly generated player name you can change. The connection is also used for ads (Google AdMob) and usage statistics (Firebase Analytics).',
     },
     {
       id: 'faq',
@@ -224,7 +224,7 @@ const en: AppCopy = {
     {
       question: 'What is Le Sudoku du jour?',
       answer:
-        'Le Sudoku du jour (“the daily sudoku”) is a sudoku game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It is laid out like a newspaper: every day brings a numbered edition, with the same grid for every player, and its rule changes from one day to the next among five variants — classic, Sudoku X, killer, irregular and thermometer. Difficulty follows the week, easy on Monday and Tuesday, hard at the weekend, and a rule card appears before each variant. Alongside the daily challenge, an endless run of levels mixes all five rules, with leaderboards, ranks and hints. The game suits sudoku regulars as well as players who want to discover its variants. It is free, funded by ads, with a single “No ads” purchase; it plays without an account, even offline, in 14 languages.',
+        'Le Sudoku du jour (“the daily sudoku”) is a sudoku game for iPhone, iPad and Android, published by AppCraft31, an independent studio based in Toulouse, France. It is laid out like a newspaper: every day brings a numbered edition, with the same grid for every player, and its rule changes from one day to the next among five variants: classic, Sudoku X, killer, irregular and thermometer. Difficulty follows the week, easy on Monday and Tuesday, hard at the weekend, and a rule card appears before each variant. Alongside the daily challenge, an endless run of levels mixes all five rules, with leaderboards, ranks and hints. The game suits sudoku regulars as well as players who want to discover its variants. It is free, funded by ads, with a single “No ads” purchase; it plays without an account, even offline, in 14 languages.',
     },
     {
       question: 'Is Le Sudoku du jour free?',
@@ -261,7 +261,7 @@ const en: AppCopy = {
   meta: {
     title: 'Le Sudoku du jour — a different rule every day',
     description:
-      'A daily sudoku challenge whose variant changes each day: classic, X, killer, irregular, thermometer. Endless levels, leaderboards, ranks — no account, playable offline.',
+      'A daily sudoku challenge whose variant changes each day: classic, X, killer, irregular, thermometer. Endless levels, leaderboards and ranks. No account, playable offline.',
   },
 
   chips: [],

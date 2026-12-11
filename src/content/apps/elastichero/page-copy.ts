@@ -198,7 +198,7 @@ const en: AppCopy = {
     },
     {
       id: 'features',
-      kicker: 'What awaits you',
+      kicker: 'In the game',
       title: 'An endless tower, and everything on the way',
       items: [
         {
@@ -219,7 +219,7 @@ const en: AppCopy = {
         },
         {
           title: 'Challenges and combos',
-          body: 'Nine challenges teach the game — grabs, launches, chains, bounces, ice — then endless challenges take over. Chain grabs ever higher without landing to build your combo.',
+          body: 'Nine challenges teach the game (grabs, launches, chains, bounces, ice), then endless challenges take over. Keep grabbing higher without landing to build your combo.',
         },
         {
           title: 'The shop',
@@ -227,7 +227,7 @@ const en: AppCopy = {
         },
         {
           title: 'Leaderboards',
-          body: 'Two leaderboards shared by iPhone and iPad: WEEK, reset every Monday, and ALL TIME. The top 50, your rank and a nickname of your choice.',
+          body: 'Two leaderboards shared by iPhone and iPad: WEEK, reset every Monday, and ALL TIME. Each shows the top 50 and your rank, under a nickname you choose.',
         },
         {
           title: 'All cartoon',
@@ -239,7 +239,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account, just a nickname',
-      body: 'Records, candies, shop and challenges are saved on the device. For the leaderboard, the game creates an anonymous player with Unity Gaming Services and sends your scores there under your nickname. Advertising (Google AdMob) and analytics (Firebase Analytics, without the advertising identifier) make up the rest of the traffic. In Europe, the consent form lets you choose from the first launch, and the “Privacy” button in the Settings reopens it.',
+      body: 'Records, candies, shop and challenges are saved on the device. For the leaderboard, the game creates an anonymous player with Unity Gaming Services and sends your scores there under your nickname. Advertising (Google AdMob) and analytics (Firebase Analytics, without the advertising identifier) make up the rest of the traffic. In Europe, a consent form asks for your choice on first launch, and the “Privacy” button in Settings reopens it.',
     },
     {
       id: 'faq',

@@ -162,11 +162,11 @@ const en: AppCopy = {
       id: 'rules',
       kicker: 'How to play',
       title: 'Three answers, and nothing else',
-      body: 'The board never tells you where you are wrong. Only by how much.',
+      body: 'The board never tells you where you went wrong, only by how much.',
       items: [
         { title: 'Right place', body: 'The right glyph, in the right position.' },
         { title: 'Present', body: 'The glyph is in the code, but elsewhere.' },
-        { title: 'Absent', body: 'That glyph is not — or no longer — in the code.' },
+        { title: 'Absent', body: 'That glyph is not in the code, or no longer is.' },
       ],
     },
     {
@@ -182,10 +182,10 @@ const en: AppCopy = {
           title: 'Leaderboards',
           body: 'Daily, weekly and Masters leaderboards (the 30-day average), online and on Game Center.',
         },
-        { title: 'Light & dark', body: 'Light and dark themes, or automatic system following.' },
+        { title: 'Light & dark', body: 'Light and dark themes, or follow your system setting automatically.' },
         {
           title: 'Colour-blind mode',
-          body: 'Every cell also carries a distinct symbol, not just a colour.',
+          body: 'Every cell carries a distinct symbol as well as its colour.',
         },
         {
           title: 'Offline',
