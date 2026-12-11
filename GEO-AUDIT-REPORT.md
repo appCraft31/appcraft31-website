@@ -1,212 +1,184 @@
-# Audit GEO : AppCraft31
+# Audit GEO : appcraft31.app
 
-**Date de l'audit :** 04/12/2026
-**URL :** https://appcraft31.app/
-**Type de site :** hybride, studio vitrine et catalogue de 30 produits (25 jeux, 5 apps), sans blog
-**Pages analysées :** 67 URLs du sitemap contrôlées en HTTP (toutes en 200). Lecture détaillée de l'accueil, de 8 pages apps (contree, binero, ecopompe, remindo, glowmi, zellige, tinta, glyphe), de 3 politiques de confidentialité et des variantes `/fr/` et `/ja/`.
+**Date :** 11 décembre 2026
+**URL :** https://appcraft31.app
+**Type de site :** hybride, éditeur d'apps et de jeux mobiles (studio indépendant, Toulouse)
+**Pages analysées :** environ 45 pages distinctes (accueil, pages produit, politiques, guides, jeux web, pages traduites), plus les 73 URLs du sitemap et leurs 217 alternates contrôlées en statut HTTP
+**Méthode :** skill `geo-audit` (geo-seo-claude), cinq analyses en parallèle : visibilité IA, plateformes, technique, contenu E-E-A-T, données structurées. Les textes ont été audités **avant** la réécriture anglaise de la branche `content/humanize-en`.
 
 ---
 
-## Synthèse
+## Résumé
 
-**Score GEO global : 54/100 (faible)**
+**Score GEO global : 58/100 (faible, à la limite du passable).**
 
-Techniquement, le site est solide : HTML entièrement pré-rendu, tous les robots IA admis, hreflang réciproque. Les pages apps sont très citables grâce à leurs FAQ chiffrées, balisées en `FAQPage`. Le score tombe pour trois raisons :
+Le site est techniquement bon : tout le texte est dans le HTML servi, les robots IA sont acceptés, `llms.txt` est complet et chaque page produit a une FAQ autonome avec ses données structurées. Ce qui fait tomber la note, c'est l'extérieur : aucune source tierce ne parle d'AppCraft31, aucune personne n'est identifiée derrière le studio, et le nom d'éditeur diffère entre l'App Store (« Nicolas Zanette ») et Google Play (« Appcraft31 »). Une IA à qui l'on demande « qui est AppCraft31 ? » n'a que le site pour répondre.
 
-- la marque n'existe pas en dehors du site : ni Wikidata, ni LinkedIn, ni YouTube, ni mention tierce ;
-- aucune personne n'est identifiée derrière le studio ;
-- deux défauts de cohérence apparus avec la bascule de ce jour vers l'anglais : `llms.txt` périmé, et pages ja, ko, es et de servies en anglais.
+### Détail des notes
 
-### Détail des scores
-
-| Catégorie | Score | Poids | Score pondéré |
+| Catégorie | Note | Poids | Points |
 |---|---|---|---|
-| Citabilité par les IA | 70/100 | 25 % | 17,5 |
-| Autorité de marque | 5/100 | 20 % | 1,0 |
-| Contenu E-E-A-T | 54/100 | 20 % | 10,8 |
-| Technique GEO | 85/100 | 15 % | 12,8 |
-| Schema et données structurées | 62/100 | 10 % | 6,2 |
-| Optimisation par plateforme | 55/100 | 10 % | 5,5 |
-| **Score GEO global** | | | **54/100** |
+| Citabilité IA | 74/100 | 25 % | 18,5 |
+| Autorité de marque | 12/100 | 20 % | 2,4 |
+| Contenu E-E-A-T | 62/100 | 20 % | 12,4 |
+| GEO technique | 86/100 | 15 % | 12,9 |
+| Données structurées | 60/100 | 10 % | 6,0 |
+| Optimisation plateformes | 55/100 | 10 % | 5,5 |
+| **Score global** | | | **57,7 → 58/100** |
+
+### Évolution depuis l'audit du 4 décembre 2026
+
+Le rapport précédent reste lisible avec `git show 73969fb:GEO-AUDIT-REPORT.md`.
+
+| Catégorie | 04/12 | 11/12 | Écart |
+|---|---|---|---|
+| Citabilité IA | 70 | 74 | +4 |
+| Autorité de marque | 5 | 12 | +7 |
+| Contenu E-E-A-T | 54 | 62 | +8 |
+| GEO technique | 85 | 86 | +1 |
+| Données structurées | 62 | 60 | −2 |
+| Optimisation plateformes | 55 | 55 | 0 |
+| **Global** | **54** | **58** | **+4** |
+
+Les deux audits ont été faits par des agents différents : un écart de 2 à 3 points dans une catégorie peut venir de l'évaluation plutôt que du site. La baisse en données structurées vient du type `GameApplication`, relevé cette fois comme invalide.
 
 ---
 
-## Problèmes critiques (à corriger tout de suite)
+## Problèmes critiques
 
-1. **`llms.txt` faux depuis la bascule vers l'anglais** (`public/llms.txt`).
-   - Il annonce que les pages sans préfixe sont en français et l'anglais sous `/en/`, alors que `/en/apps/…` redirige désormais en 308 vers `/apps/…` en anglais.
-   - Il est rédigé en français.
-   - Les plateformes sont périmées : Ghost Hunt est noté « iPhone bientôt » et Tinta « sans Android ».
-   - Correctif : le réécrire en anglais (liste détaillée en annexe).
-2. **Pages apps ja, ko, es et de en anglais sous `<html lang="ja">`.**
-   - 20 pages contrôlées sur 4 langues, toutes en anglais (exemple : `/ja/apps/glowmi.html`).
-   - Cause : repli sur l'anglais dans `src/lib/app-copy.ts:106` ; aucun `page-copy.ts` n'a de version `ja` ni `de`.
-   - Les accueils `/ja.html` et `/de.html` sont, eux, bien traduits.
-   - Correctif : traduire, ou d'ici là retirer ces URLs du sitemap et du hreflang et leur donner un canonical vers la page anglaise.
-3. **Aucune entité de marque tierce.**
-   - Rien sur Wikipedia ni Wikidata (vérifié par leurs API), ni sur Reddit, YouTube, LinkedIn, dans la presse ou sur ProductHunt.
-   - Les seules sources tierces sont les fiches développeur App Store et Google Play.
+1. **Le studio n'existe pas comme entité hors du site.** Aucun élément Wikidata ni page Wikipedia, pas de page LinkedIn (`linkedin.com/company/appcraft31` répond 404), aucun article de presse ni fil Reddit trouvé. Une recherche web sur « AppCraft31 » ne renvoie que des homonymes (AppCraftly, AppCraftify, World of Appcraft).
+2. **Le nom d'éditeur n'est pas le même sur les deux stores.** App Store : « Nicolas Zanette » (développeur id1889444367) ; Google Play : « Appcraft31 ». Les apps iOS ne sont donc pas rattachées à la marque dans le catalogue que les IA consultent, et le `sameAs` de l'Organization pointe vers une page au nom d'une personne.
+3. **`"@type": "GameApplication"` n'est pas un type schema.org.** C'est une valeur de `applicationCategory`. Il est déclaré sur les 25 pages de jeux, dans les six langues, ainsi que dans l'`about` des guides. Les analyseurs voient une entité de type inconnu et ne rattachent pas `operatingSystem`, `offers`, etc. Source : `src/lib/jsonld.ts` (`softwareApplication()` et `guideArticle()`). Correctif : `["MobileApplication", "VideoGame"]`.
 
 ## Priorité haute
 
-4. **Aucun fondateur identifié.**
-   - La section « About » dit « I design and build mobile apps solo » sans nom ; `/about.html` renvoie un 404.
-   - Il n'y a ni `Person`, ni `founder`, ni `foundingDate` dans le schéma `Organization`.
-5. **Bing n'est pas branché.** Ni IndexNow, ni vérification Bing Webmaster Tools visible. Or Bing alimente ChatGPT search et Copilot.
-6. **`sameAs` incomplet.** Il manque LinkedIn, YouTube, GitHub et Wikidata (`src/lib/jsonld.ts`).
-7. **Les apps du schéma n'ont pas d'`@id` et il n'y a pas de nœud `WebPage`.** L'app, son `FAQPage` et son `BreadcrumbList` ne sont donc pas reliés.
-8. **`image` en SVG dans le JSON-LD des apps.** Google refuse le SVG pour les résultats enrichis : il faut un PNG ou un WebP.
-9. **En-têtes de sécurité manquants.** Pas de CSP, ni de `X-Content-Type-Options`, ni de `Referrer-Policy`, ni de `Permissions-Policy` (`vercel.json`).
-10. **`/_next/static/*` servi avec `max-age=0`.** Il faut `max-age=31536000, immutable` (`vercel.json`).
-11. **Aucun contenu calé sur les requêtes comparatives** (« best belote app iPhone », « kakuro no ads »), et aucun tableau comparatif.
+4. **Les jeux web sont cassés sans la barre finale (vérifié sur les trois).** `/play/meliz`, `/play/binero` et `/play/zellige` répondent 200, mais chargent `js/main.js` en chemin relatif, résolu en `/play/js/main.js` (404) : la page s'affiche sans jeu. Correctif dans `vercel.json` : redirection permanente de `/play/:game(meliz|binero|zellige)` vers `/play/:game/`.
+5. **Pas de page « À propos » ni d'auteur.** `/about.html` répond 404. Le lien « About » mène à trois phrases en bas de l'accueil. Le nom du créateur n'apparaît dans aucun texte visible, et les guides sont signés « AppCraft31 » (`author` → `#studio`). Il n'existe aucune entité `Person`.
+6. **Pas de présence Bing démontrable.** Ni `msvalidate.01` ni clé IndexNow (vérifié dans le dépôt et en ligne). ChatGPT Search et Copilot s'appuient sur l'index Bing. L'inscription à Bing Webmaster Tools par DNS n'est pas vérifiable de l'extérieur.
+7. **La politique anglaise renvoie vers elle-même comme « version française de référence ».** `src/content/privacy-strings/en.ts:10` cite `https://appcraft31.app/privacy/<slug>.html`, qui est en anglais depuis le 04/12/2026. Il faut pointer vers `/fr/privacy/<slug>.html`.
+8. **Badge « Disponible » en français sur les pages anglaises.** Codé en dur dans `src/components/marketing/sections.tsx:40`, alors que `badge.available` existe dans le dictionnaire. C'est le premier texte de la page : il brouille la détection de langue.
+9. **Aucune donnée structurée sur Tinta jouable** (`/en/play/tinta.html`, `/jouer/tinta.html`) ni sur `/humeur.html`. `src/components/tinta/TintaPlayPage.tsx` n'appelle pas `JsonLd`. Les jeux de `public/play/*` déclarent une Organization anonyme sans `@id` et ne pointent pas vers leur app.
+10. **Les H1 des pages produit ne nomment pas le produit.** Binero : « Logic in black and white. », Sudoku : « Every morning, a grid. ». Le nom n'est que dans le badge et le `<title>`.
+11. **Guides sans source externe, et seulement deux jeux couverts.** Les guides Takuzu et Tectonic ne citent ni l'origine des jeux ni aucune référence. Rien sur le sudoku, Ghost Hunt, Glyphe, les mots fléchés, Tinta ou Zenkuro. Le guide imprimable compte environ 375 mots hors grilles.
 
 ## Priorité moyenne
 
-12. **Pas d'`aggregateRating`.** C'est la condition du résultat enrichi « Software App ». À n'ajouter que s'il est alimenté par les vraies notes des stores.
-13. **Le H1 de l'accueil, « Our most downloaded apps », ne nomme pas l'entité** et n'avance aucun chiffre.
-14. **Dates `lastmod` du sitemap périmées** (29/11) après la bascule de ce jour (`src/app/(en)/sitemap.ts`).
-15. **Textes alternatifs en français sur les pages anglaises.** Exemples : captures de Binero et de Contrée (`src/lib/apps.ts`).
-16. **CSS global de 190 Ko** qui embarque les polices japonaises sur toutes les pages (`src/lib/fonts-universe.ts`).
-17. **Incohérences de contenu :**
-    - Binero : « a daily puzzle » sur l'accueil, « 3 daily challenges » sur sa page ;
-    - EcoPompe est dit « Real-time » alors que les prix sont rafraîchis au-delà de 30 minutes ;
-    - la marque est écrite tantôt « AppCraft 31 », tantôt « AppCraft31 ».
-18. **Source d'EcoPompe citée sans lien.** Lier prix-carburants.gouv.fr et le jeu de données data.gouv.fr.
-19. **Pas de notes de version visibles**, alors que `softwareVersion` et `dateModified` existent déjà.
+12. **Les pages traduites ne sont pas des `<loc>` du sitemap.** `/fr.html`, `/fr/apps/*`, etc. n'y figurent qu'en `xhtml:link`, que Bing ignore. Source : `src/app/(en)/sitemap.ts`.
+13. **Organization trop maigre :** pas de `description`, `founder`, `foundingDate`, `knowsAbout`. La chaîne YouTube `@appcraft31` existe mais n'est ni dans le `sameAs` ni dans le pied de page.
+14. **www redirige en 307 (temporaire)** vers l'apex. À passer en 308 dans le tableau de bord Vercel (Domaines).
+15. **Pas de Content-Security-Policy**, HSTS sans `includeSubDomains`. À ajouter dans `vercel.json`, d'abord en `Report-Only`.
+16. **Payload RSC lourd :** environ 150 Ko de script inline sur 240 Ko d'accueil, 50 à 73 Ko sur les pages produit, plus environ 190 Ko de JS. LCP et INP estimés moyens (PageSpeed était hors quota : à mesurer).
+17. **L'accueil n'explique pas le studio en haut de page.** H1 « AppCraft31's most downloaded apps », classement non daté (« over the last 28 days », sans date de relevé). Le paragraphe « About » est tout en bas.
+18. **`/play/meliz/` déclare `inLanguage: ["fr","en"]`** alors que l'anglais est une page à part. Mettre `"fr"`.
+19. **Liens App Store régionaux** (`apps.apple.com/fr/…`) dans `offers`, `downloadUrl` et `sameAs`, y compris en anglais et japonais. La forme `apps.apple.com/app/id…` est plus neutre.
+20. **Aucun signal de communauté** (Reddit, forums), le critère le plus pondéré chez Perplexity.
 
 ## Priorité basse
 
-20. **Canonical de l'accueil sans `/` final** alors que le sitemap en a un (`src/lib/metadata.ts`).
-21. **`www.appcraft31.app` redirige en 307** au lieu d'une redirection permanente 308 (réglage du domaine dans Vercel).
-22. **Image principale de l'accueil sans `fetchpriority="high"`.**
-23. **« AdMob Companion » dans le bandeau défilant de l'accueil**, alors qu'il n'a pas de page.
-24. **Pas de `llms-full.txt`.**
+21. og:image identique partout (`/assets/logo.webp`, `src/lib/metadata.ts:24`) : une image par app améliorerait les aperçus.
+22. `lang="ja"` sur les pages de repli dont le contenu est en anglais (`/ja/apps/binero.html`).
+23. `/holdfire/event/` : 56 mots, sans JSON-LD, présente dans le sitemap.
+24. Descriptions meta trop longues : tenGO (184 caractères), `/play/meliz/` (195).
+25. 41 URLs sur 73 partagent le `lastmod` du 29/11 : sans doute une date de build.
+26. Shizuku (et probablement PodDroid) publient une `image` SVG, que Google refuse.
+27. Pas de `speakable` sur les guides et les FAQ, pas de directive `Content-Signal:` dans `robots.txt`.
 
 ---
 
 ## Analyse par catégorie
 
-### Citabilité par les IA (70/100)
+### Citabilité IA (74/100)
 
-Accueil environ 45, pages apps 80 à 88.
+Les passages les plus citables sont les réponses de FAQ des pages produit et les règles des guides : autonomes, chiffrées, elles nomment l'app, l'éditeur et la ville. Exemple : « What is Binero? » donne les synonymes (Takuzu, Binairo) et les trois règles en un paragraphe (≈ 85/100).
 
-- **Passages forts :**
-  - les réponses « What is X? » des FAQ, qui tiennent seules, sont chiffrées et nomment l'éditeur ;
-  - « Takuzu, Binairo and Binero are three names for the same logic puzzle » ;
-  - les règles numérotées de Zellige et des enchères de Contrée.
-- **Passages faibles :**
-  - les accroches seules (« Logic in black and white ») ;
-  - les compteurs sans phrase (« ∞ levels », « 0 ads ») ;
-  - la section About de l'accueil, deux phrases sans nom, sans date ni chiffre.
-- **Réécriture proposée pour la section About :**
-  > « AppCraft31 is an independent mobile studio founded in [année] in Toulouse, France, by [Prénom Nom], who designs and ships every app solo. It publishes 30 products (25 games, 5 apps) on the App Store and Google Play, none of which requires an account. »
+Les passages faibles sont les slogans (« One touch. One universe. », « Connect. Add up. Clear. », ≈ 15/100), la phrase de classement de l'accueil (≈ 25/100) et le guide imprimable, surtout une interface rendue en texte (≈ 20/100). La réécriture de la branche `content/humanize-en` a déjà remplacé les deux slogans par des faits.
 
-### Autorité de marque (5/100)
+### Autorité de marque (12/100)
 
-| Plateforme | Statut |
-|---|---|
-| Wikipedia (EN et FR) et Wikidata | Absent |
-| Reddit, YouTube, LinkedIn | Absent |
-| Presse, ProductHunt, forums | Absent |
-| Instagram, X, TikTok | Déclarés dans les données structurées, mais absents des résultats de recherche |
-| Fiches développeur App Store et Google Play | Présent |
-
-### Contenu E-E-A-T (54/100)
-
-Expérience 11/25, expertise 12/25, autorité 10/25, fiabilité 21/25.
-
-- **Ce qui fonde la confiance :** HTTPS, adresse et e-mail, politiques de confidentialité datées qui décrivent les SDK réellement présents, source officielle citée pour EcoPompe.
-- **Ce qui manque :** une personne identifiée, des chiffres vérifiables (téléchargements, notes, ancienneté), des notes de version, des contenus de coulisses (« comment l'IA de Contrée compte les cartes »).
-- **Correction d'un constat d'agent :** un agent affirmait que les pages apps n'avaient pas de FAQ. C'est faux : elles en ont toutes une, de 6 à 10 questions, balisée en `FAQPage` (vérifié sur Contrée et Remindo).
-
-### Technique GEO (85/100)
-
-- **Ce qui va bien :**
-  - le rendu est entièrement côté serveur ;
-  - GPTBot, ClaudeBot, PerplexityBot, Google-Extended, OAI-SearchBot et ChatGPT-User reçoivent tous un 200 et un contenu identique ;
-  - les 67 URLs du sitemap et leurs 382 alternates répondent en 200 ;
-  - le 404 est propre (`noindex`) et la redirection de `http://` est en 308.
-- **Ce qui manque :** les en-têtes de sécurité, le cache long des fichiers statiques, un HTML plus léger (145 Ko de données React sur les 238 Ko de l'accueil), des `lastmod` à jour.
-
-### Schema et données structurées (62/100)
-
-- **Ce qui est en place :** un seul `@graph` valide par page, avec `Organization`, `WebSite`, `ItemList`, `GameApplication`/`MobileApplication` (avec `offers` à prix 0), `FAQPage` et `BreadcrumbList`.
-- **Ce qui manque :** `founder` et `foundingDate`, des `@id` sur les apps, un nœud `WebPage`, un `aggregateRating`, des images autres que SVG, un `inLanguage` qui reflète les langues réelles de chaque page.
-- **Fichier à modifier :** `src/lib/jsonld.ts`.
-
-### Optimisation par plateforme (55/100)
-
-| Plateforme | Score | Levier principal |
+| Source | Points | État |
 |---|---|---|
-| Google AI Overviews | 66 | Tableaux comparatifs, H2 sous forme de questions |
-| ChatGPT search | 61 | Wikidata, `sameAs`, Bing Webmaster Tools |
-| Perplexity | 61 | Présence communautaire (Reddit), ligne « Last updated » |
-| Bing Copilot | 46 | IndexNow, page LinkedIn |
-| Gemini | 42 | Chaîne YouTube, `VideoObject`, fiche Google Business Profile |
+| Wikipedia / Wikidata | 0/30 | aucun résultat (API vérifiées) |
+| Reddit | 0/20 | rien trouvé (recherche API refusée, donc incertain) |
+| YouTube | 4/15 | chaîne `@appcraft31` existante, non reliée au site |
+| LinkedIn | 0/10 | page entreprise absente |
+| Stores et GitHub | 8/25 | fiches développeur, nom incohérent ; GitHub avec un seul dépôt public |
+
+### Contenu E-E-A-T (62/100)
+
+- Expérience 14/25 : des détails de conception précis (« difficulty is measured on the reasoning it actually demands », « Every icon is hand-traced »), mais aucun récit à la première personne.
+- Expertise 13/25 : guides exacts, contrôlés par script ; aucun auteur nommé.
+- Autorité 9/25 : pas de page « À propos », pas de source externe.
+- Fiabilité 19/25 : fiche technique factuelle sur chaque page, pub déclarée honnêtement (« an interstitial every two grids »), politiques datées qui nomment les régies.
+
+Le texte a été jugé « très probablement humain » : spécifique et chiffré. Les tics relevés (tirets, contrastes, slogans) ont été traités dans la réécriture anglaise.
+
+### GEO technique (86/100)
+
+Points forts vérifiés : les 73 URLs et 217 alternates répondent 200, les canoniques sont cohérentes, il y a un vrai 404 en `noindex`, GPTBot, ClaudeBot, PerplexityBot et Google-Extended reçoivent 200, le texte complet est dans le HTML brut, les anciennes URLs répondent en 308 et les trois URLs figées en 200, toutes les images ont leurs dimensions. Points faibles : jeux web sans barre finale, sitemap des langues, CSP, www en 307, poids du JS.
+
+### Données structurées (60/100)
+
+Il y a un graphe `@graph` unique par page, rendu côté serveur, et l'Organization `#studio` est réutilisée partout. Les pages d'app ont OS, version, `dateModified`, classification d'âge, `offers`, liens stores, politique, FAQPage et fil d'Ariane localisés. Aucune note inventée (bon choix). Manques : le type de jeu invalide, Tinta jouable sans balisage, jeux statiques déconnectés, Organization sans `founder` ni `description`, aucune `Person`.
+
+### Optimisation plateformes (55/100)
+
+| Plateforme | Note | Frein principal |
+|---|---|---|
+| Google AI Overviews | 68 | autorité |
+| Perplexity | 60 | communauté (Reddit) |
+| ChatGPT Search | 59 | entité non reconnue |
+| Bing Copilot | 48 | index Bing, IndexNow |
+| Gemini | 40 | ni YouTube relié ni Knowledge Graph |
 
 ---
 
-## Gains rapides (cette semaine)
+## Actions rapides (cette semaine)
 
-1. **Réécrire `public/llms.txt`** en anglais, avec les bonnes langues et plateformes et un bloc « Studio ». Puis créer `llms-full.txt` à partir des FAQ.
-2. **Neutraliser les fausses pages ja, ko, es et de** des apps : canonical vers la page anglaise et retrait du hreflang et du sitemap tant qu'elles ne sont pas traduites.
-3. **Réécrire le H1 et la section About de l'accueil** : nom du fondateur, année de création, 30 produits. Ajouter `founder` et `foundingDate` au JSON-LD.
-4. **Ajouter à `vercel.json`** les en-têtes de sécurité et le cache `immutable` sur `/_next/static/*`.
-5. **Brancher Bing** : vérification dans Bing Webmaster Tools, soumission du sitemap et clé IndexNow.
+1. **Réparer les jeux web** : redirection `/play/:game` → `/play/:game/` dans `vercel.json`. Cinq minutes, et un jeu cité sans barre ne tombe plus sur une page vide.
+2. **Corriger le type schema.org** des jeux dans `src/lib/jsonld.ts` (`["MobileApplication", "VideoGame"]`).
+3. **Deux textes partagés** : « Disponible » → clé `badge.available` dans `sections.tsx:40` ; lien de la version de référence vers `/fr/privacy/<slug>.html` dans `privacy-strings/en.ts:10`.
+4. **Bing Webmaster Tools** (import depuis la Search Console, soumission du sitemap) et une clé IndexNow dans `public/`.
+5. **Relier la chaîne YouTube** au `sameAs` et au pied de page, et passer www → apex en 308 dans Vercel.
 
-## Plan d'action sur 30 jours
+## Plan sur 30 jours
 
-### Semaine 1 : remettre le site en cohérence
-- [ ] Réécrire `llms.txt` et créer `llms-full.txt`
-- [ ] Canonical et hreflang des pages apps non traduites
-- [ ] Traduire les textes alternatifs en français ; mettre les `lastmod` du sitemap à jour
-- [ ] Corriger les incohérences : Binero quotidien, « Real-time » d'EcoPompe, « AppCraft 31 »
+### Semaine 1 : corrections techniques
+- [ ] Redirection des jeux web, type schema.org, badge et lien de la politique (actions rapides 1 à 3).
+- [ ] Bing Webmaster Tools et IndexNow ; www en 308.
 
 ### Semaine 2 : identité
-- [ ] Créer `/about.html` : fondateur, parcours, date de création, chiffres
-- [ ] Ajouter au schéma `Person` et `founder`, des `@id` sur les apps, un nœud `WebPage`, des images PNG ou WebP
-- [ ] Créer la page LinkedIn entreprise et l'élément Wikidata « AppCraft31 », puis les ajouter aux `sameAs`
+- [ ] Choisir un nom d'éditeur unique sur les deux stores (renommer le vendeur App Store en « AppCraft31 » dans App Store Connect si c'est possible pour votre compte).
+- [ ] Créer `/about.html` et `/fr/a-propos.html` : qui fait les apps, comment, depuis quand (faits à fournir par vous), liens vers les fiches développeur et les réseaux.
+- [ ] Ajouter une `Person` (`founder`) et une `description` à l'Organization ; signer les guides par une personne.
 
-### Semaine 3 : contenu à citer
-- [ ] Une question comparative par page app, et un tableau comparatif (modes, hors ligne, publicité, prix, plateformes)
-- [ ] Un bloc « What's new » daté, alimenté par les changelogs fastlane
-- [ ] Liens sortants vers les sources : prix-carburants pour EcoPompe, règles officielles pour Contrée
+### Semaine 3 : entité externe
+- [ ] Créer l'élément Wikidata « AppCraft31 » (studio, Toulouse, site officiel, identifiants développeur des stores).
+- [ ] Page LinkedIn de l'entreprise ; ajout de LinkedIn et Wikidata au `sameAs`.
+- [ ] Un premier post Reddit utile (guide Takuzu imprimable sur r/puzzles), avec le skill `reddit-campagne`.
 
-### Semaine 4 : présence hors du site
-- [ ] Chaîne YouTube de bandes-annonces et `VideoObject` sur les pages apps
-- [ ] Publications sur r/iosgaming, r/AndroidGaming et r/puzzles (Binero, Zellige, Talon)
-- [ ] `aggregateRating` alimenté par les vraies notes des stores, contrôlé par `check:claims`
-- [ ] Relancer l'audit (`/geo-compare`) pour mesurer l'écart
+### Semaine 4 : contenu et balisage
+- [ ] JSON-LD de Tinta jouable ; jeux de `public/play/*` reliés à `#studio` et à leur app (puis `npm run build:play`).
+- [ ] Un `<loc>` par page traduite dans le sitemap ; `lastmod` seulement sur un vrai changement.
+- [ ] Nom du produit dans les H1 des pages produit ; deux phrases qui définissent le studio en haut de l'accueil, avec la date du classement.
+- [ ] Un paragraphe d'origine sourcé dans chaque guide, puis un guide sudoku.
 
 ---
 
-## Annexe A : corrections à apporter au `llms.txt`
+## Annexe : pages analysées
 
-1. Langues : anglais à l'adresse sans préfixe ; versions `/fr/`, `/ja/`, `/ko/`, `/es/`, `/de/`.
-2. Remplacer « English page » (lien vers `/en/apps/contree.html`, redirigé) par un lien vers `/fr/apps/contree.html`.
-3. Rédiger en anglais.
-4. Ghost Hunt : passer à iPhone, iPad et Android. Tinta : ajouter Android et la version navigateur (`/en/play/tinta.html`). Zellige : ajouter la version navigateur (`/play/zellige/`).
-5. Ajouter un bloc « Studio » : fondateur, année de création, 30 produits, fiches développeur sur les stores, réseaux sociaux.
-6. Section Contrée :
-   - corriger le titre à double deux-points ;
-   - fusionner les trois puces sans lien sous le lien principal ;
-   - mentionner la version 2.0.0 et le tutoriel.
-7. Ajouter `/en/mood.html`, `/holdfire/event/` et le modèle d'URL `/privacy/<slug>.html`. Référencer `llms-full.txt`.
+| URL | Constats principaux |
+|---|---|
+| `/` | H1 sans identité du studio, classement non daté, « About » en bas de page, 240 Ko de HTML |
+| `/fr.html` | absente des `<loc>` du sitemap |
+| `/apps/binero.html`, `/apps/sudoku.html`, `/apps/tengo.html`, `/apps/zellige.html`, `/apps/tinta.html`, `/apps/ghosthunt.html`, `/apps/glowmi.html`, `/apps/shizuku.html`, `/apps/glyphe.html`, `/apps/keeply.html`, `/apps/vroomics.html`, `/apps/meliz.html`, `/apps/combo.html` | type `GameApplication` invalide (jeux), badge « Disponible », H1 sans nom de produit, og:image générique |
+| `/fr/apps/tengo.html`, `/ja/apps/tengo.html`, `/ja/apps/binero.html`, `/de/apps/tinta.html`, `/ja/apps/ecopompe.html` | repli correct (canonique) ; `lang` faux sur les pages de repli |
+| `/privacy/tengo.html` (+ 2 autres politiques) | renvoi vers elle-même comme « version de référence » |
+| `/guides/takuzu-rules.html`, `/guides/tectonic-suguru-rules.html` | bons, sans auteur ni source externe |
+| `/guides/printable-takuzu.html` | texte mince |
+| `/fr/guides/regles-du-takuzu.html` | cohérent avec l'anglais |
+| `/play/meliz/`, `/play/binero/`, `/play/zellige/` (+ `en.html`) | cassés sans barre finale ; Organization anonyme ; `inLanguage` double sur Mêliz |
+| `/en/play/tinta.html`, `/jouer/tinta.html`, `/humeur.html` | aucun JSON-LD |
+| `/holdfire/event/` | 56 mots, sans JSON-LD |
+| `/llms.txt`, `/llms-full.txt`, `/robots.txt`, `/sitemap.xml` | conformes ; sitemap à compléter |
 
-## Annexe B : pages analysées
-
-| URL | Titre ou rôle | Problèmes GEO |
-|---|---|---|
-| / | AppCraft31 — mobile apps and games made in Toulouse | 6 (H1, About, canonical, alt en FR, poids, AdMob Companion) |
-| /apps/contree.html | Contrée: Belote & Coinche | 3 (image SVG, pas de `@id`, alt en FR) |
-| /apps/binero.html | Binero | 3 (image SVG, incohérence quotidienne, pas de `@id`) |
-| /apps/ecopompe.html | EcoPompe | 3 (source sans lien, « Real-time », pas de `@id`) |
-| /apps/remindo.html | Remindo | 2 (image SVG, page courte) |
-| /apps/glowmi.html, zellige, tinta, glyphe | Pages produits | 1 à 2 chacune |
-| /ja/apps/glowmi.html, /de/apps/contree.html… | Pages localisées | 1 critique (contenu anglais sous `lang` local) |
-| /privacy/binero.html, contree-privacy.html | Politiques de confidentialité | 1 (pas de `WebPage` ni d'`about` dans le schéma) |
-| /llms.txt | Index pour les IA | 1 critique (périmé) |
-| /llms-full.txt | – | 404 |
-| /about.html | – | 404 |
-
-Aucun échec de récupération : les 67 URLs du sitemap répondent en 200.
+Aucun échec de récupération, sauf l'API PageSpeed (quota dépassé) et la recherche Reddit (refusée).
