@@ -4,6 +4,7 @@ import { appPath, getApp, VISIBLE_APPS } from '@/lib/apps';
 import { shortCopy } from '@/lib/copy';
 import { fontClassesFor } from '@/lib/fonts-universe';
 import { localizedUrl, translator } from '@/lib/i18n';
+import { formatUpdated } from '@/lib/store-versions';
 import { themeVars } from '@/lib/theme';
 import { getTheme } from '@/content/themes';
 import type { AppData, Lang } from '@/lib/types';
@@ -22,6 +23,9 @@ import { FeaturedCarousel } from './FeaturedCarousel';
  */
 const FEATURED = ['binero', 'randompix', 'meliz', 'glowmi', 'ecopompe'] as const;
 
+/** Date du relevé ci-dessus : la page la cite, pour qu'on sache de quand date le classement. */
+const FEATURED_AS_OF = '2026-09-24';
+
 /**
  * Hero de l'accueil : un carrousel des produits phares.
  *
@@ -32,6 +36,10 @@ const FEATURED = ['binero', 'randompix', 'meliz', 'glowmi', 'ecopompe'] as const
 export function FeaturedHero({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const apps = FEATURED.map((slug) => getApp(slug)).filter((a): a is AppData => !!a);
+  // Les nombres viennent du registre : publiés seulement, jamais périmés.
+  const published = VISIBLE_APPS.filter((a) => a.status === 'available');
+  const count = (category: AppData['category']) =>
+    String(published.filter((a) => a.category === category).length);
 
   return (
     <section className="hero featured grain" aria-labelledby="featured-title">
@@ -44,7 +52,11 @@ export function FeaturedHero({ lang }: { lang: Lang }) {
           <h1 className="featured-title" id="featured-title">
             {t('featured.title')}
           </h1>
-          <p className="featured-note">{t('featured.note')}</p>
+          {/* Deux phrases qui disent ce qu'est le studio, avant tout le reste. */}
+          <p className="featured-intro">
+            {t('featured.intro').replace('{games}', count('game')).replace('{apps}', count('app'))}
+          </p>
+          <p className="featured-note">{t('featured.note').replace('{date}', formatUpdated(lang, FEATURED_AS_OF))}</p>
         </header>
 
         <FeaturedCarousel

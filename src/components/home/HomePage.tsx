@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { aboutPath, isAboutLang } from '@/lib/about';
 import { VISIBLE_APPS } from '@/lib/apps';
 import { JsonLd } from '@/components/site/JsonLd';
 import { catalog, organization, website } from '@/lib/jsonld';
@@ -77,6 +79,11 @@ export function HomePage({ lang }: { lang: Lang }) {
               </p>
               {/* Le texte d'origine porte des <strong> : on le rend tel quel. */}
               <p className="about-p" dangerouslySetInnerHTML={{ __html: t('about.p2') }} />
+              <p className="about-p">
+                <Link href={aboutPath(lang)} hrefLang={isAboutLang(lang) ? undefined : 'en'}>
+                  {t('about.more')} →
+                </Link>
+              </p>
             </div>
             <aside className="about-figures reveal">
               <p>

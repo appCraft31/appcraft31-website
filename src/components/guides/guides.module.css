@@ -382,3 +382,18 @@
     color: #888 !important;
   }
 }
+
+/* Références d'un paragraphe : discrètes, mais cliquables et lisibles. */
+.sources {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.88em;
+  color: var(--text-soft);
+}
+
+/* Intertitres de troisième niveau (page « À propos » : jeux, applications). */
+.body h3 {
+  margin: 22px 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}

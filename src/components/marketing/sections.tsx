@@ -40,8 +40,18 @@ export function Hero({
     </p>
   );
 
+  // Le titre doit nommer le produit : un slogan seul (« Logic in black and
+  // white. ») ne dit ni à un moteur ni à un lecteur d'écran de quoi parle la
+  // page. Le nom s'ajoute en tête, sauf si le slogan le contient déjà.
+  const named = includesName(`${copy.headline.lead} ${copy.headline.highlight}`, app.name);
   const heading = (
     <h1 className={styles.heroTitle}>
+      {!named && (
+        <>
+          <span className={styles.heroName}>{app.name}</span>
+          <span className="visually-hidden"> — </span>
+        </>
+      )}
       {copy.headline.lead}{' '}
       <span className={styles.heroAccent}>{copy.headline.highlight}</span>
     </h1>
@@ -84,6 +94,12 @@ export function Hero({
       </div>
     </section>
   );
+}
+
+/** Le texte nomme-t-il déjà le produit ? (casse et accents ignorés) */
+function includesName(text: string, name: string): boolean {
+  const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return fold(text).includes(fold(name));
 }
 
 /* ── Bandeau de chiffres ────────────────────────────────────────────────── */

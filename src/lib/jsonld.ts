@@ -36,15 +36,17 @@ const STUDIO_ID = `${SITE}/#studio`;
  * moteur ou une IA, que ces apps et ce site ont le même auteur. Absentes de
  * `SOCIAL`, qui alimente les icônes du pied de page.
  */
-const STORE_PROFILES = [
-  'https://apps.apple.com/fr/developer/nicolas-zanette/id1889444367',
-  'https://play.google.com/store/apps/dev?id=4620702038985708352',
-];
+export const STORE_PROFILES = {
+  // Identifiant seul, sans le nom de personne que porte l'adresse longue :
+  // le studio reste anonyme sur le site. Apple redirige vers la page.
+  appStore: 'https://apps.apple.com/developer/id1889444367',
+  googlePlay: 'https://play.google.com/store/apps/dev?id=4620702038985708352',
+};
 
 /** L'élément Wikidata du studio (créé le 11/12/2026), qui renvoie au site et aux stores. */
-const WIKIDATA = 'https://www.wikidata.org/wiki/Q142464335';
+export const WIKIDATA = 'https://www.wikidata.org/wiki/Q142464335';
 
-function absolute(path: string): string {
+export function absolute(path: string): string {
   return path.startsWith('http') ? path : `${SITE}${path}`;
 }
 
@@ -56,6 +58,12 @@ export function organization() {
     name: 'AppCraft31',
     url: SITE,
     logo: absolute('/assets/logo.webp'),
+    // Les faits de la page « À propos », sans personne nommée : le studio
+    // reste anonyme (ni `founder`, ni `Person`).
+    description:
+      'Independent studio making mobile games and apps for iPhone and Android, started in 2026 in Toulouse, France, and run by one person.',
+    foundingDate: '2026',
+    foundingLocation: { '@type': 'Place', name: 'Toulouse, France' },
     email: CONTACT_EMAIL,
     address: {
       '@type': 'PostalAddress',
@@ -63,7 +71,23 @@ export function organization() {
       addressRegion: 'Haute-Garonne',
       addressCountry: 'FR',
     },
-    sameAs: [...SOCIAL.map((account) => account.href), ...STORE_PROFILES, WIKIDATA],
+    sameAs: [...SOCIAL.map((account) => account.href), ...Object.values(STORE_PROFILES), WIKIDATA],
+  };
+}
+
+/** La page « À propos » : elle décrit le studio, et rien d'autre. */
+export function aboutPage(lang: Lang, options: { name: string; description: string; path: string }) {
+  return {
+    '@type': 'AboutPage',
+    '@id': `${absolute(options.path)}#page`,
+    name: options.name,
+    description: options.description,
+    url: absolute(options.path),
+    inLanguage: LANG_META[lang].htmlLang,
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: { '@id': STUDIO_ID },
+    mainEntity: { '@id': STUDIO_ID },
+    publisher: { '@id': STUDIO_ID },
   };
 }
 
@@ -179,6 +203,85 @@ export function softwareApplication(
   };
 }
 
+/** Référence courte à la fiche d'une app : son `@id`, son type, son nom et sa page. */
+function appRef(app: AppData, lang: Lang) {
+  return {
+    '@id': `${absolute(localizedUrl(DEFAULT_LANG, appPath(app)))}#app`,
+    '@type': appType(app),
+    name: app.name,
+    url: absolute(localizedUrl(lang, appPath(app))),
+  };
+}
+
+/**
+ * Un jeu jouable dans le navigateur (la grille du jour de Tinta).
+ *
+ * Une seule entité pour toutes les langues (`@id` de l'adresse anglaise), qui
+ * renvoie à l'app dont elle reprend les grilles (`isBasedOn`) et au studio.
+ */
+export function webGame(options: {
+  app: AppData;
+  lang: Lang;
+  name: string;
+  description: string;
+  /** Adresse de la page, dans la langue affichée. */
+  path: string;
+  /** Adresse anglaise : elle fonde l'`@id`, commun aux six langues. */
+  idPath: string;
+  image: string;
+}) {
+  return {
+    '@type': ['VideoGame', 'WebApplication'],
+    '@id': `${absolute(options.idPath)}#game`,
+    name: options.name,
+    description: options.description,
+    url: absolute(options.path),
+    image: absolute(options.image),
+    inLanguage: LANG_META[options.lang].htmlLang,
+    applicationCategory: 'GameApplication',
+    browserRequirements: 'Requires JavaScript',
+    operatingSystem: 'Any (web browser)',
+    playMode: 'SinglePlayer',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+    isBasedOn: appRef(options.app, options.lang),
+    author: { '@id': STUDIO_ID },
+    publisher: { '@id': STUDIO_ID },
+  };
+}
+
+/**
+ * Une page qui rassemble des jeux du catalogue (la page « humeur ») : une
+ * `CollectionPage` dont l'entité principale est la liste de ces jeux.
+ */
+export function collectionPage(options: {
+  lang: Lang;
+  name: string;
+  description: string;
+  path: string;
+  apps: AppData[];
+}) {
+  return {
+    '@type': 'CollectionPage',
+    '@id': `${absolute(options.path)}#page`,
+    name: options.name,
+    description: options.description,
+    url: absolute(options.path),
+    inLanguage: LANG_META[options.lang].htmlLang,
+    isPartOf: { '@id': `${SITE}/#website` },
+    publisher: { '@id': STUDIO_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: options.apps.length,
+      itemListElement: options.apps.map((app, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: appRef(app, options.lang),
+      })),
+    },
+  };
+}
+
 /**
  * Un guide (règles, grilles à imprimer) : un article du studio, qui parle d'un
  * jeu du catalogue (`about` → l'`@id` de sa fiche).
@@ -198,12 +301,7 @@ export function guideArticle(guide: Guide, lang: GuideLang) {
     author: { '@id': STUDIO_ID },
     publisher: { '@id': STUDIO_ID },
     image: absolute(rasterImage(app)),
-    about: {
-      '@id': `${absolute(localizedUrl(DEFAULT_LANG, appPath(app)))}#app`,
-      '@type': appType(app),
-      name: app.name,
-      url: absolute(localizedUrl(lang, appPath(app))),
-    },
+    about: appRef(app, lang),
     isAccessibleForFree: true,
   };
 }
@@ -275,7 +373,8 @@ export function breadcrumbList(
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: absolute(localizedUrl(lang, item.path)),
+      // Un chemin déjà traduit (`/jouer/tinta.html`) se passe en adresse complète.
+      item: item.path.startsWith('http') ? item.path : absolute(localizedUrl(lang, item.path)),
     })),
   };
 }

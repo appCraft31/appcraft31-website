@@ -25,7 +25,8 @@ export const dict: SiteDict = {
   "hero.cta_games": "See the games",
   "featured.kicker": "Independent studio · Toulouse",
   "featured.title": "AppCraft31’s most downloaded apps",
-  "featured.note": "Ranked by App Store downloads over the last 28 days.",
+  "featured.intro": "AppCraft31 is an independent mobile games and apps studio, founded in 2026 in Toulouse, France. It publishes {games} games and {apps} apps for iPhone and Android, all designed and built by one person.",
+  "featured.note": "Ranked by App Store downloads over the 28 days to {date}.",
   "featured.rank": "No. {n} in the catalogue",
   "featured.discover": "Discover",
   "featured.all": "See all {count} apps and games",
@@ -57,6 +58,8 @@ export const dict: SiteDict = {
   "about.stat_games_label": "Games",
   "footer.privacy": "Privacy",
   "footer.support": "Support",
+  "footer.about": "About the studio",
+  "about.more": "Who is behind AppCraft31?",
   "ui.theme_label": "Switch theme",
   "ui.lang_label": "Switch language",
 };

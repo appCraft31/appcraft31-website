@@ -1,5 +1,7 @@
 import { Footer } from '@/components/site/Footer';
 import { Header } from '@/components/site/Header';
+import { JsonLd } from '@/components/site/JsonLd';
+import { collectionPage, organization } from '@/lib/jsonld';
 import { appPath, getApp } from '@/lib/apps';
 import { localizedUrl } from '@/lib/i18n';
 import { COLLECTIONS, MOODS, moodPath, moodUrls } from '@/lib/mood';
@@ -35,6 +37,18 @@ export function MoodPage({ lang }: { lang: Lang }) {
 
   return (
     <>
+      <JsonLd
+        nodes={[
+          organization(),
+          collectionPage({
+            lang,
+            name: t.metaTitle,
+            description: t.metaDescription,
+            path: moodPath(lang),
+            apps: slugs.map((slug) => getApp(slug)!),
+          }),
+        ]}
+      />
       <Header lang={lang} path={moodPath(lang)} langUrls={urls} />
       <main className={styles.root}>
         <MoodPicker copy={t} games={games} moods={MOODS} collections={COLLECTIONS} />

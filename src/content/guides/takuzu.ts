@@ -15,7 +15,7 @@ export const TAKUZU_RULES: Guide = {
   app: 'binero',
   kind: 'article',
   slugs: { fr: 'regles-du-takuzu', en: 'takuzu-rules' },
-  updated: '2026-12-04',
+  updated: '2026-12-11',
   related: ['takuzu-printable', 'tectonic-rules'],
   copy: {
     fr: {
@@ -115,6 +115,19 @@ export const TAKUZU_RULES: Guide = {
                 'Comptez ensuite les lignes et colonnes les plus remplies.',
                 'Quand plus rien ne bouge, passez au dernier chiffre, puis aux lignes uniques.',
                 'Chaque case posée en débloque souvent d’autres dans sa colonne : revenez-y aussitôt.',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'D’où vient le jeu ?',
+          blocks: [
+            {
+              kind: 'p',
+              text: "Le jeu a deux origines, apparues à peu près en même temps. Sous le nom de Binairo, il a été créé par les Belges Peter De Schepper et Frank Coussement, qui l’ont publié pour la première fois à l’été 2009 dans le plus grand quotidien de Belgique. De son côté, l’Italien Adolfo Zanellati a inventé le Tohu wa Vohu, sur le même principe. Takuzu, Binero ou sudoku binaire sont d’autres noms donnés depuis au même casse-tête.",
+              sources: [
+                { label: 'PeterFrank, « Binairo »', url: 'https://peterfrank.be/Puzzles/frmBinairo.aspx' },
+                { label: 'Wikipedia, « Takuzu »', url: 'https://en.wikipedia.org/wiki/Takuzu' },
               ],
             },
           ],
@@ -247,6 +260,19 @@ export const TAKUZU_RULES: Guide = {
             },
           ],
         },
+        {
+          title: 'Where the puzzle comes from',
+          blocks: [
+            {
+              kind: 'p',
+              text: "The puzzle has two origins from around the same time. As Binairo, it was created by Belgians Peter De Schepper and Frank Coussement, who first published it in the summer of 2009 in Belgium’s largest newspaper. Separately, the Italian Adolfo Zanellati invented Tohu wa Vohu on the same principle. Takuzu, Binero and binary sudoku are other names the same puzzle has gone by since.",
+              sources: [
+                { label: 'PeterFrank, “Binairo”', url: 'https://peterfrank.be/Puzzles/frmBinairo.aspx' },
+                { label: 'Wikipedia, “Takuzu”', url: 'https://en.wikipedia.org/wiki/Takuzu' },
+              ],
+            },
+          ],
+        },
       ],
       faq: [
         {
@@ -282,7 +308,7 @@ export const TAKUZU_PRINTABLE: Guide = {
   app: 'binero',
   kind: 'printable',
   slugs: { fr: 'takuzu-a-imprimer', en: 'printable-takuzu' },
-  updated: '2026-12-04',
+  updated: '2026-12-11',
   related: ['takuzu-rules', 'tectonic-rules'],
   copy: {
     fr: {
@@ -318,6 +344,19 @@ export const TAKUZU_PRINTABLE: Guide = {
                 '6×6 et 8×8 : pour découvrir le jeu ; les paires et les écarts suffisent souvent.',
                 '10×10 : le format de la grille du jour de Binero ; le comptage devient indispensable.',
                 '12×12 et 14×14 : les grilles longues, qui demandent les techniques avancées.',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'D’où vient le jeu ?',
+          blocks: [
+            {
+              kind: 'p',
+              text: "Le jeu a deux origines, apparues à peu près en même temps. Sous le nom de Binairo, il a été créé par les Belges Peter De Schepper et Frank Coussement, qui l’ont publié pour la première fois à l’été 2009 dans le plus grand quotidien de Belgique. De son côté, l’Italien Adolfo Zanellati a inventé le Tohu wa Vohu, sur le même principe. Takuzu, Binero ou sudoku binaire sont d’autres noms donnés depuis au même casse-tête.",
+              sources: [
+                { label: 'PeterFrank, « Binairo »', url: 'https://peterfrank.be/Puzzles/frmBinairo.aspx' },
+                { label: 'Wikipedia, « Takuzu »', url: 'https://en.wikipedia.org/wiki/Takuzu' },
               ],
             },
           ],
@@ -360,6 +399,19 @@ export const TAKUZU_PRINTABLE: Guide = {
                 '6×6 and 8×8: to learn the game; pairs and gaps are often enough.',
                 '10×10: the size of the Binero daily grid; counting becomes essential.',
                 '12×12 and 14×14: long grids that call for the advanced techniques.',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'Where the puzzle comes from',
+          blocks: [
+            {
+              kind: 'p',
+              text: "The puzzle has two origins from around the same time. As Binairo, it was created by Belgians Peter De Schepper and Frank Coussement, who first published it in the summer of 2009 in Belgium’s largest newspaper. Separately, the Italian Adolfo Zanellati invented Tohu wa Vohu on the same principle. Takuzu, Binero and binary sudoku are other names the same puzzle has gone by since.",
+              sources: [
+                { label: 'PeterFrank, “Binairo”', url: 'https://peterfrank.be/Puzzles/frmBinairo.aspx' },
+                { label: 'Wikipedia, “Takuzu”', url: 'https://en.wikipedia.org/wiki/Takuzu' },
               ],
             },
           ],

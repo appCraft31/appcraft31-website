@@ -712,7 +712,7 @@
         "url": "https://appcraft31.app/play/binero/",
         "description": "Binero (Takuzu, Binairo) gratuit jouable dans le navigateur : chaque jour, une grille 10×10 à solution unique, identique à la grille du jour Normal de l’app, sans téléchargement ni inscription.",
         "image": "https://appcraft31.app/assets/binero-play-og.png",
-        "inLanguage": ["fr", "en"],
+        "inLanguage": "fr",
         "genre": ["Puzzle", "Jeu de logique", "Takuzu"],
         "playMode": "SinglePlayer",
         "gamePlatform": ["Navigateur web", "iOS", "Android"],
@@ -721,8 +721,14 @@
         "operatingSystem": "Tout système avec un navigateur web",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-        "author": { "@type": "Organization", "name": "AppCraft31", "url": "https://appcraft31.app/" },
-        "publisher": { "@type": "Organization", "name": "AppCraft31", "url": "https://appcraft31.app/" }
+        "isBasedOn": {
+          "@type": ["MobileApplication", "VideoGame"],
+          "@id": "https://appcraft31.app/apps/binero.html#app",
+          "name": "Binero",
+          "url": "https://appcraft31.app/fr/apps/binero.html"
+        },
+        "author": { "@type": "Organization", "@id": "https://appcraft31.app/#studio", "name": "AppCraft31", "url": "https://appcraft31.app/" },
+        "publisher": { "@id": "https://appcraft31.app/#studio" }
       },
       {
         "@type": "BreadcrumbList",

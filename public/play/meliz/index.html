@@ -687,7 +687,7 @@
         "url": "https://appcraft31.app/play/meliz/",
         "description": "Jeu de mots mêlés gratuit jouable dans le navigateur : une nouvelle grille chaque jour, la même pour tous les joueurs, sans téléchargement ni inscription.",
         "image": "https://appcraft31.app/assets/meliz-icon.png",
-        "inLanguage": ["fr", "en"],
+        "inLanguage": "fr",
         "genre": ["Jeu de mots", "Puzzle", "Mots mêlés"],
         "keywords": "mots mêlés, mots cachés, jeu de lettres, jeux en ligne, word search",
         "playMode": "SinglePlayer",
@@ -697,8 +697,14 @@
         "operatingSystem": "Tout système avec un navigateur web",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-        "author": { "@type": "Organization", "name": "AppCraft31", "url": "https://appcraft31.app/" },
-        "publisher": { "@type": "Organization", "name": "AppCraft31", "url": "https://appcraft31.app/" }
+        "isBasedOn": {
+          "@type": ["MobileApplication", "VideoGame"],
+          "@id": "https://appcraft31.app/apps/meliz.html#app",
+          "name": "Mêliz",
+          "url": "https://appcraft31.app/fr/apps/meliz.html"
+        },
+        "author": { "@type": "Organization", "@id": "https://appcraft31.app/#studio", "name": "AppCraft31", "url": "https://appcraft31.app/" },
+        "publisher": { "@id": "https://appcraft31.app/#studio" }
       },
       {
         "@type": "BreadcrumbList",

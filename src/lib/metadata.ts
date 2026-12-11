@@ -13,6 +13,7 @@
 
 import type { Metadata } from 'next';
 import { appCopy, appCopyLang, appLangs } from './app-copy';
+import { aboutAlternates, aboutPath, type AboutLang } from './about';
 import { appPath, getApp, privacyPath } from './apps';
 import { guideAlternates, guideUrl, type Guide, type GuideLang } from './guides';
 import { alternates, localizedUrl, translator } from './i18n';
@@ -209,6 +210,26 @@ export function guideMetadata(guide: Guide, lang: GuideLang): Metadata {
       locale: LANG_META[lang].ogLocale,
       type: 'article',
       images: [app?.ogImage ? { url: app.ogImage } : DEFAULT_OG_IMAGE],
+    },
+    robots: robots(false),
+  };
+}
+
+/** La page « À propos » : anglais et français, chemin traduit. */
+export function aboutMetadata(lang: AboutLang, copy: { metaTitle: string; metaDescription: string }): Metadata {
+  const url = aboutPath(lang);
+  return {
+    title: { absolute: copy.metaTitle },
+    description: copy.metaDescription,
+    alternates: { canonical: url, languages: aboutAlternates() },
+    openGraph: {
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      url,
+      siteName: SITE_NAME,
+      locale: LANG_META[lang].ogLocale,
+      type: 'website',
+      images: [DEFAULT_OG_IMAGE],
     },
     robots: robots(false),
   };

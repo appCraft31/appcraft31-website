@@ -116,6 +116,14 @@
   font-weight: 800;
 }
 
+.featured-intro {
+  margin: 4px 0 0;
+  max-width: 62ch;
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
 .featured-note {
   margin: 0;
   font-size: 14px;

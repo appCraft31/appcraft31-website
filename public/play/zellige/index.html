@@ -757,7 +757,7 @@
         "url": "https://appcraft31.app/play/zellige/",
         "description": "Tectonic (Suguru) gratuit jouable dans le navigateur : une grille 12×12 par jour, à solution unique, la même pour tous, sans téléchargement ni inscription. Le mode histoire, les classements et le jeu hors ligne sont dans l’app iPhone et Android.",
         "image": "https://appcraft31.app/assets/zellige-play-og.png",
-        "inLanguage": ["fr", "en"],
+        "inLanguage": "fr",
         "genre": ["Puzzle", "Jeu de logique", "Tectonic"],
         "playMode": "SinglePlayer",
         "gamePlatform": ["Navigateur web", "iOS", "Android"],
@@ -766,8 +766,14 @@
         "operatingSystem": "Tout système avec un navigateur web",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-        "author": { "@type": "Organization", "name": "AppCraft31", "url": "https://appcraft31.app/" },
-        "publisher": { "@type": "Organization", "name": "AppCraft31", "url": "https://appcraft31.app/" }
+        "isBasedOn": {
+          "@type": ["MobileApplication", "VideoGame"],
+          "@id": "https://appcraft31.app/apps/zellige.html#app",
+          "name": "Zellige",
+          "url": "https://appcraft31.app/fr/apps/zellige.html"
+        },
+        "author": { "@type": "Organization", "@id": "https://appcraft31.app/#studio", "name": "AppCraft31", "url": "https://appcraft31.app/" },
+        "publisher": { "@id": "https://appcraft31.app/#studio" }
       },
       {
         "@type": "BreadcrumbList",

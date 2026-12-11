@@ -128,6 +128,7 @@ async function build(game) {
       if (node.url === fr) node.url = enUrl;
       if (node['@id']?.startsWith(fr)) node['@id'] = node['@id'].replace(fr, enUrl);
       if (node.description) node.description = meta.jsonDescription;
+      if (node.isBasedOn?.url) node.isBasedOn.url = node.isBasedOn.url.replace(`${SITE}/fr/apps/`, `${SITE}/apps/`);
       if (node['@type'] === 'BreadcrumbList') {
         for (const item of node.itemListElement) {
           item.item = item.item

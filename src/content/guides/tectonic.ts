@@ -15,7 +15,7 @@ export const TECTONIC_RULES: Guide = {
   app: 'zellige',
   kind: 'article',
   slugs: { fr: 'regles-tectonic-suguru', en: 'tectonic-suguru-rules' },
-  updated: '2026-12-04',
+  updated: '2026-12-11',
   related: ['takuzu-rules', 'takuzu-printable'],
   copy: {
     fr: {
@@ -108,6 +108,19 @@ export const TECTONIC_RULES: Guide = {
                 'Pour chaque chiffre posé, rayez mentalement ce chiffre autour de lui.',
                 'Cherchez ensuite les petits blocs (deux ou trois cases) : leurs chiffres ont peu de places possibles.',
                 'Notez les candidats dans les cases quand la grille grandit : c’est à ça que servent les notes de Zellige.',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'D’où vient le jeu ?',
+          blocks: [
+            {
+              kind: 'p',
+              text: "Le Tectonic a été imaginé par l’auteur japonais Naoki Inaba, très prolifique inventeur de casse-têtes, qui l’a publié pour la première fois en 2001 sous le nom de ナンバーブロック (nanbā burokku, « blocs de chiffres »). Il circule depuis sous plusieurs noms selon les éditeurs : Suguru, Tectonic ou Number Blocks.",
+              sources: [
+                { label: 'Otto Janko, « Suguru »', url: 'https://www.janko.at/Raetsel/Suguru/index.htm' },
+                { label: 'KrazyDad, « Suguru »', url: 'https://krazydad.com/suguru' },
               ],
             },
           ],
@@ -229,6 +242,19 @@ export const TECTONIC_RULES: Guide = {
                 'For each digit you place, cross that digit out around it in your head.',
                 'Then look at small blocks (two or three cells): their digits have few possible places.',
                 'Write candidates in the cells as grids get bigger: that is what Zellige’s notes are for.',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'Where the puzzle comes from',
+          blocks: [
+            {
+              kind: 'p',
+              text: "Tectonic was devised by the Japanese puzzle author Naoki Inaba, a prolific inventor of logic puzzles, who first published it in 2001 under the name ナンバーブロック (nanbā burokku, “number blocks”). It has since travelled under several names depending on the publisher: Suguru, Tectonic or Number Blocks.",
+              sources: [
+                { label: 'Otto Janko, “Suguru”', url: 'https://www.janko.at/Raetsel/Suguru/index.htm' },
+                { label: 'KrazyDad, “Suguru”', url: 'https://krazydad.com/suguru' },
               ],
             },
           ],

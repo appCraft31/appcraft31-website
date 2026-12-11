@@ -25,7 +25,8 @@ export const dict: SiteDict = {
   "hero.cta_games": "게임 둘러보기",
   "featured.kicker": "독립 스튜디오 · 툴루즈",
   "featured.title": "AppCraft31에서 가장 많이 다운로드된 앱",
-  "featured.note": "최근 28일간 App Store 다운로드 수 기준 순위입니다.",
+  "featured.intro": "AppCraft31은 2026년 프랑스 툴루즈에서 문을 연 모바일 게임·앱 독립 스튜디오입니다. iPhone과 Android용 게임 {games}개와 앱 {apps}개를 선보이며, 모두 한 사람이 기획하고 개발했습니다.",
+  "featured.note": "{date}까지 28일간의 App Store 다운로드 수 기준 순위입니다.",
   "featured.rank": "스튜디오 {n}위",
   "featured.discover": "자세히 보기",
   "featured.all": "작품 {count}개 모두 보기",
@@ -57,6 +58,8 @@ export const dict: SiteDict = {
   "about.stat_games_label": "게임",
   "footer.privacy": "개인정보 보호",
   "footer.support": "지원",
+  "footer.about": "스튜디오 소개",
+  "about.more": "AppCraft31은 누가 만드나요?",
   "ui.theme_label": "테마 변경",
   "ui.lang_label": "언어 변경",
 };
