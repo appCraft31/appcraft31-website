@@ -41,6 +41,9 @@ const STORE_PROFILES = [
   'https://play.google.com/store/apps/dev?id=4620702038985708352',
 ];
 
+/** L'élément Wikidata du studio (créé le 11/12/2026), qui renvoie au site et aux stores. */
+const WIKIDATA = 'https://www.wikidata.org/wiki/Q142464335';
+
 function absolute(path: string): string {
   return path.startsWith('http') ? path : `${SITE}${path}`;
 }
@@ -60,7 +63,7 @@ export function organization() {
       addressRegion: 'Haute-Garonne',
       addressCountry: 'FR',
     },
-    sameAs: [...SOCIAL.map((account) => account.href), ...STORE_PROFILES],
+    sameAs: [...SOCIAL.map((account) => account.href), ...STORE_PROFILES, WIKIDATA],
   };
 }
 
