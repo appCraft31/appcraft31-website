@@ -36,13 +36,15 @@ const STUDIO_ID = `${SITE}/#studio`;
  * moteur ou une IA, que ces apps et ce site ont le même auteur. Absentes de
  * `SOCIAL`, qui alimente les icônes du pied de page.
  */
-const STORE_PROFILES = [
-  'https://apps.apple.com/fr/developer/nicolas-zanette/id1889444367',
-  'https://play.google.com/store/apps/dev?id=4620702038985708352',
-];
+export const STORE_PROFILES = {
+  // Identifiant seul, sans le nom de personne que porte l'adresse longue :
+  // le studio reste anonyme sur le site. Apple redirige vers la page.
+  appStore: 'https://apps.apple.com/developer/id1889444367',
+  googlePlay: 'https://play.google.com/store/apps/dev?id=4620702038985708352',
+};
 
 /** L'élément Wikidata du studio (créé le 11/12/2026), qui renvoie au site et aux stores. */
-const WIKIDATA = 'https://www.wikidata.org/wiki/Q142464335';
+export const WIKIDATA = 'https://www.wikidata.org/wiki/Q142464335';
 
 export function absolute(path: string): string {
   return path.startsWith('http') ? path : `${SITE}${path}`;
@@ -56,6 +58,12 @@ export function organization() {
     name: 'AppCraft31',
     url: SITE,
     logo: absolute('/assets/logo.webp'),
+    // Les faits de la page « À propos », sans personne nommée : le studio
+    // reste anonyme (ni `founder`, ni `Person`).
+    description:
+      'Independent studio making mobile games and apps for iPhone and Android, started in 2026 in Toulouse, France, and run by one person.',
+    foundingDate: '2026',
+    foundingLocation: { '@type': 'Place', name: 'Toulouse, France' },
     email: CONTACT_EMAIL,
     address: {
       '@type': 'PostalAddress',
@@ -63,7 +71,23 @@ export function organization() {
       addressRegion: 'Haute-Garonne',
       addressCountry: 'FR',
     },
-    sameAs: [...SOCIAL.map((account) => account.href), ...STORE_PROFILES, WIKIDATA],
+    sameAs: [...SOCIAL.map((account) => account.href), ...Object.values(STORE_PROFILES), WIKIDATA],
+  };
+}
+
+/** La page « À propos » : elle décrit le studio, et rien d'autre. */
+export function aboutPage(lang: Lang, options: { name: string; description: string; path: string }) {
+  return {
+    '@type': 'AboutPage',
+    '@id': `${absolute(options.path)}#page`,
+    name: options.name,
+    description: options.description,
+    url: absolute(options.path),
+    inLanguage: LANG_META[lang].htmlLang,
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: { '@id': STUDIO_ID },
+    mainEntity: { '@id': STUDIO_ID },
+    publisher: { '@id': STUDIO_ID },
   };
 }
 

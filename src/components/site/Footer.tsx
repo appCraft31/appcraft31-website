@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { aboutPath, isAboutLang } from '@/lib/about';
 import { GUIDES, guideUrl } from '@/lib/guides';
 import { VISIBLE_APPS, appPath, privacyPath } from '@/lib/apps';
 import { translator, localizedUrl } from '@/lib/i18n';
@@ -125,7 +126,13 @@ export function Footer({
         </nav>
 
         <div className="footer-bottom">
-          <p>© {year} AppCraft31 — Toulouse</p>
+          <p>
+            © {year} AppCraft31 — Toulouse ·{' '}
+            {/* La page n'existe qu'en anglais et en français : les autres langues mènent à l'anglaise. */}
+            <Link href={aboutPath(lang)} hrefLang={isAboutLang(lang) ? undefined : 'en'}>
+              {t('footer.about')}
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

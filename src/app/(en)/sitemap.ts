@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { VISIBLE_APPS, appPath, getApp, privacyPath } from '@/lib/apps';
 import { appLangs } from '@/lib/app-copy';
+import { aboutAlternates } from '@/lib/about';
 import { alternates } from '@/lib/i18n';
 import { writtenAlternates } from '@/lib/metadata';
 import { GUIDES, guideAlternates } from '@/lib/guides';
@@ -92,6 +93,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.5,
     },
+
+    // La page « À propos » : anglais et français.
+    ...group(aboutAlternates(), 0.6, 'yearly', pageDate('about', '2026-12-11')),
 
     // Les guides : une entrée par langue rédigée.
     ...GUIDES.flatMap((guide) => group(guideAlternates(guide), 0.7, 'monthly', day(guide.updated))),

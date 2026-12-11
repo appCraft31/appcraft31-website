@@ -13,6 +13,7 @@ import {
   type GuideBlock,
   type GuideLang,
 } from '@/lib/guides';
+import { aboutPath } from '@/lib/about';
 import { localizedUrl } from '@/lib/i18n';
 import { breadcrumbList, guideArticle, guideFaq, organization } from '@/lib/jsonld';
 // Le moteur du jeu web, exécuté au build : la première série de grilles est
@@ -131,7 +132,10 @@ export function GuidePage({ guide, lang }: { guide: Guide; lang: GuideLang }) {
             <h1 className={styles.title}>{copy.h1}</h1>
             <p className={styles.intro}>{copy.intro}</p>
             <p className={styles.meta}>
-              <time dateTime={guide.updated}>{ui.updated.replace('{date}', updated)}</time> · AppCraft31
+              <time dateTime={guide.updated}>{ui.updated.replace('{date}', updated)}</time> ·{' '}
+              <Link href={aboutPath(lang)} rel="author">
+                AppCraft31
+              </Link>
             </p>
             {web && guide.kind === 'article' && (
               <p className={styles.playLink}>

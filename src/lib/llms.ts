@@ -14,6 +14,7 @@
 import { factRows } from '@/components/marketing/AppFacts';
 import { appCopy, appLangs } from './app-copy';
 import { VISIBLE_APPS, appPath, privacyPath } from './apps';
+import { aboutPath } from './about';
 import { GUIDES, guideUrl } from './guides';
 import { localizedUrl } from './i18n';
 import type { AppData } from './types';
@@ -38,7 +39,7 @@ function header(): string[] {
   return [
     '# AppCraft31',
     '',
-    '> Independent studio based in Toulouse, France. Mobile games and apps for iPhone, iPad and Android — mostly logic and puzzle games — each with a page that states plainly what it does with your data.',
+    '> Independent studio based in Toulouse, France, started in 2026 and run by one person. Mobile games and apps for iPhone, iPad and Android — mostly logic and puzzle games — each with a page that states plainly what it does with your data.',
     '',
     `Every product has a page at \`/apps/<slug>.html\` (English) and a privacy policy at \`/privacy/<slug>.html\`. French pages live under \`/fr/\` (for example ${SITE}/fr/apps/binero.html); some products are also written in Japanese (\`/ja/\`), Korean (\`/ko/\`), Spanish (\`/es/\`) and German (\`/de/\`). All products are free to download; the key-facts lines below say whether each one shows ads or sells in-app purchases. The studio publishes no ratings or reviews of its own. Contact: ${CONTACT}.`,
   ];
@@ -107,6 +108,7 @@ export function llmsTxt(): string {
     '## Optional',
     '',
     `- [Full catalog with FAQs](${SITE}/llms-full.txt): every product page in plain text, with its frequently asked questions.`,
+    `- [About the studio](${SITE}${aboutPath('en')}): who makes AppCraft31, since when, and where to find it (French: ${SITE}${aboutPath('fr')}).`,
     `- [Home page](${SITE}/): the complete catalog.`,
     `- [Sitemap](${SITE}/sitemap.xml): every page, with its language versions.`,
     '',
