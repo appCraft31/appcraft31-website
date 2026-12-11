@@ -24,13 +24,15 @@ export function PrivacyPage({ app, lang }: { app: AppData; lang: Lang }) {
   const theme = getTheme(app.slug);
   const facts = getPrivacyFacts(app.slug);
   // La version française fait foi : les autres langues le disent en tête de
-  // document et renvoient vers elle.
+  // document et renvoient vers elle. Depuis que l'anglais est la langue par
+  // défaut, elle vit sous `/fr/privacy/…` : `privacyPath` seul renvoyait la
+  // page anglaise vers elle-même.
   const sections = privacySections(
     app.name,
     facts,
     CONTACT_EMAIL,
     lang,
-    `https://appcraft31.app${privacyPath(app)}`,
+    `https://appcraft31.app${localizedUrl('fr', privacyPath(app))}`,
   );
   const t = translator(lang);
 

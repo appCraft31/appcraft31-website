@@ -94,6 +94,11 @@ export function catalog(lang: Lang, apps: AppData[]) {
   };
 }
 
+/** Type schema.org d'une app : `VideoGame` s'ajoute pour les jeux. */
+function appType(app: AppData): string | string[] {
+  return app.category === 'game' ? ['MobileApplication', 'VideoGame'] : 'MobileApplication';
+}
+
 /** Une application ou un jeu. */
 export function softwareApplication(
   app: AppData,
@@ -118,7 +123,9 @@ export function softwareApplication(
   const url = absolute(localizedUrl(copyLang, appPath(app)));
 
   return {
-    '@type': app.category === 'game' ? 'GameApplication' : 'MobileApplication',
+    // `GameApplication` n'est qu'une valeur d'`applicationCategory`, pas un
+    // type schema.org : un jeu est une application mobile ET un jeu vidéo.
+    '@type': appType(app),
     // Identifiant stable, que les guides citent par `about`.
     '@id': `${absolute(localizedUrl(DEFAULT_LANG, appPath(app)))}#app`,
     name: app.name,
@@ -190,7 +197,7 @@ export function guideArticle(guide: Guide, lang: GuideLang) {
     image: absolute(rasterImage(app)),
     about: {
       '@id': `${absolute(localizedUrl(DEFAULT_LANG, appPath(app)))}#app`,
-      '@type': app.category === 'game' ? 'GameApplication' : 'MobileApplication',
+      '@type': appType(app),
       name: app.name,
       url: absolute(localizedUrl(lang, appPath(app))),
     },

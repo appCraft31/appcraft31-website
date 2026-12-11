@@ -30,15 +30,11 @@ export function Hero({
   const badge = (
     <p className={styles.heroKicker}>
       <span className={styles.heroPill}>
-        {/* Les deux libellés d'origine ne sont pas encore traduits ; celui des
-            outils internes l'est, au moins en anglais. */}
         {app.unlisted
           ? lang === 'fr'
             ? 'Usage interne'
             : 'Internal tool'
-          : app.status === 'available'
-            ? 'Disponible'
-            : 'Bientôt'}
+          : translator(lang)(app.status === 'available' ? 'badge.available' : 'badge.soon')}
       </span>
       {copy.tagline}
     </p>
