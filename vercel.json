@@ -25,6 +25,7 @@
     { "source": "/en/privacy/:slug", "destination": "/privacy/:slug", "permanent": true },
     { "source": "/:lang(fr|ja|ko|es|de)", "destination": "/:lang.html", "permanent": true },
     { "source": "/:lang(fr|ja|ko|es|de)/", "destination": "/:lang.html", "permanent": true },
+    { "source": "/play/:game(meliz|binero|zellige)", "destination": "/play/:game/", "permanent": true },
     { "source": "/binero-index.html", "destination": "/apps/binero.html", "permanent": true },
     { "source": "/binero-privacy.html", "destination": "/privacy/binero.html", "permanent": true },
     { "source": "/combo.html", "destination": "/apps/combo.html", "permanent": true },
