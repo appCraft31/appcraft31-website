@@ -69,7 +69,7 @@ export const copy: AppCopy = {
       id: 'privacy',
       kicker: 'Privacidad',
       title: 'Sin cuenta, con cuadrículas hechas en el propio aparato',
-      body: 'Zellige no pide cuenta ni registro: progreso, monedas, racha y ajustes se quedan en el dispositivo, y las cuadrículas se generan localmente. El juego es gratuito gracias a la publicidad (Google AdMob, un anuncio a pantalla completa cada dos cuadrículas y vídeos que eliges ver), envía estadísticas de uso a Firebase Analytics, y Game Center o Google Play Juegos solo sirven para las clasificaciones y los logros. Todo está detallado en la política de privacidad.',
+      body: 'Zellige no pide cuenta ni registro: progreso, monedas, racha y ajustes se quedan en el dispositivo, y las cuadrículas se generan localmente. El juego es gratuito gracias a la publicidad (Google AdMob, un anuncio a pantalla completa cada dos cuadrículas y vídeos que eliges ver), envía estadísticas de uso a Firebase Analytics, y Game Center o Google Play Juegos solo sirven para las clasificaciones y los logros. La liga semanal usa una sesión anónima de Unity, que puedes eliminar en los ajustes. Todo está detallado en la política de privacidad.',
     },
   ],
 

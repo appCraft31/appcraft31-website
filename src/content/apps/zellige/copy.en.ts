@@ -69,7 +69,7 @@ export const copy: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account, grids made on the spot',
-      body: 'Zellige asks for no account and no sign-up: progress, coins, streak and settings stay on the device, and grids are generated locally. The game is free thanks to advertising (Google AdMob: an interstitial every two grids, plus videos you choose to watch), it sends usage statistics to Firebase Analytics, and Game Center or Google Play Games are used only for leaderboards and achievements. Everything is spelled out in the privacy policy.',
+      body: 'Zellige asks for no account and no sign-up: progress, coins, streak and settings stay on the device, and grids are generated locally. The game is free thanks to advertising (Google AdMob: an interstitial every two grids, plus videos you choose to watch), it sends usage statistics to Firebase Analytics, and Game Center or Google Play Games are used only for leaderboards and achievements. The weekly league uses an anonymous Unity session, which you can delete in the settings. Everything is spelled out in the privacy policy.',
     },
   ],
 

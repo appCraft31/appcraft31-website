@@ -69,7 +69,7 @@ export const copy: AppCopy = {
       id: 'privacy',
       kicker: 'Datenschutz',
       title: 'Ohne Konto, mit Gittern, die vor Ort entstehen',
-      body: 'Zellige verlangt weder Konto noch Anmeldung: Fortschritt, Münzen, Serie und Einstellungen bleiben auf dem Gerät, und die Gitter entstehen lokal. Kostenlos ist das Spiel dank Werbung (Google AdMob, eine bildschirmfüllende Anzeige alle zwei Gitter und Videos, die Sie selbst wählen). Nutzungsstatistiken gehen an Firebase Analytics, und Game Center oder Google Play Spiele dienen allein den Ranglisten und Erfolgen. Alles Weitere steht in der Datenschutzerklärung.',
+      body: 'Zellige verlangt weder Konto noch Anmeldung: Fortschritt, Münzen, Serie und Einstellungen bleiben auf dem Gerät, und die Gitter entstehen lokal. Kostenlos ist das Spiel dank Werbung (Google AdMob, eine bildschirmfüllende Anzeige alle zwei Gitter und Videos, die Sie selbst wählen). Nutzungsstatistiken gehen an Firebase Analytics, und Game Center oder Google Play Spiele dienen allein den Ranglisten und Erfolgen. Die Wochenliga nutzt eine anonyme Unity-Sitzung, die Sie in den Einstellungen löschen können. Alles Weitere steht in der Datenschutzerklärung.',
     },
   ],
 
