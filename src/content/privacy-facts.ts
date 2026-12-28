@@ -1176,11 +1176,27 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // v2 (Android), 3 classements et succès. `ReminderFlow.cs` : notifications
   // locales (2, 5, 7 jours d'absence, 19 h). `ProjectSettings.asset` :
   // `submitAnalytics: 1`.
+  // 28 décembre 2026 (2.2.0) : bannière sur l'écran de jeu (`IBanner`),
+  // `ShowPrivacyOptionsForm` dans les Réglages (`umpReopen: true`), ligue et
+  // classements par Unity Gaming Services (`UgsLeague.cs`, `Tools/ugs/cloudcode`) :
+  // session anonyme, départ par les Réglages (`zellige-leave` puis `DeleteAccountAsync`).
   zellige: {
     platforms: ['iOS', 'Android'],
     localData: [
       'progression du mode histoire et niveau atteint',
       'pièces',
+      {
+        fr: 'fresques révélées et couleurs débloquées',
+        en: 'revealed mosaics and unlocked colours',
+        es: 'mosaicos descubiertos y colores desbloqueados',
+        de: 'aufgedeckte Mosaike und freigeschaltete Farben',
+      },
+      {
+        fr: 'copie de votre classement de ligue, résultats en attente d’envoi et jeton de la session anonyme Unity',
+        en: 'a copy of your league standing, results waiting to be sent and the token of the anonymous Unity session',
+        es: 'una copia de tu clasificación en la liga, los resultados pendientes de envío y el token de la sesión anónima de Unity',
+        de: 'eine Kopie deines Liga-Stands, noch nicht gesendete Ergebnisse und das Token der anonymen Unity-Sitzung',
+      },
       'grilles du jour terminées, historique, série et meilleur temps',
       'parties en cours (histoire, grille du jour, grille d’un jour passé)',
       'réglages (sons, vibrations, signalement des conflits, chiffres identiques, annotations automatiques, chrono, thème, rappels)',
@@ -1189,10 +1205,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
     ads: {
       network: 'Google AdMob',
-      formats: ['interstitial', 'rewarded'],
+      formats: ['banner', 'interstitial', 'rewarded'],
       ump: true,
       att: true,
-      umpReopen: false,
+      umpReopen: true,
       familyContent: false,
       notes: [
         {
@@ -1229,15 +1245,15 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     network: {
       purpose: {
-        fr: "charger les publicités (Google et, par la médiation, Unity Ads et Liftoff) et leur écran de consentement, envoyer les statistiques d'usage à Firebase Analytics, et transmettre vos scores et succès à Game Center (iOS) ou Google Play Jeux (Android). Les grilles, y compris la grille du jour, se jouent hors ligne",
-        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff) and their consent form, sending usage statistics to Firebase Analytics, and sending your scores and achievements to Game Center (iOS) or Google Play Games (Android). Grids, including the daily grid, play offline',
-        es: "cargar los anuncios (Google y, mediante la mediación, Unity Ads y Liftoff) y su formulario de consentimiento, enviar las estadísticas de uso a Firebase Analytics y enviar tus puntuaciones y logros a Game Center (iOS) o Google Play Juegos (Android). Las cuadrículas, incluida la del día, se juegan sin conexión",
-        de: "das Laden der Werbung (Google und, über die Mediation, Unity Ads und Liftoff) und ihres Einwilligungsformulars, das Senden der Nutzungsstatistiken an Firebase Analytics sowie das Übermitteln deiner Punktzahlen und Erfolge an Game Center (iOS) oder Google Play Spiele (Android). Die Gitter, auch das Tagesgitter, lassen sich offline spielen",
+        fr: "charger les publicités (Google et, par la médiation, Unity Ads et Liftoff) et leur écran de consentement, envoyer les statistiques d'usage à Firebase Analytics, et transmettre vos scores et succès à Game Center (iOS) ou Google Play Jeux (Android), ainsi qu'à Unity Gaming Services pour la ligue et les classements mondiaux. Les grilles, y compris la grille du jour, se jouent hors ligne",
+        en: 'loading ads (Google and, through mediation, Unity Ads and Liftoff) and their consent form, sending usage statistics to Firebase Analytics, and sending your scores and achievements to Game Center (iOS) or Google Play Games (Android), and to Unity Gaming Services for the league and the global leaderboards. Grids, including the daily grid, play offline',
+        es: "cargar los anuncios (Google y, mediante la mediación, Unity Ads y Liftoff) y su formulario de consentimiento, enviar las estadísticas de uso a Firebase Analytics y enviar tus puntuaciones y logros a Game Center (iOS) o Google Play Juegos (Android), así como a Unity Gaming Services para la liga y las clasificaciones mundiales. Las cuadrículas, incluida la del día, se juegan sin conexión",
+        de: "das Laden der Werbung (Google und, über die Mediation, Unity Ads und Liftoff) und ihres Einwilligungsformulars, das Senden der Nutzungsstatistiken an Firebase Analytics sowie das Übermitteln deiner Punktzahlen und Erfolge an Game Center (iOS) oder Google Play Spiele (Android) sowie an Unity Gaming Services für die Liga und die weltweiten Bestenlisten. Die Gitter, auch das Tagesgitter, lassen sich offline spielen",
       },
     },
     accounts: {
-      service: 'Game Center',
-      what: 'les classements (niveau atteint, série et temps de la grille du jour) et les succès',
+      service: 'Unity Gaming Services',
+      what: 'la ligue de la semaine et les classements mondiaux, en plus des classements et succès de Game Center ou Play Jeux',
       bodyTitle: 'service',
       body: [
         {
@@ -1252,18 +1268,38 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
           es: "Si has iniciado sesión en Game Center (iPhone y iPad) o en Google Play Juegos (Android), el juego le envía el nivel alcanzado, tu racha de cuadrículas del día y tu tiempo en la cuadrícula del día, para las tres clasificaciones, así como tus logros. Solo se transmiten tu alias y estos resultados, a través del servicio de Apple o de Google, que los asocia a tu perfil según sus propias normas. Si rechazas iniciar sesión, no se envía nada; los logros obtenidos mientras tanto se quedan en el dispositivo y se envían en el siguiente inicio de sesión.",
           de: "Wenn du bei Game Center (iPhone und iPad) oder Google Play Spiele (Android) angemeldet bist, sendet das Spiel dorthin dein erreichtes Level, deine Serie an Tagesgittern und deine Zeit beim Tagesgitter für die drei Bestenlisten sowie deine Erfolge. Übermittelt werden nur dein Spitzname und diese Ergebnisse, über den Dienst von Apple oder Google, der sie nach seinen eigenen Regeln mit deinem Profil verknüpft. Lehnst du die Anmeldung ab, wird nichts gesendet; zwischenzeitlich erreichte Erfolge bleiben auf dem Gerät und werden bei der nächsten Anmeldung übertragen.",
         },
+        {
+          fr: "Pour la ligue de la semaine et les classements mondiaux, le jeu ouvre automatiquement une session anonyme auprès de Unity Gaming Services, un service de Unity Technologies : un identifiant de joueur créé automatiquement, sans nom, e-mail ni mot de passe. Il y envoie votre niveau atteint, le numéro des niveaux réussis et la date et le temps de vos grilles du jour. Votre ligue, vos points et votre rang en sont déduits. Comme pour toute connexion, Unity reçoit aussi votre adresse IP et des informations techniques sur l'appareil. Les autres joueurs ne voient qu'un nom tiré au hasard (par exemple « Safran 42 »), votre ligue, vos points, votre niveau et votre temps du jour.",
+          en: 'For the weekly league and the global leaderboards, the game automatically opens an anonymous session with Unity Gaming Services, a Unity Technologies service: a player identifier created automatically, with no name, email or password. It sends your level reached, the number of each level you complete, and the date and time of your daily grids. Your league, points and rank are worked out from these. As with any connection, Unity also receives your IP address and technical information about the device. Other players only see a randomly assigned name (such as “Safran 42”), your league, your points, your level and your daily time.',
+          es: "Para la liga semanal y las clasificaciones mundiales, el juego abre automáticamente una sesión anónima en Unity Gaming Services, un servicio de Unity Technologies: un identificador de jugador creado automáticamente, sin nombre, correo ni contraseña. Envía el nivel alcanzado, el número de cada nivel superado y la fecha y el tiempo de tus cuadrículas del día. De ahí se calculan tu liga, tus puntos y tu puesto. Como en cualquier conexión, Unity recibe también tu dirección IP e información técnica del dispositivo. Los demás jugadores solo ven un nombre asignado al azar (por ejemplo, «Safran 42»), tu liga, tus puntos, tu nivel y tu tiempo del día.",
+          de: "Für die Wochenliga und die weltweiten Bestenlisten öffnet das Spiel automatisch eine anonyme Sitzung bei Unity Gaming Services, einem Dienst von Unity Technologies: eine automatisch erzeugte Spieler-ID, ohne Namen, E-Mail oder Passwort. Gesendet werden dein erreichtes Level, die Nummern der gelösten Level sowie Datum und Zeit deiner Tagesgitter. Daraus ergeben sich deine Liga, deine Punkte und dein Rang. Wie bei jeder Verbindung erhält Unity auch deine IP-Adresse und technische Informationen zum Gerät. Andere Spieler sehen nur einen zufällig vergebenen Namen (zum Beispiel „Safran 42“), deine Liga, deine Punkte, dein Level und deine Tageszeit.",
+        },
+        {
+          fr: "Vous pouvez quitter la ligue à tout moment : Réglages, « Ligue et classements ». Vos scores en ligne sont alors retirés des classements et du groupe en cours, et votre compte anonyme est supprimé chez Unity (une connexion est nécessaire). Les résultats des semaines déjà closes peuvent subsister sous cet identifiant, qui ne correspond plus à aucun compte. Désinstaller l'application ne supprime pas ces données en ligne : quittez d'abord la ligue, ou écrivez à appcraft31@gmail.com. Politique de Unity : https://unity.com/legal/game-player-and-app-user-privacy-policy",
+          en: 'You can leave the league at any time: Settings, “League and leaderboards”. Your online scores are then removed from the leaderboards and the current group, and your anonymous account is deleted at Unity (a connection is required). Results from weeks that have already closed may remain under that identifier, which no longer matches any account. Uninstalling the app does not delete this online data: leave the league first, or write to appcraft31@gmail.com. Unity’s policy: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+          es: "Puedes salir de la liga en cualquier momento: Ajustes, «Liga y clasificaciones». Tus puntuaciones en línea se retiran entonces de las clasificaciones y del grupo en curso, y tu cuenta anónima se elimina en Unity (se necesita conexión). Los resultados de semanas ya cerradas pueden conservarse con ese identificador, que ya no corresponde a ninguna cuenta. Desinstalar la aplicación no elimina estos datos en línea: sal antes de la liga o escribe a appcraft31@gmail.com. Política de Unity: https://unity.com/legal/game-player-and-app-user-privacy-policy",
+          de: "Du kannst die Liga jederzeit verlassen: Einstellungen, „Liga und Ranglisten“. Deine Online-Ergebnisse werden dann aus den Bestenlisten und der laufenden Gruppe entfernt, und dein anonymes Konto wird bei Unity gelöscht (eine Verbindung ist nötig). Ergebnisse bereits abgeschlossener Wochen können unter dieser Kennung bestehen bleiben, die zu keinem Konto mehr gehört. Das Deinstallieren der App löscht diese Online-Daten nicht: Verlasse vorher die Liga oder schreib an appcraft31@gmail.com. Datenschutzerklärung von Unity: https://unity.com/legal/game-player-and-app-user-privacy-policy",
+        },
       ],
     },
     forChildren: false,
-    updated: '2026-11-29',
+    rightsUninstallDetail: {
+      fr: "Désinstaller l'application efface les données gardées sur votre appareil. Pour effacer aussi vos résultats de ligue et votre compte anonyme en ligne, quittez d'abord la ligue dans les réglages du jeu.",
+      en: 'Uninstalling the app erases the data kept on your device. To also erase your league results and your anonymous online account, leave the league first in the game’s settings.',
+      ja: 'アプリを削除すると、端末に保存されたデータは消えます。オンラインのリーグ記録と匿名アカウントも削除するには、先にゲームの設定からリーグを退出してください。',
+      ko: '앱을 삭제하면 기기에 저장된 데이터가 지워집니다. 온라인 리그 기록과 익명 계정까지 삭제하려면 먼저 게임 설정에서 리그를 나가세요.',
+      es: 'Desinstalar la aplicación borra los datos guardados en tu dispositivo. Para borrar también tus resultados de liga y tu cuenta anónima en línea, sal antes de la liga en los ajustes del juego.',
+      de: 'Das Deinstallieren der App löscht die auf deinem Gerät gespeicherten Daten. Um auch deine Liga-Ergebnisse und dein anonymes Online-Konto zu löschen, verlasse vorher die Liga in den Einstellungen des Spiels.',
+    },
+    updated: '2026-12-28',
     notes: [
       {
-        fr: "Les grilles sont engendrées et vérifiées sur votre appareil : ni le mode histoire ni la grille du jour n'échangent avec un serveur du studio.",
-        en: 'Grids are generated and verified on your device: neither the story mode nor the daily grid exchanges anything with a studio server.',
-        ja: '盤面は端末の中で生成され、検証されます。ストーリーモードも今日の盤面も、スタジオのサーバーとやり取りすることはありません。',
-        ko: '판은 기기 안에서 만들어지고 검증됩니다. 스토리 모드도 오늘의 판도 스튜디오 서버와 주고받는 것이 없습니다.',
-        es: 'Las cuadrículas se generan y se verifican en tu dispositivo: ni el modo historia ni la cuadrícula del día intercambian nada con un servidor del estudio.',
-        de: 'Die Gitter entstehen und werden auf Ihrem Gerät geprüft: Weder der Story-Modus noch das Gitter des Tages tauscht etwas mit einem Server des Studios aus.',
+        fr: "Les grilles sont engendrées et vérifiées sur votre appareil, et se jouent sans connexion. Seuls les résultats décrits dans la rubrique « Comptes et services de jeu » et les statistiques d'usage sont envoyés.",
+        en: 'Grids are generated and verified on your device, and play without a connection. Only the results described under “Accounts and game services” and the usage statistics are sent.',
+        ja: '盤面は端末の中で生成され、検証され、オフラインで遊べます。送信されるのは、アカウントとゲームサービスの項目に記載した結果と、利用統計だけです。',
+        ko: '판은 기기 안에서 만들어지고 검증되며, 연결 없이 즐길 수 있습니다. 전송되는 것은 계정 및 게임 서비스 항목에 설명된 결과와 이용 통계뿐입니다.',
+        es: 'Las cuadrículas se generan y se verifican en tu dispositivo, y se juegan sin conexión. Solo se envían los resultados descritos en el apartado de cuentas y servicios de juego y las estadísticas de uso.',
+        de: 'Die Gitter entstehen und werden auf Ihrem Gerät geprüft und lassen sich ohne Verbindung spielen. Gesendet werden nur die im Abschnitt zu Konten und Spieldiensten beschriebenen Ergebnisse und die Nutzungsstatistiken.',
       },
       {
         fr: "Zellige est gratuit grâce à la publicité. Si vous refusez explicitement le consentement publicitaire dans l'écran prévu à cet effet, l'application affiche un écran « Consentement requis » et vous propose de revoir votre choix : elle n'est pas jouable sans consentement. En cas de simple indisponibilité du formulaire (réseau coupé), elle reste jouable.",
@@ -1274,12 +1310,12 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         de: 'Zellige ist dank Werbung kostenlos. Lehnen Sie die Einwilligung in die Werbung im dafür vorgesehenen Dialog ausdrücklich ab, zeigt die App den Hinweis „Einwilligung erforderlich“ und bietet an, die Entscheidung zu überdenken: Ohne Einwilligung lässt sie sich nicht spielen. Ist das Formular lediglich nicht verfügbar (keine Verbindung), bleibt die App spielbar.',
       },
       {
-        fr: "Les vidéos récompensées ne se lancent que si vous touchez leur bouton : « +50 pièces », un indice par vidéo, ou sauver votre série de grilles du jour. L'interstitiel s'affiche au plus une grille sur deux, après la fin de la grille, et jamais deux grilles de suite. Ceux qui avaient acheté « Sans publicité » dans une version précédente n'ont toujours pas d'interstitiel ; cet achat n'est plus proposé.",
-        en: 'Rewarded videos only start if you tap their button: “+50 coins”, a hint per video, or saving your daily grid streak. The interstitial shows at most once every two grids, after the grid is finished, and never on two grids in a row. Players who bought “No ads” in an earlier version still get no interstitials; that purchase is no longer offered.',
-        ja: 'リワード動画は、そのボタン（「+50コイン」、動画でヒント、今日の盤面の連続記録を守る）を押したときにだけ再生されます。インタースティシャルは、盤面を解き終えたあと、多くても2面に1回、2面続けて表示されることはありません。以前のバージョンで「広告なし」を購入した方には、引き続きインタースティシャルは表示されません。この購入はもう提供していません。',
-        ko: '보상형 동영상은 버튼(‘+50 코인’, 동영상으로 힌트 받기, 오늘의 판 연속 기록 지키기)을 눌렀을 때만 재생됩니다. 전면 광고는 판을 끝낸 뒤, 많아야 두 판에 한 번 표시되며 두 판 연속으로 나오지 않습니다. 이전 버전에서 ‘광고 제거’를 구매한 분께는 계속 전면 광고가 표시되지 않습니다. 이 구매 상품은 더 이상 판매하지 않습니다.',
-        es: 'Los vídeos recompensados solo se lanzan si pulsas su botón: «+50 monedas», una pista por vídeo o salvar tu racha de cuadrículas del día. El anuncio a pantalla completa aparece como mucho una cuadrícula de cada dos, al terminarla, y nunca en dos cuadrículas seguidas. Quienes compraron «Sin anuncios» en una versión anterior siguen sin ver anuncios a pantalla completa; esa compra ya no se ofrece.',
-        de: 'Belohnte Videos starten nur, wenn Sie auf ihre Schaltfläche tippen: „+50 Münzen“, ein Hinweis pro Video oder die Serie der Gitter des Tages retten. Die bildschirmfüllende Anzeige erscheint höchstens bei jedem zweiten Gitter, nachdem es gelöst ist, und nie bei zwei Gittern hintereinander. Wer in einer früheren Version „Ohne Werbung“ gekauft hat, sieht weiterhin keine bildschirmfüllende Anzeige; dieser Kauf wird nicht mehr angeboten.',
+        fr: "Les vidéos récompensées ne se lancent que si vous touchez leur bouton : « +50 pièces », un indice par vidéo, ou sauver votre série de grilles du jour. L'interstitiel s'affiche au plus une grille sur deux, après la fin de la grille, et jamais deux grilles de suite. Une bannière est affichée en bas de l'écran de jeu. Ceux qui avaient acheté « Sans publicité » dans une version précédente n'ont toujours ni interstitiel ni bannière ; cet achat n'est plus proposé.",
+        en: 'Rewarded videos only start if you tap their button: “+50 coins”, a hint per video, or saving your daily grid streak. The interstitial shows at most once every two grids, after the grid is finished, and never on two grids in a row. A banner is shown at the bottom of the game screen. Players who bought “No ads” in an earlier version still get no interstitials or banner; that purchase is no longer offered.',
+        ja: 'リワード動画は、そのボタン（「+50コイン」、動画でヒント、今日の盤面の連続記録を守る）を押したときにだけ再生されます。インタースティシャルは、盤面を解き終えたあと、多くても2面に1回、2面続けて表示されることはありません。ゲーム画面の下部にはバナーが表示されます。以前のバージョンで「広告なし」を購入した方には、引き続きインタースティシャルもバナーも表示されません。この購入はもう提供していません。',
+        ko: '보상형 동영상은 버튼(‘+50 코인’, 동영상으로 힌트 받기, 오늘의 판 연속 기록 지키기)을 눌렀을 때만 재생됩니다. 전면 광고는 판을 끝낸 뒤, 많아야 두 판에 한 번 표시되며 두 판 연속으로 나오지 않습니다. 게임 화면 하단에는 배너가 표시됩니다. 이전 버전에서 ‘광고 제거’를 구매한 분께는 계속 전면 광고와 배너가 표시되지 않습니다. 이 구매 상품은 더 이상 판매하지 않습니다.',
+        es: 'Los vídeos recompensados solo se lanzan si pulsas su botón: «+50 monedas», una pista por vídeo o salvar tu racha de cuadrículas del día. El anuncio a pantalla completa aparece como mucho una cuadrícula de cada dos, al terminarla, y nunca en dos cuadrículas seguidas. En la parte inferior de la pantalla de juego se muestra un banner. Quienes compraron «Sin anuncios» en una versión anterior siguen sin ver ni anuncios a pantalla completa ni banner; esa compra ya no se ofrece.',
+        de: 'Belohnte Videos starten nur, wenn Sie auf ihre Schaltfläche tippen: „+50 Münzen“, ein Hinweis pro Video oder die Serie der Gitter des Tages retten. Die bildschirmfüllende Anzeige erscheint höchstens bei jedem zweiten Gitter, nachdem es gelöst ist, und nie bei zwei Gittern hintereinander. Am unteren Rand des Spielbildschirms wird ein Banner angezeigt. Wer in einer früheren Version „Ohne Werbung“ gekauft hat, sieht weiterhin weder bildschirmfüllende Anzeigen noch das Banner; dieser Kauf wird nicht mehr angeboten.',
       },
       {
         fr: "Firebase Analytics associe ces statistiques à un identifiant propre à l'installation et, sur iPhone, à l'identifiant publicitaire seulement si vous avez accepté la demande de suivi ; sinon, Firebase ne reçoit aucun accord publicitaire.",
@@ -1288,10 +1324,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         de: "Firebase Analytics verknüpft diese Statistiken mit einer Kennung der Installation und auf dem iPhone nur dann mit der Werbe-ID, wenn du der Tracking-Anfrage zugestimmt hast; andernfalls erhält Firebase keine Werbeeinwilligung.",
       },
       {
-        fr: "Les rappels sont des notifications locales, programmées par l'appareil sans serveur : si vous les acceptez, une notification à 19 h après 2, 5 puis 7 jours sans jouer. Elles se coupent dans les réglages du téléphone. Le partage d'un résultat passe par la feuille de partage du système, avec un simple texte.",
-        en: 'Reminders are local notifications, scheduled by the device with no server: if you accept them, one notification at 7 pm after 2, 5 and then 7 days without playing. They are turned off in the phone settings. Sharing a result goes through the system share sheet, as plain text.',
-        es: "Los recordatorios son notificaciones locales, programadas por el dispositivo sin servidor: si las aceptas, una notificación a las 19:00 tras 2, 5 y luego 7 días sin jugar. Se desactivan en los ajustes del teléfono. Compartir un resultado pasa por la hoja de compartir del sistema, con un simple texto.",
-        de: "Die Erinnerungen sind lokale Benachrichtigungen, die das Gerät ohne Server plant: Wenn du sie erlaubst, eine Benachrichtigung um 19 Uhr nach 2, 5 und dann 7 Tagen ohne Spiel. Sie lassen sich in den Einstellungen des Telefons ausschalten. Das Teilen eines Ergebnisses läuft über das Teilen-Menü des Systems, als einfacher Text.",
+        fr: "Les rappels sont des notifications locales, programmées par l'appareil sans serveur : si vous les acceptez, elles annoncent la grille du jour, une série en danger, le récap du dimanche ou la fin de la ligue. Elles se coupent dans les réglages du jeu ou du téléphone. Le partage d'un résultat passe par la feuille de partage du système, avec un simple texte.",
+        en: 'Reminders are local notifications, scheduled by the device with no server: if you accept them, they cover the daily grid, a streak at risk, the Sunday recap or the end of the league. They can be turned off in the game’s or the phone’s settings. Sharing a result goes through the system share sheet, as plain text.',
+        es: "Los recordatorios son notificaciones locales, programadas por el dispositivo sin servidor: si las aceptas, avisan de la cuadrícula del día, una racha en peligro, el resumen del domingo o el final de la liga. Se desactivan en los ajustes del juego o del teléfono. Compartir un resultado pasa por la hoja de compartir del sistema, con un simple texto.",
+        de: "Die Erinnerungen sind lokale Benachrichtigungen, die das Gerät ohne Server plant: Wenn du sie erlaubst, melden sie das Tagesgitter, eine Serie in Gefahr, den Sonntagsrückblick oder das Ende der Liga. Sie lassen sich in den Einstellungen des Spiels oder des Telefons ausschalten. Das Teilen eines Ergebnisses läuft über das Teilen-Menü des Systems, als einfacher Text.",
       },
       {
         fr: "Le jeu est construit avec le moteur Unity, qui peut transmettre à Unity Technologies des informations techniques sur l'appareil et l'application (modèle, système, identifiant d'installation, adresse IP). Leur traitement est décrit dans la politique d'Unity : https://unity.com/legal/game-player-and-app-user-privacy-policy",

@@ -69,7 +69,7 @@ export const copy: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Pas de compte, des grilles fabriquées sur place',
-      body: "Zellige ne demande ni compte ni inscription : progression, pièces, série et réglages restent sur l'appareil, et les grilles sont engendrées localement. Le jeu est gratuit grâce à la publicité (Google AdMob, un interstitiel toutes les deux grilles et des vidéos que vous choisissez de regarder), il remonte des statistiques d'usage à Firebase Analytics, et Game Center ou Google Play Jeux ne servent qu'aux classements et aux succès. Tout est détaillé dans la politique de confidentialité.",
+      body: "Zellige ne demande ni compte ni inscription : progression, pièces, série et réglages restent sur l'appareil, et les grilles sont engendrées localement. Le jeu est gratuit grâce à la publicité (Google AdMob, un interstitiel toutes les deux grilles et des vidéos que vous choisissez de regarder), il remonte des statistiques d'usage à Firebase Analytics, et Game Center ou Google Play Jeux ne servent qu'aux classements et aux succès. La ligue de la semaine passe par une session anonyme Unity, que vous pouvez supprimer dans les réglages. Tout est détaillé dans la politique de confidentialité.",
     },
   ],
 
