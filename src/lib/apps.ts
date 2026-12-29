@@ -547,8 +547,8 @@ export const APPS: AppData[] = [
     store: { ios: 'https://apps.apple.com/fr/app/shizuku-minuteur-caf%C3%A9-filtre/id6777961527' },
     icon: '/assets/icons/shizuku.svg',
     screenshots: [],
-    sdk: { ads: false, purchases: true, analytics: false, network: false, accounts: false },
-    privacyUpdated: '2026-11-29',
+    sdk: { ads: false, purchases: true, analytics: true, network: true, accounts: false },
+    privacyUpdated: '2026-12-29',
   },
   {
     slug: 'poddroid',

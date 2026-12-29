@@ -3229,11 +3229,17 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
   },
 
-  // Shizuku 1.4 (7) — relu dans ~/StudioProjects/AppStore/timer_café (`main`,
-  // d46e41e) le 29 novembre 2026. `Bloom/Engine/StoreManager.swift` : achat
+  // Shizuku 1.6 — relu dans ~/StudioProjects/AppStore/timer_café le 29 décembre
+  // 2026. Depuis la 1.5, `Bloom/Engine/Telemetry.swift` : Firebase Analytics
+  // (projet `mesappsios`), collecte active dès le lancement, aucun interrupteur
+  // dans l'app ; demande ATT au premier passage au premier plan, et IDFA associé
+  // seulement si elle est acceptée (`setConsent`, sinon stockage et usages
+  // publicitaires refusés). Aucun texte saisi (café, recette, note) n'est envoyé.
+  // 1.6 : `Bloom/Models/Bean.swift` (cafés, photo du paquet, cran de mouture),
+  // stocké dans SwiftData ; appareil photo et photothèque à la demande.
+  // `Bloom/Engine/StoreManager.swift` : achat
   // unique « Shizuku Pro » (StoreKit 2, `com.appcraft31.bloom.pro`) et essai
-  // gratuit mémorisé localement. Aucun SDK tiers (`project.yml` : pas de
-  // paquet), aucun `URLSession`. Données : SwiftData (`Recipe`, `BrewSession`
+  // gratuit mémorisé localement. Aucun `URLSession` propre à l'app. Données : SwiftData (`Recipe`, `BrewSession`
   // avec note et commentaire de dégustation, `BloomApp.swift`), UserDefaults
   // (réglages, thème Zen, compteurs de la demande de note `ReviewPrompter`).
   // `VoiceController.swift` : `SFSpeechRecognizer` sans
@@ -3248,6 +3254,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         fr: 'journal de brassage (recette, dose, ratio, température, mouture, durée, note et commentaire de dégustation)',
         en: 'brew journal (recipe, dose, ratio, temperature, grind, duration, tasting rating and comment)',
       },
+      {
+        fr: 'carnet de grains : cafés que vous ajoutez (nom, torréfacteur, origine, torréfaction, date, photo du paquet) et cran de mouture de vos tasses',
+        en: 'bean notebook: coffees you add (name, roaster, origin, roast, date, photo of the bag) and the grinder setting of your cups',
+      },
       { fr: 'réglages (son, vibrations, écran allumé, thème)', en: 'settings (sound, haptics, screen awake, theme)' },
       {
         fr: 'nombre de brassages terminés et date de la dernière demande de note',
@@ -3255,19 +3265,53 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       },
     ],
     ads: null,
+    adsNoneDetail: {
+      fr: "Shizuku n'affiche aucune publicité et n'intègre aucune régie publicitaire. L'identifiant publicitaire de l'iPhone (IDFA) n'est lu, pour la mesure d'audience décrite plus bas, que si vous acceptez la demande de suivi affichée par iOS.",
+      en: 'Shizuku shows no advertising and includes no ad network. The iPhone’s advertising identifier (IDFA) is read, for the analytics described below, only if you accept the tracking request shown by iOS.',
+      ja: 'Shizukuは広告を表示せず、広告ネットワークも組み込んでいません。iPhoneの広告識別子（IDFA）は、iOSが表示するトラッキングの許可に同意した場合に限り、後述の利用状況の測定のために読み取られます。',
+      ko: 'Shizuku는 광고를 표시하지 않으며 광고 네트워크도 포함하지 않습니다. iPhone의 광고 식별자(IDFA)는 iOS가 표시하는 추적 요청에 동의한 경우에만, 아래에 설명된 사용 통계를 위해 읽힙니다.',
+      es: 'Shizuku no muestra publicidad ni integra ninguna red publicitaria. El identificador publicitario del iPhone (IDFA) solo se lee, para la medición descrita más abajo, si aceptas la solicitud de seguimiento que muestra iOS.',
+      de: 'Shizuku zeigt keine Werbung und bindet kein Werbenetzwerk ein. Die Werbe-ID des iPhones (IDFA) wird für die unten beschriebene Nutzungsmessung nur gelesen, wenn du der von iOS angezeigten Tracking-Anfrage zustimmst.',
+    },
+    rightsUninstallDetail: {
+      fr: "Désinstaller l'application efface vos recettes, votre journal et votre carnet de grains de l'appareil. Les statistiques d'usage déjà envoyées à Firebase Analytics ne sont pas effacées par la désinstallation : écrivez-nous pour demander leur suppression.",
+      en: 'Uninstalling the app erases your recipes, journal and bean notebook from the device. Usage statistics already sent to Firebase Analytics are not erased by uninstalling: write to us to request their deletion.',
+      ja: 'アプリを削除すると、レシピ、記録、豆の手帳は端末から消去されます。すでにFirebase Analyticsに送信された利用統計はアプリの削除では消去されません。削除をご希望の場合はご連絡ください。',
+      ko: '앱을 삭제하면 레시피, 기록, 원두 노트가 기기에서 지워집니다. 이미 Firebase Analytics로 전송된 사용 통계는 앱을 삭제해도 지워지지 않으므로, 삭제를 원하시면 저희에게 연락해 주세요.',
+      es: 'Al desinstalar la aplicación se borran del dispositivo tus recetas, tu diario y tu cuaderno de granos. Las estadísticas de uso ya enviadas a Firebase Analytics no se borran al desinstalar: escríbenos para solicitar su eliminación.',
+      de: 'Beim Deinstallieren werden deine Rezepte, dein Journal und dein Bohnen-Notizbuch vom Gerät gelöscht. Bereits an Firebase Analytics gesendete Nutzungsstatistiken werden dadurch nicht gelöscht: Schreib uns, um ihre Löschung zu beantragen.',
+    },
     purchases: [
       {
         kind: 'non-consumable',
-        what: 'Shizuku Pro (bibliothèque complète, recettes personnalisées, pilotage vocal et Apple Watch)',
+        what: 'Shizuku Pro (bibliothèque complète, recettes personnalisées, carnet de grains, pilotage vocal et Apple Watch)',
         productId: 'com.appcraft31.bloom.pro',
       },
     ],
-    analytics: null,
-    network: null,
+    analytics: {
+      vendors: ['Firebase Analytics'],
+      optOut: false,
+      // Identifiant d'installation Firebase, et IDFA si le suivi est autorisé.
+      anonymous: false,
+      purpose: {
+        fr: "comprendre quelles fonctions servent et améliorer l'application : extractions lancées, terminées ou interrompues (type de matériel, étape atteinte), choix du matériel, ouverture du journal et du carnet de grains, tasses et cafés enregistrés (note donnée, présence ou non d'un commentaire ou d'une photo), création de recettes, usage de la voix et de l'Apple Watch, écran d'achat, essai et achat, avec les mesures automatiques de Firebase (sessions, modèle et système de l'appareil, pays, version de l'application, identifiant propre à l'installation). Le nom de vos recettes et de vos cafés, vos commentaires et vos photos ne sont jamais envoyés. Cette mesure démarre au lancement et l'application ne propose pas de réglage pour la couper. L'identifiant publicitaire de l'iPhone n'y est associé que si vous acceptez la demande de suivi affichée par iOS ; vous pouvez changer d'avis dans Réglages → Confidentialité et sécurité → Suivi",
+        en: 'understand which features are used and improve the app: brews started, completed or stopped (type of equipment, step reached), equipment choice, opening the journal and the bean notebook, cups and coffees saved (rating given, whether there is a comment or a photo), recipe creation, use of voice control and Apple Watch, purchase screen, trial and purchase, along with Firebase’s automatic measurements (sessions, device model and operating system, country, app version, an installation identifier). The names of your recipes and coffees, your comments and your photos are never sent. This measurement starts at launch and the app offers no setting to turn it off. The iPhone’s advertising identifier is linked to it only if you accept the tracking request shown by iOS; you can change your mind in Settings → Privacy & Security → Tracking',
+      },
+    },
+    network: {
+      purpose: {
+        fr: "envoyer les statistiques d'usage (Firebase Analytics) et, par Apple, traiter l'achat. Le minuteur, les recettes et le journal fonctionnent hors ligne",
+        en: 'send usage statistics (Firebase Analytics) and, through Apple, process the purchase. The timer, recipes and journal work offline',
+      },
+    },
     accounts: null,
     forChildren: false,
-    updated: '2026-11-29',
+    updated: '2026-12-29',
     notes: [
+      {
+        fr: 'L’appareil photo et la photothèque ne servent qu’à ajouter, si vous le souhaitez, la photo d’un paquet de café. Cette photo reste sur votre iPhone, dans les données de l’application.',
+        en: 'The camera and photo library are only used to add a photo of a coffee bag, if you wish. That photo stays on your iPhone, in the app’s data.',
+      },
       {
         fr: 'La commande vocale utilise la reconnaissance vocale d’Apple (Speech), active uniquement pendant que le micro est allumé depuis l’écran de brassage. Selon l’appareil et la langue, Apple peut traiter l’audio sur ses serveurs pour le transcrire, selon sa propre politique de confidentialité ; l’application n’en garde rien et ne cherche dans le texte que « suivant », « pause » ou « reprendre ».',
         en: 'Voice control uses Apple’s speech recognition (Speech), active only while the microphone is on from the brew screen. Depending on the device and language, Apple may process the audio on its servers to transcribe it, under its own privacy policy; the app keeps none of it and only looks for “next”, “pause” or “resume” in the text.',

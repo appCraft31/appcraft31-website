@@ -118,7 +118,7 @@ export function privacySections(
 
     sections.push({ id: 'publicite', title: s.adsTitle, body });
   } else {
-    sections.push({ id: 'publicite', title: s.adsTitle, body: [s.adsNone(appName)] });
+    sections.push({ id: 'publicite', title: s.adsTitle, body: [facts.adsNoneDetail ? loc(lang, facts.adsNoneDetail) : s.adsNone(appName)] });
   }
 
   /* 4 — Achats intégrés --------------------------------------------------- */
