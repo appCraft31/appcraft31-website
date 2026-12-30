@@ -1091,6 +1091,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
   },
 
+  // Balade et podomètre (3.2.0, en revue Apple depuis le 30 décembre 2026,
+  // build 202612301918) : `StepCounter.cs`, `GlowmiSteps.mm` (CMPedometer),
+  // `GlowmiSteps.java` (Recording API), `GameEngine+Walk.cs`. Les ajouts sont
+  // annoncés « à partir de la version 3.2 » : la page peut paraître avant la sortie.
   // Publicité et sauvegarde Android relues le 30 décembre 2026 dans la 3.1.3
   // (dépôt glowmi-unity, commit 8bcf9bf) : règles assouplies depuis la 3.1.1.
   // Pas d'`allowBackup` dans le manifeste Android fusionné : sauvegarde
@@ -1145,6 +1149,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
         fr: 'réglages, et le nombre de publicités vues dans la journée',
         en: 'settings, and the number of ads watched during the day',
       },
+      {
+        fr: 'à partir de la version 3.2, votre progression dans la balade (date de début, paliers atteints, cadeaux ouverts, objectifs réussis), si vous l’avez lancée',
+        en: 'from version 3.2, your walk progress (start date, milestones reached, gifts opened, goals met), if you started it',
+      },
     ],
     ads: {
       network: 'Google AdMob',
@@ -1166,8 +1174,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       {
         kind: 'non-consumable',
         what: {
-          fr: 'le pack Premium (plus aucune publicité imposée, pièces des mini-jeux doublées)',
-          en: 'the Premium pack (no more forced ads, mini-game coins doubled)',
+          fr: 'le pack Premium (plus aucune publicité imposée, pièces des mini-jeux doublées ; à partir de la version 3.2, diadème et décor exclusifs, colis sans vidéo)',
+          en: 'the Premium pack (no more forced ads, mini-game coins doubled; from version 3.2, exclusive tiara and scene, parcels without video)',
         },
         productId: 'com.appcraft31.glowmi.premium',
       },
@@ -1186,8 +1194,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       optOut: false,
       anonymous: false,
       purpose: {
-        fr: "mesurer l'usage du jeu (éclosions, soins, parties de mini-jeux, quêtes, achats, publicités proposées et vues, partages, écrans consultés, ainsi que l'espèce, l'âge et le thème de votre compagnon) pour l'améliorer, et recevoir les rapports de plantage pour corriger les défauts. L'identifiant publicitaire de l'appareil peut être associé à ces mesures : sur iPhone et iPad, seulement si vous avez accepté la demande de suivi",
-        en: 'measure how the game is used (hatchings, care actions, mini-games played, quests, purchases, ads offered and watched, shares, screens viewed, as well as your companion’s species, age and theme) in order to improve it, and receive crash reports to fix defects. The device advertising identifier may be associated with these measurements: on iPhone and iPad, only if you accepted the tracking request',
+        fr: "mesurer l'usage du jeu (éclosions, soins, parties de mini-jeux, quêtes, achats, publicités proposées et vues, colis ouverts et offre Premium affichée à partir de la version 3.2, partages, écrans consultés, ainsi que l'espèce, l'âge et le thème de votre compagnon) pour l'améliorer, et recevoir les rapports de plantage pour corriger les défauts. L'identifiant publicitaire de l'appareil peut être associé à ces mesures : sur iPhone et iPad, seulement si vous avez accepté la demande de suivi",
+        en: 'measure how the game is used (hatchings, care actions, mini-games played, quests, purchases, ads offered and watched, parcels opened and Premium offer shown from version 3.2, shares, screens viewed, as well as your companion’s species, age and theme) in order to improve it, and receive crash reports to fix defects. The device advertising identifier may be associated with these measurements: on iPhone and iPad, only if you accepted the tracking request',
       },
     },
     network: {
@@ -1212,12 +1220,24 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     updated: '2026-12-30',
     notes: [
       {
+        fr: "Vos pas (à partir de la version 3.2). La balade est facultative. Si vous la lancez, Glowmi lit le nombre de pas compté par votre téléphone, pour faire du bien à votre compagnon et vous donner des cadeaux. Le téléphone demande d'abord votre autorisation (« Mouvements et forme » sur iPhone, « Activité physique » à partir d'Android 10). Le jeu lit seulement le total de pas par jour, sur sept jours au plus et jamais avant le jour où vous avez lancé la balade. Il ne lit ni votre position, ni vos trajets, ni les données de l'app Santé ou de Santé Connect.",
+        en: 'Your steps (from version 3.2). The walk is optional. If you start it, Glowmi reads the number of steps counted by your phone, to do your companion good and give you gifts. Your phone asks for your permission first (“Motion & Fitness” on iPhone, “Physical activity” on Android 10 and later). The game only reads the total number of steps per day, over seven days at most and never before the day you started the walk. It does not read your location, your routes, or any data from the Health app or Health Connect.',
+      },
+      {
+        fr: "Vos pas sont traités sur votre téléphone. Leur nombre n'est ni envoyé au studio, ni transmis aux régies publicitaires, ni inclus dans nos statistiques, ni synchronisé avec iCloud. Le jeu enregistre seulement, sur l'appareil, votre progression : la date de début, les paliers atteints, les cadeaux ouverts et le nombre d'objectifs réussis. Comme les autres données du jeu, cette progression peut figurer dans la sauvegarde de votre téléphone. Nos statistiques indiquent que l'écran de la balade a été ouvert, sans vos pas. Les objets gagnés rejoignent vos autres possessions et suivent les mêmes règles qu'elles.",
+        en: 'Your steps are processed on your phone. The step count is not sent to the studio, passed to ad networks, included in our statistics or synced with iCloud. The game only saves your progress on the device: the start date, the milestones reached, the gifts opened and the number of goals met. Like the rest of the game’s data, this progress may be part of your phone’s backup. Our statistics show that the walk screen was opened, without your steps. Items you earn join your other belongings and follow the same rules.',
+      },
+      {
+        fr: "Vous pouvez retirer l'autorisation de compter vos pas à tout moment dans les réglages du téléphone. Glowmi cesse alors de les lire, et le reste du jeu fonctionne normalement.",
+        en: 'You can withdraw permission to count your steps at any time in your phone’s settings. Glowmi then stops reading them, and the rest of the game works as usual.',
+      },
+      {
         fr: "Sur iPhone et iPad, si iCloud est activé, vos pièces, vos possessions (tenues, objets, décors, thèmes) et votre série de fidélité sont synchronisées dans votre espace iCloud privé, géré par Apple et auquel le studio n'a pas accès. Votre compagnon et l'album restent sur l'appareil. Sur Android, le studio ne synchronise rien. Si la sauvegarde du téléphone est activée, le système peut inclure les données du jeu dans votre sauvegarde personnelle, gérée par Google et à laquelle le studio n'a pas accès.",
         en: 'On iPhone and iPad, if iCloud is on, your coins, your belongings (outfits, items, backdrops, themes) and your loyalty streak are synced to your private iCloud storage, managed by Apple and inaccessible to the studio. Your companion and the album stay on the device. On Android, the studio syncs nothing. If your phone’s backup is on, the system may include the game’s data in your personal backup, managed by Google and inaccessible to the studio.',
       },
       {
-        fr: "Glowmi n'affiche aucune bannière. Les vidéos bonus (doubler les gains d'une partie ou d'une quête, bonifier la récompense du jour, renouveler le marché, un coffret offert, un regain d'énergie, quelques pièces manquantes, aider un compagnon qui va mal) ne se lancent que si vous appuyez sur leur bouton, huit par jour au plus en dehors de l'aide au compagnon. Un interstitiel peut s'afficher à la sortie d'un mini-jeu : jamais dans les trente minutes qui suivent le premier lancement, jamais dans la première minute d'une session, au moins trois minutes après une autre annonce et dix fois par jour au plus. Le pack Premium le supprime ; les vidéos bonus restent alors proposées, à votre choix.",
-        en: 'Glowmi shows no banners. Bonus videos (doubling a game’s or a quest’s winnings, boosting the daily reward, refreshing the market, a free gift box, an energy boost, a few missing coins, helping a companion who is unwell) only start if you tap their button, eight a day at most apart from helping your companion. An interstitial may appear when you leave a mini-game: never in the thirty minutes after the first launch, never in the first minute of a session, at least three minutes after another ad and ten times a day at most. The Premium pack removes it; bonus videos remain available, if you choose.',
+        fr: "Glowmi n'affiche aucune bannière. Les vidéos bonus (doubler les gains d'une partie ou d'une quête, bonifier la récompense du jour, renouveler le marché, un coffret offert, un regain d'énergie, quelques pièces manquantes, ouvrir un colis à partir de la version 3.2, aider un compagnon qui va mal) ne se lancent que si vous appuyez sur leur bouton, huit par jour au plus en dehors de l'aide au compagnon. Un interstitiel peut s'afficher à la sortie d'un mini-jeu : jamais dans les trente minutes qui suivent le premier lancement, jamais dans la première minute d'une session, au moins trois minutes après une autre annonce et dix fois par jour au plus. Le pack Premium le supprime ; les vidéos bonus restent alors proposées, à votre choix.",
+        en: 'Glowmi shows no banners. Bonus videos (doubling a game’s or a quest’s winnings, boosting the daily reward, refreshing the market, a free gift box, an energy boost, a few missing coins, opening a parcel from version 3.2, helping a companion who is unwell) only start if you tap their button, eight a day at most apart from helping your companion. An interstitial may appear when you leave a mini-game: never in the thirty minutes after the first launch, never in the first minute of a session, at least three minutes after another ad and ten times a day at most. The Premium pack removes it; bonus videos remain available, if you choose.',
       },
       {
         fr: "Sur iPhone et iPad, un écran d'explication suivi de la demande de suivi (ATT) est présenté au premier lancement, puis l'écran de consentement publicitaire (UMP) là où il est requis. Sur Android, seul l'écran de consentement est présenté. Un refus ne bloque jamais le jeu : les annonces restent proposées, sans personnalisation. Là où le consentement est requis, « Confidentialité des publicités », dans les réglages du jeu, rouvre ce formulaire.",
