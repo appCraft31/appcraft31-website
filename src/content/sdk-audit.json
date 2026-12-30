@@ -300,11 +300,11 @@
     "source": "AppStore/timer_café",
     "hits": {
       "ads": 0,
-      "purchases": 2,
-      "analytics": 0,
-      "network": 0,
+      "purchases": 3,
+      "analytics": 2,
+      "network": 2,
       "accounts": 0,
-      "consent": 0
+      "consent": 1
     }
   },
   "poddroid": {

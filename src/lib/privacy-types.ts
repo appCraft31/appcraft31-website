@@ -164,6 +164,12 @@ export interface PrivacyFacts {
    */
   cloudSync?: boolean;
   /**
+   * Remplace la phrase type d'une app sans publicité, qui affirme qu'aucun
+   * identifiant publicitaire n'est lu : fausse quand un outil de mesure peut lire
+   * l'IDFA après accord ATT (Shizuku, Firebase Analytics).
+   */
+  adsNoneDetail?: Localized;
+  /**
    * Remplace la phrase type sur la désinstallation (rubrique « Vos droits »),
    * quand elle ne vaut pas pour toutes les plateformes : la copie iCloud de
    * `cloudSync` n'existe que sur iOS (Orbis, distribué aussi sur Android).
