@@ -307,7 +307,7 @@ export const APPS: AppData[] = [
       { src: '/assets/talon-screen-victoire.webp', alt: "Une victoire, huit coups sous le par" },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: false },
-    privacyUpdated: '2026-11-29',
+    privacyUpdated: '2026-12-30',
   },
   {
     slug: 'tinta',

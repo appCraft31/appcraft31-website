@@ -52,8 +52,8 @@ export interface AdsFacts {
    * consentement.
    */
   umpReopen?: boolean;
-  /** Un achat retire-t-il la publicité ? Nom du produit, le cas échéant. */
-  removedBy?: string;
+  /** Un achat retire-t-il la publicité ? Nom du produit, le cas échéant, tel que l'app l'affiche. */
+  removedBy?: Localized;
   /**
    * Réseaux tiers dont le SDK est réellement embarqué et servi par la médiation
    * AdMob. Chacun reçoit à ce titre des données de l'appareil : le RGPD impose
