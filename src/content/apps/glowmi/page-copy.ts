@@ -88,7 +88,7 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Pas de compte, pas de bannière',
-      body: 'Glowmi se joue sans compte et hors ligne. Votre compagnon est enregistré sur votre appareil ; sur iPhone et iPad, vos pièces et vos possessions peuvent suivre dans votre espace iCloud privé. Les vidéos bonus ne se lancent que si vous le choisissez ; une publicité peut passer à la sortie d’un mini-jeu, jamais le premier jour, et le pack Premium la supprime. L’application mesure son audience avec Firebase Analytics et reçoit ses rapports de plantage par Crashlytics ; le détail figure dans la politique de confidentialité.',
+      body: 'Glowmi se joue sans compte et hors ligne. Votre compagnon est enregistré sur votre appareil ; sur iPhone et iPad, vos pièces et vos possessions peuvent suivre dans votre espace iCloud privé. Les vidéos bonus ne se lancent que si vous le choisissez ; une publicité peut passer à la sortie d’un mini-jeu, jamais dans les trente minutes qui suivent le premier lancement, et le pack Premium la supprime. L’application mesure son audience avec Firebase Analytics et reçoit ses rapports de plantage par Crashlytics ; le détail figure dans la politique de confidentialité.',
     },
     {
       id: 'faq',
@@ -111,7 +111,7 @@ const fr: AppCopy = {
     {
       question: 'Y a-t-il des publicités dans Glowmi ?',
       answer:
-        'Glowmi n’affiche aucune bannière, et ses vidéos bonus ne se lancent que si vous appuyez sur leur bouton. Seule exception : une publicité plein écran peut passer à la sortie d’un mini-jeu, jamais le premier jour et au plus cinq fois par jour. Le pack Premium la supprime.',
+        'Glowmi n’affiche aucune bannière, et ses vidéos bonus ne se lancent que si vous appuyez sur leur bouton. Seule exception : une publicité plein écran peut passer à la sortie d’un mini-jeu, jamais dans les trente minutes qui suivent le premier lancement et au plus dix fois par jour. Le pack Premium la supprime.',
     },
     {
       question: 'Mon Glowmi peut-il mourir si je ne m’en occupe pas ?',
@@ -220,7 +220,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'No account, no banners',
-      body: 'Glowmi works without an account and offline. Your companion is saved on your device; on iPhone and iPad, your coins and belongings can follow you through your private iCloud storage. Bonus videos only play if you choose to watch them; an ad may appear when you leave a mini-game, never on the first day, and the Premium pack removes it. The app measures its audience with Firebase Analytics and receives crash reports through Crashlytics; the details are in the privacy policy.',
+      body: 'Glowmi works without an account and offline. Your companion is saved on your device; on iPhone and iPad, your coins and belongings can follow you through your private iCloud storage. Bonus videos only play if you choose to watch them; an ad may appear when you leave a mini-game, never in the thirty minutes after the first launch, and the Premium pack removes it. The app measures its audience with Firebase Analytics and receives crash reports through Crashlytics; the details are in the privacy policy.',
     },
     {
       id: 'faq',
@@ -243,7 +243,7 @@ const en: AppCopy = {
     {
       question: 'Are there ads in Glowmi?',
       answer:
-        'Glowmi shows no banner ads, and its bonus videos only play when you tap their button. The one exception: a full-screen ad may appear when you leave a mini-game, never on the first day and at most five times a day. The Premium pack removes it.',
+        'Glowmi shows no banner ads, and its bonus videos only play when you tap their button. The one exception: a full-screen ad may appear when you leave a mini-game, never in the thirty minutes after the first launch and at most ten times a day. The Premium pack removes it.',
     },
     {
       question: 'Can my Glowmi die if I don’t look after it?',

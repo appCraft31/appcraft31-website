@@ -1091,6 +1091,10 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
   },
 
+  // Publicité et sauvegarde Android relues le 30 décembre 2026 dans la 3.1.3
+  // (dépôt glowmi-unity, commit 8bcf9bf) : règles assouplies depuis la 3.1.1.
+  // Pas d'`allowBackup` dans le manifeste Android fusionné : sauvegarde
+  // système active par défaut.
   // Glowmi 3.1.0 (iOS, 20 novembre 2026) et Android 3.1.0 (11) — relu le
   // 29 novembre 2026. Depuis la 3.0, le jeu est le projet Unity de
   // ~/StudioProjects/Multistore/Glowmi/unity (branche chore/integration-3.1.0),
@@ -1099,9 +1103,9 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // 3.1.0 ; `UnityHost/AppDelegate.swift`) ; l'app SwiftUI 2.x n'est plus
   // celle qui est en ligne. Fichiers qui le prouvent, dans Assets/Glowmi :
   // `Scripts/App/Platform/Ads.cs` (AdMob 11.6 : vidéos récompensées derrière
-  // un bouton, 4 par jour hors « il va mal », et un interstitiel à la sortie
-  // d'un mini-jeu — jamais le premier jour ni dans les 3 premières minutes,
-  // 4 min d'écart, 5 par jour, aucun avec le pack Premium ; UMP avant le SDK ;
+  // un bouton, 8 par jour hors « il va mal », et un interstitiel à la sortie
+  // d'un mini-jeu — jamais dans les 30 min qui suivent le premier lancement ni
+  // dans la première minute d'une session, 3 min d'écart, 10 par jour, aucun avec le pack Premium ; UMP avant le SDK ;
   // `ShowPrivacyOptionsForm` derrière « Confidentialité des publicités » de
   // `Screens/SettingsSheet.cs`, d'où `umpReopen` par défaut ; aucun
   // `RequestConfiguration`, d'où `familyContent: false`) ;
@@ -1205,15 +1209,15 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     },
     cloudSync: true,
     forChildren: false,
-    updated: '2026-11-29',
+    updated: '2026-12-30',
     notes: [
       {
-        fr: "Sur iPhone et iPad, si iCloud est activé, vos pièces, vos possessions (tenues, objets, décors, thèmes) et votre série de fidélité sont synchronisées dans votre espace iCloud privé, géré par Apple et auquel le studio n'a pas accès. Votre compagnon et l'album restent sur l'appareil. Sur Android, tout reste sur l'appareil.",
-        en: 'On iPhone and iPad, if iCloud is on, your coins, your belongings (outfits, items, backdrops, themes) and your loyalty streak are synced to your private iCloud storage, managed by Apple and inaccessible to the studio. Your companion and the album stay on the device. On Android, everything stays on the device.',
+        fr: "Sur iPhone et iPad, si iCloud est activé, vos pièces, vos possessions (tenues, objets, décors, thèmes) et votre série de fidélité sont synchronisées dans votre espace iCloud privé, géré par Apple et auquel le studio n'a pas accès. Votre compagnon et l'album restent sur l'appareil. Sur Android, le studio ne synchronise rien. Si la sauvegarde du téléphone est activée, le système peut inclure les données du jeu dans votre sauvegarde personnelle, gérée par Google et à laquelle le studio n'a pas accès.",
+        en: 'On iPhone and iPad, if iCloud is on, your coins, your belongings (outfits, items, backdrops, themes) and your loyalty streak are synced to your private iCloud storage, managed by Apple and inaccessible to the studio. Your companion and the album stay on the device. On Android, the studio syncs nothing. If your phone’s backup is on, the system may include the game’s data in your personal backup, managed by Google and inaccessible to the studio.',
       },
       {
-        fr: "Glowmi n'affiche aucune bannière. Les vidéos bonus (doubler les gains d'une partie, bonifier la récompense du jour, renouveler le marché, un coffret offert, aider un compagnon qui va mal) ne se lancent que si vous appuyez sur leur bouton, quatre par jour au plus en dehors de l'aide au compagnon. Un interstitiel peut s'afficher à la sortie d'un mini-jeu : jamais le premier jour, jamais dans les trois premières minutes d'une session, au moins quatre minutes après une autre annonce et cinq fois par jour au plus. Le pack Premium le supprime ; les vidéos bonus restent alors proposées, à votre choix.",
-        en: 'Glowmi shows no banners. Bonus videos (doubling a game’s winnings, boosting the daily reward, refreshing the market, a free gift box, helping a companion who is unwell) only start if you tap their button, four a day at most apart from helping your companion. An interstitial may appear when you leave a mini-game: never on the first day, never in the first three minutes of a session, at least four minutes after another ad and five times a day at most. The Premium pack removes it; bonus videos remain available, if you choose.',
+        fr: "Glowmi n'affiche aucune bannière. Les vidéos bonus (doubler les gains d'une partie ou d'une quête, bonifier la récompense du jour, renouveler le marché, un coffret offert, un regain d'énergie, quelques pièces manquantes, aider un compagnon qui va mal) ne se lancent que si vous appuyez sur leur bouton, huit par jour au plus en dehors de l'aide au compagnon. Un interstitiel peut s'afficher à la sortie d'un mini-jeu : jamais dans les trente minutes qui suivent le premier lancement, jamais dans la première minute d'une session, au moins trois minutes après une autre annonce et dix fois par jour au plus. Le pack Premium le supprime ; les vidéos bonus restent alors proposées, à votre choix.",
+        en: 'Glowmi shows no banners. Bonus videos (doubling a game’s or a quest’s winnings, boosting the daily reward, refreshing the market, a free gift box, an energy boost, a few missing coins, helping a companion who is unwell) only start if you tap their button, eight a day at most apart from helping your companion. An interstitial may appear when you leave a mini-game: never in the thirty minutes after the first launch, never in the first minute of a session, at least three minutes after another ad and ten times a day at most. The Premium pack removes it; bonus videos remain available, if you choose.',
       },
       {
         fr: "Sur iPhone et iPad, un écran d'explication suivi de la demande de suivi (ATT) est présenté au premier lancement, puis l'écran de consentement publicitaire (UMP) là où il est requis. Sur Android, seul l'écran de consentement est présenté. Un refus ne bloque jamais le jeu : les annonces restent proposées, sans personnalisation. Là où le consentement est requis, « Confidentialité des publicités », dans les réglages du jeu, rouvre ce formulaire.",
