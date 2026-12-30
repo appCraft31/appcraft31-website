@@ -113,7 +113,7 @@ export function privacySections(
       // juridique — d'où le cas contraire, à renseigner app par app.
       body.push(facts.ads.umpReopen === false ? s.adsUmpNoReopen : s.adsUmpReopen);
     }
-    if (facts.ads.removedBy) body.push(s.adsRemovedBy(facts.ads.removedBy));
+    if (facts.ads.removedBy) body.push(s.adsRemovedBy(loc(lang, facts.ads.removedBy)));
     body.push(...(facts.ads.notes ?? []).map((n) => loc(lang, n)));
 
     sections.push({ id: 'publicite', title: s.adsTitle, body });

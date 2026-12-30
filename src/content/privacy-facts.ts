@@ -3128,70 +3128,278 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
   },
 
-  // 9 décembre 2026 : médiation AdMob → Liftoff Monetize (SDK VungleAds) ajoutée
-  // puis, le même jour, Unity Ads (Unity Technologies), décrit dans la même note.
-  // à l'app. Décrite dans `ads.notes`, comme pour Binero ou Zellige, et non dans
-  // `mediation` : le relais du consentement n'a pas été vérifié dans le code.
+  // Relu le 30 décembre 2026 sur la 2.2.0 (~/StudioProjects/Multistore/Talon,
+  // branche `feat/paquets-de-cartes`, ab92b70, build 2026123003).
+  // `AdMobAds.cs` : ATT, puis UMP seulement si le suivi est autorisé (sur iOS),
+  // interstitiel et vidéo récompensée, aucune bannière, aucune restriction de
+  // contenu dans le code (`familyContent: false`). « Confidentialité des
+  // publicités » rouvre le formulaire là où UMP l'exige (`SettingsPage.cs`).
+  // Vidéo récompensée = indice (`GamePage.ShowHint`) ou jetons
+  // (`CollectionPage.Bonus`), après un écran d'accord.
+  // Unity Ads et Liftoff Monetize (médiation AdMob) sont décrits dans `ads.notes`,
+  // comme pour Binero ou Zellige, et non dans `mediation` : le relais du
+  // consentement n'a pas été vérifié.
+  // `UnityIapStore.cs`, `Collection.Packs` : `noads` et trois lots de jetons.
+  // `FirebaseAnalyticsService.cs` : interrupteur des réglages, collecte en build
+  // de production seulement ; pas de Crashlytics. Pas « anonyme » : permission
+  // AD_ID dans le manifeste, GoogleAppMeasurementIdentitySupport lié sur iOS.
+  // `submitAnalytics: 1` : informations techniques du moteur Unity.
+  // `CloudSave.Export` : champs de la sauvegarde en ligne ; `TalonNative.mm`
+  // (iCloud clé-valeur), `TalonCloud.java` (Block Store, copie en ligne).
+  // `allowBackup` absent du manifeste fusionné, donc sauvegarde Android active.
   talon: {
     platforms: ['iOS', 'Android'],
-    localData: ['parties en cours', 'statistiques', 'donne du jour', 'réglages (dont les rappels)'],
-    // Pas d'`adFunded()` ici : l'aide déclare les trois formats, or Talon
-    // n'affiche aucune bannière — c'est une promesse tenue par le code
-    // (`lib/services/ads_service.dart`), pas une intention.
-    // Relu le 29 novembre 2026 sur la 2.0.1 Unity en ligne (~/StudioProjects/
-    // Multistore/Talon, `origin/release/play-2.0.0-prod`, dbe59be, build
-    // 2026111701) : la 2.0.1 ne change que la péremption des annonces
-    // préchargées (`AdFreshness.cs`, `InterstitialFlow.cs`). `AdMobAds.cs` :
-    // ATT puis UMP, interstitiel et vidéo récompensée, aucun appel à
-    // `ShowPrivacyOptionsForm` (la rubrique « Confidentialité » des réglages
-    // n'a que l'interrupteur de mesure, `SettingsPage.cs`) : `umpReopen: false`,
-    // que la politique du 13 novembre omettait. Vidéo récompensée = indice
-    // (`GamePage.ShowHint`), après un écran d'accord. `UnityIapStore.cs` :
-    // `com.appcraft31.talon.noads`. `FirebaseAnalyticsService.cs` : interrupteur
-    // des réglages, collecte seulement en build de production ; pas de
-    // Crashlytics (`Packages/manifest.json`).
+    cloudSync: true,
+    localData: [
+      {
+        fr: 'partie en cours, statistiques et donne du jour',
+        en: 'game in progress, statistics and daily deal',
+        ja: '進行中のゲーム、統計、デイリーの配り',
+        ko: '진행 중인 게임, 통계, 오늘의 딜',
+        es: 'partida en curso, estadísticas y reparto del día',
+        de: 'laufende Partie, Statistik und tägliches Spiel',
+      },
+      {
+        fr: 'jetons, paquets de cartes débloqués et identifiants des derniers achats de jetons',
+        en: 'tokens, unlocked card decks and identifiers of the latest token purchases',
+        ja: 'コイン、解放したデッキ、直近のコイン購入の取引 ID',
+        ko: '코인, 잠금 해제한 덱, 최근 코인 구매의 거래 ID',
+        es: 'fichas, barajas desbloqueadas e identificadores de las últimas compras de fichas',
+        de: 'Chips, freigeschaltete Decks und Kennungen der letzten Chip-Käufe',
+      },
+      {
+        fr: 'réglages (dont les rappels) et retrait de la publicité',
+        en: 'settings (including reminders) and ad removal',
+        ja: '設定（リマインダーを含む）と広告非表示の状態',
+        ko: '설정(알림 포함)과 광고 제거 여부',
+        es: 'ajustes (incluidos los recordatorios) y retirada de la publicidad',
+        de: 'Einstellungen (einschließlich Erinnerungen) und Werbefreiheit',
+      },
+      {
+        fr: "un identifiant d'installation tiré au sort et une empreinte de l'identifiant de l'appareil, qui sert à reconnaître un changement d'appareil",
+        en: 'a random installation identifier and a hash of the device identifier, used to detect a change of device',
+        ja: 'ランダムに生成されたインストール ID と、端末の変更を検出するための端末識別子のハッシュ値',
+        ko: '무작위로 만든 설치 ID와 기기 변경을 알아내기 위한 기기 식별자의 해시값',
+        es: 'un identificador de instalación aleatorio y una huella (hash) del identificador del dispositivo, que sirve para detectar un cambio de dispositivo',
+        de: 'eine zufällige Installationskennung und ein Hashwert der Gerätekennung, um einen Gerätewechsel zu erkennen',
+      },
+    ],
     ads: {
       network: 'Google AdMob',
       formats: ['interstitial', 'rewarded'],
       ump: true,
       att: true,
-      umpReopen: false,
-      removedBy: 'Sans publicité',
+      attDetail: {
+        fr: "Sur iOS, le système vous demande au premier lancement si vous autorisez le suivi de votre activité. Si vous refusez, aucun identifiant publicitaire (IDFA) n'est partagé, les annonces ne sont pas personnalisées et l'écran de consentement décrit ci-dessous ne s'affiche pas.",
+        en: 'On iOS, the system asks at first launch whether you allow tracking of your activity. If you decline, no advertising identifier (IDFA) is shared, ads are not personalised and the consent screen described below is not shown.',
+        ja: 'iOS では、初回起動時にアクティビティのトラッキングを許可するかどうかをシステムが確認します。許可しない場合、広告識別子（IDFA）は共有されず、広告はパーソナライズされず、以下の同意画面も表示されません。',
+        ko: 'iOS에서는 첫 실행 때 활동 추적을 허용할지 시스템이 묻습니다. 거부하시면 광고 식별자(IDFA)는 공유되지 않고 광고도 맞춤 설정되지 않으며, 아래에 설명한 동의 화면도 표시되지 않습니다.',
+        es: 'En iOS, el sistema te pregunta en el primer arranque si autorizas el seguimiento de tu actividad. Si lo rechazas, no se comparte ningún identificador publicitario (IDFA), los anuncios no se personalizan y no se muestra la pantalla de consentimiento descrita a continuación.',
+        de: 'Unter iOS fragt das System beim ersten Start, ob Sie die Verfolgung Ihrer Aktivität erlauben. Lehnen Sie ab, wird keine Werbekennung (IDFA) weitergegeben, die Anzeigen werden nicht personalisiert und der unten beschriebene Einwilligungsdialog erscheint nicht.',
+      },
+      umpReopen: true,
+      familyContent: false,
+      removedBy: {
+        fr: 'Sans publicité',
+        en: 'Ad-free',
+        ja: '広告非表示',
+        ko: '광고 제거',
+        es: 'Sin anuncios',
+        de: 'Werbefrei',
+      },
       notes: [
+        {
+          fr: "L'entrée « Confidentialité des publicités » des réglages rouvre l'écran de consentement. Elle apparaît là où Google exige qu'un tel accès soit proposé.",
+          en: 'The “Ad privacy” entry in the settings reopens the consent screen. It appears where Google requires that such access be offered.',
+          ja: '設定の「広告のプライバシー設定」から同意画面を開き直せます。この項目は、Google がその提供を義務づけている場合に表示されます。',
+          ko: '설정의 ‘광고 개인정보 설정’에서 동의 화면을 다시 열 수 있습니다. 이 항목은 Google이 제공을 요구하는 경우에 표시됩니다.',
+          es: 'La entrada «Privacidad de los anuncios» de los ajustes vuelve a abrir la pantalla de consentimiento. Aparece allí donde Google exige que se ofrezca ese acceso.',
+          de: 'Der Eintrag „Datenschutz bei Werbung“ in den Einstellungen öffnet den Einwilligungsdialog erneut. Er erscheint dort, wo Google einen solchen Zugang verlangt.',
+        },
         {
           fr: "Le jeu intègre aussi, par la médiation AdMob, les SDK Unity Ads (Unity Technologies) et Liftoff Monetize (Vungle). Pour les enchères et les annonces qu'ils diffusent, ils peuvent traiter l'adresse IP, des informations sur l'appareil, des identifiants publicitaires ou liés à l'application et les interactions avec les annonces. Leurs politiques, où vous pouvez aussi exercer vos droits : https://unity.com/legal/game-player-and-app-user-privacy-policy et https://liftoff.ai/privacy-policy/",
           en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. For auctions and the ads they serve, they may process IP address, device information, advertising or app-related identifiers and interactions with ads. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
+          ja: 'AdMob メディエーションを通じて、Unity Ads（Unity Technologies）と Liftoff Monetize（Vungle）の SDK も組み込まれています。これらはオークションと配信する広告のために、IP アドレス、端末に関する情報、広告識別子やアプリに関連する識別子、広告とのやり取りを処理することがあります。各社のポリシー（権利の行使もこちらから可能です）：https://unity.com/legal/game-player-and-app-user-privacy-policy および https://liftoff.ai/privacy-policy/',
+          ko: 'AdMob 미디에이션을 통해 Unity Ads(Unity Technologies)와 Liftoff Monetize(Vungle) SDK도 포함되어 있습니다. 이들은 입찰과 게재하는 광고를 위해 IP 주소, 기기 정보, 광고 식별자나 앱 관련 식별자, 광고와의 상호작용을 처리할 수 있습니다. 각 사의 정책(권리 행사도 가능): https://unity.com/legal/game-player-and-app-user-privacy-policy 및 https://liftoff.ai/privacy-policy/',
+          es: 'El juego también integra, mediante la mediación de AdMob, los SDK de Unity Ads (Unity Technologies) y Liftoff Monetize (Vungle). Para las subastas y los anuncios que muestran, pueden tratar la dirección IP, información sobre el dispositivo, identificadores publicitarios o vinculados a la aplicación y las interacciones con los anuncios. Sus políticas, donde también puedes ejercer tus derechos: https://unity.com/legal/game-player-and-app-user-privacy-policy y https://liftoff.ai/privacy-policy/',
+          de: 'Das Spiel enthält über die AdMob-Vermittlung außerdem die SDKs von Unity Ads (Unity Technologies) und Liftoff Monetize (Vungle). Für die Auktionen und die von ihnen ausgelieferten Anzeigen können sie die IP-Adresse, Informationen über das Gerät, Werbe- oder App-bezogene Kennungen und Interaktionen mit Anzeigen verarbeiten. Ihre Richtlinien, bei denen Sie auch Ihre Rechte ausüben können: https://unity.com/legal/game-player-and-app-user-privacy-policy und https://liftoff.ai/privacy-policy/',
         },
       ],
     },
     purchases: [
-      { kind: 'non-consumable', what: 'le retrait de la publicité', productId: 'com.appcraft31.talon.noads' },
+      {
+        kind: 'non-consumable',
+        what: {
+          fr: 'le retrait de la publicité',
+          en: 'ad removal',
+          ja: '広告の非表示',
+          ko: '광고 제거',
+          es: 'la retirada de la publicidad',
+          de: 'das Entfernen der Werbung',
+        },
+        productId: 'com.appcraft31.talon.noads',
+      },
+      {
+        // Et `.tokens1500`, `.tokens5000`.
+        kind: 'consumable',
+        what: {
+          fr: 'des lots de 500, 1 500 ou 5 000 jetons, qui débloquent des paquets de cartes illustrés',
+          en: 'packs of 500, 1,500 or 5,000 tokens, which unlock illustrated card decks',
+          ja: 'イラスト入りデッキを解放できるコインのセット（500・1,500・5,000 枚）',
+          ko: '일러스트 덱을 잠금 해제하는 코인 묶음(500개, 1,500개, 5,000개)',
+          es: 'lotes de 500, 1500 o 5000 fichas, que desbloquean barajas ilustradas',
+          de: 'Pakete mit 500, 1.500 oder 5.000 Chips, mit denen sich illustrierte Decks freischalten lassen',
+        },
+        productId: 'com.appcraft31.talon.tokens500',
+      },
     ],
-    // `analytics` et `network` étaient à `null` : la politique affirmait donc
-    // que l'application n'embarquait aucune mesure d'audience et ne se
-    // connectait à rien. C'était faux avant même la publicité — `pubspec.yaml`
-    // dépend de `firebase_analytics` depuis la première version, et
-    // `docs/store-checklist.md` la déclarait bien aux deux stores. Corrigé le
-    // 17 août 2026.
     analytics: {
-      vendors: ['Firebase Analytics (statistiques d’usage anonymes)'],
+      vendors: ['Firebase Analytics'],
       optOut: true,
+      anonymous: false,
+      purpose: {
+        fr: "comprendre comment le jeu est utilisé et l'améliorer : écrans vus, parties commencées, gagnées ou abandonnées (jeu, difficulté, coups, durée, écart au par), réglages modifiés, paquets débloqués, résultats partagés et autres jeux du studio ouverts, avec des informations techniques sur l'appareil. Ces statistiques sont liées à un identifiant propre à l'installation et, si votre appareil l'autorise, à son identifiant publicitaire ; elles ne contiennent ni votre nom ni votre adresse e-mail",
+        en: 'understand how the game is used and improve it: screens viewed, games started, won or abandoned (game, difficulty, moves, duration, distance to par), settings changed, decks unlocked, results shared and other studio games opened, along with technical information about the device. These statistics are linked to an installation identifier and, if your device allows it, to its advertising identifier; they contain neither your name nor your email address',
+        ja: 'ゲームの使われ方を把握して改善する（送信内容：表示した画面、開始・勝利・中断したゲームとその種類・難易度・手数・時間・パーとの差、変更した設定、解放したデッキ、結果の共有、開いた当スタジオの他のゲーム、端末の技術情報。これらはインストールごとの識別子と、端末が許可している場合は広告識別子に紐づきますが、氏名やメールアドレスは含みません）',
+        ko: '게임이 어떻게 쓰이는지 파악하고 개선하기(전송 항목: 본 화면, 시작·승리·중단한 게임과 그 종류·난이도·이동 수·시간·파와의 차이, 변경한 설정, 잠금 해제한 덱, 결과 공유, 실행한 스튜디오의 다른 게임, 기기의 기술 정보. 이 통계는 설치별 식별자와, 기기가 허용하는 경우 광고 식별자에 연결되지만 이름이나 이메일 주소는 포함하지 않습니다)',
+        es: 'entender cómo se usa el juego y mejorarlo: pantallas vistas, partidas empezadas, ganadas o abandonadas (juego, dificultad, movimientos, duración, diferencia con el par), ajustes modificados, barajas desbloqueadas, resultados compartidos y otros juegos del estudio abiertos, junto con información técnica del dispositivo. Estas estadísticas están vinculadas a un identificador de instalación y, si tu dispositivo lo permite, a su identificador publicitario; no contienen ni tu nombre ni tu correo electrónico',
+        de: 'zu verstehen, wie das Spiel genutzt wird, und es zu verbessern: angesehene Bildschirme, begonnene, gewonnene oder abgebrochene Partien (Spiel, Schwierigkeit, Züge, Dauer, Abstand zum Par), geänderte Einstellungen, freigeschaltete Decks, geteilte Ergebnisse und geöffnete andere Spiele des Studios, dazu technische Informationen über das Gerät. Diese Statistiken sind mit einer Installationskennung und, sofern Ihr Gerät es erlaubt, mit dessen Werbekennung verknüpft; sie enthalten weder Ihren Namen noch Ihre E-Mail-Adresse',
+      },
     },
     network: {
-      purpose:
-        'afficher les annonces publicitaires, recueillir le consentement correspondant et envoyer les statistiques d’usage anonymes',
+      purpose: {
+        fr: "afficher les annonces et l'écran de consentement, envoyer les statistiques d'usage, traiter les achats, sauvegarder votre progression en ligne (iCloud ou Google) et transmettre les éventuelles informations techniques du moteur Unity",
+        en: 'showing ads and the consent screen, sending usage statistics, processing purchases, saving your progress online (iCloud or Google) and sending any technical information from the Unity engine',
+        ja: '広告と同意画面の表示、利用統計の送信、購入の処理、進行状況のオンライン保存（iCloud または Google）、Unity エンジンによる技術情報の送信の',
+        ko: '광고와 동의 화면 표시, 이용 통계 전송, 구매 처리, 진행 상황의 온라인 저장(iCloud 또는 Google), Unity 엔진의 기술 정보 전송을',
+        es: 'mostrar los anuncios y la pantalla de consentimiento, enviar las estadísticas de uso, tramitar las compras, guardar tu progreso en línea (iCloud o Google) y transmitir la posible información técnica del motor Unity',
+        de: 'Anzeigen und den Einwilligungsdialog zu laden, Nutzungsstatistiken zu senden, Käufe abzuwickeln, Ihren Fortschritt online zu sichern (iCloud oder Google) und gegebenenfalls technische Informationen der Unity-Engine zu übermitteln',
+      },
     },
     accounts: null,
+    extraSections: [
+      {
+        id: 'sauvegarde',
+        title: {
+          fr: 'Sauvegarde en ligne',
+          en: 'Online backup',
+          ja: 'オンラインバックアップ',
+          ko: '온라인 백업',
+          es: 'Copia de seguridad en línea',
+          de: 'Online-Sicherung',
+        },
+        body: [
+          {
+            fr: "À partir de la version 2.2, Talon garde en ligne une copie de votre progression, pour vous la rendre après une réinstallation ou sur un nouvel appareil. Elle est rattachée au compte iCloud ou Google de votre appareil, sans compte Talon ni écran de connexion, et conservée par Apple ou Google. AppCraft31 ne la reçoit pas et n'y a pas accès.",
+            en: 'From version 2.2, Talon keeps a copy of your progress online, to give it back to you after a reinstall or on a new device. It is attached to your device’s iCloud or Google account, with no Talon account or sign-in screen, and is held by Apple or Google. AppCraft31 does not receive it and has no access to it.',
+            ja: 'バージョン 2.2 以降、Talon は進行状況のコピーをオンラインに保存し、再インストール後や新しい端末で復元できるようにします。コピーは端末の iCloud または Google アカウントに紐づき、Talon 独自のアカウントやログイン画面はありません。保管するのは Apple または Google であり、AppCraft31 がコピーを受け取ることも、閲覧することもできません。',
+            ko: '버전 2.2부터 Talon은 진행 상황의 사본을 온라인에 저장해, 다시 설치하거나 새 기기로 바꿨을 때 되돌려 드립니다. 사본은 기기의 iCloud 또는 Google 계정에 연결되며, 별도의 Talon 계정이나 로그인 화면은 없습니다. 보관은 Apple 또는 Google이 하며, AppCraft31은 사본을 받지 않고 접근할 수도 없습니다.',
+            es: 'A partir de la versión 2.2, Talon guarda en línea una copia de tu progreso para devolvértelo tras una reinstalación o en un dispositivo nuevo. Está vinculada a la cuenta de iCloud o de Google de tu dispositivo, sin cuenta de Talon ni pantalla de inicio de sesión, y la conservan Apple o Google. AppCraft31 no la recibe ni tiene acceso a ella.',
+            de: 'Ab Version 2.2 bewahrt Talon eine Kopie Ihres Fortschritts online auf, um ihn nach einer Neuinstallation oder auf einem neuen Gerät wiederherzustellen. Sie ist mit dem iCloud- oder Google-Konto Ihres Geräts verknüpft, ohne Talon-Konto und ohne Anmeldebildschirm, und liegt bei Apple oder Google. AppCraft31 erhält sie nicht und hat keinen Zugriff darauf.',
+          },
+          {
+            fr: "Sur iPhone et iPad, elle passe par iCloud et se partage entre vos appareils reliés au même compte. Sur Android, elle passe par Google Block Store et suit la sauvegarde Google de l'appareil. Si la sauvegarde générale de l'appareil (iCloud ou Google) est activée, elle peut aussi copier l'ensemble des données locales du jeu.",
+            en: 'On iPhone and iPad, it goes through iCloud and is shared between your devices on the same account. On Android, it goes through Google Block Store and follows the device’s Google backup. If the device’s general backup (iCloud or Google) is on, it may also copy all of the game’s local data.',
+            ja: 'iPhone と iPad では iCloud を使用し、同じアカウントの端末間で共有されます。Android では Google Block Store を使用し、端末の Google バックアップの設定に従います。端末全体のバックアップ（iCloud または Google）が有効な場合、ゲームの端末内データ全体もコピーされることがあります。',
+            ko: 'iPhone과 iPad에서는 iCloud를 사용하며 같은 계정의 기기끼리 공유됩니다. Android에서는 Google Block Store를 사용하며 기기의 Google 백업 설정을 따릅니다. 기기 전체 백업(iCloud 또는 Google)이 켜져 있으면 게임의 기기 내 데이터 전체도 복사될 수 있습니다.',
+            es: 'En iPhone y iPad pasa por iCloud y se comparte entre tus dispositivos con la misma cuenta. En Android pasa por Google Block Store y sigue la copia de seguridad de Google del dispositivo. Si la copia de seguridad general del dispositivo (iCloud o Google) está activada, también puede copiar todos los datos locales del juego.',
+            de: 'Auf iPhone und iPad läuft sie über iCloud und wird zwischen Ihren Geräten mit demselben Konto geteilt. Unter Android läuft sie über Google Block Store und richtet sich nach der Google-Sicherung des Geräts. Ist die allgemeine Gerätesicherung (iCloud oder Google) aktiviert, kann sie auch alle lokalen Daten des Spiels kopieren.',
+          },
+          {
+            fr: "L'achat « Sans publicité » n'y figure pas : l'App Store ou Google Play le restaure. La copie contient :",
+            en: 'The “Ad-free” purchase is not part of it: the App Store or Google Play restores it. The copy contains:',
+            ja: '「広告非表示」の購入は含まれません（App Store または Google Play が復元します）。コピーの内容は次のとおりです。',
+            ko: '‘광고 제거’ 구매는 포함되지 않으며, App Store 또는 Google Play가 복원합니다. 사본에 담기는 내용은 다음과 같습니다.',
+            es: 'La compra «Sin anuncios» no forma parte de ella: la restaura la App Store o Google Play. La copia contiene:',
+            de: 'Der Kauf „Werbefrei“ ist nicht enthalten: Ihn stellt der App Store oder Google Play wieder her. Die Kopie enthält:',
+          },
+        ],
+        items: [
+          {
+            fr: 'les jetons gagnés et dépensés, les paquets débloqués et le paquet ou thème utilisé',
+            en: 'tokens earned and spent, unlocked decks and the deck or theme in use',
+            ja: '獲得・使用したコイン、解放したデッキ、使用中のデッキまたはテーマ',
+            ko: '얻고 쓴 코인, 잠금 해제한 덱, 사용 중인 덱 또는 테마',
+            es: 'las fichas ganadas y gastadas, las barajas desbloqueadas y la baraja o el tema en uso',
+            de: 'verdiente und ausgegebene Chips, freigeschaltete Decks und das verwendete Deck oder Design',
+          },
+          {
+            fr: 'les identifiants des derniers achats de jetons déjà crédités (50 au plus), pour ne pas les créditer deux fois',
+            en: 'the identifiers of the latest token purchases already credited (50 at most), so they are not credited twice',
+            ja: '反映済みの直近のコイン購入の取引 ID（最大 50 件、二重に反映しないため）',
+            ko: '이미 지급된 최근 코인 구매의 거래 ID(최대 50개, 중복 지급을 막기 위함)',
+            es: 'los identificadores de las últimas compras de fichas ya abonadas (50 como máximo), para no abonarlas dos veces',
+            de: 'die Kennungen der letzten bereits gutgeschriebenen Chip-Käufe (höchstens 50), damit sie nicht doppelt gutgeschrieben werden',
+          },
+          {
+            fr: 'les statistiques : parties, victoires, séries, records et résultats récents',
+            en: 'statistics: games, wins, streaks, records and recent results',
+            ja: '統計：プレイ数、勝利数、連勝、記録、最近の結果',
+            ko: '통계: 게임 수, 승리, 연승, 기록, 최근 결과',
+            es: 'las estadísticas: partidas, victorias, rachas, récords y resultados recientes',
+            de: 'die Statistik: Partien, Siege, Serien, Rekorde und letzte Ergebnisse',
+          },
+          {
+            fr: 'la donne du jour : dernier résultat, jours gagnés, récompenses et bonus déjà reçus',
+            en: 'the daily deal: latest result, days won, rewards and bonuses already received',
+            ja: 'デイリーの配り：直近の結果、勝利した日、受け取り済みの報酬とボーナス',
+            ko: '오늘의 딜: 최근 결과, 승리한 날짜, 이미 받은 보상과 보너스',
+            es: 'el reparto del día: último resultado, días ganados, recompensas y bonos ya recibidos',
+            de: 'das tägliche Spiel: letztes Ergebnis, gewonnene Tage, bereits erhaltene Belohnungen und Boni',
+          },
+          {
+            fr: "un identifiant tiré au sort pour chaque installation, la date de la sauvegarde, les guides terminés et le nombre de remises à zéro des statistiques",
+            en: 'a random identifier for each installation, the date of the backup, completed guides and the number of statistics resets',
+            ja: 'インストールごとのランダムな識別子、バックアップの日時、完了したガイド、統計をリセットした回数',
+            ko: '설치마다 무작위로 만든 식별자, 백업 날짜, 완료한 가이드, 통계 초기화 횟수',
+            es: 'un identificador aleatorio para cada instalación, la fecha de la copia, las guías terminadas y el número de veces que se han restablecido las estadísticas',
+            de: 'eine zufällige Kennung je Installation, das Datum der Sicherung, abgeschlossene Anleitungen und die Anzahl der Statistik-Zurücksetzungen',
+          },
+        ],
+      },
+    ],
+    rightsUninstallDetail: {
+      fr: "Désinstaller l'application efface les données enregistrées sur l'appareil, mais pas leur sauvegarde en ligne, faite pour vous les rendre. Le jeu n'a pas d'interrupteur pour cette sauvegarde : elle se gère dans les réglages de l'appareil. Sur iPhone et iPad, les réglages iCloud (votre nom, puis iCloud) permettent de choisir les apps qui utilisent iCloud et de gérer les données qui y sont stockées. Sur Android, elle dépend de la sauvegarde Google (Paramètres, Google, Sauvegarde) : Google indique que la désactiver efface les données déjà sauvegardées, pour toutes vos applications.",
+      en: 'Uninstalling the app erases the data stored on the device, but not its online backup, which exists to give it back to you. The game has no switch for this backup: it is managed in the device settings. On iPhone and iPad, the iCloud settings (your name, then iCloud) let you choose which apps use iCloud and manage the data stored there. On Android, it depends on Google backup (Settings, Google, Backup): Google states that turning it off erases the data already backed up, for all your apps.',
+      ja: 'アプリを削除すると端末に保存されたデータは消えますが、復元のためのオンラインバックアップは消えません。ゲーム内にこのバックアップを切り替える項目はなく、端末の設定で管理します。iPhone と iPad では、iCloud の設定（自分の名前 →「iCloud」）で、iCloud を使用するアプリの選択と保存データの管理ができます。Android では Google のバックアップ（設定 →「Google」→「バックアップ」）に従います。Google の説明によると、これをオフにすると、すべてのアプリのバックアップ済みデータが消去されます。',
+      ko: '앱을 삭제하면 기기에 저장된 데이터는 지워지지만, 복원을 위한 온라인 백업은 지워지지 않습니다. 게임 안에는 이 백업을 끄는 스위치가 없으며 기기 설정에서 관리합니다. iPhone과 iPad에서는 iCloud 설정(사용자 이름 > iCloud)에서 iCloud를 사용할 앱을 고르고 저장된 데이터를 관리할 수 있습니다. Android에서는 Google 백업(설정 > Google > 백업)을 따르며, Google의 안내에 따르면 백업을 끄면 모든 앱의 백업된 데이터가 지워집니다.',
+      es: 'Desinstalar la aplicación borra los datos guardados en el dispositivo, pero no su copia en línea, pensada para devolvértelos. El juego no tiene un interruptor para esta copia: se gestiona en los ajustes del dispositivo. En iPhone y iPad, los ajustes de iCloud (tu nombre y luego iCloud) permiten elegir qué apps usan iCloud y gestionar los datos almacenados. En Android depende de la copia de seguridad de Google (Ajustes, Google, Copia de seguridad): Google indica que desactivarla borra los datos ya guardados, los de todas tus aplicaciones.',
+      de: 'Wenn Sie die App deinstallieren, werden die auf dem Gerät gespeicherten Daten gelöscht, nicht aber ihre Online-Sicherung, die der Wiederherstellung dient. Das Spiel hat keinen Schalter für diese Sicherung: Sie wird in den Geräteeinstellungen verwaltet. Auf iPhone und iPad können Sie in den iCloud-Einstellungen (Ihr Name, dann iCloud) festlegen, welche Apps iCloud verwenden, und die dort gespeicherten Daten verwalten. Unter Android hängt sie von der Google-Sicherung ab (Einstellungen, Google, Sicherung): Laut Google löscht das Deaktivieren die bereits gesicherten Daten, und zwar für alle Ihre Apps.',
+    },
     forChildren: false,
-    updated: '2026-12-09',
+    updated: '2026-12-30',
     notes: [
       {
-        fr: 'Le jeu lui-même reste hors ligne : les donnes, la donne du jour et les codes de défi sont calculés sur l’appareil, et une partie se joue entièrement sans réseau. Seules la publicité et la mesure d’audience communiquent — une annonce entre deux parties, jamais pendant, jamais sur la donne du jour, et aucune bannière. La vidéo récompensée, qui donne un indice, ne se lance que si vous la demandez et l’acceptez. L’achat « Sans publicité » retire définitivement la publicité, et un interrupteur des réglages coupe la mesure.',
-        en: 'The game itself stays offline: deals, the daily deal and challenge codes are computed on the device, and a game is played entirely without a network. Only advertising and analytics communicate — one ad between two games, never during play, never on the daily deal, and no banners. The rewarded video, which gives a hint, only starts if you ask for it and accept it. The “Remove ads” purchase permanently removes advertising, and a switch in the settings turns analytics off.',
+        fr: "Une partie de ces données est aussi sauvegardée en ligne, dans votre espace iCloud ou Google : voir la rubrique « Sauvegarde en ligne ».",
+        en: 'Some of this data is also backed up online, in your own iCloud or Google space: see the “Online backup” section.',
+        ja: 'これらのデータの一部は、ご自身の iCloud または Google の領域にもオンラインで保存されます（「オンラインバックアップ」の項目を参照）。',
+        ko: '이 데이터의 일부는 이용자 본인의 iCloud 또는 Google 공간에도 온라인으로 백업됩니다(‘온라인 백업’ 항목 참조).',
+        es: 'Una parte de estos datos se guarda también en línea, en tu propio espacio de iCloud o de Google: consulta el apartado «Copia de seguridad en línea».',
+        de: 'Ein Teil dieser Daten wird auch online gesichert, in Ihrem eigenen iCloud- oder Google-Bereich: siehe Abschnitt „Online-Sicherung“.',
+      },
+      {
+        fr: "Le jeu se joue hors ligne : les donnes, la donne du jour et les codes de défi sont calculés sur l'appareil. Une annonce peut s'afficher entre deux parties, jamais pendant, jamais sur la donne du jour, et il n'y a aucune bannière. La vidéo récompensée, qui donne un indice ou des jetons, ne se lance que si vous la demandez et l'acceptez.",
+        en: 'The game plays offline: deals, the daily deal and challenge codes are computed on the device. An ad may appear between two games, never during play, never on the daily deal, and there are no banners. The rewarded video, which gives a hint or tokens, only starts if you ask for it and accept it.',
+        ja: 'ゲームはオフラインで遊べます。配り、デイリーの配り、チャレンジコードは端末上で計算されます。広告はゲームとゲームの間に表示されることがありますが、プレイ中やデイリーの配りでは表示されず、バナーもありません。ヒントやコインがもらえるリワード動画は、ご自身で選んで同意した場合にのみ再生されます。',
+        ko: '게임은 오프라인으로 즐길 수 있습니다. 딜, 오늘의 딜, 도전 코드는 기기에서 계산됩니다. 광고는 게임과 게임 사이에 나올 수 있지만 플레이 중이나 오늘의 딜에서는 나오지 않으며, 배너도 없습니다. 힌트나 코인을 주는 보상형 동영상은 직접 요청하고 동의한 경우에만 재생됩니다.',
+        es: 'El juego funciona sin conexión: los repartos, el reparto del día y los códigos de desafío se calculan en el dispositivo. Puede aparecer un anuncio entre dos partidas, nunca durante una partida ni en el reparto del día, y no hay banners. El vídeo con recompensa, que da una pista o fichas, solo se inicia si lo pides y lo aceptas.',
+        de: 'Das Spiel läuft offline: Die Kartenverteilungen, das tägliche Spiel und die Herausforderungscodes werden auf dem Gerät berechnet. Zwischen zwei Partien kann eine Anzeige erscheinen, nie während einer Partie und nie beim täglichen Spiel; Banner gibt es nicht. Das Video mit Belohnung, das einen Tipp oder Chips gibt, startet nur, wenn Sie es anfordern und zustimmen.',
       },
       {
         fr: "Les rappels (après quelques jours sans jouer) sont des notifications locales : programmées par l'appareil, sans serveur. Ils ne sont proposés qu'avec votre accord, et l'autorisation se retire à tout moment dans les réglages de l'appareil.",
         en: 'Reminders (after a few days without playing) are local notifications: scheduled by the device, with no server involved. They are only offered with your consent, and permission can be withdrawn at any time in the device settings.',
+        ja: 'リマインダー（数日間プレイしなかったとき）は、サーバーを介さず端末が予約するローカル通知です。同意した場合にのみ届き、許可は端末の設定からいつでも取り消せます。',
+        ko: '알림(며칠 동안 플레이하지 않았을 때)은 서버 없이 기기가 예약하는 로컬 알림입니다. 동의한 경우에만 표시되며, 권한은 기기 설정에서 언제든지 철회할 수 있습니다.',
+        es: 'Los recordatorios (tras unos días sin jugar) son notificaciones locales: las programa el dispositivo, sin servidor. Solo se envían si los aceptas, y el permiso se puede retirar en cualquier momento en los ajustes del dispositivo.',
+        de: 'Erinnerungen (nach einigen Tagen ohne Spiel) sind lokale Benachrichtigungen, die das Gerät ohne Server plant. Sie erscheinen nur mit Ihrer Zustimmung, und die Berechtigung lässt sich jederzeit in den Geräteeinstellungen widerrufen.',
+      },
+      {
+        fr: "Le jeu est construit avec le moteur Unity, qui peut transmettre à Unity Technologies des informations techniques sur l'appareil et l'application (modèle, système, identifiant d'installation, adresse IP). Leur traitement est décrit dans la politique d'Unity : https://unity.com/legal/game-player-and-app-user-privacy-policy",
+        en: 'The game is built with the Unity engine, which may send Unity Technologies technical information about the device and the app (model, operating system, installation identifier, IP address). Its processing is described in Unity’s policy: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        ja: 'ゲームは Unity エンジンで作られており、端末とアプリに関する技術情報（機種、OS、インストール識別子、IP アドレス）が Unity Technologies に送信されることがあります。その取り扱いは Unity のポリシーに記載されています：https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        ko: '이 게임은 Unity 엔진으로 만들어졌으며, 기기와 앱에 관한 기술 정보(모델, 운영체제, 설치 식별자, IP 주소)가 Unity Technologies로 전송될 수 있습니다. 처리 방식은 Unity의 정책에 설명되어 있습니다: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        es: 'El juego está creado con el motor Unity, que puede transmitir a Unity Technologies información técnica sobre el dispositivo y la aplicación (modelo, sistema, identificador de instalación, dirección IP). Su tratamiento se describe en la política de Unity: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        de: 'Das Spiel ist mit der Unity-Engine erstellt, die technische Informationen über das Gerät und die App (Modell, System, Installationskennung, IP-Adresse) an Unity Technologies übermitteln kann. Die Verarbeitung ist in der Datenschutzerklärung von Unity beschrieben: https://unity.com/legal/game-player-and-app-user-privacy-policy',
       },
     ],
   },

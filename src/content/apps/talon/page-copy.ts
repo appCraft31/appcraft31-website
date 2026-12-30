@@ -36,7 +36,7 @@ const fr: AppCopy = {
       items: [
         {
           title: 'Gratuit, et entier',
-          body: 'Les deux jeux, les cinq niveaux, la donne du jour et les quatre thèmes dès le premier lancement. Aucune vie à attendre, aucun niveau à débloquer, aucune monnaie à collectionner.',
+          body: 'Les deux jeux, les cinq niveaux, la donne du jour et les quatre thèmes dès le premier lancement. Aucune vie à attendre, aucun niveau à débloquer : les jetons, gagnés en jouant ou achetés, ne servent qu’à débloquer des paquets de cartes illustrés.',
         },
         {
           title: 'Une publicité qui se tient',
@@ -99,7 +99,7 @@ const fr: AppCopy = {
       id: 'privacy',
       kicker: 'Vie privée',
       title: 'Le jeu ne demande rien, la régie se déclare',
-      body: 'Pas de compte, pas de serveur de jeu : vos parties et vos statistiques restent sur l’appareil. Seules la publicité et une mesure d’audience anonyme communiquent : vous décidez de la première au premier lancement — l’achat « Sans publicité » y met fin pour de bon — et la seconde se coupe dans les réglages. Les rappels, si vous les acceptez, sont programmés par l’appareil, sans serveur.',
+      body: 'Pas de compte à créer, pas de serveur de jeu. Vos jetons, vos paquets et vos statistiques sont sauvegardés dans votre propre espace iCloud ou Google, auquel nous n’avons pas accès. La publicité et une mesure d’audience communiquent aussi : l’achat « Sans publicité » met fin à la première pour de bon, et la seconde se coupe dans les réglages. Les rappels, si vous les acceptez, sont programmés par l’appareil, sans serveur.',
     },
     {
       id: 'faq',
@@ -117,7 +117,7 @@ const fr: AppCopy = {
     {
       question: 'Talon est-il gratuit ?',
       answer:
-        'Oui. Talon est gratuit et complet dès le premier lancement, sur l’App Store et Google Play. Il est financé par la publicité : au plus une annonce toutes les trois parties libres, jamais pendant une partie ni sur la donne du jour, et des indices contre une courte vidéo. Un achat unique retire toutes les annonces et donne les indices directement.',
+        'Oui. Talon est gratuit et complet dès le premier lancement, sur l’App Store et Google Play. Il est financé par la publicité : au plus une annonce toutes les trois parties libres, jamais pendant une partie ni sur la donne du jour, et des indices ou des jetons contre une courte vidéo. Un achat unique retire toutes les annonces et donne les indices directement. Des lots de jetons, facultatifs, sont aussi en vente : ils débloquent des paquets de cartes illustrés, qui se gagnent également en jouant.',
     },
     {
       question: 'Toutes les donnes de Talon sont-elles gagnables ?',
@@ -132,12 +132,12 @@ const fr: AppCopy = {
     {
       question: 'Faut-il créer un compte pour jouer à Talon ?',
       answer:
-        'Non. Talon ne demande ni compte ni données personnelles ; vos parties, vos statistiques et vos réglages restent sur l’appareil. Pour défier quelqu’un, il suffit de lui envoyer le code de la donne.',
+        'Non. Talon ne demande ni compte, ni nom, ni adresse e-mail. Votre progression est enregistrée sur l’appareil et sauvegardée dans votre espace iCloud ou Google, sans écran de connexion. Pour défier quelqu’un, il suffit de lui envoyer le code de la donne.',
     },
     {
       question: 'Quelles données Talon envoie-t-il ?',
       answer:
-        'Talon envoie des statistiques d’usage à Firebase, qu’un interrupteur dans les réglages coupe entièrement, et ce dont la régie publicitaire Google AdMob a besoin pour afficher une annonce. Les options de confidentialité publicitaire se modifient à tout moment dans les réglages.',
+        'Talon envoie des statistiques d’usage à Firebase, qu’un interrupteur dans les réglages coupe entièrement, et ce dont Google AdMob et ses régies partenaires, Unity Ads et Liftoff, ont besoin pour afficher une annonce. Là où la loi demande votre consentement publicitaire, il se modifie dans les réglages. Vos jetons, vos paquets et vos statistiques sont aussi sauvegardés dans votre espace iCloud ou Google, auquel AppCraft31 n’a pas accès.',
     },
   ],
 
@@ -181,7 +181,7 @@ const en: AppCopy = {
       items: [
         {
           title: 'Free, and complete',
-          body: 'Both games, all five levels, the daily deal and the four themes from the first launch. There are no lives to wait for, levels to unlock or currency to collect.',
+          body: 'Both games, all five levels, the daily deal and the four themes from the first launch. There are no lives to wait for and no levels to unlock: tokens, earned by playing or bought, only unlock illustrated card decks.',
         },
         {
           title: 'Advertising that behaves',
@@ -244,7 +244,7 @@ const en: AppCopy = {
       id: 'privacy',
       kicker: 'Privacy',
       title: 'The game asks for nothing, the ad network declares itself',
-      body: 'No account, no game server: your games and statistics stay on the device. Only advertising and anonymous analytics communicate: you decide about the ads on first launch (the “Remove ads” purchase ends them for good), and you can turn analytics off in the settings. Reminders, if you accept them, are scheduled by the device, with no server.',
+      body: 'No account to create, no game server. Your tokens, decks and statistics are backed up to your own iCloud or Google space, which we cannot access. Advertising and analytics also use the network: the “Ad-free” purchase ends the ads for good, and you can turn analytics off in the settings. Reminders, if you accept them, are scheduled by the device, with no server.',
     },
     {
       id: 'faq',
@@ -262,7 +262,7 @@ const en: AppCopy = {
     {
       question: 'Is Talon free?',
       answer:
-        'Yes. Talon is free and complete from the first launch, on the App Store and Google Play. It is funded by ads: at most one ad every three free games, never during a game or on the daily deal, plus hints for watching a short video. A one-time purchase removes all ads and gives hints directly.',
+        'Yes. Talon is free and complete from the first launch, on the App Store and Google Play. It is funded by ads: at most one ad every three free games, never during a game or on the daily deal, plus hints or tokens for watching a short video. A one-time purchase removes all ads and gives hints directly. Optional token packs are also sold: they unlock illustrated card decks, which can be earned by playing too.',
     },
     {
       question: 'Can every deal in Talon be won?',
@@ -277,12 +277,12 @@ const en: AppCopy = {
     {
       question: 'Do I need an account to play Talon?',
       answer:
-        'No. Talon asks for no account and no personal data; your games, statistics and settings stay on the device. To challenge someone, just send them the deal’s code.',
+        'No. Talon asks for no account, name or email address. Your progress is stored on the device and backed up to your own iCloud or Google space, with no sign-in screen. To challenge someone, just send them the deal’s code.',
     },
     {
       question: 'What data does Talon send?',
       answer:
-        'Talon sends usage statistics to Firebase, which a switch in the settings turns off completely, and what the Google AdMob ad network needs to show an ad. Ad privacy options can be changed at any time in the settings.',
+        'Talon sends usage statistics to Firebase, which a switch in the settings turns off completely, and what Google AdMob and its partner networks, Unity Ads and Liftoff, need to show an ad. Where the law requires your consent to advertising, you can change it in the settings. Your tokens, decks and statistics are also backed up to your own iCloud or Google space, which AppCraft31 cannot access.',
     },
   ],
 
