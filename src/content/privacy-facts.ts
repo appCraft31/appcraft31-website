@@ -2965,29 +2965,24 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ],
   },
 
-  // Mots Fléchés Rétro 2.5.3 (build 15) — relu le 29 novembre 2026 dans
-  // ~/StudioProjects/AppStore/mot_fleche/mot_fleche_ios (commit 27bc0a9, puis
-  // a975c78 qui ne touche que `.gitignore`). `project.yml` : FirebaseCore,
-  // FirebaseAnalytics, FirebaseCrashlytics, GoogleMobileAds et les adaptateurs
-  // de médiation Unity Ads et Liftoff Monetize ; `GOOGLE_ANALYTICS_IDFA_
-  // COLLECTION_ENABLED: false` et `…_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS:
-  // false`. `Services/Telemetry.swift` + `FIREBASE.md` : collecte dès
-  // `FirebaseApp.configure()` au lancement, sans interrupteur, aucun texte saisi
-  // ni identifiant Game Center. `MotFlecheApp.swift` + `Services/AdManager.swift` :
-  // ATT une seconde après l'affichage puis démarrage d'AdMob, interstitiel
-  // (90 s d'écart, en quittant une grille ou entre deux grilles du marathon) et
-  // vidéo récompensée ; **aucun SDK UMP** (ni `UserMessagingPlatform` ni
-  // `ConsentInformation` dans le code), d'où `ump: false` et la médiation
-  // décrite en note plutôt que dans `mediation` (dont la phrase type parle
-  // d'un choix relayé depuis l'écran de consentement). Aucun
-  // `maxAdContentRating`. `StoreManager.swift` / `StarPack.swift` : 4 packs
-  // d'étoiles consommables et `removeads`, qui ne retire que l'interstitiel.
-  // `GameCenterManager.swift` : classements temps du défi du jour, série et
-  // marathon. `NotificationManager.swift` : rappels locaux. iPhone et iPad
-  // (`TARGETED_DEVICE_FAMILY = "1,2"`). La grille en cours n'est gardée qu'en
-  // mémoire (`PendingGameSession`), pas sur le disque.
+  // Mots Fléchés Rétro — relu le 31 décembre 2026 dans
+  // ~/StudioProjects/AppStore/mot_fleche/mot_fleche_ios, pour deux versions :
+  // - 2.5.4 (build 17, Swift, en ligne sur l'App Store ; commit 6090f18) :
+  //   `ConsentManager.swift` ajoute UMP avant l'ATT et l'interrupteur
+  //   « Statistiques d'usage » de `StatsView.swift` (Carnet de bord), absents de
+  //   la 2.5.3. Firebase coupé au départ (Info.plist), activé selon le
+  //   consentement. Classements Game Center.
+  // - 3.0 (Unity, dossier `unity/`, iOS et première version Android ; commit
+  //   08f7328) : mêmes SDK et même consentement, plus Unity Analytics
+  //   (`UnityTelemetry.cs`, `docs/unity-analytics.md`) et les classements Unity
+  //   Gaming Services à la place de Game Center (`UnityRankings.cs`, connexion
+  //   anonyme dès le lancement par `AppRoot.StartServices`). Interstitiel :
+  //   `InterstitialPolicy` (`Policies.cs`).
+  // Aucune des deux ne transmet explicitement le choix à Unity Ads et Liftoff :
+  // médiation décrite en note plutôt que dans `mediation`, dont la phrase type
+  // l'affirme. `removeads` ne retire que l'interstitiel, d'où pas de `removedBy`.
   motfleche: {
-    platforms: ['iOS', 'iPadOS'],
+    platforms: ['iOS', 'iPadOS', 'Android'],
     localData: [
       { fr: 'statistiques par difficulté (grilles terminées, meilleur score, indices utilisés, mots secrets trouvés)', en: 'statistics per difficulty level (grids completed, best score, hints used, secret words found)' },
       { fr: 'étoiles gagnées, solde d’étoiles et thèmes débloqués', en: 'stars earned, star balance and unlocked themes' },
@@ -2998,7 +2993,8 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
     ads: {
       network: 'Google AdMob',
       formats: ['interstitial', 'rewarded'],
-      ump: false,
+      ump: true,
+      umpReopen: true,
       att: true,
       familyContent: false,
       notes: [
@@ -3007,12 +3003,16 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
           en: 'Through AdMob mediation, the game also includes the Unity Ads (Unity Technologies) and Liftoff Monetize (Vungle) SDKs. When an ad is assigned to them, they may process IP address, device information, advertising or app-related identifiers and interactions with the ad. Their policies, under which you can also exercise your rights: https://unity.com/legal/game-player-and-app-user-privacy-policy and https://liftoff.ai/privacy-policy/',
         },
         {
-          fr: "Le jeu n'affiche pas d'écran de consentement publicitaire (Google User Messaging Platform n'est pas intégré) : le seul choix proposé est la demande de suivi d'Apple ci-dessus.",
-          en: 'The game does not show an advertising consent form (Google User Messaging Platform is not included): the only choice offered is Apple’s tracking request above.',
+          fr: "L'écran de consentement est présent à partir de la version 2.5.4 ; les versions précédentes, sur iPhone et iPad, ne l'affichent pas. Il se rouvre avec le bouton « Confidentialité des publicités » du Carnet de bord, qui apparaît là où cet accès est exigé.",
+          en: 'The consent form is included from version 2.5.4 onwards; earlier versions, on iPhone and iPad, do not show it. You can reopen it with the “Confidentialité des publicités” (ad privacy) button in the Carnet de bord (logbook), which appears where such access is required.',
         },
         {
-          fr: "L'interstitiel s'affiche en quittant une grille ou entre deux grilles du marathon, au plus une fois toutes les 90 secondes. L'achat « Sans publicité » le supprime définitivement ; les vidéos facultatives qui donnent un indice ou des étoiles restent proposées.",
-          en: 'The interstitial appears when you leave a grid or between two marathon grids, at most once every 90 seconds. The “Sans publicité” (no ads) purchase removes it for good; optional videos that give a hint or stars are still offered.',
+          fr: "À partir de la version 3.0, une publicité plein écran peut s'afficher avant une nouvelle grille : au plus une toutes les deux grilles gagnées, avec au moins 90 secondes d'écart, et jamais en contre-la-montre. Dans les versions 2.x, elle s'affiche en quittant une grille ou entre deux grilles du marathon, au plus une fois toutes les 90 secondes.",
+          en: 'From version 3.0 onwards, a full-screen ad may appear before a new grid: at most one for every two grids won, at least 90 seconds apart, and never in time attack. In versions 2.x, it appears when you leave a grid or between two marathon grids, at most once every 90 seconds.',
+        },
+        {
+          fr: "L'achat « Sans publicité » supprime définitivement ces publicités plein écran ; les vidéos facultatives qui donnent un indice ou des étoiles restent proposées.",
+          en: 'The “Sans publicité” (no ads) purchase removes these full-screen ads for good; optional videos that give a hint or stars are still offered.',
         },
       ],
     },
@@ -3021,25 +3021,51 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       { kind: 'non-consumable', what: { fr: 'le retrait des publicités entre les grilles', en: 'removal of the ads shown between grids' }, productId: 'com.appcraft31.motfleche.removeads' },
     ],
     analytics: {
-      vendors: ['Firebase Analytics', 'Firebase Crashlytics'],
-      optOut: false,
-      // Identifiant d'installation Firebase : pseudonyme, même sans IDFA.
+      vendors: ['Firebase Analytics', 'Firebase Crashlytics', 'Unity Analytics'],
+      optOut: true,
+      // Identifiants d'installation Firebase et Unity : pseudonymes, même sans IDFA.
       anonymous: false,
       purpose: {
-        fr: "comprendre comment le jeu est joué, l'améliorer et corriger ses plantages : grilles commencées, mises en pause, reprises, terminées ou abandonnées (mode, difficulté, résultat, score, durée, part de la grille remplie, indices), défi du jour réussi et série, parties de marathon, vidéos récompensées regardées, avec les mesures automatiques de Firebase (sessions, modèle et système de l'appareil, pays, version du jeu, identifiant propre à l'installation) et les rapports de plantage. Cette remontée démarre au lancement et le jeu ne propose pas de réglage pour la couper. Elle ne contient ni les lettres que vous tapez, ni votre identifiant Game Center, et l'identifiant publicitaire (IDFA) n'y est pas associé",
-        en: 'understand how the game is played, improve it and fix its crashes: grids started, paused, resumed, completed or abandoned (mode, difficulty, result, score, duration, share of the grid filled, hints), daily challenge completed and streak, marathon runs, rewarded videos watched, along with Firebase’s automatic measurements (sessions, device model and operating system, country, game version, an installation identifier) and crash reports. This starts at launch and the game offers no setting to turn it off. It contains neither the letters you type nor your Game Center identifier, and the advertising identifier (IDFA) is not linked to it',
+        fr: "comprendre comment le jeu est joué, l'améliorer et corriger ses plantages : grilles commencées, mises en pause, reprises, terminées ou abandonnées (mode, difficulté, résultat, score, durée, part de la grille remplie, indices), défi du jour réussi et série, parties de marathon, vidéos récompensées regardées, avec des mesures automatiques (sessions, modèle et système de l'appareil, langue, pays, version du jeu, identifiant propre à l'installation) et les rapports de plantage. Unity Analytics n'est présent qu'à partir de la version 3.0 ; il reçoit aussi l'ouverture de la boutique, les achats effectués (produit et prix) et les publicités affichées (emplacement, régie, revenu, échec) (https://unity.com/legal/game-player-and-app-user-privacy-policy). Ces données ne contiennent pas les lettres que vous tapez. À partir de la version 2.5.4, là où l'écran de consentement s'applique, rien n'est envoyé à ce titre avant votre réponse, ni si vous refusez ; ailleurs, l'envoi est actif par défaut. Le réglage est l'interrupteur « Statistiques d'usage » du Carnet de bord ; les versions antérieures à la 2.5.4 n'ont pas ce réglage et envoient ces statistiques dès le lancement",
+        en: 'understand how the game is played, improve it and fix its crashes: grids started, paused, resumed, completed or abandoned (mode, difficulty, result, score, duration, share of the grid filled, hints), daily challenge completed and streak, marathon runs, rewarded videos watched, along with automatic measurements (sessions, device model and operating system, language, country, game version, an installation identifier) and crash reports. Unity Analytics is only included from version 3.0 onwards; it also receives shop openings, purchases made (product and price) and ads shown (placement, network, revenue, failure) (https://unity.com/legal/game-player-and-app-user-privacy-policy). This data does not contain the letters you type. From version 2.5.4 onwards, where the consent form applies, nothing is sent for this purpose before you answer, or if you refuse; elsewhere, sending is on by default. The setting is the “Statistiques d’usage” (usage statistics) switch in the Carnet de bord (logbook); versions earlier than 2.5.4 do not have this setting and send these statistics from launch',
       },
     },
     network: {
       purpose: {
-        fr: "le chargement des publicités (Google, Unity Ads, Liftoff), l'envoi des statistiques (Firebase Analytics) et des rapports de plantage (Firebase Crashlytics), les achats (App Store) et les classements (Game Center). Les grilles se jouent hors ligne",
-        en: 'loading ads (Google, Unity Ads, Liftoff), sending statistics (Firebase Analytics) and crash reports (Firebase Crashlytics), purchases (App Store) and leaderboards (Game Center). Grids can be played offline',
+        fr: "le chargement des publicités (Google, Unity Ads, Liftoff) et de leur écran de consentement, l'envoi des statistiques (Firebase Analytics et, à partir de la version 3.0, Unity Analytics) et des rapports de plantage (Firebase Crashlytics), les achats (App Store ou Google Play), les classements (Game Center jusqu'à la version 2.x, Unity Gaming Services à partir de la 3.0) et les éventuelles informations techniques du moteur Unity (à partir de la 3.0). Les grilles se jouent hors ligne",
+        en: 'loading ads (Google, Unity Ads, Liftoff) and their consent form, sending statistics (Firebase Analytics and, from version 3.0 onwards, Unity Analytics) and crash reports (Firebase Crashlytics), purchases (App Store or Google Play), leaderboards (Game Center up to version 2.x, Unity Gaming Services from 3.0 onwards) and any technical information from the Unity engine (from 3.0 onwards). Grids can be played offline',
       },
     },
-    accounts: { service: 'Game Center', what: 'les classements (temps du défi du jour, série, marathon)' },
+    accounts: {
+      service: 'Unity Gaming Services',
+      what: 'les classements',
+      bodyTitle: 'service',
+      body: [
+        {
+          fr: "Mots Fléchés ne vous demande jamais de créer un compte, ni de donner un nom, une adresse e-mail ou un numéro de téléphone.",
+          en: 'Mots Fléchés never asks you to create an account, or to give a name, an email address or a phone number.',
+        },
+        {
+          fr: "À partir de la version 3.0 (iPhone, iPad et Android), les classements en ligne passent par Unity Gaming Services, un service de Unity Technologies. Au lancement, le jeu y ouvre une session anonyme : Unity crée un identifiant de joueur et un pseudonyme tiré au hasard, sans lien avec votre identité, et l'appareil garde le jeton de cette session pour vous reconnaître. Sont transmis à Unity et visibles des autres joueurs : ce pseudonyme, vos scores, votre temps à la grille du jour, votre série et votre score au marathon. Politique de Unity : https://unity.com/legal/game-player-and-app-user-privacy-policy",
+          en: 'From version 3.0 onwards (iPhone, iPad and Android), online leaderboards go through Unity Gaming Services, a Unity Technologies service. At launch, the game opens an anonymous session there: Unity creates a player identifier and a random nickname, with no link to your identity, and the device keeps this session’s token to recognise you. Sent to Unity and visible to other players: that nickname, your scores, your daily grid time, your streak and your marathon score. Unity’s policy: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        },
+        {
+          fr: "Dans les versions 2.x, sur iPhone et iPad seulement, les classements passent par Game Center : votre pseudonyme Game Center et vos scores sont transmis par le service d'Apple.",
+          en: 'In versions 2.x, on iPhone and iPad only, leaderboards go through Game Center: your Game Center nickname and your scores are transmitted by Apple’s service.',
+        },
+      ],
+    },
+    rightsUninstallDetail: {
+      fr: "Désinstaller l'application efface les données enregistrées sur l'appareil. Les scores déjà publiés dans les classements en ligne et les statistiques déjà envoyées ne disparaissent pas avec elle : pour demander l'effacement de vos scores Unity, écrivez-nous en indiquant le pseudonyme affiché dans le classement.",
+      en: 'Uninstalling the app erases the data stored on the device. Scores already published in the online leaderboards and statistics already sent do not disappear with it: to request the deletion of your Unity scores, write to us with the nickname shown in the leaderboard.',
+    },
     forChildren: false,
-    updated: '2026-11-29',
+    updated: '2026-12-31',
     notes: [
+      {
+        fr: "Cette politique couvre les versions 2.x, publiées sur iPhone et iPad, et la version 3.0, qui est aussi la première sur Android. Les différences entre versions sont signalées dans chaque rubrique.",
+        en: 'This policy covers versions 2.x, released on iPhone and iPad, and version 3.0, which is also the first on Android. Differences between versions are pointed out in each section.',
+      },
       {
         fr: "Les rappels de la grille du jour sont des notifications locales : programmées par l'appareil, sans serveur. L'autorisation vous est demandée, et vous pouvez la retirer à tout moment dans les réglages de l'appareil.",
         en: 'Daily grid reminders are local notifications: scheduled by the device, with no server involved. You are asked for permission, and you can withdraw it at any time in the device settings.',

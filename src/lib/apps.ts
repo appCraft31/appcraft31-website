@@ -537,7 +537,7 @@ export const APPS: AppData[] = [
       { src: '/assets/mf-boutique.webp', alt: "La boutique du jeu" },
     ],
     sdk: { ads: true, purchases: true, analytics: true, network: true, accounts: true },
-    privacyUpdated: '2026-11-29',
+    privacyUpdated: '2026-12-31',
   },
   {
     slug: 'shizuku',
