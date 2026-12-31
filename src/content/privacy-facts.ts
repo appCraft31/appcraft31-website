@@ -3823,6 +3823,137 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
       },
     ],
   },
+
+  // Tréfonds — lu le 31 décembre 2026 dans ~/StudioProjects/En_developpement/Trefonds
+  // (branche `feat/pub`, Unity 6, Google Mobile Ads 11.6.0, UMP 4.0.0), avant la
+  // sortie. `App/Ads.cs` : ATT puis UMP, pas d'UMP après un refus du suivi ;
+  // « Choix publicitaires » dans les réglages (`Ads.Choose`) ;
+  // `MaxAdContentRating.PG` ; aucune médiation. `Core/AdPolicy.cs` : 2 descentes
+  // sans annonce, 300 s entre deux. `Game.cs` : `trefonds.json` et
+  // `trefonds_attente.json` dans persistentDataPath ; PlayerPrefs pour les
+  // réglages et l'espacement des annonces. Ni achat, ni mesure d'audience, ni
+  // compte. `submitAnalytics: 1` : d'où la note sur le moteur Unity.
+  trefonds: {
+    platforms: ['iOS', 'Android'],
+    cloudSync: true,
+    localData: [
+      {
+        fr: 'descente en cours : grille, profondeur, état de la pioche et contenu du sac',
+        en: 'the current descent: grid, depth, pickaxe condition and contents of the bag',
+        ja: '進行中の探掘：盤面、深さ、つるはしの状態、袋の中身',
+        ko: '진행 중인 하강: 퍼즐판, 깊이, 곡괭이 상태, 가방 내용물',
+        es: 'el descenso en curso: cuadrícula, profundidad, estado del pico y contenido de la bolsa',
+        de: 'der laufende Abstieg: Rätsel, Tiefe, Zustand der Spitzhacke und Inhalt des Beutels',
+      },
+      {
+        fr: 'collection, pioches forgées, objectifs, décors du camp et record de profondeur',
+        en: 'collection, forged pickaxes, goals, camp decorations and depth record',
+        ja: 'コレクション、作ったつるはし、目標、キャンプの飾り、最深記録',
+        ko: '수집품, 제작한 곡괭이, 목표, 캠프 장식, 최고 깊이 기록',
+        es: 'colección, picos forjados, objetivos, decoración del campamento y récord de profundidad',
+        de: 'Sammlung, geschmiedete Spitzhacken, Ziele, Lagerdekoration und Tiefenrekord',
+      },
+      {
+        fr: 'descente du jour : dernier essai, défis réussis et record',
+        en: 'daily descent: last attempt, challenges completed and record',
+        ja: '今日の探掘：最後の挑戦、達成した回数、記録',
+        ko: '오늘의 하강: 마지막 도전, 성공한 도전 수, 기록',
+        es: 'descenso del día: último intento, retos superados y récord',
+        de: 'Abstieg des Tages: letzter Versuch, geschaffte Herausforderungen und Rekord',
+      },
+      {
+        fr: 'réglages : musique, sons et vibrations',
+        en: 'settings: music, sounds and vibrations',
+        ja: '設定：音楽、効果音、振動',
+        ko: '설정: 음악, 효과음, 진동',
+        es: 'ajustes: música, sonidos y vibraciones',
+        de: 'Einstellungen: Musik, Töne und Vibrationen',
+      },
+      {
+        fr: 'nombre de descentes terminées et date de la dernière annonce, pour espacer les publicités',
+        en: 'number of descents finished and date of the last ad, used to space ads out',
+        ja: '終えた探掘の回数と最後に広告を表示した日時（広告の間隔を空けるため）',
+        ko: '완료한 하강 횟수와 마지막 광고 시각(광고 간격을 두기 위함)',
+        es: 'número de descensos terminados y fecha del último anuncio, para espaciar la publicidad',
+        de: 'Anzahl beendeter Abstiege und Zeitpunkt der letzten Werbung, um Anzeigen zeitlich zu verteilen',
+      },
+    ],
+    notes: [
+      {
+        fr: 'Ces fichiers peuvent être copiés par la sauvegarde de votre appareil (iCloud ou compte Google), si elle est activée. Cette copie se gère dans les réglages de sauvegarde de l\'appareil.',
+        en: 'These files may be copied by your device’s backup (iCloud or Google account), if enabled. That copy is managed in the device’s backup settings.',
+        ja: 'これらのファイルは、端末のバックアップ（iCloudまたはGoogleアカウント）が有効な場合、そこにコピーされることがあります。コピーは端末のバックアップ設定で管理できます。',
+        ko: '기기 백업(iCloud 또는 Google 계정)이 켜져 있으면 이 파일들이 백업에 복사될 수 있습니다. 복사본은 기기의 백업 설정에서 관리할 수 있습니다.',
+        es: 'Estos archivos pueden copiarse en la copia de seguridad de tu dispositivo (iCloud o cuenta de Google), si está activada. Esa copia se gestiona en los ajustes de copia de seguridad del dispositivo.',
+        de: 'Diese Dateien können von der Sicherung deines Geräts (iCloud oder Google-Konto) kopiert werden, sofern sie aktiviert ist. Diese Kopie verwaltest du in den Sicherungseinstellungen des Geräts.',
+      },
+      {
+        fr: 'Le jeu est construit avec le moteur Unity, qui peut transmettre à Unity Technologies des informations techniques sur l\'appareil et l\'application (modèle, système, identifiant d\'installation, adresse IP). Leur traitement est décrit dans la politique d\'Unity : https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        en: 'The game is built with the Unity engine, which may send Unity Technologies technical information about the device and the app (model, system, installation identifier, IP address). Its processing is described in Unity’s policy: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        ja: '本ゲームはUnityエンジンで作られており、端末とアプリの技術情報（機種、OS、インストール識別子、IPアドレス）がUnity Technologiesに送信されることがあります。その取り扱いはUnityのポリシーをご覧ください：https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        ko: '이 게임은 Unity 엔진으로 제작되었으며, 기기와 앱의 기술 정보(모델, 운영체제, 설치 식별자, IP 주소)가 Unity Technologies로 전송될 수 있습니다. 처리 방식은 Unity 정책에 설명되어 있습니다: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        es: 'El juego está hecho con el motor Unity, que puede transmitir a Unity Technologies información técnica sobre el dispositivo y la aplicación (modelo, sistema, identificador de instalación, dirección IP). Su tratamiento se describe en la política de Unity: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+        de: 'Das Spiel basiert auf der Unity-Engine, die technische Informationen über Gerät und App (Modell, System, Installationskennung, IP-Adresse) an Unity Technologies übermitteln kann. Die Verarbeitung ist in der Datenschutzerklärung von Unity beschrieben: https://unity.com/legal/game-player-and-app-user-privacy-policy',
+      },
+    ],
+    ads: {
+      network: 'Google AdMob',
+      formats: ['interstitial', 'rewarded'],
+      ump: true,
+      att: true,
+      umpReopen: true,
+      familyContent: false,
+      notes: [
+        {
+          fr: 'La vidéo récompensée répare la pioche cassée et ne se lance que si vous touchez son bouton. L\'interstitiel ne s\'affiche qu\'entre deux descentes : jamais avant la troisième descente terminée, ni moins de cinq minutes après une autre annonce.',
+          en: 'The rewarded video repairs a broken pickaxe and only starts if you tap its button. The interstitial only appears between two descents: never before the third finished descent, nor less than five minutes after another ad.',
+          ja: '動画リワード広告は壊れたつるはしを直すもので、ボタンを押したときだけ再生されます。インタースティシャル広告は探掘と探掘の間にのみ表示され、3回目の探掘が終わるまでは表示されず、前の広告から5分以内にも表示されません。',
+          ko: '보상형 동영상은 부러진 곡괭이를 수리해 주며, 버튼을 눌렀을 때만 재생됩니다. 전면 광고는 하강과 하강 사이에만 표시되며, 세 번째 하강을 마치기 전이나 다른 광고 후 5분 이내에는 표시되지 않습니다.',
+          es: 'El vídeo recompensado repara el pico roto y solo empieza si tocas su botón. El intersticial solo aparece entre dos descensos: nunca antes de terminar el tercero, ni a menos de cinco minutos de otro anuncio.',
+          de: 'Das Belohnungsvideo repariert die zerbrochene Spitzhacke und startet nur, wenn du seine Schaltfläche antippst. Die Interstitial-Anzeige erscheint nur zwischen zwei Abstiegen: nie vor dem dritten beendeten Abstieg und frühestens fünf Minuten nach einer anderen Anzeige.',
+        },
+        {
+          fr: 'Sur iPhone, la demande de suivi (ATT) vient en premier. Si vous la refusez, l\'écran de consentement de Google n\'est pas affiché et les annonces restent non personnalisées.',
+          en: 'On iPhone, the tracking request (ATT) comes first. If you decline it, Google’s consent form is not shown and ads stay non-personalised.',
+          ja: 'iPhoneでは、トラッキングの許可（ATT）が先に表示されます。許可しない場合、Googleの同意画面は表示されず、広告はパーソナライズされません。',
+          ko: 'iPhone에서는 추적 허용 요청(ATT)이 먼저 표시됩니다. 거부하면 Google 동의 화면이 표시되지 않으며 광고는 맞춤 설정되지 않습니다.',
+          es: 'En iPhone, la solicitud de seguimiento (ATT) aparece primero. Si la rechazas, no se muestra el formulario de consentimiento de Google y los anuncios siguen sin personalizar.',
+          de: 'Auf dem iPhone kommt zuerst die Tracking-Anfrage (ATT). Lehnst du sie ab, wird das Einwilligungsformular von Google nicht angezeigt und die Werbung bleibt nicht personalisiert.',
+        },
+        {
+          fr: 'Les annonces demandées sont limitées aux contenus classés PG au plus (accord parental conseillé).',
+          en: 'Ads are limited to content rated PG at most (parental guidance).',
+          ja: '表示を求める広告は、最高でもPG（保護者の助言が必要）区分までの内容に制限しています。',
+          ko: '요청하는 광고는 최대 PG(보호자 지도 권장) 등급 콘텐츠로 제한됩니다.',
+          es: 'Los anuncios solicitados se limitan a contenidos clasificados como máximo PG (se recomienda supervisión parental).',
+          de: 'Angeforderte Anzeigen sind auf Inhalte bis höchstens PG (elterliche Begleitung empfohlen) beschränkt.',
+        },
+      ],
+    },
+    purchases: [],
+    analytics: null,
+    network: {
+      purpose: {
+        fr: 'charger les annonces de Google et leur écran de consentement. Aucun serveur du studio n\'est contacté, et le jeu se joue entièrement hors ligne',
+        en: 'loading Google ads and their consent form. No studio server is contacted, and the game can be played entirely offline',
+        ja: 'Googleの広告とその同意画面の読み込み。当スタジオのサーバーには接続せず、ゲームは完全にオフラインで遊べます',
+        ko: 'Google 광고와 동의 화면 불러오기. 스튜디오 서버에는 접속하지 않으며, 게임은 완전히 오프라인으로 즐길 수 있습니다',
+        es: 'cargar los anuncios de Google y su formulario de consentimiento. No se contacta con ningún servidor del estudio y el juego funciona totalmente sin conexión',
+        de: 'das Laden der Google-Anzeigen und ihres Einwilligungsformulars. Kein Server des Studios wird kontaktiert, und das Spiel ist vollständig offline spielbar',
+      },
+    },
+    accounts: null,
+    rightsUninstallDetail: {
+      fr: 'Désinstaller l\'application efface les données enregistrées sur l\'appareil. Leur éventuelle copie de sauvegarde se supprime depuis les réglages iCloud ou Google de votre appareil.',
+      en: 'Uninstalling the app erases the data stored on the device. Any backup copy can be deleted from your device’s iCloud or Google settings.',
+      ja: 'アプリをアンインストールすると、端末に保存されたデータは消去されます。バックアップのコピーがある場合は、端末のiCloudまたはGoogleの設定から削除できます。',
+      ko: '앱을 삭제하면 기기에 저장된 데이터가 지워집니다. 백업 복사본이 있다면 기기의 iCloud 또는 Google 설정에서 삭제할 수 있습니다.',
+      es: 'Al desinstalar la aplicación se borran los datos guardados en el dispositivo. Si existe una copia de seguridad, se elimina desde los ajustes de iCloud o Google del dispositivo.',
+      de: 'Beim Deinstallieren der App werden die auf dem Gerät gespeicherten Daten gelöscht. Eine mögliche Sicherungskopie entfernst du in den iCloud- oder Google-Einstellungen deines Geräts.',
+    },
+    forChildren: false,
+    updated: '2026-12-31',
+  },
 };
 
 export function getPrivacyFacts(slug: string): PrivacyFacts {

@@ -604,9 +604,25 @@ export const APPS: AppData[] = [
     privacyUpdated: '2026-09-06',
     unlisted: true,
   },
+  /* Tréfonds — en développement (com.appcraft31.trefonds, Unity 6), ni annoncé
+     ni publié le 31 décembre 2026 : seule la politique est en ligne. */
+  {
+    slug: 'trefonds',
+    name: 'Tréfonds',
+    category: 'game',
+    status: 'soon',
+    store: {},
+    icon: '/assets/icons/trefonds.webp',
+    screenshots: [],
+    sdk: { ads: true, purchases: false, analytics: false, network: true, accounts: false },
+    privacyUpdated: '2026-12-31',
+    unlisted: true,
+    privacyOnly: true,
+  },
 ];
 
-export const APP_SLUGS = APPS.flatMap((a) => [a.slug, ...(a.legacySlugs ?? [])]);
+/** Les pages de présentation à engendrer. */
+export const APP_SLUGS = APPS.filter((a) => !a.privacyOnly).flatMap((a) => [a.slug, ...(a.legacySlugs ?? [])]);
 
 /**
  * Les produits qui se montrent : accueil, pied de page, sitemap.

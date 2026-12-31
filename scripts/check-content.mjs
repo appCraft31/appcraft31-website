@@ -18,6 +18,14 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const apps = readFileSync(join(ROOT, 'src/lib/apps.ts'), 'utf8');
 const slugs = [...apps.matchAll(/^\s*slug: '([a-z0-9-]+)',$/gm)].map((m) => m[1]);
 
+/** Jeux pas encore annoncés : une politique, pas de page de présentation à relire. */
+const privacyOnly = new Set(
+  apps
+    .split(/^  \{$/m)
+    .filter((entry) => /^\s*privacyOnly: true,$/m.test(entry))
+    .map((entry) => entry.match(/^\s*slug: '([a-z0-9-]+)',$/m)?.[1]),
+);
+
 const wired = readFileSync(join(ROOT, 'src/lib/app-copy.ts'), 'utf8');
 
 /** Les apps dont les six langues sont écrites — même cliquet que check:lang. */
@@ -26,6 +34,7 @@ const TRANSLATED = ['zellige', 'vroomics'];
 let problems = 0;
 
 for (const slug of slugs) {
+  if (privacyOnly.has(slug)) continue;
   const file = join(ROOT, 'src/content/apps', slug, 'page-copy.ts');
 
   if (!existsSync(file)) {

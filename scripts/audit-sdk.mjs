@@ -24,6 +24,7 @@ const PROJECTS = join(homedir(), 'StudioProjects');
 const SOURCES = {
   // Ghost Hunt (Unity 6), encore dans le dossier des projets en cours.
   ghosthunt: join('En_developpement', 'GhostHunt'),
+  trefonds: join('En_developpement', 'Trefonds'),
   // Rangement de ~/StudioProjects par distribution (novembre 2026) :
   // `AppStore/` (iOS seul), `Multistore/` (iOS et Android), `PlayStore/`,
   // `En_developpement/`. tenGO, Binero et Zellige y sont des projets Unity.

@@ -195,6 +195,13 @@ export interface AppData {
    */
   unlisted?: boolean;
   /**
+   * Jeu pas encore annoncé : seule sa politique est servie, dans les six
+   * langues. AdMob exige son adresse avant la sortie, pour le message de
+   * consentement. Va toujours avec `unlisted` ; à retirer, avec lui, quand la
+   * page de présentation est écrite.
+   */
+  privacyOnly?: boolean;
+  /**
    * Nom de fichier de la politique quand il s'écarte du slug.
    * Deux pages sont dans ce cas (`contree-privacy`, `zenkuro-privacy`) : leurs
    * URLs figurent dans des fiches store validées et ne doivent pas bouger.
