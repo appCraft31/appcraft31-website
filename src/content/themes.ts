@@ -631,7 +631,7 @@ export const THEMES: Record<string, AppTheme> = {
     backdrop: 'paper-ink',
     shape: { radius: 14, border: 'organic' },
     motion: 'calm',
-    layout: ['hero-offset', 'privacy', 'cta'],
+    layout: ['hero-split', 'how-it-plays', 'gallery-device', 'features', 'stat-band', 'privacy', 'faq', 'cta'],
   },
 };
 

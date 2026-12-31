@@ -605,7 +605,9 @@ export const APPS: AppData[] = [
     unlisted: true,
   },
   /* Tréfonds — en développement (com.appcraft31.trefonds, Unity 6), ni annoncé
-     ni publié le 31 décembre 2026 : seule la politique est en ligne. */
+     ni publié le 31 décembre 2026. Sa page sert d'adresse d'assistance aux fiches
+     store. À l'annonce : retirer `unlisted` et `unannounced`. Captures : parties
+     automatiques du jeu, 1320×2868. */
   {
     slug: 'trefonds',
     name: 'Tréfonds',
@@ -613,11 +615,18 @@ export const APPS: AppData[] = [
     status: 'soon',
     store: {},
     icon: '/assets/icons/trefonds.webp',
-    screenshots: [],
+    screenshots: [
+      { src: '/assets/trefonds-screen-grille.webp', alt: 'Une grille de Shikaku en cours : une opale apparaît sous une dalle brisée, la pioche est à 97 et la profondeur à 90 m' },
+      { src: '/assets/trefonds-screen-camp.webp', alt: 'Le camp à 120 m : le contenu du sac, puis le choix entre descente facile, descente difficile et remonter' },
+      { src: '/assets/trefonds-screen-fossile.webp', alt: 'La collection, onglet Fossiles : le squelette du ptérosaure exposé dans sa galerie' },
+      { src: '/assets/trefonds-screen-forge.webp', alt: 'La forge : la pioche de quartz, 150 points de vie, prête à être forgée' },
+      { src: '/assets/trefonds-screen-jour.webp', alt: 'La descente du jour : trouver le crabe fossile à 60 m et le rapporter' },
+      { src: '/assets/trefonds-screen-decor.webp', alt: 'Mon camp : la tente, le feu, le gramophone et les autres décors gagnés' },
+    ],
     sdk: { ads: true, purchases: false, analytics: false, network: true, accounts: false },
     privacyUpdated: '2026-12-31',
     unlisted: true,
-    privacyOnly: true,
+    unannounced: true,
   },
 ];
 

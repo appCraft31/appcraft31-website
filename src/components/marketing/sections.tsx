@@ -30,7 +30,7 @@ export function Hero({
   const badge = (
     <p className={styles.heroKicker}>
       <span className={styles.heroPill}>
-        {app.unlisted
+        {app.unlisted && !app.unannounced
           ? lang === 'fr'
             ? 'Usage interne'
             : 'Internal tool'
