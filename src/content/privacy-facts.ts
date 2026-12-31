@@ -3853,7 +3853,7 @@ export const PRIVACY_FACTS: Record<string, PrivacyFacts> = {
   // Tréfonds — lu le 31 décembre 2026 dans ~/StudioProjects/En_developpement/Trefonds
   // (branche `feat/pub`, Unity 6, Google Mobile Ads 11.6.0, UMP 4.0.0), avant la
   // sortie. `App/Ads.cs` : ATT puis UMP, pas d'UMP après un refus du suivi ;
-  // « Choix publicitaires » dans les réglages (`Ads.Choose`) ;
+  // lien « Choix des annonces » dans les réglages (`Ads.Choose`) ;
   // `MaxAdContentRating.PG` ; aucune médiation. `Core/AdPolicy.cs` : 2 descentes
   // sans annonce, 300 s entre deux. `Game.cs` : `trefonds.json` et
   // `trefonds_attente.json` dans persistentDataPath ; PlayerPrefs pour les
