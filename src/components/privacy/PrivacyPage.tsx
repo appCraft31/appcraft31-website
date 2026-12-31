@@ -42,7 +42,7 @@ export function PrivacyPage({ app, lang }: { app: AppData; lang: Lang }) {
         nodes={[
           organization(),
           breadcrumbList(lang, [
-            { name: app.name, path: appPath(app) },
+            ...(app.privacyOnly ? [] : [{ name: app.name, path: appPath(app) }]),
             { name: t('nav.privacy'), path: privacyPath(app) },
           ]),
         ]}
@@ -95,11 +95,13 @@ export function PrivacyPage({ app, lang }: { app: AppData; lang: Lang }) {
             </section>
           ))}
 
-          <p className={styles.back}>
-            <Link href={localizedUrl(lang, appPath(app))}>
-              ← {t('privacy.back').replace('{app}', app.name)}
-            </Link>
-          </p>
+          {!app.privacyOnly && (
+            <p className={styles.back}>
+              <Link href={localizedUrl(lang, appPath(app))}>
+                ← {t('privacy.back').replace('{app}', app.name)}
+              </Link>
+            </p>
+          )}
         </div>
       </main>
 

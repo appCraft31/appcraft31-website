@@ -1,4 +1,4 @@
-import { APPS } from '@/lib/apps';
+import { VISIBLE_APPS } from '@/lib/apps';
 
 /**
  * Bandeau défilant des noms de produits, entre le hero et la grille.
@@ -8,7 +8,7 @@ import { APPS } from '@/lib/apps';
  * masqué aux lecteurs d'écran — les noms sont juste en dessous, en vrais liens.
  */
 export function Marquee() {
-  const names = APPS.map((a) => a.name);
+  const names = VISIBLE_APPS.map((a) => a.name);
 
   return (
     <div className="marquee" aria-hidden="true">

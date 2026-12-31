@@ -613,6 +613,26 @@ export const THEMES: Record<string, AppTheme> = {
     motion: 'calm',
     layout: ['hero-split', 'stat-band', 'features', 'how-it-plays', 'privacy', 'cta'],
   },
+
+  /* ── Tréfonds : `Palette.Of(0)` de `Scripts/App/Paint.cs` — dalle #F6EAD8
+     (`tile`), ardoise #2E3A42 (`ground`), corail #CF5468 (`hole`), sable
+     #D9AE84 (`tray`) ; `accentText` est `holeInner`. ── */
+  trefonds: {
+    palette: {
+      ink: '#2E3A42',
+      paper: '#F6EAD8',
+      surface: '#ECDBC2',
+      accent: '#CF5468',
+      accentAlt: '#D9AE84',
+      accentText: '#9E3049',
+      glow: 'rgba(207, 84, 104, 0.22)',
+    },
+    fonts: { display: F.serif, body: F.inter },
+    backdrop: 'paper-ink',
+    shape: { radius: 14, border: 'organic' },
+    motion: 'calm',
+    layout: ['hero-offset', 'privacy', 'cta'],
+  },
 };
 
 export function getTheme(slug: string): AppTheme {
