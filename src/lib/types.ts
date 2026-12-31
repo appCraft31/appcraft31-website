@@ -195,6 +195,13 @@ export interface AppData {
    */
   unlisted?: boolean;
   /**
+   * Produit destiné aux stores, mais pas encore annoncé. Va avec `unlisted` :
+   * la page reste hors de l'accueil et des moteurs, et affiche « Bientôt » au
+   * lieu de « Outil interne ». Sert d'adresse d'assistance pendant la
+   * préparation des fiches. À retirer, avec `unlisted`, le jour de l'annonce.
+   */
+  unannounced?: boolean;
+  /**
    * Jeu pas encore annoncé : seule sa politique est servie, dans les six
    * langues. AdMob exige son adresse avant la sortie, pour le message de
    * consentement. Va toujours avec `unlisted` ; à retirer, avec lui, quand la

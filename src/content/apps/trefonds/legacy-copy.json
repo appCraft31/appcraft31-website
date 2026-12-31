@@ -1,0 +1,62 @@
+{
+  "fr": {
+    "tagline": "Un puzzle Shikaku à creuser",
+    "desc": "Chaque grille de Shikaku résolue est une couche de roche en moins. Ménagez votre pioche, trouvez minéraux et fossiles, et choisissez : remonter ou creuser encore. Aide et contact.",
+    "c1": "Shikaku",
+    "c2": "24 trouvailles",
+    "c3": "Une pioche qui s’use",
+    "c4": "Descente du jour",
+    "c5": "Sans compte",
+    "c6": "Se joue hors ligne"
+  },
+  "en": {
+    "tagline": "A Shikaku puzzle you dig through",
+    "desc": "Each Shikaku grid you solve removes a layer of rock. Spare your pickaxe, find minerals and fossils, and choose: climb back up or keep digging. Help and contact.",
+    "c1": "Shikaku",
+    "c2": "24 finds",
+    "c3": "A pickaxe that wears out",
+    "c4": "Daily descent",
+    "c5": "No account",
+    "c6": "Plays offline"
+  },
+  "ja": {
+    "tagline": "掘り進む「四角に切れ」パズル",
+    "desc": "「四角に切れ」の盤面を解くたびに、岩の層がひとつ減ります。つるはしをいたわりながら鉱物や化石を見つけ、戻るか掘り続けるかを選びましょう。ヘルプとお問い合わせ。",
+    "c1": "四角に切れ",
+    "c2": "24種類の発見物",
+    "c3": "すり減るつるはし",
+    "c4": "今日の探掘",
+    "c5": "アカウント不要",
+    "c6": "オフラインで遊べる"
+  },
+  "ko": {
+    "tagline": "파 내려가는 시카쿠 퍼즐",
+    "desc": "시카쿠 퍼즐을 풀 때마다 바위층이 하나씩 사라집니다. 곡괭이를 아끼며 광물과 화석을 찾고, 올라갈지 더 팔지 선택하세요. 도움말과 문의.",
+    "c1": "시카쿠",
+    "c2": "발견물 24종",
+    "c3": "닳는 곡괭이",
+    "c4": "오늘의 하강",
+    "c5": "계정 불필요",
+    "c6": "오프라인 플레이"
+  },
+  "es": {
+    "tagline": "Un puzle Shikaku para excavar",
+    "desc": "Cada cuadrícula de Shikaku resuelta es una capa de roca menos. Cuida tu pico, encuentra minerales y fósiles, y elige: subir o seguir excavando. Ayuda y contacto.",
+    "c1": "Shikaku",
+    "c2": "24 hallazgos",
+    "c3": "Un pico que se desgasta",
+    "c4": "Descenso del día",
+    "c5": "Sin cuenta",
+    "c6": "Se juega sin conexión"
+  },
+  "de": {
+    "tagline": "Ein Shikaku-Rätsel zum Graben",
+    "desc": "Jedes gelöste Shikaku-Rätsel ist eine Gesteinsschicht weniger. Schone deine Spitzhacke, finde Mineralien und Fossilien und entscheide: aufsteigen oder weitergraben. Hilfe und Kontakt.",
+    "c1": "Shikaku",
+    "c2": "24 Funde",
+    "c3": "Eine Spitzhacke, die sich abnutzt",
+    "c4": "Abstieg des Tages",
+    "c5": "Ohne Konto",
+    "c6": "Offline spielbar"
+  }
+}

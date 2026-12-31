@@ -35,6 +35,7 @@ import tengo from '@/content/apps/tengo/legacy-copy.json';
 import tinta from '@/content/apps/tinta/legacy-copy.json';
 import zenkuro from '@/content/apps/zenkuro/legacy-copy.json';
 import { SOURCE_LANG, type Lang } from './types';
+import trefonds from '@/content/apps/trefonds/legacy-copy.json';
 import vroomics from '@/content/apps/vroomics/legacy-copy.json';
 import zellige from '@/content/apps/zellige/legacy-copy.json';
 
@@ -77,6 +78,7 @@ const SHORT: Record<string, Partial<Record<Lang, ShortCopy>>> = {
   talon,
   tengo,
   tinta,
+  trefonds,
   vroomics,
   zellige,
   zenkuro,

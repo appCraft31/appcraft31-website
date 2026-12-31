@@ -40,6 +40,7 @@ import { pageCopy as tinta } from '@/content/apps/tinta/page-copy';
 import { pageCopy as zenkuro } from '@/content/apps/zenkuro/page-copy';
 import { shortCopy } from './copy';
 import { LANGS, SOURCE_LANG, type AppCopy, type AppData, type Lang } from './types';
+import { pageCopy as trefonds } from '@/content/apps/trefonds/page-copy';
 import { pageCopy as vroomics } from '@/content/apps/vroomics/page-copy';
 import { pageCopy as zellige } from '@/content/apps/zellige/page-copy';
 
@@ -74,6 +75,7 @@ const FULL: Record<string, PerLang> = {
   talon,
   tengo,
   tinta,
+  trefonds,
   vroomics,
   zellige,
   zenkuro,

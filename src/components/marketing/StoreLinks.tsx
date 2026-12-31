@@ -32,7 +32,7 @@ export function StoreLinks({
 
   // Un outil interne n'ira sur aucun store : annoncer « bientôt » y serait une
   // promesse fausse, sur une page qui sert justement de preuve d'existence.
-  if (app.unlisted) {
+  if (app.unlisted && !app.unannounced) {
     return (
       <p className={`${styles.soon} ${styles[align]}`}>
         {fr
